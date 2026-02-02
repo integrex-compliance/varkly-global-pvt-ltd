@@ -525,12 +525,34 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .quality-audit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.25);
         }
         
         .quality-audit-image {
-            height: 200px;
+            height: 220px;
             overflow: hidden;
             position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .quality-audit-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,107,0,0.1) 0%, rgba(0,0,0,0.2) 100%);
+            z-index: 1;
         }
         
         .quality-audit-image::after {
@@ -540,33 +562,52 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
-            z-index: 1;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: 2;
+        }
+        
+        .quality-audit-image img {
+            transition: transform 0.5s ease;
+        }
+        
+        .quality-audit-card:hover .quality-audit-image img {
+            transform: scale(1.05);
         }
         
         .quality-audit-content {
-            padding: 30px;
+            padding: 35px;
             text-align: center;
             flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            background: linear-gradient(180deg, var(--surface) 0%, rgba(17,17,17,0.95) 100%);
+            position: relative;
         }
         
-        .quality-audit-card .feature-icon {
-            margin-bottom: 15px;
-            font-size: 2.5rem;
+        .quality-audit-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,107,0,0.3), transparent);
         }
         
         .quality-audit-card .feature-title {
             margin-bottom: 15px;
-            font-size: 1.3rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
         
         .quality-audit-card .feature-description {
-            color: var(--muted);
-            line-height: 1.6;
+            color: #cccccc;
+            line-height: 1.7;
             margin: 0;
+            font-size: 0.95rem;
         }
         
         /* Responsive Design */
