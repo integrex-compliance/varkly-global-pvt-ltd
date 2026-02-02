@@ -641,7 +641,7 @@ class Datamatrix {
 					}
 				}
 			}
-		} // end of while
+		} 
 	}
 
 	/**

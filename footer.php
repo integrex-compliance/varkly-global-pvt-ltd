@@ -7,9 +7,9 @@
         <div class="footer-column">
             <h3 class="column-title">Varkly</h3>
             <p class="company-description">Leading the way in quality audits and certification assessments, ensuring excellence and compliance for businesses worldwide.</p>
-            <div class="footer-logo">
-                <img src="aitfImages/FINAL LOGO.png" alt="Varkly Logo" style="height: 70px !important; width: 180px !important; max-width: 180px !important; min-width: 180px !important; max-height: 70px !important;">
-            </div>
+            <!-- <div class="footer-logo">
+                <img src="aitfImages/FINAL LOGO.png" alt="Varkly Logo" style="height: 120px !important; width: 340px !important; max-width: 340px !important; min-width: 340px !important; max-height: 120px !important; object-fit: contain !important;">
+            </div> -->
         </div>
         <div class="footer-column">
             <h3 class="column-title">Services</h3>
@@ -28,6 +28,15 @@
                 <li><a href="aboutISO.php">ISO Standards</a></li>
                 <li><a href="loginSelection.php">Client Portal</a></li>
             </ul>
+            <a href="application.php" class="footer-apply-btn" style="display: inline-block; margin-top: 20px; background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%); color: #ffffff; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3); transition: all 0.3s ease; border: none; text-align: center;">
+                <i class="fas fa-file-alt" style="margin-right: 8px;"></i> Apply Now
+            </a>
+            <style>
+                .footer-apply-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.4);
+                }
+            </style>
         </div>
         <div class="footer-column">
             <h3 class="column-title">Contact Info</h3>
@@ -115,18 +124,14 @@
         font-size: 15px;
     }
     
-    .footer-logo {
+    /* .footer-logo {
         margin-top: 25px;
-        padding: 15px;
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 8px;
         display: inline-block;
         transition: transform 0.3s ease, background 0.3s ease;
-    }
+    } */
     
     .footer-logo:hover {
         transform: translateY(-2px);
-        background: rgba(255, 255, 255, 0.1);
     }
     
     .footer-column ul {

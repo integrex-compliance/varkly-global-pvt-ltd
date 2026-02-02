@@ -308,20 +308,35 @@ function getFlatDate($inputStr) {
     <ul class="sidebar-nav" id="sidebar">
         <!-- Add New Client Section -->
         <?php if (!(Utitlity::checkClient() || Utitlity::checkExternalUser())) { ?>
-            <li><a href="#" class="animate addAccountCss"><i class="menu-icon fa fa-plus"></i><span>ADD</span></a></li>
+            <li><a href="#" class="animate addAccountCss"><i class="menu-icon fa fa-plus"></i><span>ADD CLIENT</span></a></li>
         <?php } ?>
         
-        <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
-            <?php $unreadBadge = isset($GLOBALS['unread_app_count']) ? (int)$GLOBALS['unread_app_count'] : 0; ?>
+        <?php 
+        // Debug: Check current user role and permissions
+        $showAppReceived = false;
+        $userRole = isset($_SESSION['role']) ? $_SESSION['role'] : 'Not Set';
+        
+        // Check if any of the required conditions are true
+        if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || 
+            Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) {
+            $showAppReceived = true;
+        }
+        
+        if ($showAppReceived) { 
+            $unreadBadge = isset($GLOBALS['unread_app_count']) ? (int)$GLOBALS['unread_app_count'] : 0; 
+        ?>
             <li>
-                <a href="applicationReceived.php" class="animate app-rec-nav <?php echo $addAppReceivedClass ?>">
+                <a href="applicationReceived.php" class="animate app-rec-nav <?php echo $addAppReceivedClass ?>" style="background: rgba(255,255,255,0.05);">
                     <i class="menu-icon fa fa-inbox"></i><span>APPLICATION RECEIVED</span>
                     <?php if ($unreadBadge > 0) { ?>
                         <span class="notification-badge"><?php echo $unreadBadge ?></span>
                     <?php } ?>
                 </a>
             </li>
-        <?php } ?>
+        <?php } else { 
+            // Debug output (remove in production)
+            // echo "<!-- User role: $userRole, Show App Received: " . ($showAppReceived ? 'Yes' : 'No') . " -->";
+        } ?>
         <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
             <li><a href="homePage.php" class="animate <?php echo $addClass ?>"><i class="menu-icon fa fa-building"></i><span>CLIENTS</span></a></li>       
         <?php } ?>
@@ -341,13 +356,10 @@ function getFlatDate($inputStr) {
         <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>            
             <li><a href="listOfTds.php" class="animate <?php echo $addtds ?>"><i class="menu-icon fa fa-file-text-o"></i><span>TDS DEDUCTED</span></a></li>
         <?php } ?>
-        <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
-            <li><a href="intimationLetter.php" class="animate <?php echo $adddueClass ?>"><i class="menu-icon fa fa-envelope-o"></i><span>INTEMATION DUE</span></a></li>
-            <li><a href="sentintimation.php" class="animate <?php echo $addsentClass ?>"><i class="menu-icon fa fa-envelope"></i><span>INTEMATION SENT</span></a></li>
-        <?php } ?>
+        <!-- Intimation Due and Intimation Sent moved to top navigation bar -->
         <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
             <!--<li><a href="clientList.php" class="animate">CLIENT LIST<i class="sub_icon fa fa-list  fa-2x" style="vertical-align:middle"></i></a></li>-->
-            <li><a href="invoicePage.php" class="animate <?php echo $addInvoiceClass ?>"><i class="menu-icon fa fa-file-invoice"></i><span>INVOICE</span></a></li>
+            <!-- Invoice moved to topbar -->
         <?php } ?>
         <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
             <li><a href="quotationPage.php" class="animate <?php echo $addquotClass ?>"><i class="menu-icon fa fa-quote-left"></i><span>QUOTATION</span></a></li>
@@ -397,6 +409,23 @@ function getFlatDate($inputStr) {
     #sidebar-wrapper {
         background: #0f172a;
         border-right: 1px solid #1f2937;
+        width: 250px;
+        min-width: 250px;
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 1000;
+        transition: all 0.3s ease;
+        transform: translateX(0);
+    }
+    
+    /* Collapsed state */
+    #sidebar-wrapper.collapsed {
+        transform: translateX(-100%);
+        width: 0;
+        min-width: 0;
+        overflow: hidden;
     }
     
     /* Sidebar brand section */
@@ -433,31 +462,45 @@ function getFlatDate($inputStr) {
     .sidebar-nav li a {
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 12px 16px;
+        gap: 12px;
+        padding: 14px 16px;
         color: #e2e8f0;
         text-decoration: none;
         font-family: 'Poppins', 'Inter', sans-serif;
-        font-weight: 600;
-        font-size: 13px;
+        font-weight: 500;
+        font-size: 14px;
         letter-spacing: 0.2px;
-        transition: all 0.15s ease;
+        transition: all 0.2s ease;
         position: relative;
-        white-space: normal;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        min-height: 44px;
-        line-height: 1.3;
+        white-space: normal; /* Changed from nowrap to normal */
+        overflow: visible; /* Changed from hidden to visible */
+        text-overflow: clip; /* Changed from ellipsis to clip */
+        min-height: 50px;
+        height: auto;
+        line-height: 1.4;
+        border-radius: 6px;
+        margin: 4px 8px;
         background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%);
         border-bottom: 1px solid rgba(255,255,255,0.06);
+        word-break: break-word;
+        white-space: normal;
     }
     
     /* Handle line breaks in menu text */
     .sidebar-nav li a span {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.25;
-        text-align: left;
+        flex: 1;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        display: inline;
+        line-height: 1.4;
+        vertical-align: middle;
+        min-height: 24px;
+        height: auto;
+        border-radius: 0;
+        margin: 0;
+        background: transparent;
+        word-break: break-word;
     }
     
     /* Active state indicator */
@@ -492,14 +535,16 @@ function getFlatDate($inputStr) {
     
     /* Menu icons */
     .menu-icon {
-        width: 16px;
-        height: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 14px;
+        font-size: 18px;
+        min-width: 24px;
+        text-align: center;
+        transition: all 0.2s ease;
         flex-shrink: 0;
-        color: #cbd5f5;
+        padding: 6px 10px;
+        margin: -12px -10px -6px auto;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
     }
     
     .sidebar-nav li a:hover .menu-icon {
@@ -586,11 +631,27 @@ function getFlatDate($inputStr) {
     }
     
     /* Responsive adjustments */
-    @media (max-width: 768px) {
+    @media (max-width: 992px) {
+        #sidebar-wrapper {
+            width: 220px;
+            min-width: 220px;
+            transform: translateX(-100%);
+        }
+        
+        #sidebar-wrapper.collapsed {
+            transform: translateX(-100%);
+        }
+        
+        #wrapper.active #sidebar-wrapper {
+            transform: translateX(0);
+        }
+        
         .sidebar-nav li a {
-            padding: 8px 12px;
-            font-size: 11px;
-            min-height: 36px;
+            padding: 12px 14px;
+            font-size: 13px;
+            min-height: 44px;
+            height: auto;
+            margin: 2px 4px;
         }
         
         .sidebar-nav li a span {
@@ -712,27 +773,40 @@ function getFlatDate($inputStr) {
 
             <?php if (!(Utitlity::checkClient() || Utitlity::checkExternalUser())) { ?>
             <div class="topbar-center">
+                <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
+                <a href="sentintimation.php" class="topbar-btn intimation-btn" style="margin-right: 10px;">
+                    <i class="fa fa-envelope"></i>
+                    <span>Intimation Sent</span>
+                </a>
+                <?php } ?>
+                
                 <div class="search-wrapper">
                     <input class="dropdown-toggle animate searchcustomer" data-toggle="dropdown" placeholder="🔍 Search Client..." />
                     <ul class="dropdown-menu clientlistappend" role="menu">
                         <!--<li class="client-list" data-id="" style="text-align: left">aabbcc</li>-->
                     </ul>
                 </div>
+                
+                <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
+                <a href="intimationLetter.php" class="topbar-btn due-btn" style="margin-left: 10px;">
+                    <i class="fa fa-clock-o"></i>
+                    <span>Intimation Due</span>
+                </a>
+                <?php } ?>
             </div>
             <?php } ?>
 
             <div class="topbar-right">
+                <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
+                <a href="invoicePage.php" class="topbar-btn invoice-btn">
+                    <i class="fa fa-file-invoice"></i>
+                    <span>Invoice</span>
+                </a>
+                <?php } ?>
+                <!-- Intimation Due moved to topbar-center -->
                 <a href="#" class="topbar-btn client-btn" data-toggle="modal" data-target="#customerAdd">
                     <i class="fa fa-plus"></i>
                     <span>Add Client</span>
-                </a>
-                <a href="intimationLetter.php" class="topbar-btn due-btn">
-                    <i class="fa fa-clock-o"></i>
-                    <span>Intimation Due</span>
-                </a>
-                <a href="addUsers.php" class="topbar-btn add-btn">
-                    <i class="fa fa-user-plus"></i>
-                    <span>Add</span>
                 </a>
                 <?php if (isset($_SESSION['username'])) { ?>
                 <a href="#" data-toggle="modal" data-target="#logoutConfirmModal" class="topbar-btn logout-btn">

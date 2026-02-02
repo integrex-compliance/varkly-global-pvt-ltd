@@ -512,6 +512,98 @@
             margin: 5px 1px 3px 0px;
             border: 1px solid rgba(81, 203, 238, 1);
         }
+        
+        /* Enhanced styling for date columns with a tag/badge design */
+        .table-edit-control small {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 15px;
+            border-radius: 25px;
+            margin: 2px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            color: #fff !important;
+            font-size: 0.85em;
+        }
+
+        .table-edit-control small::before {
+            font-family: 'FontAwesome';
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+        
+        /* Style for Proposed due on date column */
+        .service_details tr td:nth-child(2) .table-edit-control small {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: 1px solid #1d4ed8;
+        }
+        .service_details tr td:nth-child(2) .table-edit-control small::before {
+            content: '\f073'; /* Calendar icon */
+        }
+        
+        /* Style for Sent on date column */
+        .service_details tr td:nth-child(3) .table-edit-control small {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: 1px solid #047857;
+        }
+        .service_details tr td:nth-child(3) .table-edit-control small::before {
+            content: '\f1d8'; /* Send icon */
+        }
+        
+        /* Hover effects for date cells */
+        .service_details tr td:nth-child(2):hover .table-edit-control small,
+        .service_details tr td:nth-child(3):hover .table-edit-control small {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Style for Action column text */
+        .service_details tr td:nth-child(1) .table-edit-control small {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            border: 1px solid #6d28d9;
+        }
+        .service_details tr td:nth-child(1) .table-edit-control small::before {
+            content: '\f0b1'; /* List icon */
+        }
+        
+        .service_details tr td:nth-child(1):hover .table-edit-control small {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Add shimmer effect on hover */
+        .service_details tr td:hover .table-edit-control small::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 0.6s ease-in-out;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .table-edit-control {
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        .table-edit-control:hover {
+            background-color: rgba(59, 130, 246, 0.05);
+        }
     </style>
 
     <div id="page-content-wrapper">       
@@ -858,6 +950,57 @@
                     </div>
                 </div>
                 <div class="servicebox-data payment-desc" id="servicebox-data" style="display: none;">
+                    <!-- Upper Summary System -->
+                    <div class="row" style="margin-bottom: 25px;">
+                        <div class="col-xs-12">
+                            <div class="upper-summary-container">
+                                <div class="summary-header">
+                                    <h4 style="margin: 0; color: #2c3e50; font-weight: 600;">
+                                        <i class="fa fa-chart-line" style="margin-right: 8px; color: #3498DB;"></i>
+                                        Overall Summary
+                                    </h4>
+                                </div>
+                                <div class="summary-cards">
+                                    <div class="summary-card total-receivable">
+                                        <div class="card-icon">
+                                            <i class="fa fa-money"></i>
+                                        </div>
+                                        <div class="card-content">
+                                            <div class="card-label">Total Receivable</div>
+                                            <div class="card-value">₹<?php echo number_format($balanceTotal["balance_sum"], 2); ?></div>
+                                        </div>
+                                    </div>
+                                    <div class="summary-card total-received">
+                                        <div class="card-icon">
+                                            <i class="fa fa-check-circle"></i>
+                                        </div>
+                                        <div class="card-content">
+                                            <div class="card-label">Total Received</div>
+                                            <div class="card-value">₹<?php echo number_format($paymentTotal["payment_sum"], 2); ?></div>
+                                        </div>
+                                    </div>
+                                    <div class="summary-card total-invoiced">
+                                        <div class="card-icon">
+                                            <i class="fa fa-file-invoice"></i>
+                                        </div>
+                                        <div class="card-content">
+                                            <div class="card-label">Total Invoiced</div>
+                                            <div class="card-value">₹<?php echo number_format($invoiceTotal["invoice_sum"], 2); ?></div>
+                                        </div>
+                                    </div>
+                                    <div class="summary-card net-balance">
+                                        <div class="card-icon">
+                                            <i class="fa fa-balance-scale"></i>
+                                        </div>
+                                        <div class="card-content">
+                                            <div class="card-label">Net Balance</div>
+                                            <div class="card-value">₹<?php echo number_format($difference, 2); ?></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-xs-8 table-responsive">
                             <div class="row">

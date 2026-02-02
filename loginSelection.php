@@ -9,61 +9,134 @@ session_start();
         <!-- Font Awesome for icons -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <style>
-            .login-selection-wrapper {
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+            
+            :root {
+                --primary-color: #000000;
+                --secondary-color: #1a1a1a;
+                --accent-color: #333333;
+                --light-color: #f0f0f0;
+                --text-light: #ffffff;
+                --text-dark: #000000;
+                --text-muted: #666666;
+                --border-color: #e0e0e0;
+                --border-radius: 8px;
+                --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                --transition: all 0.3s ease;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Poppins', sans-serif;
+            }
+
+            body {
+                background: #ffffff;
                 min-height: 100vh;
                 display: flex;
-                align-items: center;
+                flex-direction: column;
+                margin: 0;
+                padding: 0;
+                color: var(--text-dark);
+                font-family: 'Inter', sans-serif;
+            }
+            
+            .page-wrapper {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+                width: 100%;
+            }
+            
+            .main-content {
+                flex: 1;
+                display: flex;
                 justify-content: center;
-                padding: 80px 16px 60px;
-                background: 
-                    radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.12), transparent 40%),
-                    radial-gradient(circle at 80% 70%, rgba(124, 58, 237, 0.15), transparent 45%),
-                    linear-gradient(135deg, #f0f9ff, #eef2ff);
+                align-items: center;
+                padding: 20px;
+                width: 100%;
+            }
+
+            .login-container {
+                display: flex;
+                max-width: 1000px;
+                width: 100%;
+                background: #ffffff;
+                border: 1px solid var(--border-color);
+                border-radius: var(--border-radius);
+                box-shadow: var(--box-shadow);
+                overflow: hidden;
+                position: relative;
+                z-index: 1;
+            }
+
+            .login-illustration {
+                flex: 1;
+                background: #f8f8f8;
+                padding: 60px 40px;
+                color: var(--text-dark);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
                 position: relative;
                 overflow: hidden;
+                border-right: 1px solid var(--border-color);
             }
-            
-            .login-selection-wrapper::before {
+
+            .login-illustration::before {
                 content: '';
                 position: absolute;
-                width: 600px;
-                height: 600px;
-                background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
-                top: -300px;
-                left: -300px;
-                z-index: 0;
-            }
-            
-            .login-selection-wrapper::after {
-                content: '';
-                position: absolute;
-                width: 600px;
-                height: 600px;
-                background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
-                bottom: -300px;
-                right: -300px;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(45deg, rgba(0,0,0,0.02) 0%, transparent 100%);
                 z-index: 0;
             }
 
-            .login-selection-card {
-                max-width: 480px;
-                width: 100%;
-                background: rgba(255, 255, 255, 0.98);
-                border-radius: 20px;
-                box-shadow: 0 10px 35px rgba(15, 23, 42, 0.15);
-                padding: 40px 32px;
-                margin: 20px auto 30px;
-                border: 1px solid rgba(226, 232, 240, 0.7);
-                backdrop-filter: blur(12px);
+            .illustration-content {
+                position: relative;
+                z-index: 2;
+                text-align: center;
+            }
+
+            .illustration-content h1 {
+                font-size: 2.2rem;
+                margin-bottom: 20px;
+                font-weight: 700;
+                color: var(--text-dark);
                 position: relative;
                 z-index: 1;
-                overflow: hidden;
-                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .illustration-content p {
+                color: var(--text-muted);
+                line-height: 1.6;
+                margin-bottom: 30px;
+                position: relative;
+                z-index: 1;
+                max-width: 90%;
+            }
+
+            .login-illustration img {
+                display: none;
+            }
+
+            .login-form-container {
+                flex: 1;
+                padding: 60px 50px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                background: #ffffff;
             }
             
             .login-selection-card:hover {
                 transform: translateY(-5px);
-                box-shadow: 0 18px 50px rgba(15, 23, 42, 0.2);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
             }
             
             .login-selection-card::before {
@@ -72,106 +145,104 @@ session_start();
                 top: 0;
                 left: 0;
                 right: 0;
-                height: 6px;
-                background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+                height: 4px;
+                background: var(--text-primary);
             }
 
-            .login-selection-title {
-                font-size: 28px;
-                font-weight: 700;
-                color: #1e293b;
-                margin: 0 0 20px 0;
+            .login-header {
                 text-align: center;
-                letter-spacing: -0.01em;
-                position: relative;
-                display: block;
-                background: linear-gradient(90deg, #2563eb, #7c3aed);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-                text-fill-color: transparent;
-                line-height: 1.3;
+                margin-bottom: 40px;
+            }
+
+            .login-header h2 {
+                font-size: 1.8rem;
+                color: var(--text-dark);
+                margin-bottom: 10px;
+                font-weight: 700;
+                letter-spacing: -0.5px;
+            }
+
+            .login-header p {
+                color: var(--text-muted);
+                font-size: 0.95rem;
+                margin-top: 5px;
             }
             
             .login-selection-title i {
-                margin-right: 10px;
-                font-size: 0.9em;
+                margin-right: 12px;
+                color: var(--text-primary);
             }
 
             .login-selection-subtitle {
                 font-size: 15px;
-                color: #64748b;
+                color: var(--text-secondary);
                 text-align: center;
                 margin-bottom: 30px;
-                line-height: 1.5;
+                line-height: 1.6;
                 max-width: 360px;
                 margin-left: auto;
                 margin-right: auto;
             }
 
-            .login-tabs {
+            .auth-tabs {
                 display: flex;
-                justify-content: center;
-                gap: 16px;
-                margin-bottom: 32px;
-                flex-wrap: wrap;
+                background: #f5f5f5;
+                border-radius: 8px;
+                padding: 6px;
+                margin-bottom: 30px;
+                position: relative;
+                border: 1px solid var(--border-color);
             }
 
-            .login-tab-btn {
-                padding: 14px 26px;
-                border-radius: 10px;
-                border: 1px solid #e2e8f0;
-                outline: none;
+            .tab-btn {
+                flex: 1;
+                padding: 10px 16px;
+                border: none;
+                background: transparent;
+                font-size: 0.9rem;
+                font-weight: 500;
+                color: var(--text-muted);
                 cursor: pointer;
-                font-size: 15px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 0.04em;
-                background: #f8fafc;
-                color: #475569;
-                transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+                border-radius: 4px;
+                transition: all 0.3s ease;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                gap: 10px;
-                position: relative;
-                overflow: hidden;
-                min-width: 160px;
-                text-align: center;
+                gap: 8px;
+                z-index: 2;
+            }
+
+            .tab-btn i {
+                font-size: 1.1rem;
+            }
+
+            .tab-btn.active {
+                color: var(--text-dark);
+                background: #ffffff;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+                font-weight: 600;
+            }
+
+            .tab-indicator {
+                display: none;
             }
             
             .login-tab-btn i {
                 font-size: 16px;
+                transition: var(--transition);
             }
 
             .login-tab-btn:hover {
-                background: #f1f5f9;
+                background: var(--hover-bg);
                 transform: translateY(-2px);
-                box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
-                border-color: #cbd5e1;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
             }
 
             .login-tab-btn.active {
-                background: linear-gradient(135deg, #2563eb, #7c3aed);
+                background: var(--active-bg);
                 color: #ffffff;
-                border-color: transparent;
-                box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
-                transform: translateY(-2px);
-                position: relative;
-                z-index: 1;
-            }
-            
-            .login-tab-btn.active::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
-                z-index: -1;
-                border-radius: 8px;
+                border-color: var(--active-bg);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             }
             
             .login-tab-btn.active i {
@@ -184,6 +255,7 @@ session_start();
 
             .login-panel {
                 display: none;
+                animation: fadeIn 0.3s ease;
             }
 
             .login-panel.active {
@@ -195,9 +267,14 @@ session_start();
                 margin: 0 auto;
             }
 
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
             .input-group {
                 position: relative;
-                margin-bottom: 20px;
+                margin-bottom: 24px;
             }
             
             .input-group i {
@@ -209,200 +286,73 @@ session_start();
                 font-size: 18px;
                 transition: color 0.2s ease;
             }
-            
-            .login-panel input[type="text"],
-            .login-panel input[type="password"],
-            .input-group {
-                position: relative;
-            }
-            
-            .input-group input[type="password"],
-            .input-group input[type="text"] {
-                width: 100%;
-                padding: 14px 40px 14px 46px;
-                border: 1px solid #e2e8f0;
-                border-radius: 10px;
-                font-size: 15px;
-                color: #1e293b;
-                background-color: #f8fafc;
-                transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-                box-sizing: border-box;
-            }
-            
-            .password-toggle {
-                position: absolute;
-                right: 0;
-                top: 0;
-                height: 100%;
-                width: 40px;
-                background: none;
-                border: none;
-                color: #94a3b8;
-                cursor: pointer;
-                border-radius: 0 10px 10px 0;
-                transition: all 0.2s;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 0;
-            }
-            
-            .password-toggle:hover {
-                color: #3b82f6;
-            }
-            
-            .login-panel input[type="text"]:focus,
-            .login-panel input[type="password"]:focus,
             .login-panel input[type="email"]:focus {
                 outline: none;
-                border-color: #93c5fd;
-                box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.3);
-                background-color: #ffffff;
-            }
-                border-radius: 12px;
-                border: 1px solid #e2e8f0;
-                font-size: 15px;
-                background: #f8fafc;
-                color: #1e293b;
-                transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-                box-shadow: 0 2px 4px rgba(15, 23, 42, 0.03);
+                border-color: var(--text-primary);
+                box-shadow: 0 0 0 2px rgba(33, 37, 41, 0.1);
             }
 
-            .login-panel input[type="text"]::placeholder,
-            .login-panel input[type="password"]::placeholder {
-                color: #9ca3af;
-            }
-
-            .login-panel input[type="text"]:focus,
-            .login-panel input[type="password"]:focus {
-                outline: none;
-                border-color: #93c5fd;
-                box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.4);
-                background: #ffffff;
+            .password-toggle:hover {
+                background-color: rgba(0, 0, 0, 0.05);
             }
             
-            .login-panel input[type="text"]:focus + i,
-            .login-panel input[type="password"]:focus + i {
-                color: #3b82f6;
+            .password-toggle:active {
+                background-color: rgba(0, 0, 0, 0.1);
             }
 
-            .login-panel input[type="submit"] {
-                width: 100%;
-                border-radius: 30px;
-                background: linear-gradient(135deg, #1f7a8c, #166278);
-                color: #ffffff;
+            .btn {
+                display: inline-block;
                 font-weight: 600;
-                font-size: 15px;
-                padding: 12px 16px 12px 50px;
-                border: none;
-                cursor: pointer;
-                box-shadow: 0 4px 15px rgba(31, 122, 140, 0.4);
-                transition: all 0.3s ease;
-                margin-top: 10px;
-                position: relative;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                overflow: hidden;
-            }
-            
-            .login-panel input[type="submit"]::before {
-                content: '→';
-                position: absolute;
-                left: 15px;
-                top: 50%;
-                transform: translateY(-50%);
-                width: 30px;
-                height: 30px;
-                background: #69d0d7;
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 16px;
-                font-weight: bold;
-                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            }
-            
-            .login-panel input[type="submit"]:hover::before {
-                left: 100%;
-            }
-
-            .login-panel input[type="submit"]:hover:not(:disabled) {
-                transform: translateY(-2px);
-                box-shadow: 0 8px 20px rgba(31, 122, 140, 0.6);
-                background: linear-gradient(135deg, #1a6c7c, #0f4b5a);
-            }
-
-            .login-panel input[type="submit"]:disabled {
-                opacity: 0.7;
-                cursor: default;
-                box-shadow: none;
-            }
-
-            .login-selection-note {
-                font-size: 13px;
-                color: #64748b;
                 text-align: center;
-                margin-top: 24px;
+                white-space: nowrap;
+                vertical-align: middle;
+                user-select: none;
+                border: 2px solid transparent;
+                padding: 12px 24px;
+                font-size: 1rem;
                 line-height: 1.5;
+                border-radius: 10px;
+                transition: var(--transition);
+                cursor: pointer;
                 position: relative;
-                padding-top: 18px;
-            }
-            
-            .login-selection-note::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 60px;
-                height: 2px;
-                background: linear-gradient(90deg, #e2e8f0, #94a3b8, #e2e8f0);
-                border-radius: 2px;
-            }
-            
-            /* Animation for form elements */
-            @keyframes fadeInUp {
-                from {
-                    opacity: 0;
-                    transform: translateY(15px);
-                }
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-            
-            .login-panel {
-                animation: fadeInUp 0.5s ease-out forwards;
-            }
-            
-            .login-tabs {
-                animation: fadeInUp 0.5s 0.1s ease-out both;
-            }
-            
-            .login-selection-title {
-                animation: fadeInUp 0.5s 0.15s ease-out both;
-            }
-            
-            .login-selection-subtitle {
-                animation: fadeInUp 0.5s 0.2s ease-out both;
+                overflow: hidden;
+                z-index: 1;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
             }
 
-            @media (max-width: 576px) {
-                .login-selection-card {
-                    padding: 24px 18px 30px;
-                    border-radius: 18px;
-                }
+            .btn-primary {
+                background: var(--text-dark);
+                color: white;
+                border-color: var(--text-dark);
+                font-weight: 500;
+                height: 48px;
+                padding: 0 24px;
+                transition: all 0.2s ease;
+            }
 
-                .login-tabs {
-                    flex-direction: column;
-                }
+            .btn-primary:hover {
+                background: #333333;
+                border-color: #333333;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
 
-                .login-tab-btn {
-                    width: 100%;
-                    text-align: center;
-                }
+            .btn-block {
+                display: block;
+                width: 100%;
+            }
+
+            .login-panel input[type="submit"]:hover {
+                background: transparent;
+                color: var(--text-primary);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            .login-panel input[type="submit"]:active {
+                transform: translateY(0);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
             }
 
             .login-loading-overlay {
@@ -456,6 +406,104 @@ session_start();
                 0% { transform: rotate(0deg); }
                 100% { transform: rotate(360deg); }
             }
+
+            .form-footer {
+                margin-top: 25px;
+                text-align: center;
+            }
+
+            .forgot-password {
+                display: inline-block;
+                color: var(--text-muted);
+                text-decoration: none;
+                font-size: 0.85rem;
+                font-weight: 500;
+                transition: var(--transition);
+                margin-top: 15px;
+                position: relative;
+            }
+
+            .forgot-password:hover {
+                color: var(--text-dark);
+                text-decoration: none;
+            }
+
+            .divider {
+                display: flex;
+                align-items: center;
+                text-align: center;
+                margin: 24px 0;
+                color: var(--text-muted);
+                font-size: 0.85rem;
+                font-weight: 400;
+            }
+
+            .divider::before,
+            .divider::after {
+                content: '';
+                flex: 1;
+                border-bottom: 1px solid var(--border-color);
+                opacity: 0.7;
+            }
+
+            .divider::before {
+                margin-right: 15px;
+            }
+
+            .divider::after {
+                margin-left: 15px;
+            }
+
+            footer {
+                width: 100%;
+                margin-top: auto;
+            }
+            
+            @media (max-width: 768px) {
+                .login-container {
+                    flex-direction: column;
+                    max-width: 100%;
+                    border-radius: 0;
+                    border: none;
+                    box-shadow: none;
+                }
+
+                .login-illustration {
+                    padding: 40px 20px 30px;
+                    text-align: center;
+                    border-right: none;
+                    border-bottom: 1px solid var(--border-color);
+                }
+
+                .login-form-container {
+                    padding: 40px 25px 30px;
+                }
+
+                .illustration-content h1 {
+                    font-size: 1.8rem;
+                    margin-bottom: 15px;
+                }
+                
+                .login-header h2 {
+                    font-size: 1.6rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .login-selection-card {
+                    padding: 24px 18px 30px;
+                    border-radius: 18px;
+                }
+
+                .login-tabs {
+                    flex-direction: column;
+                }
+
+                .login-tab-btn {
+                    width: 100%;
+                    text-align: center;
+                }
+            }
         </style>
     </head>
     <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
@@ -463,132 +511,170 @@ session_start();
             <?php include './headerSource.php'; ?>
         </head>
 
-        <div id="login-loading-overlay" class="login-loading-overlay">
-            <div class="login-loading-box">
-                <div class="login-loading-spinner"></div>
-                <div class="login-loading-title">Connecting to Server...</div>
-                <div class="login-loading-subtitle">Please wait while we verify your credentials.</div>
+        <div class="page-wrapper">
+        <div class="main-content">
+        <div class="login-container">
+            <div class="login-illustration">
+                <div class="illustration-content">
+                    <h1>Welcome</h1>
+                    <p>Sign in to access your account and manage your profile.</p>
+                </div>
+            </div>
+            
+            <div class="login-form-container">
+                <div class="login-header">
+                    <h2>Welcome Back</h2>
+                    <p>Select login type to continue</p>
+                </div>
+
+                <div class="auth-tabs">
+                    <div class="tab-indicator" style="width: calc(50% - 6px); transform: translateX(0);"></div>
+                    <button type="button" class="tab-btn active" data-tab="admin">
+                        <i class="fas fa-building"></i> Office
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="client">
+                        <i class="fas fa-users"></i> Client
+                    </button>
+                </div>
+
+                <!-- Admin Login Form -->
+                <form id="admin-login-form" class="login-form" action="login.php" method="post" style="display: block;">
+                    <div class="form-group">
+                        <label for="useremail">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" class="form-control" id="useremail" name="useremail" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <div style="position: relative;">
+                                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required style="padding-right: 40px;">
+                                <button type="button" class="password-toggle" id="togglePassword" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #6c757d; cursor: pointer; padding: 5px; border-radius: 4px; transition: all 0.2s ease;">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                </form>
+
+                <!-- Client Login Form -->
+                <form id="client-login-form" class="login-form" action="login.php" method="post" style="display: none;">
+                    <div class="form-group">
+                        <label for="clientemail">Client Email</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="email" class="form-control" id="clientemail" name="clientemail" placeholder="Enter your client email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clientcid">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <div style="position: relative;">
+                                <input type="password" class="form-control" id="clientcid" name="clientcid" placeholder="Enter your password" autocomplete="off" required style="padding-right: 40px;">
+                                <button type="button" class="password-toggle" id="toggleClientPassword" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #6c757d; cursor: pointer; padding: 5px; border-radius: 4px; transition: all 0.2s ease;">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" name="login" class="btn btn-primary btn-block">Sign In</button>
+                </form>
+
+                <div class="form-footer">
+                    <!-- Removed contact support link -->
+                </div>
             </div>
         </div>
-
-        <section class="login-selection-wrapper">
-            <div class="login-selection-card">
-                <h1 class="login-selection-title"><i class="fas fa-sign-in-alt"></i>Login</h1>
-                <p class="login-selection-subtitle">Please select your login type to access your account</p>
-
-                <div class="login-tabs">
-                    <button type="button" class="login-tab-btn active" data-target="#user-login-panel">
-                        <i class="fas fa-user-shield"></i> Admin Login
-                    </button>
-                    <button type="button" class="login-tab-btn" data-target="#client-login-panel">
-                        <i class="fas fa-user-tie"></i> Client Login
-                    </button>
-                </div>
-
-                <div class="login-panels">
-                    <div id="user-login-panel" class="login-panel active">
-                        <form action="login.php" method="post">
-                            <label class="message-view" style="display: none;">Invalid Username or Password</label>
-                            <div class="input-group">
-                                <i class="fas fa-envelope"></i>
-                                <input type="text" name="useremail" placeholder="User Email" required>
-                            </div>
-                            <div class="input-group">
-                                <i class="fas fa-lock"></i>
-                                <input type="password" name="password" id="password" placeholder="Password" required>
-                                <button type="button" class="password-toggle" id="togglePassword">
-                                    <i class="far fa-eye"></i>
-                                </button>
-                            </div>
-                            <input type="submit" value="Sign In">
-                        </form>
-                    </div>
-
-                    <div id="client-login-panel" class="login-panel">
-                        <form action="login.php" method="post">
-                            <label class="message-view" style="display: none;">Invalid Username or Password</label>
-                            <div class="input-group">
-                                <i class="fas fa-user"></i>
-                                <input type="text" class="clientemail" id="clientemail" name="clientemail" placeholder="Client Email" required>
-                            </div>
-                            <div class="input-group">
-                                <i class="fas fa-lock"></i>
-                                <input type="password" class="clientcid" id="clientcid" name="clientcid" placeholder="Password" required>
-                                <button type="button" class="password-toggle" id="toggleClientPassword">
-                                    <i class="far fa-eye"></i>
-                                </button>
-                            </div>
-                            <input type="submit" name="login" class="login loginmodal-submit" value="Sign In">
-                        </form>
-                    </div>
-                </div>
-
-                <p class="login-selection-note">
-                    <i class="fas fa-info-circle"></i> You will be redirected to the respective portal after successful login.
-                </p>
-            </div>
-        </section>
-
+        </div>
         <?php include './footer.php'; ?>
+        </div>
 
         <script>
             document.addEventListener('DOMContentLoaded', function () {
-                // Password toggle functionality
-                const togglePassword = document.querySelector('#togglePassword');
-                const password = document.querySelector('#password');
-                const toggleClientPassword = document.querySelector('#toggleClientPassword');
-                const clientPassword = document.querySelector('#clientcid');
+                // Tab switching functionality
+                const tabButtons = document.querySelectorAll('.tab-btn');
+                const tabIndicator = document.querySelector('.tab-indicator');
+                const loginForms = document.querySelectorAll('.login-form');
                 
-                if (togglePassword && password) {
-                    togglePassword.addEventListener('click', function() {
-                        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
-                        password.setAttribute('type', type);
-                        this.querySelector('i').classList.toggle('fa-eye');
-                        this.querySelector('i').classList.toggle('fa-eye-slash');
-                    });
-                }
+                // Set initial active tab
+                let activeTab = 'admin';
                 
-                if (toggleClientPassword && clientPassword) {
-                    toggleClientPassword.addEventListener('click', function() {
-                        const type = clientPassword.getAttribute('type') === 'password' ? 'text' : 'password';
-                        clientPassword.setAttribute('type', type);
-                        this.querySelector('i').classList.toggle('fa-eye');
-                        this.querySelector('i').classList.toggle('fa-eye-slash');
-                    });
-                }
-                
-                // Rest of the existing code
-                var buttons = document.querySelectorAll('.login-tab-btn');
-                var panels = document.querySelectorAll('.login-panel');
-                var overlay = document.getElementById('login-loading-overlay');
-
-                buttons.forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        var target = this.getAttribute('data-target');
-                        buttons.forEach(function (b) { b.classList.remove('active'); });
-                        panels.forEach(function (p) { p.classList.remove('active'); });
+                // Tab click handler
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const tabName = this.getAttribute('data-tab');
+                        if (tabName === activeTab) return;
+                        
+                        // Update active tab
+                        document.querySelector('.tab-btn.active').classList.remove('active');
                         this.classList.add('active');
-                        var panel = document.querySelector(target);
-                        if (panel) {
-                            panel.classList.add('active');
-                        }
+                        activeTab = tabName;
+                        
+                        // Move indicator
+                        const buttonWidth = this.offsetWidth;
+                        const buttonLeft = this.offsetLeft;
+                        tabIndicator.style.transform = `translateX(${buttonLeft - 6}px)`;
+                        
+                        // Show corresponding form
+                        loginForms.forEach(form => {
+                            form.style.display = 'none';
+                        });
+                        document.getElementById(`${tabName}-login-form`).style.display = 'block';
                     });
                 });
-
-                function showLoginLoader() {
-                    if (overlay) {
-                        overlay.style.display = 'flex';
-                    }
-                }
-
-                var forms = document.querySelectorAll('.login-panel form');
-                forms.forEach(function (form) {
-                    form.addEventListener('submit', function () {
-                        var submitBtn = form.querySelector('input[type="submit"]');
+                
+                // Password toggle functionality
+                const togglePassword = (toggleBtn, passwordField) => {
+                    if (!toggleBtn || !passwordField) return;
+                    
+                    toggleBtn.addEventListener('click', function() {
+                        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+                        passwordField.setAttribute('type', type);
+                        const icon = this.querySelector('i');
+                        icon.classList.toggle('fa-eye');
+                        icon.classList.toggle('fa-eye-slash');
+                    });
+                };
+                
+                // Initialize password toggles
+                togglePassword(
+                    document.querySelector('#togglePassword'),
+                    document.querySelector('#password')
+                );
+                
+                togglePassword(
+                    document.querySelector('#toggleClientPassword'),
+                    document.querySelector('#clientcid')
+                );
+                
+                // Form submission handling
+                const forms = document.querySelectorAll('.login-form');
+                forms.forEach(form => {
+                    form.addEventListener('submit', function(e) {
+                        const submitBtn = this.querySelector('button[type="submit"]');
                         if (submitBtn) {
                             submitBtn.disabled = true;
+                            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
                         }
-                        showLoginLoader();
+                        
+                        // Here you would typically make an AJAX call
+                        // For now, we'll just show a loading state
+                        // and re-enable the button after 2 seconds for demo
+                        setTimeout(() => {
+                            if (submitBtn) {
+                                submitBtn.disabled = false;
+                                submitBtn.innerHTML = 'Sign In';
+                            }
+                        }, 2000);
                     });
                 });
             });

@@ -23,6 +23,24 @@
     $statement = $db->prepare($firmDetails);
     $statement->execute();
     $firmInfo = $statement->fetch();
+
+    // Summary Queries for Agreement Page - Only for required cards
+    $totalAgreements = "SELECT COUNT(*) as total_count FROM audit_application aa 
+                       JOIN service s ON aa.uni_svc_id = s.service_id 
+                       JOIN customer_info ci ON s.customer_id = ci.id 
+                       WHERE ci.is_deleted = 'NO'";
+    $statement = $db->prepare($totalAgreements);
+    $statement->execute();
+    $totalAgreementsCount = $statement->fetch();
+
+    $totalAmount = "SELECT SUM(aa.refundable_amount + aa.audit_stage_i + aa.audit_stage_iI) as total_sum 
+                   FROM audit_application aa 
+                   JOIN service s ON aa.uni_svc_id = s.service_id 
+                   JOIN customer_info ci ON s.customer_id = ci.id 
+                   WHERE ci.is_deleted = 'NO'";
+    $statement = $db->prepare($totalAmount);
+    $statement->execute();
+    $totalAmountSum = $statement->fetch();
     ?>
 
     <style>
@@ -34,6 +52,39 @@
     <div id="page-content-wrapper">
         <!-- Keep all page content within the page-content inset div! -->
         <div class="page-content inset">
+            <!-- Upper Summary System -->
+            <div class="row" style="margin-bottom: 25px;">
+                <div class="col-md-12">
+                    <div class="agreement-summary-container">
+                        <div class="summary-header">
+                            <h4 style="margin: 0; color: #2c3e50; font-weight: 600;">
+                                <i class="fa fa-chart-bar" style="margin-right: 8px; color: #3498DB;"></i>
+                                Agreement Dashboard Summary
+                            </h4>
+                        </div>
+                        <div class="agreement-summary-cards">
+                            <div class="summary-card total-agreements">
+                                <div class="card-icon">
+                                    <i class="fa fa-file-contract"></i>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-label">Total Agreements</div>
+                                    <div class="card-value"><?php echo number_format($totalAgreementsCount['total_count']); ?></div>
+                                </div>
+                            </div>
+                            <div class="summary-card total-amount">
+                                <div class="card-icon">
+                                    <i class="fa fa-rupee-sign"></i>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-label">Total Amount</div>
+                                    <div class="card-value">₹<?php echo number_format($totalAmountSum['total_sum'], 2); ?></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="row">
                 <div class="col-md-12">
                     <div class="container" style="margin-top: 20px;">

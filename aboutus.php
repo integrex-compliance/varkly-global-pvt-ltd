@@ -7,9 +7,30 @@ include './headSource.php';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - Varkley Management Certification Limited</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --primary: #000000;
+            --secondary: #333333;
+            --dark: #000000;
+            --light: #f8f9fa;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --success: #28a745;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --rounded: 0.5rem;
+            --rounded-lg: 0.75rem;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -17,200 +38,393 @@ include './headSource.php';
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: #000000;
-            color: #f5f5f5;
+            font-family: 'Roboto', sans-serif;
+            background: #ffffff;
+            color: #000000;
             overflow-x: hidden;
             min-height: 100vh;
-            line-height: 1.6;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 1.5rem;
+            width: 100%;
         }
 
         .hero {
-            padding: 100px 0;
+            padding: 8rem 0;
             text-align: center;
+            background: #ffffff;
+            color: #000000;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgwLDAsMCwwLjAzKSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+            opacity: 0.3;
         }
 
         .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            color: #ffffff;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #000000;
+            position: relative;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            font-weight: 300;
         }
 
         .hero p {
             font-size: 1.5rem;
             margin-bottom: 40px;
-            color: #c0c0c0;
+            color: #495057;
         }
 
         .services {
-            padding: 80px 0;
-            background: #050505;
-            backdrop-filter: blur(10px);
+            padding: 6rem 0;
+            background: #ffffff;
         }
 
         .services h2 {
             text-align: center;
             font-size: 3rem;
             margin-bottom: 50px;
-            color: #ffffff;
+            color: #000000;
         }
 
         .service-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            gap: 2rem;
+            margin-top: 3rem;
         }
 
         .service-card {
-            background: #0f0f0f;
-            border: 1px solid #1a1a1a;
-            padding: 30px;
-            border-radius: 15px;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            padding: 2.5rem 2rem;
+            border-radius: var(--rounded-lg);
             text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
         }
 
         .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: #adb5bd;
         }
 
         .service-card i {
-            font-size: 3rem;
-            margin-bottom: 20px;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #000000;
+            background: rgba(0, 0, 0, 0.03);
+            width: 80px;
+            height: 80px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover i {
+            background: #000000;
             color: #ffffff;
+            border-color: #000000;
         }
 
         .service-card h3 {
+            font-family: 'Poppins', sans-serif;
             font-size: 1.5rem;
-            margin-bottom: 15px;
-            color: #ffffff;
+            margin-bottom: 1rem;
+            color: #000000;
+            font-weight: 600;
         }
 
         .service-card p {
-            color: #c0c0c0;
-            line-height: 1.6;
+            color: #495057;
+            line-height: 1.7;
+            font-size: 1.05rem;
         }
 
         .about-section {
-            padding: 80px 0;
+            padding: 6rem 0;
+            background: #ffffff;
         }
 
         .about-section h2 {
             text-align: center;
             font-size: 3rem;
             margin-bottom: 50px;
-            color: #ffffff;
+            color: #000000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
         .about-content {
-            background: #0f0f0f;
-            border: 1px solid #1a1a1a;
-            padding: 40px;
-            border-radius: 15px;
-            margin-bottom: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .about-content h2 {
+            font-family: 'Poppins', sans-serif;
+            color: #000000;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-align: center;
         }
 
         .about-content h3 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            color: #000000;
+            font-size: 1.75rem;
+            margin: 3rem 0 1.5rem;
+            font-weight: 600;
+            line-height: 1.3;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .about-content h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
         }
 
         .about-content p {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            color: #c0c0c0;
+            color: #495057;
         }
 
         .values {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
+            gap: 2rem;
+            margin: 3rem 0;
         }
 
         .value-item {
-            background: #0f0f0f;
-            border: 1px solid #1a1a1a;
-            padding: 30px;
-            border-radius: 15px;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            padding: 2rem 1.5rem;
+            border-radius: var(--rounded);
             text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .value-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: #e9ecef;
         }
 
         .value-item i {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
+            font-size: 2rem;
+            margin-bottom: 1.25rem;
+            color: #000000;
+            background: rgba(0, 0, 0, 0.03);
+            width: 70px;
+            height: 70px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .value-item:hover i {
+            background: #000000;
             color: #ffffff;
+            border-color: #000000;
         }
 
         .value-item h4 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: #000000;
+            font-weight: 600;
         }
 
         .value-item p {
-            color: #c0c0c0;
+            color: #495057;
+            font-size: 0.95rem;
+            line-height: 1.6;
         }
 
         .cta {
             text-align: center;
-            padding: 60px 0;
+            padding: 5rem 0;
+            background: #f8f9fa;
+            color: #000000;
+            border-top: 1px solid #e9ecef;
+            border-bottom: 1px solid #e9ecef;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgwLDAsMCwwLjAzKSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+            opacity: 0.3;
         }
 
         .cta h2 {
+            font-family: 'Poppins', sans-serif;
             font-size: 2.5rem;
-            margin-bottom: 20px;
-            color: #ffffff;
+            margin-bottom: 1.25rem;
+            color: #000000;
+            position: relative;
+            line-height: 1.2;
         }
 
         .cta p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            color: #f0f0f0;
+            font-size: 1.25rem;
+            margin: 0 auto 2.5rem;
+            max-width: 700px;
+            color: #495057;
+            font-weight: 300;
+            position: relative;
         }
 
         .btn {
-            display: inline-block;
-            padding: 15px 40px;
-            background: #ffffff;
-            color: #000000;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 2.5rem;
+            background: #000000;
+            color: white;
+            border: 1px solid #000000;
             text-decoration: none;
             border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
             font-weight: 600;
             font-size: 1.1rem;
             transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .btn:hover {
-            background: #f0f0f0;
+            background: #333333;
+            color: white;
             transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            border-color: #333333;
         }
 
-        @media (max-width: 768px) {
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        @media (max-width: 992px) {
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: 2.75rem;
             }
             
             .hero p {
-                font-size: 1.2rem;
-            }
-            
-            .services h2, .about-section h2 {
-                font-size: 2rem;
+                font-size: 1.15rem;
             }
         }
-    </style>
-    <style>
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 6rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .service-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .values {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .about-content h2 {
+                font-size: 2rem;
+            }
+            
+            .about-content h3 {
+                font-size: 1.5rem;
+                margin: 2.5rem 0 1.25rem;
+            }
+            
+            .cta h2 {
+                font-size: 2rem;
+            }
+            
+            .cta p {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                padding: 0.875rem 1.5rem;
+            }
+        }
+
         /* Remove any bottom margin from the about section */
         #about {
             margin-bottom: 0 !important;
@@ -939,6 +1153,117 @@ body {
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
+            <h1>About Varkly Global</h1>
+            <p>Professional auditing and assessment services for ISO certifications</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2>Who We Are</h2>
+                <p>Varkly Global is a professional auditing and assessment organization committed to helping businesses achieve internationally recognized ISO certifications. We specialize in structured, transparent, and reliable assessment services for ISO 9001, ISO 14001, and ISO 45001 management systems.</p>
+                <p>Our goal is to help organizations build strong operational systems that enhance quality, improve workplace safety, and promote environmental responsibility.</p>
+                
+                <h3>Our Mission</h3>
+                <p>Varkly Global was established to make ISO compliance practical, effective, and valuable for organizations of all sizes. We believe ISO standards should go beyond documentation and become a foundation for improving daily operations, decision-making, and long-term performance.</p>
+                <p>Our team of experienced auditors and compliance professionals works closely with clients to evaluate existing systems, identify gaps, and guide organizations toward compliance with international standards developed by the International Organization for Standardization (ISO).</p>
+                
+                <h3>What We Do</h3>
+                <p>We provide independent auditing and assessment services for the following standards:</p>
+                
+                <div class="service-grid">
+                    <div class="service-card">
+                        <i class="fas fa-star"></i>
+                        <h3>ISO 9001 – Quality Management System</h3>
+                        <p>We assess how effectively your organization manages processes, ensures consistent quality, and meets customer expectations.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <i class="fas fa-leaf"></i>
+                        <h3>ISO 14001 – Environmental Management</h3>
+                        <p>We evaluate how your organization identifies and controls environmental impacts, complies with legal requirements, and works toward sustainable operations.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>ISO 45001 – Occupational Health & Safety</h3>
+                        <p>We examine workplace safety practices, risk controls, and employee protection systems to help create a safer and healthier work environment.</p>
+                    </div>
+                </div>
+                
+                <p>Our audits are thorough, impartial, and focused on meaningful improvement, not just formal compliance.</p>
+                
+                <h3>Our Approach</h3>
+                <p>At Varkly Global, we follow a systematic and supportive audit methodology:</p>
+                
+                <div class="values">
+                    <div class="value-item">
+                        <i class="fas fa-search"></i>
+                        <h4>Gap Assessment</h4>
+                        <p>Reviewing current systems and identifying areas for improvement</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <i class="fas fa-clipboard-check"></i>
+                        <h4>Process Evaluation</h4>
+                        <p>Examining documentation, procedures, and implementation</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <i class="fas fa-building"></i>
+                        <h4>On-Site Audits</h4>
+                        <p>Verifying real-time practices and compliance</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>Detailed Reporting</h4>
+                        <p>Providing clear findings and practical recommendations</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Certification Support</h4>
+                        <p>Preparing organizations for the final certification audit</p>
+                    </div>
+                </div>
+                
+                <p>We work alongside your team to ensure the certification journey is smooth, transparent, and beneficial for long-term business success.</p>
+                
+                <h3>Why Choose Varkly Global</h3>
+                <ul style="list-style-type: none; margin: 20px 0; padding: 0;">
+                    <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                        <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
+                        <span>Qualified and experienced auditors</span>
+                    </li>
+                    <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                        <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
+                        <span>Industry-focused assessment approach</span>
+                    </li>
+                    <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                        <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
+                        <span>Clear, practical, and actionable audit reports</span>
+                    </li>
+                    <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                        <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
+                        <span>Strong commitment to integrity and impartiality</span>
+                    </li>
+                    <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                        <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
+                        <span>End-to-end support throughout the certification process</span>
+                    </li>
+                </ul>
+                
+                <p style="font-size: 1.2rem; font-style: italic; margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.05); border-left: 4px solid #4CAF50;">
+                    We do more than assess systems — we help organizations strengthen performance, ensure compliance, and build lasting trust with customers, employees, and stakeholders.
+                </p>
+            </div>
+        </div>
+    </section>
+    <section class="hero">
+        <div class="container">
             <h1>VARKLEY CERTIFICATION</h1>
             <p>Your trusted partner in management system certification since 2011</p>
         </div>
@@ -1013,7 +1338,7 @@ body {
     </section>
 
     <!-- Footer -->
-    <?php include './footerSource.php'; ?>
+    <?php include 'footer.php'; ?>
 
     <!-- JavaScript for Basic Functionality -->
     <script>

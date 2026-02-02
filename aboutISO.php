@@ -192,6 +192,44 @@
             box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
             border-color: var(--gray-300);
         }
+
+        /* ISO Navigation Styles */
+        .iso-navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--primary);
+        }
+
+        .divider {
+            color: var(--gray-400);
+            margin: 0 0.5rem;
+            font-weight: 300;
+        }
+
+        .iso-section {
+            scroll-margin-top: 100px;
+            padding-top: 20px;
+        }
         
         .feature-icon {
             width: 64px;
@@ -453,11 +491,24 @@
     </section>
 
     <!-- Main Content Section -->
+    <!-- ISO Navigation -->
+    <section class="section" style="padding: 2rem 0;">
+        <div class="container">
+            <div class="iso-navigation">
+                <a href="#iso9001" class="nav-link">ISO 9001</a>
+                <span class="divider">/</span>
+                <a href="#iso14001" class="nav-link">ISO 14001</a>
+                <span class="divider">/</span>
+                <a href="#iso45001" class="nav-link">ISO 45001</a>
+            </div>
+        </div>
+    </section>
+
     <section class="section">
         <div class="container">
             <div class="section-header animate-up">
                 <h2>Understanding ISO Standards</h2>
-                <p>With representation from 167 countries and over 24,000 published standards, ISO provides the foundation for global quality, safety, and efficiency across every industry sector.</p>
+               
             </div>
 
             <!-- Main Card -->
@@ -471,11 +522,78 @@
                 <div class="card-body">
                     <p>We deliver comprehensive ISO certification solutions that transform organizations through structured management systems. Our approach ensures not just compliance, but measurable improvements in operational efficiency, risk mitigation, and stakeholder confidence.</p>
                     
-                    <h3 style="color: var(--text-primary); font-size: 1.6rem; font-weight: 600; margin: 2.5rem 0 1.5rem;">ISO 9001:2015 - Quality Management Framework</h3>
-                    <p>ISO 9001 represents the global benchmark for quality management systems, enabling organizations to demonstrate consistent delivery of products and services that meet customer and regulatory expectations.</p>
+                    <div style="margin: 2.5rem 0; text-align: center;">
+                        <a href="application.php" class="btn btn-primary" style="background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%); color: #ffffff; padding: 14px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; display: inline-block; transition: all 0.3s ease; border: none; box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3); text-transform: uppercase; font-size: 1.05rem; letter-spacing: 0.5px;">
+                            Apply Now <i class="fas fa-arrow-right" style="margin-left: 10px; transition: transform 0.3s ease;"></i>
+                        </a>
+                        <style>
+                            .btn-primary:hover {
+                                transform: translateY(-2px);
+                                box-shadow: 0 6px 20px rgba(255, 107, 0, 0.4);
+                            }
+                            .btn-primary:hover i {
+                                transform: translateX(4px);
+                            }
+                        </style>
+                    </div>
+                    
+                    <div id="iso9001" class="iso-section">
+                        <h3 style="color: var(--text-primary); font-size: 1.6rem; font-weight: 600; margin: 2.5rem 0 1.5rem;">ISO 9001:2015 - Quality Management Framework</h3>
+                        
+                        <div style="float: left; margin-right: 2rem; margin-bottom: 1rem;">
+                            <img src="aitfImages/qms.jpeg" alt="ISO 9001 Quality Management" style="max-width: 300px; height: auto; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.15);">
+                        </div>
+                        
+                        <p>ISO 9001 represents the global benchmark for quality management systems, enabling organizations to demonstrate consistent delivery of products and services that meet customer and regulatory expectations.</p>
+                        <p>Key benefits of ISO 9001 certification include:</p>
+                        <ul style="margin: 1rem 0 1.5rem 2rem;">
+                            <li>Enhanced customer satisfaction through consistent quality</li>
+                            <li>Improved operational efficiency and reduced waste</li>
+                            <li>Better decision-making through data-driven insights</li>
+                            <li>Increased market credibility and competitive advantage</li>
+                            <li>Continuous improvement of organizational processes</li>
+                        </ul>
+                        <p>ISO 9001 is applicable to organizations of all sizes and industries, providing a framework for managing processes and improving overall performance.</p>
+                    </div>
+
+                    <div id="iso14001" class="iso-section" style="margin-top: 4rem;">
+                        <h3 style="color: var(--text-primary); font-size: 1.6rem; font-weight: 600; margin: 2.5rem 0 1.5rem;">ISO 14001:2015 - Environmental Management System</h3>
+                        <div style="float: left; margin-right: 2rem; margin-bottom: 1rem;">
+                            <img src="aitfImages/ems.jpeg" alt="ISO 14001 Environmental Management" style="max-width: 300px; height: auto; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.15);">
+                        </div>
+                        <p>ISO 14001 is the international standard for environmental management systems, helping organizations improve their environmental performance through more efficient use of resources and reduction of waste.</p>
+                        <p>Key aspects of ISO 14001 include:</p>
+                        <ul style="margin: 1rem 0 1.5rem 2rem;">
+                            <li>Systematic approach to managing environmental responsibilities</li>
+                            <li>Compliance with environmental regulations and requirements</li>
+                            <li>Reduction of environmental impacts and carbon footprint</li>
+                            <li>Improved resource efficiency and cost savings</li>
+                            <li>Enhanced corporate image and stakeholder confidence</li>
+                        </ul>
+                        <p>This standard helps organizations achieve environmental and economic goals through an effective environmental management system.</p>
+                        <div style="clear: both;"></div>
+                    </div>
+
+                    <div id="iso45001" class="iso-section" style="margin-top: 4rem;">
+                        <h3 style="color: var(--text-primary); font-size: 1.6rem; font-weight: 600; margin: 2.5rem 0 1.5rem;">ISO 45001:2018 - Occupational Health and Safety</h3>
+                        <div style="float: left; margin-right: 2rem; margin-bottom: 1rem;">
+                            <img src="aitfImages/ohsms.jpeg" alt="ISO 45001 Occupational Health and Safety" style="max-width: 300px; height: auto; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.15);">
+                        </div>
+                        <p>ISO 45001 is an international standard for occupational health and safety management systems, providing a framework to improve employee safety, reduce workplace risks, and create better, safer working conditions.</p>
+                        <p>Key features of ISO 45001 include:</p>
+                        <ul style="margin: 1rem 0 1.5rem 2rem;">
+                            <li>Proactive approach to preventing work-related injuries and ill health</li>
+                            <li>Compliance with legal and regulatory requirements</li>
+                            <li>Improved safety culture and employee engagement</li>
+                            <li>Reduced workplace incidents and associated costs</li>
+                            <li>Enhanced reputation as a responsible employer</li>
+                        </ul>
+                        <p>This standard is applicable to organizations of all sizes and industries that aim to provide safe and healthy workplaces.</p>
+                        <div style="clear: both;"></div>
+                    </div>
                     
                     <p style="background: var(--gray-100); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--primary); margin: 2rem 0;">
-                        At AITF, we implement a streamlined certification pathway tailored to your organization's unique requirements and industry context.
+                        At Varkly, we implement a streamlined certification pathway tailored to your organization's unique requirements and industry context.
                     </p>
                     
                     <div class="grid">

@@ -45,15 +45,16 @@
         }
         a { color: inherit; text-decoration: none; }
         
-        /* Full Screen Hero Section */
+        /* Modern Hero Section */
         .hero-fullscreen {
             position: relative;
             width: 100vw;
-            height: 100vh;
+            min-height: 100vh;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 100px 0;
         }
         
         .hero-background {
@@ -74,6 +75,7 @@
             position: absolute;
             top: 0;
             left: 0;
+            filter: blur(3px) brightness(0.15);
         }
         
         .hero-overlay {
@@ -82,100 +84,221 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, 
-                rgba(0,0,0,0.8) 0%, 
-                rgba(0,0,0,0.6) 50%,
-                rgba(0,0,0,0.9) 100%);
+            background: linear-gradient(90deg, 
+                rgba(0,0,0,0.80) 0%, 
+                rgba(0,0,0,0.70) 50%,
+                rgba(0,0,0,0.75) 100%);
             z-index: 2;
         }
         
         .hero-content {
             position: relative;
             z-index: 3;
-            text-align: center;
-            color: white;
-            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
             max-width: 1200px;
             width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero-text-content {
+            text-align: left;
+            color: white;
         }
         
         .hero-title {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 900;
-            line-height: 1.1;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.25;
             letter-spacing: -0.02em;
-            margin: 0 0 30px;
+            margin: 0 0 24px;
             color: #ffffff !important;
-            text-shadow: 
-                3px 3px 6px rgba(0,0,0,0.9),
-                0 0 20px rgba(0,0,0,0.7),
-                0 0 40px rgba(0,0,0,0.5),
-                2px 2px 8px rgba(255,255,255,0.4);
-            animation: heroTitleFadeIn 1.5s ease-out;
             background: none !important;
             -webkit-background-clip: unset !important;
             -webkit-text-fill-color: #ffffff !important;
             background-clip: unset !important;
-            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.8));
         }
         
         .hero-subtitle {
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
-            font-weight: 300;
-            margin: 0 0 40px;
-            color: #e0e0e0;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
-            animation: heroSubtitleFadeIn 1.5s ease-out 0.3s both;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+            font-weight: 400;
+            margin: 0 0 36px;
+            color: #D0D0D0;
+            line-height: 1.7;
+            max-width: 480px;
         }
         
         .hero-cta {
             display: inline-flex;
-            gap: 20px;
+            gap: 16px;
             flex-wrap: wrap;
-            justify-content: center;
-            animation: heroCtaFadeIn 1.5s ease-out 0.6s both;
+            align-items: center;
         }
         
         .btn-hero {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 18px 40px;
-            border-radius: 50px;
+            gap: 8px;
+            padding: 16px 32px;
+            border-radius: 10px;
             font-size: 16px;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            transition: all 0.3s ease;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            transition: all 0.2s ease;
             text-decoration: none;
             border: 2px solid transparent;
+            cursor: pointer;
         }
         
         .btn-hero-primary {
-            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            background: #ffffff;
             color: #000000;
-            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+            border: 2px solid #ffffff;
         }
         
         .btn-hero-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 40px rgba(255,255,255,0.3);
+            background: #f8f8f8;
+            transform: translateY(-1px);
         }
         
         .btn-hero-secondary {
             background: transparent;
-            color: white;
-            border: 2px solid white;
+            color: #ffffff;
+            border: 2px solid rgba(255,255,255,0.25);
         }
         
         .btn-hero-secondary:hover {
-            background: white;
-            color: black;
-            transform: translateY(-2px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-1px);
+        }
+        
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .iso-graphic {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 32px;
+            text-align: center;
+        }
+        
+        .iso-benefit-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .iso-benefit-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .iso-benefit-icon {
+            font-size: 1.5rem;
+            margin-right: 16px;
+            opacity: 0.9;
+            min-width: 30px;
+        }
+        
+        .iso-benefit-text {
+            font-size: 0.95rem;
+            color: #ffffff;
+            line-height: 1.4;
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Dropdown Styles */
+        .iso-dropdown-container {
+            width: 100%;
+        }
+        
+        .iso-dropdown-item {
+            margin-bottom: 12px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .iso-dropdown-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .iso-dropdown-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .iso-dropdown-header:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .iso-dropdown-header .iso-benefit-icon {
+            margin-right: 12px;
+        }
+        
+        .iso-dropdown-header .iso-benefit-text {
+            flex: 1;
+            margin: 0;
+        }
+        
+        .dropdown-arrow {
+            font-size: 0.8rem;
+            color: #D0D0D0;
+            transition: transform 0.3s ease;
+            margin-left: 8px;
+        }
+        
+        .iso-dropdown-item.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+        
+        .iso-dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 16px;
+        }
+        
+        .iso-dropdown-item.active .iso-dropdown-content {
+            max-height: 200px;
+            padding: 0 16px 16px 16px;
+        }
+        
+        .iso-dropdown-content p {
+            color: #D0D0D0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin: 0;
         }
         
         @keyframes heroTitleFadeIn {
@@ -399,40 +522,292 @@
         
         /* Responsive Design */
         @media (max-width: 992px) {
-            .hero-title { font-size: clamp(2.5rem, 6vw, 4rem); }
-            .hero-subtitle { font-size: clamp(1rem, 2.5vw, 1.4rem); }
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                text-align: center;
+            }
+            .hero-text-content {
+                text-align: center;
+                margin: 0 auto;
+            }
+            .hero-subtitle {
+                max-width: 550px;
+                margin: 0 auto 36px;
+            }
+            .hero-cta {
+                justify-content: center;
+            }
+            .hero-visual {
+                display: none;
+            }
+            .hero-title { font-size: clamp(2.2rem, 5vw, 3rem); }
+            .hero-subtitle { font-size: clamp(1rem, 2.2vw, 1.2rem); }
             .features-grid { grid-template-columns: 1fr; gap: 20px; }
         }
         
-        @media (max-width: 640px) {
-            .hero-title { font-size: clamp(2rem, 5vw, 3rem); }
-            .hero-subtitle { font-size: clamp(0.9rem, 2vw, 1.2rem); }
-            .btn-hero { padding: 14px 28px; font-size: 14px; }
-            .hero-cta { gap: 12px; }
-            .content-section { padding: 60px 20px; }
+        @media (max-width: 768px) {
+            .hero-fullscreen {
+                padding: 25px 0;
+                min-height: auto;
+            }
+            .hero-content {
+                padding: 0 20px;
+                max-width: 100%;
+            }
+            .hero-text-content {
+                text-align: center;
+                width: 100%;
+            }
+            .hero-title {
+                font-size: 1.8rem;
+                line-height: 1.1;
+                margin-bottom: 12px;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+                hyphens: auto;
+            }
+            .hero-subtitle {
+                font-size: 0.95rem;
+                line-height: 1.4;
+                margin-bottom: 20px;
+                max-width: 100%;
+            }
+            .hero-cta {
+                flex-direction: column;
+                gap: 12px;
+                width: 100%;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+            .btn-hero {
+                padding: 14px 20px;
+                font-size: 14px;
+                border-radius: 8px;
+                width: 100%;
+                justify-content: center;
+            }
+            .hero-visual {
+                margin-top: 30px;
+                display: block;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-fullscreen {
+                padding: 20px 0;
+            }
+            .hero-content {
+                padding: 0 15px;
+            }
+            .hero-title {
+                font-size: 1.5rem;
+                line-height: 1.1;
+                margin-bottom: 10px;
+            }
+            .hero-subtitle {
+                font-size: 0.9rem;
+                line-height: 1.4;
+                margin-bottom: 18px;
+            }
+            .btn-hero {
+                padding: 12px 18px;
+                font-size: 13px;
+            }
+            .hero-cta {
+                max-width: 250px;
+                gap: 10px;
+            }
+            .hero-visual {
+                margin-top: 25px;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .hero-content {
+                padding: 0 12px;
+            }
+            .hero-title {
+                font-size: 1.3rem;
+                margin-bottom: 8px;
+            }
+            .hero-subtitle {
+                font-size: 0.85rem;
+                margin-bottom: 15px;
+            }
+            .btn-hero {
+                padding: 10px 16px;
+                font-size: 12px;
+            }
+            .hero-cta {
+                max-width: 220px;
+            }
+        }
+        
+        /* Show dropdown on mobile */
+        @media (max-width: 992px) {
+            .hero-visual {
+                display: block;
+                margin-top: 30px;
+            }
+            .iso-graphic {
+                max-width: 100%;
+                padding: 20px;
+            }
+            .iso-dropdown-item {
+                margin-bottom: 8px;
+            }
+            .iso-dropdown-header {
+                padding: 12px;
+            }
+            .iso-dropdown-header .iso-benefit-icon {
+                font-size: 1.2rem;
+                margin-right: 10px;
+            }
+            .iso-dropdown-header .iso-benefit-text {
+                font-size: 0.85rem;
+            }
+            .dropdown-arrow {
+                font-size: 0.7rem;
+            }
+            .iso-dropdown-content p {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .iso-graphic {
+                padding: 18px;
+            }
+            .iso-dropdown-header {
+                padding: 10px;
+            }
+            .iso-dropdown-header .iso-benefit-icon {
+                font-size: 1.1rem;
+                margin-right: 8px;
+            }
+            .iso-dropdown-header .iso-benefit-text {
+                font-size: 0.8rem;
+            }
+            .iso-dropdown-content p {
+                font-size: 0.75rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .iso-graphic {
+                padding: 15px;
+            }
+            .iso-dropdown-item {
+                margin-bottom: 6px;
+            }
+            .iso-dropdown-header {
+                padding: 8px;
+            }
+            .iso-dropdown-header .iso-benefit-icon {
+                font-size: 1rem;
+                margin-right: 6px;
+            }
+            .iso-dropdown-header .iso-benefit-text {
+                font-size: 0.75rem;
+            }
+            .dropdown-arrow {
+                font-size: 0.6rem;
+            }
+            .iso-dropdown-content p {
+                font-size: 0.7rem;
+                line-height: 1.4;
+            }
+        }
+        
+        /* Navbar Glass Effect */
+        .navbar {
+            background: rgba(0, 0, 0, 0.75) !important;
+            backdrop-filter: blur(15px) !important;
+            -webkit-backdrop-filter: blur(15px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+            padding: 10px 0 !important;
         }
     </style>
 </head>
 <body>
     <?php include './headerSource.php'; ?>
 
-    <!-- Full Screen Hero Section -->
+    <!-- Modern Hero Section -->
     <section class="hero-fullscreen">
         <div class="hero-background">
             <img src="aitfImages/hero img.png" alt="Varkly Hero Image" class="hero-image">
         </div>
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1 class="hero-title">Welcome to Varkly</h1>
-            <p class="hero-subtitle">Excellence in every detail. We deliver sophisticated solutions with uncompromising quality and precision engineering for the modern enterprise.</p>
-            <div class="hero-cta">
-                <a href="#" class="btn-hero btn-hero-primary">
-                    <span>Discover Solutions</span>
-                    <span>→</span>
-                </a>
-                <a href="#" class="btn-hero btn-hero-secondary">
-                    <span>Learn More</span>
-                </a>
+            <div class="hero-text-content">
+                <h1 class="hero-title">We Help Organizations Achieve ISO Standards With Expert Auditing Services</h1>
+                <p class="hero-subtitle">Professional ISO auditing for 90001, 45001, and 14001 standards. Get certified faster with our systematic assessment process.</p>
+                <div class="hero-cta">
+                  
+                    
+                        <a href="#contactUS.php" class="btn-hero btn-hero-secondary">
+                            <i class="fas fa-envelope"></i> Contact Us
+                        </a>
+                        <a href="application.php" class="btn-hero" style="background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%); color: #ffffff; border: none; box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 14px 30px;">
+                            <i class="fas fa-file-alt" style="margin-right: 8px;"></i> Apply Now
+                        </a>
+                        <style>
+                            .btn-hero[href="application.php"] {
+                                transition: all 0.3s ease;
+                            }
+                            .btn-hero[href="application.php"]:hover {
+                                transform: translateY(-2px);
+                                box-shadow: 0 6px 20px rgba(255, 107, 0, 0.4);
+                            }
+                        </style>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="iso-graphic">
+                    <div class="iso-dropdown-container">
+                        <div class="iso-dropdown-item">
+                            <button class="iso-dropdown-header">
+                                <div class="iso-benefit-icon">📈</div>
+                                <p class="iso-benefit-text">Enhanced Market Credibility</p>
+                                <span class="dropdown-arrow">▼</span>
+                            </button>
+                            <div class="iso-dropdown-content">
+                                <p>ISO certification significantly boosts your organization's reputation and trustworthiness in the market, attracting more clients and partners. This leads to increased business opportunities and sustainable growth across various industries.</p>
+                            </div>
+                        </div>
+                        <div class="iso-dropdown-item">
+                            <button class="iso-dropdown-header">
+                                <div class="iso-benefit-icon">⚡</div>
+                                <p class="iso-benefit-text">Improved Operational Efficiency</p>
+                                <span class="dropdown-arrow">▼</span>
+                            </button>
+                            <div class="iso-dropdown-content">
+                                <p>By implementing ISO standards, organizations streamline their processes, reduce waste, and optimize resource utilization. This results in significant cost savings, higher productivity, and a more efficient workflow, directly contributing to industry growth.</p>
+                            </div>
+                        </div>
+                        <div class="iso-dropdown-item">
+                            <button class="iso-dropdown-header">
+                                <div class="iso-benefit-icon">🛡️</div>
+                                <p class="iso-benefit-text">Stronger Risk Management</p>
+                                <span class="dropdown-arrow">▼</span>
+                            </button>
+                            <div class="iso-dropdown-content">
+                                <p>ISO certification helps identify, assess, and mitigate potential risks effectively. This proactive approach minimizes disruptions, ensures business continuity, and protects your assets, fostering a stable environment for industry expansion.</p>
+                            </div>
+                        </div>
+                        <div class="iso-dropdown-item">
+                            <button class="iso-dropdown-header">
+                                <div class="iso-benefit-icon">🌍</div>
+                                <p class="iso-benefit-text">Global Recognition & Compliance</p>
+                                <span class="dropdown-arrow">▼</span>
+                            </button>
+                            <div class="iso-dropdown-content">
+                                <p>Achieving ISO certification demonstrates adherence to international standards, opening doors to global markets and facilitating international trade. This worldwide recognition is crucial for industries aiming for global reach and sustained growth.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -441,10 +816,12 @@
     <section class="content-section">
         <h2 class="section-title">Why Choose Varkly</h2>
         <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">🔍</div>
-                <h3 class="feature-title">Quality Audit</h3>
-                <p class="feature-description">Comprehensive quality audit services ensuring compliance with international standards and best practices for your organization.</p>
+            <div class="feature-card" style="background-image: url('aitfImages/quality 2.jpeg'); background-size: cover; background-position: center; position: relative;">
+                <div style="background: rgba(0, 0, 0, 0.85); padding: 30px; border-radius: 12px;">
+                    <div class="feature-icon">🔍</div>
+                    <h3 class="feature-title">Quality Audit</h3>
+                    <p class="feature-description">Comprehensive quality audit services ensuring compliance with international standards and best practices for your organization.</p>
+                </div>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">📋</div>
@@ -455,6 +832,61 @@
                 <div class="feature-icon">✅</div>
                 <h3 class="feature-title">Certification Assessment</h3>
                 <p class="feature-description">Expert certification assessment services with thorough evaluation and documentation to ensure successful compliance outcomes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ISO Auditing Section -->
+    <section class="content-section">
+        <h2 class="section-title">ISO Auditing Excellence</h2>
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 60px; color: var(--muted); line-height: 1.8;">
+            <p style="font-size: 18px; margin-bottom: 20px;">Professional ISO auditing services that ensure your organization meets international standards. Our expert auditors provide comprehensive assessment and evaluation across multiple ISO standards.</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏅</div>
+                <h3 class="feature-title">ISO 90001 Quality Management</h3>
+                <p class="feature-description">Comprehensive quality management system auditing ensuring your organization meets ISO 90001 standards. Our auditors evaluate processes, documentation, and implementation to guarantee quality excellence and continuous improvement.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">ISO 45001 Occupational Health & Safety</h3>
+                <p class="feature-description">Professional occupational health and safety management system auditing. We assess your organization's compliance with ISO 45001 standards, ensuring workplace safety, risk management, and employee wellbeing protocols.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3 class="feature-title">ISO 14001 Environmental Management</h3>
+                <p class="feature-description">Expert environmental management system auditing for ISO 14001 compliance. Our auditors evaluate environmental impact, sustainability practices, and regulatory compliance to ensure responsible environmental stewardship.</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px;">
+            <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; margin-bottom: 20px; color: var(--text);">Assessment Auditing Process</h3>
+            <p style="color: var(--muted); max-width: 700px; margin: 0 auto 30px; line-height: 1.7;">
+                Our systematic assessment auditing approach ensures thorough evaluation of your management systems. We conduct detailed audits, identify non-conformities, and provide actionable recommendations for continuous improvement and certification success.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">📊</div>
+                    <h4 style="color: var(--text); margin-bottom: 10px;">Pre-Assessment</h4>
+                    <p style="color: var(--muted); font-size: 14px;">Initial evaluation and gap analysis</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">🔍</div>
+                    <h4 style="color: var(--text); margin-bottom: 10px;">Documentation Review</h4>
+                    <p style="color: var(--muted); font-size: 14px;">Thorough documentation assessment</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">🏭</div>
+                    <h4 style="color: var(--text); margin-bottom: 10px;">On-Site Audit</h4>
+                    <p style="color: var(--muted); font-size: 14px;">Physical verification and implementation check</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">📋</div>
+                    <h4 style="color: var(--text); margin-bottom: 10px;">Certification</h4>
+                    <p style="color: var(--muted); font-size: 14px;">Final assessment and certification recommendation</p>
+                </div>
             </div>
         </div>
     </section>
@@ -487,6 +919,26 @@
         // Page initialization
         document.addEventListener('DOMContentLoaded', function() {
             console.log('Varkly website loaded successfully');
+            
+            // Dropdown functionality
+            const dropdownHeaders = document.querySelectorAll('.iso-dropdown-header');
+            
+            dropdownHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const dropdownItem = this.parentElement;
+                    const isActive = dropdownItem.classList.contains('active');
+                    
+                    // Close all dropdowns
+                    document.querySelectorAll('.iso-dropdown-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Toggle current dropdown
+                    if (!isActive) {
+                        dropdownItem.classList.add('active');
+                    }
+                });
+            });
         });
     </script>
 </body>

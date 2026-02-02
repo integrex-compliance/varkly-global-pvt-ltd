@@ -52,27 +52,417 @@
     //query
     ?>
     <style>
-        .custom-float-label-control {
-            margin-bottom: 0em;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        /* Modern Invoice Page Styles */
+        .invoice-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Inter', sans-serif;
         }
-
+        
+        .page-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .page-title i {
+            color: #667eea;
+            font-size: 36px;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon.proforma {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .stat-icon.final {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+        }
+        
+        .stat-icon.total {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+        
+        .stat-icon.amount {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #718096;
+            font-weight: 500;
+        }
+        
+        .invoice-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.1);
+        }
+        
+        .section-header h3 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .section-header i {
+            color: #667eea;
+            font-size: 28px;
+        }
+        
+        .filter-container {
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+        
+        .filter-row {
+            display: grid;
+            grid-template-columns: auto 1fr 1fr;
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .filter-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .form-control {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+        
+        .table-container {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+        
+        .modern-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .modern-table thead th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 18px 20px;
+            text-align: left;
+            border: none;
+        }
+        
+        .modern-table thead th:first-child {
+            border-radius: 12px 0 0 0;
+        }
+        
+        .modern-table thead th:last-child {
+            border-radius: 0 12px 0 0;
+        }
+        
+        .modern-table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .modern-table tbody tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+            transform: scale(1.01);
+        }
+        
+        .modern-table tbody td {
+            padding: 20px;
+            font-size: 15px;
+            color: #2d3748;
+            font-weight: 500;
+            vertical-align: middle;
+            border: none;
+        }
+        
+        .sr-number {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: inline-block;
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        .client-name {
+            font-weight: 600;
+            color: #2d3748;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .client-name:hover {
+            color: #667eea;
+        }
+        
+        .client-name i {
+            color: #667eea;
+            font-size: 16px;
+        }
+        
+        .gstin-number {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #4a5568;
+            background: rgba(74, 85, 104, 0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        
+        .invoice-number {
+            font-weight: 600;
+            color: #2d3748;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .invoice-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+        
+        .invoice-date i {
+            color: #667eea;
+            font-size: 14px;
+        }
+        
+        .invoice-amount {
+            font-weight: 700;
+            font-size: 16px;
+            color: #38a169;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .invoice-amount i {
+            color: #38a169;
+            font-size: 16px;
+        }
+        
+        .particulars {
+            font-size: 14px;
+            color: #4a5568;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .action-btn.pdf {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+        }
+        
+        .action-btn.pdf:hover {
+            box-shadow: 0 6px 15px rgba(229, 62, 62, 0.3);
+        }
+        
+        .action-btn.edit {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+        }
+        
+        .action-btn.edit:hover {
+            box-shadow: 0 6px 15px rgba(66, 153, 225, 0.3);
+        }
+        
+        .action-btn.mail {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+        }
+        
+        .action-btn.mail:hover {
+            box-shadow: 0 6px 15px rgba(72, 187, 120, 0.3);
+        }
+        
+        .action-btn.delete {
+            background: linear-gradient(135deg, #fc8181, #f56565);
+        }
+        
+        .action-btn.delete:hover {
+            box-shadow: 0 6px 15px rgba(245, 101, 101, 0.3);
+        }
+        
+        .action-btn.add {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+        }
+        
+        .action-btn.add:hover {
+            box-shadow: 0 6px 15px rgba(72, 187, 120, 0.3);
+        }
+        
+        /* Loading Animation */
         #loading-div-background{
             display: none;
             position: fixed;
             top: 0;
             left: 0;
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.8);
             width: 100%;
             height: 100%;
-            z-index: 1;
+            z-index: 9999;
+            backdrop-filter: blur(5px);
         }
 
         #loading-div{
             width: 300px;
             height: 150px;
-            background-color: #fff;
-            color:#1468b3;
-            border: 5px solid #1468b3;
+            background: rgba(255, 255, 255, 0.95);
+            color: #667eea;
+            border: 3px solid #667eea;
             text-align: center;
             color: #202020;
             position: absolute;
@@ -80,80 +470,116 @@
             top: 50%;
             margin-left: -150px;
             margin-top: -100px;
-            -webkit-border-radius: 5px;
-            -moz-border-radius: 5px;
-            border-radius: 5px;
-            opacity: 1.0;
-            behavior: url("/css/pie/PIE.htc"); /* HANDLES IE */
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Modal Styling */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .modal-header {
+            border-radius: 15px 15px 0 0;
+            border: none;
+        }
+        
+        .modal-footer {
+            border-radius: 0 0 15px 15px;
+            border: none;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .invoice-container {
+                padding: 10px;
+            }
+            
+            .page-header {
+                padding: 20px;
+            }
+            
+            .page-title {
+                font-size: 24px;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .table-container {
+                overflow-x: auto;
+            }
+            
+            .modern-table {
+                min-width: 800px;
+            }
+            
+            .modern-table thead th,
+            .modern-table tbody td {
+                padding: 12px;
+                font-size: 13px;
+            }
         }
     </style>
 
-    <div id="page-content-wrapper">
-
-        <div id="loading-div-background">
-            <div id="loading-div" class="modern-spinner">
-                <div class="spinner-container">
-                    <div class="spinner-circle"></div>
-                    <div class="spinner-text">Loading...</div>
+    <div class="invoice-container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-file-invoice-dollar"></i>
+                Invoice Management
+            </h1>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon proforma">
+                    <i class="fas fa-file-alt"></i>
                 </div>
+                <div class="stat-value"><?php echo count($proformaDetails); ?></div>
+                <div class="stat-label">Proforma Invoices</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon final">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+                <div class="stat-value"><?php echo count($finalDetails); ?></div>
+                <div class="stat-label">Final Invoices</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon total">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div class="stat-value"><?php echo count($proformaDetails) + count($finalDetails); ?></div>
+                <div class="stat-label">Total Invoices</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon amount">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <div class="stat-value"><?php 
+                    $totalAmount = 0;
+                    foreach ($proformaDetails as $proforma) {
+                        $totalAmount += is_numeric($proforma['final_amount']) ? $proforma['final_amount'] : 0;
+                    }
+                    foreach ($finalDetails as $final) {
+                        $totalAmount += is_numeric($final['final_amount']) ? $final['final_amount'] : 0;
+                    }
+                    echo number_format($totalAmount, 0);
+                ?></div>
+                <div class="stat-label">Total Amount</div>
             </div>
         </div>
-        <style>
-            #loading-div-background {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(255, 255, 255, 0.9);
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                z-index: 9999;
-            }
-            
-            .modern-spinner {
-                text-align: center;
-            }
-            
-            .spinner-container {
-                display: inline-block;
-                padding: 30px;
-                background: #fff;
-                border-radius: 10px;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            }
-            
-            .spinner-circle {
-                width: 60px;
-                height: 60px;
-                margin: 0 auto 20px;
-                border: 5px solid #f0f0f0;
-                border-top: 5px solid #3498db;
-                border-radius: 50%;
-                animation: spin 1.5s linear infinite;
-            }
-            
-            .spinner-text {
-                color: #2c3e50;
-                font-size: 16px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                animation: pulse 1.5s infinite;
-            }
-            
-            @keyframes spin {
-                0% { transform: rotate(0deg); }
-                100% { transform: rotate(360deg); }
-            }
-            
-            @keyframes pulse {
-                0% { opacity: 0.6; }
-                50% { opacity: 1; }
-                100% { opacity: 0.6; }
-            }
-        </style>
 
         <div class="modal fade" id="invoice-msg-sent" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-sm">
@@ -215,232 +641,212 @@
             </div>
         </div>
 
-        <!-- Keep all page content within the page-content inset div! -->
-        <div class="page-content inset">
-            <div class="row">                
-                <div class="col-md-12">
-                    <?php if (isset($_GET["mailsend"]) && $_GET["mailsend"] == "1") { ?>
-                        <div class="alert alert-success">
-                            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                            Invoice mail send successfully
-                        </div>
-                    <?php } ?>
-                    <div class="container" style="margin-top: 20px;">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <h5>Proforma Invoice</h5>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-12 contact-form">
-                                <div class="row clearfix">
-                                    <div class="col-md-12 table-responsive">
-                                        <table class="table table-bordered table-striped table-hover table-sortable" id="table_proforma_invoice">
-                                            <thead>
-                                                <tr>
-                                                    <th class=""  >
-                                                        <small><a>Sr.</a></small>
-                                                    </th>
-                                                    <th class="">
-                                                        <small><a>Client Name</a></small>
-                                                    </th>
-                                                    <th class="">
-                                                        <small><a>GSTIN No</a></small>
-                                                    </th>
-                                                    <th class="">
-                                                        <small><a>Invoice No.</a></small>
-                                                    </th>
-                                                    <th class="">
-                                                        <small><a>Date</a></small>
-                                                    </th>
-                                                    <th class="" >
-                                                        <small><a>Amount</a></small>
-                                                    </th>
-                                                    <th class="" >
-                                                        <small><a>Particulars</a></small>
-                                                    </th>
-                                                    <th class="" >
-                                                        <small><a>Action</a></small>
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <?php
-                                                $count = 0;
-                                                foreach ($proformaDetails as $proforma) {
-                                                    $perticuler1 = "";
-                                                    if (isset($proformaSvcMap[$proforma['invoice_id']])) {
-                                                        $perticuler1 = implode(', ', $proformaSvcMap[$proforma['invoice_id']]);
-                                                    }
-                                                    $count = $count + 1;
-                                                    ?>
-                                                    <tr id='addr0' >
-                                                        <td class="customerAccount" data-id="<?php echo $proforma['customer_id'] ?>" data-name="desc" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $count ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $proforma['customer_id'] ?>" data-name="desc" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $proforma['customer_name'] ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $proforma['customer_id'] ?>" data-name="desc" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $proforma['gstin_no'] ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $proforma['customer_id'] ?>" data-name="sel" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $proforma['profarma_prefix'] . '-' . $proforma['invoice_no'] ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $proforma['customer_id'] ?>" data-name="sel" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><?php echo simpleDateConversion($proforma['invoice_date']) ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $proforma['customer_id'] ?>" data-name="sel" style="border-top: 1px solid #ffffff;  border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $proforma['final_amount'] ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $proforma['customer_id'] ?>" data-name="sel" style="border-top: 1px solid #ffffff;  border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $perticuler1; ?></small>
-                                                        </td>
-                                                        <?php
-                                                        if ($proforma['pro_inv_sent_count'] == '0') {
-                                                            $evnsent = "fa-envelope-o";
-                                                            $msg = "Send Proforma Invoice";
-                                                        } else {
-                                                            $evnsent = "fa-envelope";
-                                                            $msg = "Re-send Proforma Invoice";
-                                                        }
-                                                        ?>
-                                                        <td data-name="sel" style="border-top: 1px solid #ffffff;  border-right: 1px solid #ffffff;">
-                                                            <a class="finalInvoice" data-customer="<?php echo $proforma['customer_id'] ?>" data-id="<?php echo $proforma['invoice_id'] ?>" data-invoice="<?php echo $proforma['invoice_no'] ?>" title="Make Final Invoice" style="padding: 1px 5px; "><i class="fa fa-plus-circle" style="padding:3px"></i></a>
-                                                            <a class="editInvoice" data-customer="<?php echo $proforma['customer_id'] ?>" data-id="<?php echo $proforma['invoice_id'] ?>" title="Edit Proforma Invoice" style="padding: 1px 5px; "><i class="fa fa-pencil-square" style="padding:3px"></i></a>
-                                                            <a class="viewInvoice" data-firm="<?php echo $proforma['firm_id'] ?>" data-customer="<?php echo $proforma['customer_id'] ?>" data-id="<?php echo $proforma['invoice_id'] ?>" title="Proforma Invoice PDF" style="padding: 1px 5px; "><i class="fa fa-file-pdf-o" style="padding:3px"></i></a>
-                                                            <a class="mailProformaInvoice" data-firm="<?php echo $proforma['firm_id'] ?>" data-customer="<?php echo $proforma['customer_id'] ?>" data-id="<?php echo $proforma['invoice_id'] ?>" title="<?php echo $msg; ?>" style="padding: 1px 5px; "><i class="fa <?php echo $evnsent; ?>" style="padding:3px"></i></a>
-                                                            <a class="deleteInvoice" data-customer="<?php echo $proforma['customer_id'] ?>" data-id="<?php echo $proforma['invoice_id'] ?>" title="Delete Invoice" style="padding: 1px 5px; "><i class="fa fa-trash" style="padding:3px"></i></a>
-                                                        </td>
-                                                    </tr>
-                                                <?php } ?>
-                                            </tbody>
-                                        </table>
+        <div class="invoice-section">
+            <div class="section-header">
+                <i class="fas fa-file-alt"></i>
+                <h3>Proforma Invoice</h3>
+            </div>
+            
+            <div class="table-container">
+                <table class="modern-table" id="table_proforma_invoice">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-hashtag"></i> Sr.</th>
+                            <th><i class="fas fa-building"></i> Client Name</th>
+                            <th><i class="fas fa-id-card"></i> GSTIN No</th>
+                            <th><i class="fas fa-file-invoice"></i> Invoice No.</th>
+                            <th><i class="fas fa-calendar"></i> Date</th>
+                            <th><i class="fas fa-rupee-sign"></i> Amount</th>
+                            <th><i class="fas fa-list"></i> Particulars</th>
+                            <th><i class="fas fa-cog"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $count = 0;
+                        foreach ($proformaDetails as $proforma) {
+                            $perticuler1 = "";
+                            if (isset($proformaSvcMap[$proforma['invoice_id']])) {
+                                $perticuler1 = implode(', ', $proformaSvcMap[$proforma['invoice_id']]);
+                            }
+                            $count = $count + 1;
+                            ?>
+                            <tr class="invoice-row">
+                                <td>
+                                    <span class="sr-number"><?php echo $count ?></span>
+                                </td>
+                                <td>
+                                    <div class="client-name customerAccount" data-id="<?php echo $proforma['customer_id'] ?>">
+                                        <i class="fas fa-building"></i>
+                                        <?php echo htmlspecialchars($proforma['customer_name']) ?>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                                </td>
+                                <td>
+                                    <span class="gstin-number"><?php echo htmlspecialchars($proforma['gstin_no']) ?></span>
+                                </td>
+                                <td>
+                                    <span class="invoice-number"><?php echo htmlspecialchars($proforma['profarma_prefix'] . '-' . $proforma['invoice_no']) ?></span>
+                                </td>
+                                <td>
+                                    <div class="invoice-date">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <?php echo simpleDateConversion($proforma['invoice_date']) ?>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="invoice-amount">
+                                        <i class="fas fa-rupee-sign"></i>
+                                        <?php echo number_format(is_numeric($proforma['final_amount']) ? $proforma['final_amount'] : 0, 2) ?>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="particulars" title="<?php echo htmlspecialchars($perticuler1) ?>">
+                                        <?php echo htmlspecialchars($perticuler1) ?>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <?php
+                                        if ($proforma['pro_inv_sent_count'] == '0') {
+                                            $evnsent = "fa-envelope-o";
+                                            $msg = "Send Proforma Invoice";
+                                        } else {
+                                            $evnsent = "fa-envelope";
+                                            $msg = "Re-send Proforma Invoice";
+                                        }
+                                        ?>
+                                        <a class="action-btn add finalInvoice" data-customer="<?php echo $proforma['customer_id'] ?>" data-id="<?php echo $proforma['invoice_id'] ?>" data-invoice="<?php echo $proforma['invoice_no'] ?>" title="Make Final Invoice">
+                                            <i class="fas fa-plus"></i> Final
+                                        </a>
+                                        <a class="action-btn edit editInvoice" data-customer="<?php echo $proforma['customer_id'] ?>" data-id="<?php echo $proforma['invoice_id'] ?>" title="Edit Proforma Invoice">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </a>
+                                        <a class="action-btn pdf viewInvoice" data-firm="<?php echo $proforma['firm_id'] ?>" data-customer="<?php echo $proforma['customer_id'] ?>" data-id="<?php echo $proforma['invoice_id'] ?>" title="Proforma Invoice PDF">
+                                            <i class="fas fa-file-pdf"></i> PDF
+                                        </a>
+                                        <a class="action-btn mail mailProformaInvoice" data-firm="<?php echo $proforma['firm_id'] ?>" data-customer="<?php echo $proforma['customer_id'] ?>" data-id="<?php echo $proforma['invoice_id'] ?>" title="<?php echo $msg; ?>">
+                                            <i class="fas <?php echo $evnsent; ?>"></i> Mail
+                                        </a>
+                                        <a class="action-btn delete deleteInvoice" data-customer="<?php echo $proforma['customer_id'] ?>" data-id="<?php echo $proforma['invoice_id'] ?>" title="Delete Invoice">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php } ?>
+                    </tbody>
+                </table>
             </div>
         </div>
 
-        <div class="page-content inset">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="container" style="margin-top: 20px;">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <h5>Final Invoice</h5>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-12 contact-form">
-                                <div class="row">
-                                    <div class="col-sm-12 main_content" style="">
-                                        <div class="row" style="padding-top:10px;">
-                                            <div class="col-sm-1"><a class="btn btn-info filterBtn"><i class="fa fa-filter "></i></a></div>                            
-                                            <div class="col-sm-4 float-label-control custom-float-label-control">
-                                                <input type="text" class="filterFromDate" id="filterFromDate" name="filterFromDate" placeholder="From Date" value="">
-                                            </div>
-                                            <div class="col-sm-4 form-group float-label-control custom-float-label-control">
-                                                <input type="text" class="filterToDate" id="filterToDate" name="filterToDate" placeholder="To Date" value="">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row clearfix">
-                                    <div class="col-md-12 table-responsive">
-                                        <table class="table table-bordered table-striped table-hover table-sortable" id="table_final_invoice">
-                                            <thead>
-                                                <tr>
-                                                    <th class="">
-                                                        <small><a>Sr.</a></small>
-                                                    </th>
-                                                    <th class="">
-                                                        <small><a>Client Name</a></small>
-                                                    </th>
-                                                    <th class="">
-                                                        <small><a>GSTIN No</a></small>
-                                                    </th>
-                                                    <th class="">
-                                                        <small><a>Invoice No.</a></small>
-                                                    </th>
-                                                    <th class="">
-                                                        <small><a>Date</a></small>
-                                                    </th>
-                                                    <th class="" >
-                                                        <small><a>Amount</a></small>
-                                                    </th>
-                                                    <th class="" >
-                                                        <small><a>Particulars</a></small>
-                                                    </th>
-                                                    <th class="" >
-                                                        <small><a>Action</a></small>
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <?php
-                                                $count = 0;
-                                                foreach ($finalDetails as $final) {
-                                                    $perticuler2 = "";
-                                                    if (isset($finalSvcMap[$final['invoice_id']])) {
-                                                        $perticuler2 = implode(', ', $finalSvcMap[$final['invoice_id']]);
-                                                    }
-                                                    $count = $count + 1;
-                                                    ?>
-                                                    <tr id='addr0' >
-                                                        <td class="customerAccount" data-id="<?php echo $final['customer_id'] ?>" data-name="desc" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $count ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $final['customer_id'] ?>" data-name="desc" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $final["customer_name"] ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $final['customer_id'] ?>" data-name="desc" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $final["gstin_no"] ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $final['customer_id'] ?>" data-name="desc" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $final['final_prefix'] . '-' . $final['final_invoice_no'] ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $final['customer_id'] ?>" data-name="desc" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><span><?php echo simpleDateConversion($final['invoice_date']) ?>~</span><?php echo simpleDateConversion($final['invoice_date']) ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $final['customer_id'] ?>" data-name="desc" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $final["final_amount"] ?></small>
-                                                        </td>
-                                                        <td class="customerAccount" data-id="<?php echo $final['customer_id'] ?>" data-name="desc" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                                            <small><?php echo $perticuler2; ?></small>
-                                                        </td>
-                                                        <?php
-                                                        if ($final['final_inv_sent_count'] == '0') {
-                                                            $finalevnsent = "fa-envelope-o";
-                                                            $finalmsg = "Send Final Invoice";
-                                                        } else {
-                                                            $finalevnsent = "fa-envelope";
-                                                            $finalmsg = "Re-send Final Invoice";
-                                                        }
-                                                        ?>
-                                                        <td data-name="sel" style="border-top: 1px solid #ffffff;  border-right: 1px solid #ffffff;">
-                                                            <a class="editFinalInvoice" data-customer="<?php echo $final['customer_id'] ?>" data-id="<?php echo $final['invoice_id'] ?>" title="Edit Final Invoice" style="padding: 1px 5px; "><i class="fa fa-pencil-square" style="padding:3px"></i></a>
-                                                            <a class="viewFinalInvoice" data-firm="<?php echo $final['firm_id'] ?>" data-customer="<?php echo $final['customer_id'] ?>" data-id="<?php echo $final['invoice_id'] ?>" title="Final Invoice PDF" style="padding: 1px 5px; "><i class="fa fa-file-pdf-o" style="padding:3px"></i></a>
-                                                            <?php if(Utitlity::checkForMainAdmin()){ ?>
-                                                            <a class="deleteInvoice" data-customer="<?php echo $final['customer_id'] ?>" data-id="<?php echo $final['invoice_id'] ?>" title="Delete Final Invoice" style="padding: 1px 5px; "><i class="fa fa-trash" style="padding:3px"></i></a>
-                                                            <?php } ?>
-                                                            <a class="mailInvoice" data-firm="<?php echo $final['firm_id'] ?>" data-customer="<?php echo $final['customer_id'] ?>" data-id="<?php echo $final['invoice_id'] ?>" title="<?php echo $finalmsg; ?>" style="padding: 1px 5px; "><i class="fa <?php echo $finalevnsent; ?>" style="padding:3px"></i></a>
-                                                        </td>
-                                                    </tr>
-                                                <?php } ?>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <div class="invoice-section">
+            <div class="section-header">
+                <i class="fas fa-file-invoice"></i>
+                <h3>Final Invoice</h3>
+            </div>
+            
+            <div class="filter-container">
+                <div class="filter-row">
+                    <button class="filter-btn">
+                        <i class="fas fa-filter"></i>
+                        Filter
+                    </button>
+                    <input type="text" class="form-control filterFromDate" id="filterFromDate" name="filterFromDate" placeholder="From Date" value="">
+                    <input type="text" class="form-control filterToDate" id="filterToDate" name="filterToDate" placeholder="To Date" value="">
                 </div>
             </div>
+            
+            <div class="table-container">
+                <table class="modern-table" id="table_final_invoice">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-hashtag"></i> Sr.</th>
+                            <th><i class="fas fa-building"></i> Client Name</th>
+                            <th><i class="fas fa-id-card"></i> GSTIN No</th>
+                            <th><i class="fas fa-file-invoice"></i> Invoice No.</th>
+                            <th><i class="fas fa-calendar"></i> Date</th>
+                            <th><i class="fas fa-rupee-sign"></i> Amount</th>
+                            <th><i class="fas fa-list"></i> Particulars</th>
+                            <th><i class="fas fa-cog"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $count = 0;
+                        foreach ($finalDetails as $final) {
+                            $perticuler2 = "";
+                            if (isset($finalSvcMap[$final['invoice_id']])) {
+                                $perticuler2 = implode(', ', $finalSvcMap[$final['invoice_id']]);
+                            }
+                            $count = $count + 1;
+                            ?>
+                            <tr class="invoice-row">
+                                <td>
+                                    <span class="sr-number"><?php echo $count ?></span>
+                                </td>
+                                <td>
+                                    <div class="client-name customerAccount" data-id="<?php echo $final['customer_id'] ?>">
+                                        <i class="fas fa-building"></i>
+                                        <?php echo htmlspecialchars($final["customer_name"]) ?>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="gstin-number"><?php echo htmlspecialchars($final["gstin_no"]) ?></span>
+                                </td>
+                                <td>
+                                    <span class="invoice-number"><?php echo htmlspecialchars($final['final_prefix'] . '-' . $final['final_invoice_no']) ?></span>
+                                </td>
+                                <td>
+                                    <div class="invoice-date">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <?php echo simpleDateConversion($final['invoice_date']) ?>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="invoice-amount">
+                                        <i class="fas fa-rupee-sign"></i>
+                                        <?php echo number_format(is_numeric($final["final_amount"]) ? $final["final_amount"] : 0, 2) ?>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="particulars" title="<?php echo htmlspecialchars($perticuler2) ?>">
+                                        <?php echo htmlspecialchars($perticuler2) ?>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <?php
+                                        if ($final['final_inv_sent_count'] == '0') {
+                                            $finalevnsent = "fa-envelope-o";
+                                            $finalmsg = "Send Final Invoice";
+                                        } else {
+                                            $finalevnsent = "fa-envelope";
+                                            $finalmsg = "Re-send Final Invoice";
+                                        }
+                                        ?>
+                                        <a class="action-btn edit editFinalInvoice" data-customer="<?php echo $final['customer_id'] ?>" data-id="<?php echo $final['invoice_id'] ?>" title="Edit Final Invoice">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </a>
+                                        <a class="action-btn pdf viewFinalInvoice" data-firm="<?php echo $final['firm_id'] ?>" data-customer="<?php echo $final['customer_id'] ?>" data-id="<?php echo $final['invoice_id'] ?>" title="Final Invoice PDF">
+                                            <i class="fas fa-file-pdf"></i> PDF
+                                        </a>
+                                        <?php if(Utitlity::checkForMainAdmin()){ ?>
+                                            <a class="action-btn delete deleteInvoice" data-customer="<?php echo $final['customer_id'] ?>" data-id="<?php echo $final['invoice_id'] ?>" title="Delete Final Invoice">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </a>
+                                        <?php } ?>
+                                        <a class="action-btn mail mailInvoice" data-firm="<?php echo $final['firm_id'] ?>" data-customer="<?php echo $final['customer_id'] ?>" data-id="<?php echo $final['invoice_id'] ?>" title="<?php echo $finalmsg; ?>">
+                                            <i class="fas <?php echo $finalevnsent; ?>"></i> Mail
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php } ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
+    </div>
 
         <div id="delete-details1" style="display: none">
             <div id="loading-div" class="ui-corner-all">
@@ -731,7 +1137,42 @@
     );
 
     $(document).ready(function () {
+        // Add hover effects for stat cards
+        $('.stat-card').hover(
+            function() {
+                $(this).find('.stat-icon').css('transform', 'scale(1.1) rotate(5deg)');
+            },
+            function() {
+                $(this).find('.stat-icon').css('transform', 'scale(1) rotate(0deg)');
+            }
+        );
 
+        // Add smooth scroll animation
+        $('.invoice-container').css('opacity', '0').animate({
+            opacity: 1
+        }, 600);
+
+        // Enhanced row hover effects
+        $('.invoice-row').hover(
+            function() {
+                $(this).find('.invoice-amount').addClass('pulse');
+                $(this).find('.invoice-number').css('transform', 'scale(1.05)');
+            },
+            function() {
+                $(this).find('.invoice-amount').removeClass('pulse');
+                $(this).find('.invoice-number').css('transform', 'scale(1)');
+            }
+        );
+
+        // Add click feedback for action buttons
+        $('.action-btn').click(function() {
+            $(this).addClass('clicked');
+            setTimeout(() => {
+                $(this).removeClass('clicked');
+            }, 200);
+        });
+
+        // Original functionality
         $('#filterFromDate').datepicker({
             minDate: '-100Y',
             maxDate: '+100Y',
@@ -789,58 +1230,35 @@
         });
 
         $(".mailProformaInvoice").click(function () {
-//            var firmanme = $(this).attr('data-firmname');
-//            alert($(this).attr('data-firmname'));
             $(".invoiceFirmId").val($(this).attr('data-firm'));
             $(".invoiceCustomerId").val($(this).attr('data-customer'));
             $(".invoiceid").val($(this).attr('data-id'));
-
             $("#invoice-msg-sent").modal("show");
-//            ShowProgressAnimation();
-//            var customerID = $(this).attr('data-customer');
-//            var firmId = $(this).attr('data-firm');
-//            var invoiceid = $(this).attr('data-id');
-//            // open popup
-//            var url = 'invoicemailsend.php'
-//            var form = $('<form action="' + url + '" method="post" >' +
-//                    '<input type="hidden" name="invoiceCustomerId" value="' + customerID + '" />' +
-//                    '<input type="hidden" name="invoiceFirmId" value="' + firmId + '" />' +
-//                    '<input type="hidden" name="invoiceid" value="' + invoiceid + '" />' +
-//                    '</form>');
-//            $('body').append(form);
-//            form.submit();
         });
 
         $(".cancelInvSent").click(function () {
             $(".invoiceFirmId").val("");
             $(".invoiceCustomerId").val("");
             $(".invoiceid").val("");
-
             $("#invoice-msg-sent").modal("hide");
         });
 
         $(".mailInvoice").click(function () {
-
             $(".finalInvoiceFirmId").val($(this).attr('data-firm'));
             $(".finalInvoiceCustomerId").val($(this).attr('data-customer'));
             $(".finalInvoiceid").val($(this).attr('data-id'));
-
             $("#final-invoice-msg-sent").modal("show");
-
         });
 
         $(".cancelFinalInvSent").click(function () {
             $(".finalInvoiceFirmId").val("");
             $(".finalInvoiceCustomerId").val("");
             $(".finalInvoiceid").val("");
-
             $("#final-invoice-msg-sent").modal("hide");
         });
 
         $('.customerAccount').click(function () {
             var customerID = $(this).attr('data-id');
-//            alert(customerID);
-            // open popup
             localStorage['visited'] = customerID;
             var url = 'customerAccount.php'
             var form = $('<form action="' + url + '" method="get">' +
@@ -856,20 +1274,30 @@
             $(".container").toggleClass("active");
         });
 
-        // Enable DataTables with paging to reduce render cost; guard against reinit
+        // Enable DataTables with modern styling
         if ($.fn.DataTable) {
             if (!$.fn.DataTable.isDataTable('#table_proforma_invoice')) {
                 $("#table_proforma_invoice").DataTable({
                     pageLength: 50,
                     deferRender: true,
-                    lengthChange: false
+                    lengthChange: false,
+                    "dom": 'rt<"bottom">',
+                    "language": {
+                        "emptyTable": "No proforma invoices available",
+                        "zeroRecords": "No matching proforma invoices found"
+                    }
                 });
             }
             if (!$.fn.DataTable.isDataTable('#table_final_invoice')) {
                 $("#table_final_invoice").DataTable({
                     pageLength: 50,
                     deferRender: true,
-                    lengthChange: false
+                    lengthChange: false,
+                    "dom": 'rt<"bottom">',
+                    "language": {
+                        "emptyTable": "No final invoices available",
+                        "zeroRecords": "No matching final invoices found"
+                    }
                 });
             }
         }
@@ -888,173 +1316,45 @@
             form.submit();
         });
 
-        $('.editFinalInvoice').click(function () {
-            $.ajax({
-                url: "getInvoiceInfo.php",
-                type: "GET",
-                dataType: "json",
-                data: {
-                    invoice: $(this).attr('data-id'),
-                },
-                success: function (data)
-                {
-
-                    $("input[value='" + data[0]['tax_type'] + "']").prop('checked', true);
-                    $('.invoiceconsultingFirmName').val(data[2]['id']);
-                    $('.invoiceAddress').val(data[2]['address']);
-                    $('.invoiceDt').val(moment(data[0]['invoice_date']).format('DD.MM.YYYY'));
-                    $(".invoiceState").val(data[0]['state']);
-                    $(".invoiceStateCode").val(data[0]['state_code']);
-                    $('.finalNetPrice').val(data[0]['net_price']);
-                    $('.serviceTax').val(data[0]['svc_tax_code']);
-//                    alert(data[0]['swachh_bharat_cess']);
-                    if (data[0]['tax_type'] == "CGST & SGST") {
-                        $('.finalcgst').val(data[0]['cgst']);
-                        $('.finalsgst').val(data[0]['sgst']);
-                        $('.finaligst').val("");
-                    } else if (data[0]['tax_type'] == "IGST") {
-                        $('.finaligst').val(data[0]['igst']);
-                        $('.finalcgst').val("");
-                        $('.finalsgst').val("");
-                    }
-//                    $(".finaltaxtype").val(data[0]['tax_type']);
-
-                    $('.invoiceCustomerId').val(data[0]['customer_id']);
-                    $('.invoiceFirmId').val(data[0]['firm_id']);
-                    $('.invoiceId').val(data[0]['invoice_id']);
-                    $('.finalserviceAmtTd').empty();
-                    var option1 = "";
-                    var svcs = '<?php echo $svclist ?>';
-                    var services = svcs.split(',');
-                    var serviceLen = services.length;
-                    var max = (Math.max(serviceLen));
-                    for (var key = 0; key < max; key++) {
-//                        alert("in");
-                        var svcname = key <= serviceLen && services[key] != null && services[key] != "" ? services[key] : "";
-                        option1 += '<option value="' + svcname + '">' + svcname + '</option>';
-                    }
-
-                    for (var key in data[1]) {
-                        var option2 = '<option value="' + data[1][key]['service_desc'] + '"selected>' + data[1][key]['service_desc'] + '</option>';
-                        $('.finalserviceAmtTd').append('<div class="row finalRemoveServiceAmtRow">\n\
-                                        <div class="col-sm-8 form-group float-label-control">\n\
-                                        <div class="input-group dropdown">\n\
-                                        <label for="">Service</label>\n\
-                                        <input type="text" class="form-control finalInvoiceService dropdown-toggle" name="finalInvoiceService[]" value="' + data[1][key]['service_desc'] + '" placeholder="Service">\n\
-                                        <ul class="dropdown-menu"><?php foreach ($aitfservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
-                                        <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control" style = "padding-top:10px;" > \n\
-                                        <label for = "" > Amount </label>\n\
-                                        <input type= "number" name= "finalInvoiceServiceAmt[]" class ="form-control form-group finalInvoiceServiceAmt" id = "finalInvoiceServiceAmt" placeholder = "Amount" value="' + data[1][key]['service_amount'] + '"> </input>\n\
-                                        </div>\n\
-                                        <div class = "col-sm-1 finalRemoveServiceAmtCol form-group float-label-control" style = "padding-top:10px;" >\n\
-                                        <a  class="finalRemoveServiceAmt pull-right" id="finalRemoveServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a>\n\
-                                        </div>\n\
-                                        </div>');
-                    }
-                    $('input[type="text"]').trigger('change');
-                    $('input[type="number"]').trigger('change');
-                    $('#finalinvoiceModal').modal('show');
-                },
-                error: function (data, status, err)
-                {
-                    alert(status);
+        $('.filterFromDate, .filterToDate').change(function () {
+            var fromDate = $(".filterFromDate").val();
+            var toDate = $(".filterToDate").val();
+            if (fromDate != "" && toDate != "") {
+                if (!compareMinDates(fromDate, toDate)) {
+                    alert("To Date can't be after From Date");
+                    $(".filterToDate").val("");
                 }
-            });
+            }
+            table.draw();
         });
-
-        $('.editInvoice').click(function () {
-            $.ajax({
-                url: "getInvoiceInfo.php",
-                type: "GET",
-                dataType: "json",
-                data: {
-                    invoice: $(this).attr('data-id'),
-                },
-                success: function (data)
-                {
-//                    alert(data);
-                    $('.invoiceconsultingFirmName').val(data[2]['id']);
-                    $('#invoiceAddress').val(data[2]['address']);
-                    $('.invoiceDt').val(moment(data[0]['invoice_date']).format('DD.MM.YYYY'));
-                    $(".invoiceState").val(data[0]['state']);
-                    $(".invoiceStateCode").val(data[0]['state_code']);
-                    $('.netPrice').val(data[0]['net_price']);
-                    $('.serviceTax').val(data[0]['svc_tax_code']);
-//                    alert(data[0]['swachh_bharat_cess']);
-                    if (data[0]['tax_type'] == "CGST & SGST") {
-                        $('.cgst').val(data[0]['cgst']);
-                        $('.sgst').val(data[0]['sgst']);
-                        $('.igst').val("");
-                    } else if (data[0]['tax_type'] == "IGST") {
-                        $('.igst').val(data[0]['igst']);
-                        $('.cgst').val("");
-                        $('.sgst').val("");
-                    }
-//                    $(".taxtype").val(data[0]['tax_type']);
-                    $("input[value='" + data[0]['tax_type'] + "']").prop('checked', true);
-                    $('.invoiceCustomerId').val(data[0]['customer_id']);
-                    $('.invoiceFirmId').val(data[0]['firm_id']);
-                    $('.invoiceId').val(data[0]['invoice_id']);
-                    $('.serviceAmtTd').empty();
-                    var option1 = "";
-                    var svcs = '<?php echo $svclist ?>';
-                    var services = svcs.split(',');
-                    var serviceLen = services.length;
-                    var max = (Math.max(serviceLen));
-                    for (var key = 0; key < max; key++) {
-//                        alert("in");
-                        var svcname = key <= serviceLen && services[key] != null && services[key] != "" ? services[key] : "";
-                        option1 += '<option value="' + svcname + '">' + svcname + '</option>';
-                    }
-
-                    for (var key in data[1]) {
-                        var option2 = '<option value="' + data[1][key]['service_desc'] + '"selected>' + data[1][key]['service_desc'] + '</option>';
-                        $('.serviceAmtTd').append('<div class="row removeServiceAmtRow">\n\
-                                        <div class="col-sm-8 form-group float-label-control">\n\
-                                        <div class="input-group dropdown">\n\
-                                        <label for="">Service</label>\n\
-                                        <input type="text" class="form-control invoiceService dropdown-toggle" name="invoiceService[]" value="' + data[1][key]['service_desc'] + '" placeholder="Service">\n\
-                                        <ul class="dropdown-menu"><?php foreach ($aitfservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
-                                        <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control" style = "padding-top:10px;" > \n\
-                                        <label for = "" > Amount </label>\n\
-                                        <input type= "number" name= "invoiceServiceAmt[]" class ="form-control form-group invoiceServiceAmt" id = "invoiceService" placeholder = "Amount" value="' + data[1][key]['service_amount'] + '"> </input>\n\
-                                        </div>\n\
-                                        <div class = "col-sm-1 removeServiceAmtCol form-group float-label-control" style = "padding-top:10px;" >\n\
-                                        <a  class="removeServiceAmt pull-right" id="removeServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a>\n\
-                                        </div>\n\
-                                        </div>');
-                    }
-                    $('input[type="text"]').trigger('change');
-                    $('input[type="number"]').trigger('change');
-                    $('#invoiceModal').modal('show');
-                },
-                error: function (data, status, err)
-                {
-                    alert(status);
-                }
-            });
-        });
-
-
-        $("body").on("click", ".deleteInvoice", function () {
-            var id = $(this).attr('data-id');
-
-            $('#delete-details1').show();
-            $('.delete-confirm-ok').click(function () {
-
-                var url = 'deleteFinalInvoice.php';
-                var form = $('<form action="' + url + '" method="post" >' +
-                        '<input type="hidden" name="finalId" value="' + id + '" />' +
-                        '</form>');
-                $('body').append(form);
-                form.submit();
-            });
-            $('.delete-cancel').click(function () {
-                $('#delete-details1').hide();
-            });
-        });
-
-
-
     });
+
+    // Add custom animations
+    $('<style>').prop('type', 'text/css').html(`
+        .clicked {
+            transform: scale(0.95) !important;
+            opacity: 0.8 !important;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .stat-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .invoice-number {
+            transition: transform 0.3s ease;
+        }
+        
+        .action-btn {
+            transition: all 0.3s ease;
+        }
+    `).appendTo('head');
 </script>

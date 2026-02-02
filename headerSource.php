@@ -35,7 +35,7 @@
         font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
-        height: 100px;
+        height: 90px;
     }
 
     /* Navbar full width styling */
@@ -48,9 +48,9 @@
         width: 100% !important;
         max-width: 100% !important;
         box-shadow: none !important;
-        height: 100px !important;
-        min-height: 100px !important;
-        max-height: 100px !important;
+        height: 90px !important;
+        min-height: 90px !important;
+        max-height: 90px !important;
         overflow: visible !important;
         display: flex !important;
         align-items: center !important;
@@ -58,7 +58,7 @@
     }
 
     .navbar .container-fluid {
-        padding: 0 10px 0 10px !important;
+        padding: 0 0 0 0 !important;
         margin: 0 !important;
         max-width: 100% !important;
         width: 100% !important;
@@ -136,15 +136,19 @@
 
     /* Varkly Logo Styling */
     .navbar-brand {
-        padding: 0;
-        height: 120px;
-        max-height: 120px;
+        padding: 0 !important;
+        height: 90px;
+        max-height: 90px;
         display: flex;
         align-items: center;
-        margin-right: 30px;
-        margin-left: 0;
+        justify-content: flex-start;
+        margin-right: auto !important;
+        margin-left: -60px !important;
         transition: transform 0.3s ease;
-        width: 220px;
+        width: 260px;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 10;
     }
 
     .navbar-brand:hover {
@@ -152,11 +156,13 @@
     }
 
     .navbar-brand img {
-        max-height: 120px !important;
-        height: 120px !important;
-        width: 220px !important;
-        max-width: 220px !important;
-        min-width: 220px !important;
+        height: 90px !important;
+        width: 260px !important;
+        max-height: 90px !important;
+        max-width: 260px !important;
+        min-width: 260px !important;
+        min-height: 90px !important;
+        object-fit: contain !important;
         filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
     }
 
@@ -1175,8 +1181,7 @@
 <header class="top-header">
     <nav class="navbar header-nav navbar-expand-lg">
         <div class="container-fluid">
-            <a class="navbar-brand" href="index.php"><img src="aitfImages/FINAL LOGO.png" alt="Varkly Logo"
-                    style="height: 70px !important; width: 180px !important; max-width: 180px !important; min-width: 180px !important; max-height: 70px !important;"></a>
+            <a class="navbar-brand" href="index.php"><img src="aitfImages/FINAL LOGO.png" alt="Varkly Logo"></a>
             <button class="navbar-toggler" type="button" aria-controls="navbar-wd" aria-expanded="false"
                 aria-label="Toggle navigation" data-mobile-nav-toggle>
                 <span class="mobile-toggle-bar"></span>
