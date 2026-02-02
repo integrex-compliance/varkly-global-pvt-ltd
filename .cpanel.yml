@@ -2,4 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/aitfgroup/public_html
-    - cp -R website/* $DEPLOYPATH
+    - /bin/cp -R website $DEPLOYPATH
