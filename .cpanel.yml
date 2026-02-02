@@ -1,4 +1,3 @@
-# Deployment configuration
 deployment:
   tasks:
     - export DEPLOYPATH=/home/aitfgroup/public_html/varklyglobal.com/
