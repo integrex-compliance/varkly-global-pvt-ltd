@@ -13,7 +13,7 @@
     }
 
     :root {
-        --nav-bg: linear-gradient(120deg, #0f1628 0%, #0b1020 55%, #090d1a 100%);
+        --nav-bg: linear-gradient(135deg, #1e3a8a 0%, #3730a3 25%, #4c1d95 50%, #312e81 75%, #1e1b4b 100%);
         --nav-text: #dce7f6;
         --nav-strong: #eef4ff;
         --nav-accent: #2bb3c5;
@@ -33,7 +33,7 @@
         right: 0;
         width: 100%;
         z-index: 1030;
-        background: var(--nav-bg);
+        background: linear-gradient(90deg, #111827 0%, #1e293b 20%, #334155 40%, #475569 60%, #64748b 80%, #94a3b8 100%);
         border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
         box-sizing: border-box;
@@ -154,6 +154,9 @@
         flex-shrink: 0;
         position: relative;
         z-index: 10;
+        background: transparent !important;
+        border-radius: 0;
+        box-shadow: none;
     }
 
     .navbar-brand:hover {
@@ -282,16 +285,16 @@
     }
 
     .header-nav .nav-link.login-btn {
-        padding: 10px 18px !important;
-        background: rgba(255, 255, 255, 0.1) !important;
-        color: #e8eef9 !important;
-        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        padding: 12px 20px !important;
+        background: linear-gradient(135deg, #f59e0b 0%, #f97316 25%, #ea580c 50%, #dc2626 75%, #b91c1c 100%) !important;
+        color: #ffffff !important;
+        border: 2px solid rgba(255, 255, 255, 0.2) !important;
         border-radius: 999px !important;
         font-weight: 700 !important;
         font-size: 15px !important;
         text-transform: none !important;
         letter-spacing: 0.5px !important;
-        transition: all 0.25s ease !important;
+        transition: all 0.3s ease !important;
         margin: 0 6px !important;
         white-space: nowrap;
         position: relative !important;
@@ -300,10 +303,11 @@
         line-height: 1.2;
         font-family: 'Poppins', sans-serif !important;
         flex-shrink: 0;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32) !important;
+        box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
         display: inline-flex;
         align-items: center;
         gap: 8px;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
     }
 
     .header-nav .nav-link.login-btn::before {
@@ -316,17 +320,19 @@
     }
 
     .header-nav .nav-link.login-btn:hover {
-        background: linear-gradient(135deg, #2bb3c5 0%, #1f7fd5 100%) !important;
-        transform: translateY(-1px) scale(1.01) !important;
-        box-shadow: 0 15px 40px rgba(43, 179, 197, 0.45) !important;
-        color: #0b111c !important;
+        background: linear-gradient(135deg, #fbbf24 0%, #fb923c 25%, #f97316 50%, #ef4444 75%, #dc2626 100%) !important;
+        transform: translateY(-2px) scale(1.05) !important;
+        box-shadow: 0 12px 35px rgba(245, 158, 11, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+        color: #ffffff !important;
         text-decoration: none;
-        border-color: transparent !important;
+        border-color: rgba(255, 255, 255, 0.4) !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4) !important;
     }
 
     .header-nav .nav-link.login-btn:active {
-        transform: translateY(0) scale(0.99) !important;
-        box-shadow: 0 6px 18px rgba(43, 179, 197, 0.35) !important;
+        transform: translateY(0) scale(0.98) !important;
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+        background: linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #b91c1c 100%) !important;
     }
 
     .header-nav b {
