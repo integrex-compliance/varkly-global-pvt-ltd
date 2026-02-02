@@ -1,4 +1,4 @@
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/aitfgroup/public_html/varklyglobal.com/
+    - export DEPLOYPATH=/home/aitfgroup/public_html/
     - /bin/cp -r website/website/* $DEPLOYPATH
