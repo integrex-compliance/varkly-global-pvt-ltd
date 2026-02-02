@@ -520,6 +520,55 @@
             text-transform: uppercase;
         }
         
+        /* Quality Audit Card Specific Styling */
+        .quality-audit-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .quality-audit-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .quality-audit-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+            z-index: 1;
+        }
+        
+        .quality-audit-content {
+            padding: 30px;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .quality-audit-card .feature-icon {
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+        }
+        
+        .quality-audit-card .feature-title {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .quality-audit-card .feature-description {
+            color: var(--muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+        
         /* Responsive Design */
         @media (max-width: 992px) {
             .hero-content {
@@ -816,22 +865,32 @@
     <section class="content-section">
         <h2 class="section-title">Why Choose Varkly</h2>
         <div class="features-grid">
-            <div class="feature-card" style="background-image: url('aitfImages/quality 2.jpeg'); background-size: cover; background-position: center; position: relative;">
-                <div style="background: rgba(0, 0, 0, 0.85); padding: 30px; border-radius: 12px;">
-                    <div class="feature-icon">🔍</div>
+            <div class="feature-card quality-audit-card">
+                <div class="quality-audit-image">
+                    <img src="aitfImages/quality 2.jpeg" alt="Quality Audit" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+                <div class="quality-audit-content">
                     <h3 class="feature-title">Quality Audit</h3>
                     <p class="feature-description">Comprehensive quality audit services ensuring compliance with international standards and best practices for your organization.</p>
                 </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">📋</div>
-                <h3 class="feature-title">Auditing Excellence</h3>
-                <p class="feature-description">Professional auditing solutions with meticulous attention to detail and systematic evaluation of your quality management systems.</p>
+            <div class="feature-card quality-audit-card">
+                <div class="quality-audit-image">
+                    <img src="aitfImages/qulity img.jpeg" alt="Auditing Excellence" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+                <div class="quality-audit-content">
+                    <h3 class="feature-title">Auditing Excellence</h3>
+                    <p class="feature-description">Professional auditing solutions with meticulous attention to detail and systematic evaluation of your quality management systems.</p>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">✅</div>
-                <h3 class="feature-title">Certification Assessment</h3>
-                <p class="feature-description">Expert certification assessment services with thorough evaluation and documentation to ensure successful compliance outcomes.</p>
+            <div class="feature-card quality-audit-card">
+                <div class="quality-audit-image">
+                    <img src="aitfImages/ISO_9001-2015.jpg" alt="Certification Assessment" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+                <div class="quality-audit-content">
+                    <h3 class="feature-title">Certification Assessment</h3>
+                    <p class="feature-description">Expert certification assessment services with thorough evaluation and documentation to ensure successful compliance outcomes.</p>
+                </div>
             </div>
         </div>
     </section>
