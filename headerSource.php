@@ -1,9 +1,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<!--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>-->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"
-    type="text/javascript"></script>
+<!-- Core JS: jQuery first with local fallback, then Bootstrap -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" type="text/javascript"></script>
+<script type="text/javascript">
+    // Fallback to local copy if CDN fails
+    if (typeof window.jQuery === 'undefined') {
+        document.write('<script src="/js/outer/jquery.min.js"><\/script>');
+    }
+</script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js" type="text/javascript"></script>
+<script type="text/javascript">
+    // Fallback Bootstrap in case CDN fails (requires jQuery already present)
+    if (typeof window.bootstrap === 'undefined') {
+        document.write('<script src="/js/outer/bootstrap.min.js"><\/script>');
+    }
+</script>
 <style type="text/css">
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 
