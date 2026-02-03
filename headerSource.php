@@ -1432,6 +1432,11 @@
         }
 
         function openMobileNav() {
+            // Clear any inline hiding from initial force close
+            $overlay.css({
+                'visibility': 'visible',
+                'display': 'flex'
+            });
             $overlay.addClass('is-open');
             $('body').addClass('mobile-nav-open').css('overflow', 'hidden');
             setPanel('root');
@@ -1440,6 +1445,10 @@
 
         function closeMobileNav() {
             $overlay.removeClass('is-open');
+            $overlay.css({
+                'visibility': 'hidden',
+                'display': 'none'
+            });
             $('body').removeClass('mobile-nav-open').css('overflow', '');
             // Always reset panels back to the root menu when closing
             setPanel('root');
@@ -1447,13 +1456,13 @@
         }
 
         // Force a clean initial state on first load / back navigation
-        $overlay.removeClass('is-open');
+        $overlay.removeClass('is-open').css({ 'visibility': 'hidden', 'display': 'none' });
         $('body').removeClass('mobile-nav-open').css('overflow', '');
         isNavOpen = false;
         
         // Additional force close on page load
         setTimeout(function() {
-            $overlay.removeClass('is-open').css('visibility', 'hidden');
+            $overlay.removeClass('is-open').css({ 'visibility': 'hidden', 'display': 'none' });
             $('body').removeClass('mobile-nav-open').css('overflow', '');
             isNavOpen = false;
         }, 100);
