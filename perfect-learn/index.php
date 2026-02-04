@@ -19,9 +19,6 @@
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     
-    <!-- Custom CSS -->
-    <link href="css/style.css" rel="stylesheet">
-    
     <?php include './headSource.php'; ?>
 </head>
 
