@@ -509,6 +509,7 @@ button:focus {
     width: 250px;
     height: auto;
     -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
 }
 
 .loader img {
@@ -793,6 +794,13 @@ button:focus {
 .dropdown-item:focus {
     background: #f8f9fa;
     color: #0F3D91;
+}
+
+/* Hide navbar-toggler on desktop - only show on mobile */
+@media (min-width: 992px) {
+    .navbar-toggler {
+        display: none !important;
+    }
 }
 
 /* Mobile Menu Toggle */
