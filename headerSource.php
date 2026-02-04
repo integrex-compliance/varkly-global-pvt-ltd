@@ -1203,7 +1203,7 @@
 <header class="top-header">
     <nav class="navbar header-nav navbar-expand-lg">
         <div class="container-fluid">
-            <a class="navbar-brand" href="index.php"><img src="aitfImages/FINAL LOGO.png" alt="Varkly Logo"></a>
+            <a class="navbar-brand" href="index.php"><img src="aitfImages/LOGOLOGO.png" alt="Varkly Logo"></a>
             <button class="navbar-toggler" type="button" aria-controls="navbar-wd" aria-expanded="false"
                 aria-label="Toggle navigation" data-mobile-nav-toggle>
                 <span class="mobile-toggle-bar"></span>
