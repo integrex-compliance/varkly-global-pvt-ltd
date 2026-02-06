@@ -172,6 +172,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Contact Us - Varkly Global</title>
     <style>
+        :root {
+            --bg: #000000;
+            --surface: #0a0a0a;
+            --card: #111111;
+            --border: #1a1a1a;
+            --text: #ffffff;
+            --muted: #888888;
+            --accent: #ffffff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -180,19 +190,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--bg);
             min-height: 100vh;
-            color: #333;
+            color: var(--text);
             overflow-x: hidden;
         }
 
         /* Hero Section */
         .hero-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--bg);
             padding: 120px 20px 80px;
             text-align: center;
             position: relative;
             overflow: hidden;
+            border-bottom: 1px solid var(--border);
         }
 
         .hero-section::before {
@@ -202,7 +213,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
             background-size: cover;
         }
 
@@ -217,14 +228,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 3.5rem;
             font-weight: 700;
-            color: #ffffff;
+            color: var(--text);
             margin-bottom: 20px;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
 
         .hero-content p {
             font-size: 1.25rem;
-            color: rgba(255,255,255,0.9);
+            color: var(--muted);
             max-width: 600px;
             margin: 0 auto;
             line-height: 1.6;
@@ -243,45 +253,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .contact-card {
-            background: rgba(255, 255, 255, 0.95);
+            background: var(--card);
             backdrop-filter: blur(20px);
             border-radius: 20px;
             padding: 40px 30px;
             text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
             transition: all 0.3s ease;
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid var(--border);
         }
 
         .contact-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            border-color: var(--accent);
         }
 
         .contact-icon {
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: var(--accent);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 25px;
             font-size: 28px;
-            color: white;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            color: var(--bg);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
         }
 
         .contact-card h3 {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 1.5rem;
             font-weight: 600;
-            color: #333;
+            color: var(--text);
             margin-bottom: 15px;
         }
 
         .contact-card p {
-            color: #666;
+            color: var(--muted);
             line-height: 1.6;
             margin-bottom: 20px;
         }
@@ -290,7 +301,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            color: #667eea;
+            color: var(--accent);
             text-decoration: none;
             font-weight: 600;
             transition: all 0.3s ease;
@@ -304,11 +315,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .content-section {
-            background: white;
+            background: var(--card);
             border-radius: 20px;
             padding: 60px;
             margin-bottom: 40px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
         }
 
         .section-header {
@@ -320,13 +332,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 2.5rem;
             font-weight: 700;
-            color: #333;
+            color: var(--text);
             margin-bottom: 15px;
         }
 
         .section-header p {
             font-size: 1.1rem;
-            color: #666;
+            color: var(--muted);
             max-width: 600px;
             margin: 0 auto;
         }
@@ -349,7 +361,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         .form-label {
             font-weight: 600;
-            color: #333;
+            color: var(--text);
             margin-bottom: 8px;
             font-size: 0.95rem;
         }
@@ -357,19 +369,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .form-input,
         .form-textarea {
             padding: 15px 20px;
-            border: 2px solid #e1e5e9;
+            border: 2px solid var(--border);
             border-radius: 12px;
             font-size: 1rem;
             transition: all 0.3s ease;
-            background: #f8f9fa;
+            background: var(--surface);
+            color: var(--text);
         }
 
         .form-input:focus,
         .form-textarea:focus {
             outline: none;
-            border-color: #667eea;
-            background: white;
-            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            border-color: var(--accent);
+            background: var(--card);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
         }
 
         .form-textarea {
@@ -388,35 +401,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             display: flex;
             align-items: center;
             padding: 15px;
-            background: #f8f9fa;
-            border: 2px solid #e1e5e9;
+            background: var(--surface);
+            border: 2px solid var(--border);
             border-radius: 12px;
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
         .service-item:hover {
-            border-color: #667eea;
-            background: white;
+            border-color: var(--accent);
+            background: var(--card);
         }
 
         .service-item input[type="checkbox"] {
             width: 20px;
             height: 20px;
             margin-right: 12px;
-            accent-color: #667eea;
+            accent-color: var(--accent);
         }
 
         .service-item label {
             cursor: pointer;
-            color: #333;
+            color: var(--text);
             font-weight: 500;
         }
 
         /* Submit Button */
         .submit-btn {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
+            background: var(--accent);
+            color: var(--bg);
             border: none;
             padding: 18px 40px;
             border-radius: 50px;
@@ -424,13 +437,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
             margin-top: 20px;
         }
 
         .submit-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
         }
 
         /* Map Section */
@@ -438,7 +451,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             border-radius: 20px;
             overflow: hidden;
             height: 500px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
         }
 
         .map-container iframe {
@@ -453,16 +467,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .faq-item {
-            background: #f8f9fa;
+            background: var(--surface);
             border-radius: 15px;
             margin-bottom: 20px;
             overflow: hidden;
-            border: 2px solid transparent;
+            border: 2px solid var(--border);
             transition: all 0.3s ease;
         }
 
         .faq-item:hover {
-            border-color: #667eea;
+            border-color: var(--accent);
         }
 
         .faq-question {
@@ -472,17 +486,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             justify-content: space-between;
             align-items: center;
             font-weight: 600;
-            color: #333;
+            color: var(--text);
             transition: all 0.3s ease;
         }
 
         .faq-question:hover {
-            background: white;
+            background: var(--card);
         }
 
         .faq-icon {
             font-size: 1.2rem;
-            color: #667eea;
+            color: var(--accent);
             transition: transform 0.3s ease;
         }
 
@@ -495,7 +509,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             max-height: 0;
             overflow: hidden;
             transition: all 0.3s ease;
-            color: #666;
+            color: var(--muted);
             line-height: 1.6;
         }
 
@@ -514,13 +528,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .alert-success {
-            background: linear-gradient(135deg, #28a745, #20c997);
-            color: white;
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            color: #28a745;
         }
 
         .alert-error {
-            background: linear-gradient(135deg, #dc3545, #e74c3c);
-            color: white;
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            color: #dc3545;
         }
 
         /* FAQ Search */
@@ -533,8 +549,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             position: relative;
             display: flex;
             align-items: center;
-            background: rgba(255, 255, 255, 0.1);
-            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: var(--surface);
+            border: 2px solid var(--border);
             border-radius: 50px;
             padding: 15px 20px;
             margin-bottom: 30px;
@@ -581,9 +597,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .search-results {
             margin-top: 20px;
             padding: 15px;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--surface);
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
             display: none;
         }
         
@@ -599,14 +615,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         
         .highlight {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
             padding: 2px 4px;
             border-radius: 4px;
             font-weight: 700;
         }
 
         .contact-link:hover {
-            color: #764ba2;
+            color: var(--text);
             transform: translateX(5px);
         }
 
@@ -615,35 +631,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             align-items: center;
             gap: 15px;
             text-decoration: none;
-            color: #000000;
+            color: var(--text);
             transition: all 0.3s ease;
         }
 
         .quick-item:hover {
-            color: #ffffff;
+            color: var(--accent);
         }
 
         .quick-item i {
             width: 45px;
             height: 45px;
-            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+            background: var(--accent);
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 18px;
-            color: #000000;
+            color: var(--bg);
         }
 
         .quick-item span {
             font-size: 0.85rem;
-            color: #c0c0c0;
+            color: var(--muted);
             display: block;
         }
 
         .quick-item strong {
             font-size: 1rem;
             font-weight: 600;
+            color: var(--text);
         }
 
         /* Main Container */
@@ -668,17 +685,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         /* Cards */
         .card {
-            background: #0f0f0f;
+            background: var(--card);
             border-radius: 20px;
             padding: 40px;
-            border: 1px solid #1a1a1a;
+            border: 1px solid var(--border);
             transition: all 0.3s ease;
             box-shadow: 0 10px 30px rgba(0,0,0,0.45);
             backdrop-filter: blur(4px);
         }
 
         .card:hover {
-            border-color: #ffffff;
+            border-color: var(--accent);
             transform: translateY(-5px);
             box-shadow: 0 16px 36px rgba(255,255,255,0.15);
         }
@@ -691,15 +708,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .alert-success {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #ffffff;
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            color: #28a745;
         }
 
         .alert-error {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #ffffff;
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            color: #dc3545;
         }
 
         .card-header {
@@ -708,25 +725,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             gap: 15px;
             margin-bottom: 30px;
             padding-bottom: 20px;
-            border-bottom: 1px solid #1a1a1a;
+            border-bottom: 1px solid var(--border);
         }
 
         .card-icon {
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+            background: var(--accent);
             border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 22px;
-            color: #000000;
+            color: var(--bg);
         }
 
         .card-header h2 {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #ffffff;
+            color: var(--text);
         }
 
         /* Contact Items */
@@ -734,7 +751,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             display: flex;
             gap: 20px;
             padding: 20px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid var(--border);
             transition: all 0.3s ease;
         }
 
@@ -754,20 +771,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #ffffff;
+            color: var(--text);
             font-size: 20px;
             flex-shrink: 0;
             transition: all 0.3s ease;
         }
 
         .contact-item:hover .contact-item-icon {
-            background: #ffffff;
-            color: #000000;
+            background: var(--accent);
+            color: var(--bg);
         }
 
         .contact-item-content h4 {
             font-size: 0.9rem;
-            color: #c0c0c0;
+            color: var(--muted);
             font-weight: 500;
             margin-bottom: 5px;
         }
@@ -775,20 +792,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .contact-item-content p,
         .contact-item-content a {
             font-size: 1rem;
-            color: #000000;
+            color: var(--text);
             text-decoration: none;
             line-height: 1.6;
         }
 
         .contact-item-content a:hover {
-            color: #ffffff;
+            color: var(--accent);
         }
 
         /* Business Hours */
         .hours-section {
             margin-top: 30px;
             padding-top: 25px;
-            border-top: 1px solid rgba(255,255,255,0.08);
+            border-top: 1px solid var(--border);
         }
 
         .hours-section h3 {
@@ -796,12 +813,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             align-items: center;
             gap: 10px;
             font-size: 1.1rem;
-            color: #ffffff;
+            color: var(--text);
             margin-bottom: 20px;
         }
 
         .hours-section h3 i {
-            color: #ffffff;
+            color: var(--text);
         }
 
         .hours-list {
@@ -812,7 +829,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             display: flex;
             justify-content: space-between;
             padding: 12px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid var(--border);
             font-size: 0.95rem;
         }
 
@@ -821,11 +838,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .hours-list li span:first-child {
-            color: #c0c0c0;
+            color: var(--muted);
         }
 
         .hours-list li span:last-child {
-            color: #000000;
+            color: var(--text);
             font-weight: 500;
         }
 
@@ -841,15 +858,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .email-icon-large {
             width: 100px;
             height: 100px;
-            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+            background: var(--accent);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 30px;
             font-size: 40px;
-            color: #000000;
-            box-shadow: 0 20px 40px rgba(29, 155, 240, 0.3);
+            color: var(--bg);
+            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.3);
             animation: pulse 2s infinite;
         }
 
@@ -860,12 +877,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         .email-card h3 {
             font-size: 1.8rem;
-            color: #ffffff;
+            color: var(--text);
             margin-bottom: 15px;
         }
 
         .email-card p {
-            color: #c0c0c0;
+            color: var(--muted);
             font-size: 1rem;
             max-width: 350px;
             margin: 0 auto 30px;
@@ -875,7 +892,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    background: linear-gradient(135deg, #ffffff, #f0f0f0);
+    background: var(--accent);
     border: none;
     border-radius: 50px;
     padding: 16px 32px;
@@ -883,9 +900,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     font-weight: 600;
     text-decoration: none;
     box-shadow: 0 15px 40px rgba(255, 255, 255, 0.2);
-    color: #000000;
+    color: var(--bg);
     transition: all 0.3s ease;
-    box-shadow: 0 10px 30px rgba(29, 155, 240, 0.3);
     position: relative;
     z-index: 100;
 }
@@ -893,7 +909,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .email-btn:hover {
             transform: translateY(-3px);
             box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
-            color: #000000;
+            color: var(--bg);
         }
 
         .email-note {
@@ -902,12 +918,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             justify-content: center;
             gap: 8px;
             margin-top: 25px;
-            color: #c0c0c0;
+            color: var(--muted);
             font-size: 0.9rem;
         }
 
         .email-note i {
-            color: #ffffff;
+            color: var(--text);
         }
 
         /* Social Links */
@@ -917,7 +933,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             gap: 15px;
             margin-top: 35px;
             padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.08);
+            border-top: 1px solid var(--border);
         }
 
         .social-link {
@@ -928,15 +944,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #c0c0c0;
+            color: var(--muted);
             font-size: 20px;
             text-decoration: none;
             transition: all 0.3s ease;
         }
 
         .social-link:hover {
-            background: #ffffff;
-            color: #000000;
+            background: var(--accent);
+            color: var(--bg);
             transform: translateY(-3px);
         }
 
@@ -946,10 +962,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .map-card {
-            background: #0f0f0f;
+            background: var(--card);
             border-radius: 20px;
             padding: 30px;
-            border: 1px solid rgba(255,255,255,0.08);
+            border: 1px solid var(--border);
         }
 
         .map-header {
@@ -966,11 +982,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             align-items: center;
             gap: 12px;
             font-size: 1.3rem;
-            color: #ffffff;
+            color: var(--text);
         }
 
         .map-header h3 i {
-            color: #ffffff;
+            color: var(--text);
         }
 
         .map-btn {
@@ -978,7 +994,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             align-items: center;
             gap: 8px;
             background: rgba(255, 255, 255, 0.1);
-            color: #000000;
+            color: var(--text);
             padding: 10px 20px;
             border-radius: 10px;
             text-decoration: none;
@@ -987,8 +1003,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .map-btn:hover {
-            background: #ffffff;
-            color: #000000;
+            background: var(--accent);
+            color: var(--bg);
         }
 
         .map-container {
@@ -1017,9 +1033,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         .form-control {
             width: 100%;
-            background: #111820;
-            border: 1px solid rgba(255,255,255,0.08);
-            color: #000000;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
             padding: 14px 16px;
             border-radius: 12px;
             font-size: 1rem;
@@ -1029,14 +1045,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         .form-control:focus {
             outline: none;
-            border-color: #ffffff;
-            box-shadow: 0 0 0 3px rgba(29, 155, 240, 0.15);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
         }
 
         .form-label {
             display: block;
             margin-bottom: 8px;
-            color: #cfd3d7;
+            color: var(--text);
             font-weight: 600;
         }
 
@@ -1051,30 +1067,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             display: flex;
             align-items: center;
             gap: 10px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 12px;
             padding: 10px 12px;
-            color: #000000;
+            color: var(--text);
             cursor: pointer;
             transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
         }
 
         .service-chip:hover {
-            border-color: #ffffff;
+            border-color: var(--accent);
             transform: translateY(-2px);
             box-shadow: 0 8px 18px rgba(255,255,255,0.15);
         }
 
         .service-chip input {
-            accent-color: #ffffff;
+            accent-color: var(--accent);
             width: 18px;
             height: 18px;
         }
 
         .submit-btn {
-            background: linear-gradient(135deg, #ffffff, #f0f0f0);
-            color: #000000;
+            background: var(--accent);
+            color: var(--bg);
             padding: 16px;
             border: none;
             border-radius: 14px;
@@ -1093,7 +1109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .form-note {
-            color: #c0c0c0;
+            color: var(--muted);
             font-size: 0.95rem;
             margin-top: 10px;
             text-align: center;
@@ -1103,14 +1119,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .submit-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(0, 0, 0, 0.8);
             backdrop-filter: blur(4px);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
             gap: 16px;
-            color: #000000;
+            color: var(--text);
             font-weight: 600;
             letter-spacing: 0.2px;
             z-index: 2000;
@@ -1128,7 +1144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             width: 54px;
             height: 54px;
             border: 4px solid rgba(255,255,255,0.16);
-            border-top-color: #1d9bf0;
+            border-top-color: var(--accent);
             border-radius: 50%;
             animation: spin 1s linear infinite;
             box-shadow: 0 0 0 1px rgba(255,255,255,0.04);
@@ -1174,7 +1190,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             align-items: center;
             justify-content: center;
             font-size: 20px;
-            color: #000000;
+            color: var(--text);
             text-decoration: none;
             box-shadow: 0 5px 20px rgba(0,0,0,0.3);
             transition: all 0.3s ease;
@@ -1191,13 +1207,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .floating-btn {
             width: 60px;
             height: 60px;
-            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+            background: var(--accent);
             border-radius: 50%;
             border: none;
-            color: #000000;
+            color: var(--bg);
             font-size: 24px;
             cursor: pointer;
-            box-shadow: 0 10px 30px rgba(29, 155, 240, 0.4);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.4);
             transition: all 0.3s ease;
         }
 

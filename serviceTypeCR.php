@@ -5,7 +5,7 @@ session_start();
 include_once './dbConnect.php';
 date_default_timezone_set('Asia/Kolkata');
 include 'commonutil.php';
-include 'uploadServiceCA.php';
+include 'uploadServiceCR.php';
 
 $file = "Image";
 
@@ -13,11 +13,11 @@ if (isset($_POST['dataService']) && !empty($_POST['dataService']) && isset($_FIL
     try {
         if ($_POST['dataColumn'] == "application_form") {
             $column = "application_form";
-            $applicationForm = FileUploadsCA::uploadFileApplicationForm($file, $_POST["customerid"], $_POST['dataService']);
+            $applicationForm = FileUploadsCR::uploadFileApplicationForm($file, $_POST["customerid"], $_POST['dataService']);
         }
         if ($_POST['dataColumn'] == "certification_aggrement") {
             $column = "certification_aggrement";
-            $applicationForm = FileUploadsCA::uploadFileCertificationAgreement($file, $_POST["saiiCustomerid"], $_POST['dataService']);
+            $applicationForm = FileUploadsCR::uploadFileCertificationAgreement($file, $_POST["customerid"], $_POST['dataService']);
         }
 
         $caServiceUpdate = "UPDATE service_type_cr SET " . $column . " = :updateFile WHERE cr_id = :serviceid";
@@ -57,7 +57,7 @@ if (isset($_POST['dataService']) && !empty($_POST['dataService']) && isset($_FIL
             $row1 = $statement->fetch();
             $crid = $row1['id'];
 
-            $applicationForm = FileUploadsCA::uploadFileApplicationForm($file, $_POST['customerid'], $crid);
+            $applicationForm = FileUploadsCR::uploadFileApplicationForm($file, $_POST['customerid'], $crid);
 
             $updateNextService = "UPDATE service_type_cr SET application_form = :appForm WHERE cr_id = :id";
             $statement = $db->prepare($updateNextService);

@@ -1287,8 +1287,8 @@
                                         <div class="serviceContentCompleted"><span>Application Form </span>
                                             <div style="float: right" class="image-preview form-inline">
                                                 <div class=" ">
-                                                    <span class=" image-preview-input  fa fa-upload" style="padding-right: 15px"> 
-                                                        <input type="file" accept=".gif,.jpg,.jpeg,.png,.doc,.docx,.pdf,.xls,.xlsx, application/x-rar-compressed, application/zip, application/x-zip, application/octet-stream, application/x-zip-compressed" data-id="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" service-type="CA" data-column="application_form" name="input-application-form" class="updateDeta input-application-form<?php echo $crservice['cr_id'] ?>" /></span> 
+                                                    <span class=" image-preview-input upload-icon fa fa-upload" style="padding-right: 15px; position: relative !important; display: inline-block !important; min-width: 40px !important; min-height: 25px !important; cursor: pointer !important;"> 
+                                                        <input type="file" accept=".gif,.jpg,.jpeg,.png,.doc,.docx,.pdf,.xls,.xlsx, application/x-rar-compressed, application/zip, application/x-zip, application/octet-stream, application/x-zip-compressed" data-id="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" service-type="CR" data-column="application_form" name="input-application-form" class="updateDeta input-application-form<?php echo $crservice['cr_id'] ?>" /></span> 
                                                     <span style="padding-right: 5px"> <a href="<?php echo $crservice['application_form'] ?>" data-id="" download class="customerReviewFileDownload"><i class="fa fa-download"></i></a> </span>
                                                 </div>
                                             </div>
@@ -1346,7 +1346,7 @@
                                         <div class="<?php echo $addClass2 ?>"><span> Certification Agreement Upload</span>
                                             <div style="float: right" class="image-preview form-inline">
                                                 <?php if (isset($crservice['id']) && !empty($crservice['id']) && empty($crservice['certification_aggrement']) || (isset($crservice['certification_aggrement']) && !empty($crservice['certification_aggrement']))) { ?>
-                                                    <span class=" image-preview-input  fa fa-upload" style="padding-right: 15px"> 
+                                                    <span class=" image-preview-input upload-icon fa fa-upload" style="padding-right: 15px"> 
                                                         <input type="file" accept=".gif,.jpg,.jpeg,.png,.doc,.docx,.pdf,.xls,.xlsx, application/x-rar-compressed, application/zip, application/x-zip, application/octet-stream, application/x-zip-compressed" data-id="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" service-type="CR" data-column="certification_aggrement" class="updateCertification input-certification-agreement<?php echo $crservice['cr_id'] ?>" name="input-certification-agreement" /> 
                                                     </span>
                                                 <?php } ?> 
@@ -5357,7 +5357,7 @@
                                 <div class="serviceContentwaiting"><span>Application Form </span>
                                     <div style="float: right" class="image-preview form-inline">
                                         <div class=" ">
-                                            <span class=" image-preview-input  fa fa-upload" style="padding-right: 15px"> 
+                                            <span class=" image-preview-input upload-icon fa fa-upload" style="padding-right: 15px"> 
                                                 <input type="file" accept=".gif,.jpg,.jpeg,.png,.doc,.docx,.pdf,.xls,.xlsx, application/x-rar-compressed, application/zip, application/x-zip, application/octet-stream, application/x-zip-compressed" data-id="<?php echo $_GET['customerid'] ?>" data-service="" service-type="CR" data-column="application_form" name="input-application-form" class="updateDeta input-application-form" />
                                             </span>
                                         </div>
