@@ -119,55 +119,80 @@ include './headSource.php';
         }
 
         .service-card {
-            background: #ffffff;
-            border: 1px solid #e9ecef;
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            border: 2px solid #e9ecef;
             padding: 2.5rem 2rem;
-            border-radius: var(--rounded-lg);
+            border-radius: 20px;
             text-align: center;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
         }
 
         .service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-            border-color: #adb5bd;
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: #000000;
+            background: linear-gradient(145deg, #ffffff, #ffffff);
         }
 
         .service-card i {
-            font-size: 2.5rem;
+            font-size: 3rem;
             margin-bottom: 1.5rem;
             color: #000000;
-            background: rgba(0, 0, 0, 0.03);
-            width: 80px;
-            height: 80px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            width: 90px;
+            height: 90px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
+            border-radius: 20px;
             margin-bottom: 1.5rem;
-            border: 1px solid #e9ecef;
-            transition: all 0.3s ease;
+            border: 2px solid #e9ecef;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 2;
         }
         
         .service-card:hover i {
-            background: #000000;
+            background: linear-gradient(135deg, #000000, #333333);
             color: #ffffff;
             border-color: #000000;
+            transform: rotateY(180deg) scale(1.1);
         }
 
         .service-card h3 {
             font-family: 'Poppins', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             margin-bottom: 1rem;
             color: #000000;
-            font-weight: 600;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
         }
 
         .service-card p {
             color: #495057;
-            line-height: 1.7;
+            line-height: 1.8;
             font-size: 1.05rem;
+            position: relative;
+            z-index: 2;
         }
 
         .about-section {
@@ -234,55 +259,80 @@ include './headSource.php';
         }
 
         .value-item {
-            background: #ffffff;
-            border: 1px solid #e9ecef;
-            padding: 2rem 1.5rem;
-            border-radius: var(--rounded);
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            border: 2px solid #e9ecef;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
             text-align: center;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.03), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .value-item:hover::before {
+            left: 100%;
         }
 
         .value-item:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-            border-color: #e9ecef;
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-color: #000000;
+            background: linear-gradient(145deg, #ffffff, #ffffff);
         }
 
         .value-item i {
-            font-size: 2rem;
-            margin-bottom: 1.25rem;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
             color: #000000;
-            background: rgba(0, 0, 0, 0.03);
-            width: 70px;
-            height: 70px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            width: 85px;
+            height: 85px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
+            border-radius: 20px;
             margin-bottom: 1.5rem;
-            border: 1px solid #e9ecef;
-            transition: all 0.3s ease;
+            border: 2px solid #e9ecef;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 2;
         }
         
         .value-item:hover i {
-            background: #000000;
+            background: linear-gradient(135deg, #000000, #333333);
             color: #ffffff;
             border-color: #000000;
+            transform: rotateY(180deg) scale(1.1);
         }
 
         .value-item h4 {
             font-family: 'Poppins', sans-serif;
-            font-size: 1.25rem;
-            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
             color: #000000;
-            font-weight: 600;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
         }
 
         .value-item p {
             color: #495057;
-            font-size: 0.95rem;
-            line-height: 1.6;
+            font-size: 1rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
         }
 
         .cta {
@@ -1162,102 +1212,102 @@ body {
     <section class="about-section">
         <div class="container">
             <div class="about-content">
-                <h2>Who We Are</h2>
-                <p>Varkly Global is a professional auditing and assessment organization committed to helping businesses achieve internationally recognized ISO certifications. We specialize in structured, transparent, and reliable assessment services for ISO 9001, ISO 14001, and ISO 45001 management systems.</p>
-                <p>Our goal is to help organizations build strong operational systems that enhance quality, improve workplace safety, and promote environmental responsibility.</p>
+                <h2>Varkly Global</h2>
+                <p>Varkly Global stands as a premier international certification authority devoted to empowering enterprises through superior management system solutions. We deliver end-to-end certification services enabling organizations globally to attain operational brilliance, regulatory adherence, and sustainable development.</p>
+                <p>Leveraging worldwide reach with localized knowledge, we connect international benchmarks with practical business execution, transforming certification into a powerful catalyst for genuine organizational evolution.</p>
                 
-                <h3>Our Mission</h3>
-                <p>Varkly Global was established to make ISO compliance practical, effective, and valuable for organizations of all sizes. We believe ISO standards should go beyond documentation and become a foundation for improving daily operations, decision-making, and long-term performance.</p>
-                <p>Our team of experienced auditors and compliance professionals works closely with clients to evaluate existing systems, identify gaps, and guide organizations toward compliance with international standards developed by the International Organization for Standardization (ISO).</p>
+                <h3>Our Aspiration</h3>
+                <p>To emerge as the globe's most reliable certification ally, establishing unprecedented standards in quality, ethics, and client contentment. We foresee tomorrow where every enterprise, irrespective of scale or sector, can access elite certification services fostering substantial organizational advancement.</p>
+                <p>Our aspiration transcends mere certification – we strive to cultivate a worldwide network of excellence where standardized practices empower businesses to flourish in an increasingly competitive global landscape.</p>
                 
-                <h3>What We Do</h3>
-                <p>We provide independent auditing and assessment services for the following standards:</p>
+                <h3>Our Capabilities</h3>
+                <p>Possessing extensive collective experience spanning numerous sectors, our team delivers unmatched proficiency in:</p>
                 
                 <div class="service-grid">
                     <div class="service-card">
-                        <i class="fas fa-star"></i>
-                        <h3>ISO 9001 – Quality Management System</h3>
-                        <p>We assess how effectively your organization manages processes, ensures consistent quality, and meets customer expectations.</p>
+                        <i class="fas fa-award"></i>
+                        <h3>Quality Mastery</h3>
+                        <p>Revolutionizing enterprise operations through premier quality management frameworks that elevate client delight and foster perpetual enhancement.</p>
                     </div>
                     
                     <div class="service-card">
-                        <i class="fas fa-leaf"></i>
-                        <h3>ISO 14001 – Environmental Management</h3>
-                        <p>We evaluate how your organization identifies and controls environmental impacts, complies with legal requirements, and works toward sustainable operations.</p>
+                        <i class="fas fa-globe"></i>
+                        <h3>Ecological Guardianship</h3>
+                        <p>Steering enterprises toward eco-conscious practices that preserve our environment while boosting operational effectiveness and corporate accountability.</p>
                     </div>
                     
                     <div class="service-card">
-                        <i class="fas fa-shield-alt"></i>
-                        <h3>ISO 45001 – Occupational Health & Safety</h3>
-                        <p>We examine workplace safety practices, risk controls, and employee protection systems to help create a safer and healthier work environment.</p>
+                        <i class="fas fa-hard-hat"></i>
+                        <h3>Workplace Protection & Wellness</h3>
+                        <p>Establishing more secure, healthier work atmospheres through all-encompassing occupational health and safety management structures that safeguard your greatest asset – your workforce.</p>
                     </div>
                 </div>
                 
-                <p>Our audits are thorough, impartial, and focused on meaningful improvement, not just formal compliance.</p>
+                <p>Our certification framework is engineered to be revolutionary, cooperative, and outcome-driven:</p>
                 
-                <h3>Our Approach</h3>
-                <p>At Varkly Global, we follow a systematic and supportive audit methodology:</p>
+                <h3>Our Framework</h3>
+                <p>At Varkly Global, we implement a methodical and encouraging certification approach:</p>
                 
                 <div class="values">
                     <div class="value-item">
-                        <i class="fas fa-search"></i>
-                        <h4>Gap Assessment</h4>
-                        <p>Reviewing current systems and identifying areas for improvement</p>
+                        <i class="fas fa-microscope"></i>
+                        <h4>Tactical Evaluation</h4>
+                        <p>Thorough analysis of your existing frameworks measured against worldwide protocols and superior methodologies</p>
                     </div>
                     
                     <div class="value-item">
-                        <i class="fas fa-clipboard-check"></i>
-                        <h4>Process Evaluation</h4>
-                        <p>Examining documentation, procedures, and implementation</p>
+                        <i class="fas fa-cogs"></i>
+                        <h4>Workflow Enhancement</h4>
+                        <p>Optimizing operational processes and elevating functional productivity through systematic advancement</p>
                     </div>
                     
                     <div class="value-item">
-                        <i class="fas fa-building"></i>
-                        <h4>On-Site Audits</h4>
-                        <p>Verifying real-time practices and compliance</p>
+                        <i class="fas fa-building-user"></i>
+                        <h4>Field Inspection</h4>
+                        <p>Practical examination of actual workplace implementations and conformity execution</p>
                     </div>
                     
                     <div class="value-item">
-                        <i class="fas fa-file-alt"></i>
-                        <h4>Detailed Reporting</h4>
-                        <p>Providing clear findings and practical recommendations</p>
+                        <i class="fas fa-clipboard-list"></i>
+                        <h4>Exhaustive Documentation</h4>
+                        <p>In-depth analysis with implementable suggestions for enduring progression</p>
                     </div>
                     
                     <div class="value-item">
-                        <i class="fas fa-certificate"></i>
-                        <h4>Certification Support</h4>
-                        <p>Preparing organizations for the final certification audit</p>
+                        <i class="fas fa-medal"></i>
+                        <h4>Accreditation Superiority</h4>
+                        <p>Navigating your path to successful accreditation and continuous advancement</p>
                     </div>
                 </div>
                 
-                <p>We work alongside your team to ensure the certification journey is smooth, transparent, and beneficial for long-term business success.</p>
+                <p>We collaborate with your enterprise to convert accreditation into a strategic leverage point that fuels enduring expansion and operational distinction.</p>
                 
-                <h3>Why Choose Varkly Global</h3>
+                <h3>The Varkly Global Distinction</h3>
                 <ul style="list-style-type: none; margin: 20px 0; padding: 0;">
                     <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
                         <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
-                        <span>Qualified and experienced auditors</span>
+                        <span>Elite accreditation proficiency spanning every significant business sector</span>
                     </li>
                     <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
                         <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
-                        <span>Industry-focused assessment approach</span>
+                        <span>Customized approaches synchronized with your distinctive commercial objectives</span>
                     </li>
                     <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
                         <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
-                        <span>Clear, practical, and actionable audit reports</span>
+                        <span>Strategic perspectives generating quantifiable organizational enhancements</span>
                     </li>
                     <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
                         <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
-                        <span>Strong commitment to integrity and impartiality</span>
+                        <span>Uncompromising dedication to principles, openness, and superiority</span>
                     </li>
                     <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
                         <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
-                        <span>End-to-end support throughout the certification process</span>
+                        <span>Complete collaboration from preliminary evaluation to continuous distinction</span>
                     </li>
                 </ul>
                 
                 <p style="font-size: 1.2rem; font-style: italic; margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.05); border-left: 4px solid #4CAF50;">
-                    We do more than assess systems — we help organizations strengthen performance, ensure compliance, and build lasting trust with customers, employees, and stakeholders.
+                    Within Varkly Global, we transcend mere system validation – we reinvent enterprises, cultivate enduring superiority, and generate perpetual worth that accelerates your organization toward an illuminated tomorrow.
                 </p>
             </div>
         </div>
@@ -1277,7 +1327,7 @@ body {
                 <div class="service-card">
                     <i class="fas fa-certificate"></i>
                     <h3>Who We Are</h3>
-                    <p>Varkley (Assessment & Institute for Technical Forum) is committed to providing assessments through qualified auditors to improve business performance.</p>
+                    <p>Varkley Global is committed to providing assessments through qualified auditors to improve business performance.</p>
                 </div>
                 
                 <div class="service-card">

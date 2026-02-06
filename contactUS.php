@@ -168,9 +168,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
     <?php include './headSource.php'; ?>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Contact Us - AITF Management Certification</title>
+    <title>Contact Us - Varkly Global</title>
     <style>
         * {
             margin: 0;
@@ -180,30 +180,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #000000;
-            color: #f5f5f5;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
         }
 
         /* Hero Section */
-        .contact-hero {
-            background: linear-gradient(180deg, #050505 0%, #000000 100%);
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             padding: 120px 20px 80px;
             text-align: center;
             position: relative;
             overflow: hidden;
         }
 
-        .contact-hero::before {
+        .hero-section::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
-            pointer-events: none;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
         }
 
         .hero-content {
@@ -214,36 +214,400 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .hero-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 3.5rem;
-            font-weight: 800;
+            font-weight: 700;
             color: #ffffff;
             margin-bottom: 20px;
-            letter-spacing: -1px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
 
         .hero-content p {
             font-size: 1.25rem;
-            color: #c0c0c0;
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Contact Cards Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: -50px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .contact-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
             max-width: 600px;
             margin: 0 auto;
         }
 
-        /* Quick Contact Strip */
-        .quick-strip {
-            background: #050505;
-            border-top: 1px solid #1a1a1a;
-            border-bottom: 1px solid #1a1a1a;
-            padding: 20px 0;
+        /* Contact Form */
+        .contact-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
         }
 
-        .quick-strip-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+        .form-group {
             display: flex;
-            justify-content: center;
-            gap: 60px;
-            flex-wrap: wrap;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Service Checkboxes */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            border-color: #667eea;
+            background: white;
+        }
+
+        .service-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            accent-color: #667eea;
+        }
+
+        .service-item label {
+            cursor: pointer;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Map Section */
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 500px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 60px;
+        }
+
+        .faq-item {
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: #667eea;
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: white;
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            color: #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 30px 25px;
+            max-height: 500px;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, #dc3545, #e74c3c);
+            color: white;
+        }
+
+        /* FAQ Search */
+        .faq-search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+        }
+        
+        .search-icon {
+            color: var(--muted);
+            margin-right: 15px;
+            font-size: 16px;
+        }
+        
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-size: 16px;
+            padding: 5px 0;
+        }
+        
+        .search-input::placeholder {
+            color: var(--muted);
+        }
+        
+        .clear-btn {
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .clear-btn:hover {
+            background: var(--text);
+            color: var(--bg);
+            transform: translateY(-2px);
+        }
+        
+        .search-results {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+        
+        .search-results.active {
+            display: block;
+        }
+        
+        .no-results {
+            text-align: center;
+            color: var(--muted);
+            padding: 20px;
+            font-style: italic;
+        }
+        
+        .highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .contact-link:hover {
+            color: #764ba2;
+            transform: translateX(5px);
         }
 
         .quick-item {
@@ -897,236 +1261,357 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php include './headerSource.php'; ?>
 
     <!-- Hero Section -->
-    <section class="contact-hero">
+    <section class="hero-section">
         <div class="hero-content">
-            <h1>Lets Start Conversation</h1>
+            <h1>Contact Us</h1>
             <p>We're here to help and answer any questions you might have. Reach out and we'll respond as soon as possible.</p>
         </div>
     </section>
 
-    <!-- Quick Contact Strip -->
-    <div class="quick-strip">
-        <div class="quick-strip-inner">
-            <a href="tel:+919881691012" class="quick-item" onclick="window.location.href='tel:+919881691012';">
-                <i class="fas fa-phone-alt"></i>
-                <div>
-                    <span>Call Us</span>
-                    <strong>+91 9881691012</strong>
-                </div>
+    <!-- Quick Contact Cards -->
+    <div class="contact-grid">
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+            <h3>Chat to our team </h3>
+            <p>Speak to our friendly team about your certification needs and requirements.</p>
+            <a href="tel:+919881691012" class="contact-link">
+                <i class="fas fa-phone"></i>
+                +91 9881691012
             </a>
-            <a href="mailto:certification@aitf.co.in" target="_blank" class="quick-item">
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+            <h3>Chat for certification enquiry</h3>
+            <p>Get help from our support team for any technical assistance or queries.</p>
+            <a href="mailto:certification@aitf.co.in" class="contact-link">
                 <i class="fas fa-envelope"></i>
-                <div>
-                    <span>Email Us</span>
-                    <strong>certification@aitf.co.in</strong>
-                </div>
+                certification@aitf.co.in
             </a>
-            <a href="https://wa.me/919881691012" class="quick-item" target="_blank">
-                <i class="fab fa-whatsapp"></i>
-                <div>
-                    <span>WhatsApp</span>
-                    <strong>Chat Now</strong>
-                </div>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3>Visit Us</h3>
+            <p>Visit our office for in-person consultation and meet our expert team.</p>
+            <a href="https://maps.app.goo.gl/4iXYZXQyoWEsnAcs5" target="_blank" class="contact-link">
+                <i class="fas fa-directions"></i>
+                Get Directions
+            </a>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-phone-alt"></i>
+            </div>
+            <h3>Call Us</h3>
+            <p>Mon-Fri from 9am to 6pm. We're available to help you with your queries.</p>
+            <a href="tel:+919881691012" class="contact-link">
+                <i class="fas fa-phone"></i>
+                +91 9881691012
             </a>
         </div>
     </div>
 
     <!-- Main Content -->
-    <main class="main-container">
+    <div class="main-content">
         <?php if ($successMsg): ?>
             <div class="alert alert-success"><?php echo htmlspecialchars($successMsg, ENT_QUOTES, 'UTF-8'); ?></div>
         <?php elseif ($errorMsg): ?>
             <div class="alert alert-error"><?php echo htmlspecialchars($errorMsg, ENT_QUOTES, 'UTF-8'); ?></div>
         <?php endif; ?>
 
-        <div class="contact-grid">
-            <!-- Contact Information -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fas fa-address-card"></i>
-                    </div>
-                    <h2>Contact Information</h2>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-item-icon">
-                        <i class="fas fa-map-marker-alt"></i>
-                    </div>
-                    <div class="contact-item-content">
-                        <h4>Our Location</h4>
-                        <p>Devi Indrayani Wing B 26,<br>Gat No. 382+3+4/1, Near IT Park,<br>Talwade, Pune - 411 062<br>Maharashtra, India</p>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-item-icon">
-                        <i class="fas fa-phone-alt"></i>
-                    </div>
-                    <div class="contact-item-content">
-                        <h4>Phone Number</h4>
-                        <a href="tel:+919881691012" onclick="window.location.href='tel:+919881691012';">+91 9881691012</a>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-item-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <div class="contact-item-content">
-                        <h4>Email Address</h4>
-                        <a href="mailto:certification@aitf.co.in" target="_blank">certification@aitf.co.in</a>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-item-icon">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <div class="contact-item-content">
-                        <h4>Website</h4>
-                        <a href="https://www.aitf.co.in" target="_blank">www.aitf.co.in</a>
-                    </div>
-                </div>
-
-                <div class="hours-section">
-                    <h3><i class="far fa-clock"></i> Business Hours</h3>
-                    <ul class="hours-list">
-                        <li><span>Friday - Wednesday</span><span>9:30 AM - 6:30 PM</span></li>
-                        <li><span>Thursday</span><span>9:30 AM - 2:30 PM</span></li>
-                    </ul>
-                </div>
+        <!-- Contact Form Section -->
+        <div class="content-section">
+            <div class="section-header">
+                <h2>Send us a Message</h2>
+                <p>Fill out the form below and we'll get back to you as soon as possible.</p>
             </div>
 
-            <!-- Email Card -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fas fa-paper-plane"></i>
-                    </div>
-                    <h2>Contact Form</h2>
+            <form method="post" class="contact-form">
+                <div class="form-group">
+                    <label class="form-label" for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" class="form-input" value="<?php echo htmlspecialchars($formData['name'], ENT_QUOTES, 'UTF-8'); ?>" required>
                 </div>
-                <form method="post">
-                    <div class="form-grid">
-                        <div>
-                            <label class="form-label" for="name">Name*</label>
-                            <input class="form-control" type="text" id="name" name="name" value="<?php echo htmlspecialchars($formData['name'], ENT_QUOTES, 'UTF-8'); ?>" required>
-                        </div>
-                        <div>
-                            <label class="form-label" for="email">Email*</label>
-                            <input class="form-control" type="email" id="email" name="email" value="<?php echo htmlspecialchars($formData['email'], ENT_QUOTES, 'UTF-8'); ?>" required>
-                        </div>
-                        <div>
-                            <label class="form-label" for="company">Company Name*</label>
-                            <input class="form-control" type="text" id="company" name="company" value="<?php echo htmlspecialchars($formData['company'], ENT_QUOTES, 'UTF-8'); ?>" required>
-                        </div>
-                        <div>
-                            <label class="form-label" for="mobile">Mobile Number*</label>
-                            <input class="form-control" type="text" id="mobile" name="mobile" value="<?php echo htmlspecialchars($formData['mobile'], ENT_QUOTES, 'UTF-8'); ?>" placeholder="+91 9881691012" required>
-                        </div>
-                        <div>
-                            <label class="form-label">Services Interested In*</label>
-                            <div class="services-list">
-                                <?php foreach ($serviceOptions as $service): ?>
-                                    <label class="service-chip">
-                                        <input type="checkbox" name="services[]" value="<?php echo htmlspecialchars($service, ENT_QUOTES, 'UTF-8'); ?>" <?php echo in_array($service, $formData['services']) ? 'checked' : ''; ?>>
-                                        <span><?php echo htmlspecialchars($service, ENT_QUOTES, 'UTF-8'); ?></span>
-                                    </label>
-                                <?php endforeach; ?>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" class="form-input" value="<?php echo htmlspecialchars($formData['email'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="mobile">Phone Number *</label>
+                    <input type="tel" id="mobile" name="mobile" class="form-input" value="<?php echo htmlspecialchars($formData['mobile'], ENT_QUOTES, 'UTF-8'); ?>" placeholder="+91 9881691012" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="company">Company Name *</label>
+                    <input type="text" id="company" name="company" class="form-input" value="<?php echo htmlspecialchars($formData['company'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="form-label">Services Interested In *</label>
+                    <div class="services-grid">
+                        <?php foreach ($serviceOptions as $service): ?>
+                            <div class="service-item">
+                                <input type="checkbox" id="service_<?php echo md5($service); ?>" name="services[]" value="<?php echo htmlspecialchars($service, ENT_QUOTES, 'UTF-8'); ?>" <?php echo in_array($service, $formData['services']) ? 'checked' : ''; ?>>
+                                <label for="service_<?php echo md5($service); ?>"><?php echo htmlspecialchars($service, ENT_QUOTES, 'UTF-8'); ?></label>
                             </div>
-                        </div>
-                        <div class="form-grid full">
-                            <div>
-                                <label class="form-label" for="about">Tell us about yourself / your requirement*</label>
-                                <textarea class="form-control" id="about" name="about" rows="5" required><?php echo htmlspecialchars($formData['about'], ENT_QUOTES, 'UTF-8'); ?></textarea>
-                            </div>
-                        </div>
+                        <?php endforeach; ?>
                     </div>
-                    <div style="margin-top: 18px;">
-                        <button type="submit" class="submit-btn">Send Message</button>
-                        <div class="form-note">You will see a confirmation once your enquiry is sent. We typically respond within 24 hours.</div>
-                    </div>
-                </form>
-            </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="form-label" for="about">Tell us about your requirements *</label>
+                    <textarea id="about" name="about" class="form-textarea" required><?php echo htmlspecialchars($formData['about'], ENT_QUOTES, 'UTF-8'); ?></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </div>
+            </form>
         </div>
 
         <!-- Map Section -->
-        <div class="map-section">
-            <div class="map-card">
-                <div class="map-header">
-                    <h3><i class="fas fa-map-marked-alt"></i> Find Us on Map</h3>
-                    <a href="https://maps.app.goo.gl/4iXYZXQyoWEsnAcs5" target="_blank" class="map-btn">
-                        <i class="fas fa-external-link-alt"></i>
-                        Open in Google Maps
-                    </a>
+        <div class="content-section">
+            <div class="section-header">
+                <h2>Find Our Office</h2>
+                <p>Visit us at our headquarters in Pune, Maharashtra</p>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps?q=Devi+Indrayani+Wing+B+26,+Gat+No.+382+3+4/1,+Near+IT+Park,+Talwade,+Pune+411062&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="content-section faq-section">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about our services, or search for specific topics</p>
+            </div>
+            
+            <!-- Search Box -->
+            <div class="faq-search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="faqSearch" placeholder="Search for questions..." class="search-input">
+                    <button id="clearSearch" class="clear-btn">Clear</button>
                 </div>
-                <div class="map-container">
-                    <iframe src="https://www.google.com/maps?q=Devi+Indrayani+Wing+B+26,+Gat+No.+382+3+4/1,+Near+IT+Park,+Talwade,+Pune+411062&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Which ISO standards does your team specialize in?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    We specialize in a wide range of ISO standards, including ISO 9001, ISO 14001, and ISO 45001. Our team of experts can help you determine which standard is best for your organization.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What are the eligibility requirements for ISO certification?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Any organization, regardless of size or industry, can apply for ISO certification. The basic requirements include: having established processes and procedures, maintaining proper documentation, commitment to continuous improvement, and willingness to comply with the specific ISO standard requirements. No specific educational qualifications are mandatory, but having a quality management team and documented processes is essential.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is the complete process for obtaining ISO certification?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    The ISO certification process involves: 1) Gap Analysis and consultation, 2) Documentation preparation and process implementation, 3) Internal audit and management review, 4) Application to certification body, 5) Stage 1 audit (documentation review), 6) Stage 2 audit (on-site assessment), 7) Corrective actions if needed, 8) Certificate issuance, 9) Annual surveillance audits. The entire process typically takes 3-6 months depending on organization size and complexity.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is the validity period of ISO certificates?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    ISO certificates are typically valid for 3 years from the date of issue. However, this depends on the specific ISO standard and your organization's compliance with surveillance audits. Some certificates may have different validity periods based on the certification body and standard requirements.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What are the benefits of ISO certification for small and medium-sized enterprises (SMEs)?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    SMEs can benefit from ISO certification by improving their reputation, increasing customer confidence, and enhancing their competitiveness in the market. It also helps SMEs to streamline their processes, reduce costs, and improve overall efficiency.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How long does the ISO certification process typically take?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    The certification process typically takes 3-6 months, depending on the size of your organization and the complexity of your operations. This includes documentation review, on-site audits, and corrective actions if needed.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What factors determine the cost of ISO certification?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Certification costs vary based on the standard, organization size, and complexity. Factors include audit fees, documentation costs, and ongoing surveillance audits. Contact us for a customized quote based on your specific requirements.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Do you offer comprehensive training for ISO standards implementation?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Yes, we provide comprehensive training programs for various ISO standards including internal auditor training, implementation training, and awareness programs for your team members.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What are the next steps after achieving ISO certification?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    After certification, you'll receive your certificate and can use the ISO mark on your marketing materials. We conduct annual surveillance audits to ensure continued compliance and support you throughout the 3-year certification cycle.
                 </div>
             </div>
         </div>
-    </main>
-
-    <!-- Floating Contact Button -->
-    <div class="floating-contact" id="floatingContact">
-        <div class="floating-options">
-            <a href="https://wa.me/919881691012" class="floating-option whatsapp" target="_blank" title="WhatsApp">
-                <i class="fab fa-whatsapp"></i>
-            </a>
-            <a href="tel:+919881691012" class="floating-option phone" title="Call" onclick="window.location.href='tel:+919881691012';">
-                <i class="fas fa-phone-alt"></i>
-            </a>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aitfindia@gmail.com" class="floating-option email" title="Email" target="_blank">
-                <i class="fas fa-envelope"></i>
-            </a>
-        </div>
-        <button class="floating-btn" id="floatingBtn">
-            <i class="fas fa-comment-dots"></i>
-        </button>
-    </div>
-
-    <div class="submit-overlay" id="submitOverlay" aria-live="polite" aria-busy="true">
-        <div class="loader-ring" aria-hidden="true"></div>
-        <div>Sending your query to AITF...</div>
     </div>
 
     <?php include './footer.php'; ?>
 
     <script>
-        // Floating contact toggle
-        const floatingBtn = document.getElementById('floatingBtn');
-        const floatingContact = document.getElementById('floatingContact');
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // FAQ Search Functionality
+        const faqSearch = document.getElementById('faqSearch');
+        const clearSearchBtn = document.getElementById('clearSearch');
+        const searchResults = document.getElementById('searchResults');
+        const faqItems = document.querySelectorAll('.faq-item');
         
-        floatingBtn.addEventListener('click', () => {
-            floatingContact.classList.toggle('active');
-        });
-
-        // Close on outside click - but not for email button
-        document.addEventListener('click', (e) => {
-            if (!floatingContact.contains(e.target) && !e.target.closest('.email-btn')) {
-                floatingContact.classList.remove('active');
+        function performSearch() {
+            const searchTerm = faqSearch.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                // Show all items
+                faqItems.forEach(item => {
+                    item.style.display = 'block';
+                });
+                searchResults.classList.remove('active');
+                searchResults.innerHTML = '';
+                return;
             }
-        });
+            
+            let foundCount = 0;
+            const searchTerms = searchTerm.split(' ');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                const isRelevant = searchTerms.some(term => 
+                    question.includes(term) || answer.includes(term)
+                );
+                
+                if (isRelevant) {
+                    item.style.display = 'block';
+                    // Highlight matching terms
+                    const questionElement = item.querySelector('.faq-question span');
+                    let highlightedQuestion = question;
+                    
+                    searchTerms.forEach(term => {
+                        if (term.length > 2) {
+                            const regex = new RegExp(`(${term})`, 'gi');
+                            highlightedQuestion = highlightedQuestion.replace(regex, '<span class="highlight">$1</span>');
+                        }
+                    });
+                    
+                    questionElement.innerHTML = highlightedQuestion;
+                    foundCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Show search results message
+            if (foundCount > 0) {
+                searchResults.classList.add('active');
+                searchResults.innerHTML = `Found <strong>${foundCount}</strong> relevant question${foundCount > 1 ? 's' : ''}`;
+            } else {
+                searchResults.classList.add('active');
+                searchResults.innerHTML = '<div class="no-results">No relevant questions found. Try different keywords.</div>';
+            }
+        }
+        
+        function clearSearch() {
+            faqSearch.value = '';
+            faqItems.forEach(item => {
+                item.style.display = 'block';
+                const questionElement = item.querySelector('.faq-question span');
+                questionElement.innerHTML = questionElement.textContent;
+            });
+            searchResults.classList.remove('active');
+            searchResults.innerHTML = '';
+        }
+        
+        // Event listeners
+        if (faqSearch) {
+            faqSearch.addEventListener('input', performSearch);
+            faqSearch.addEventListener('keyup', (e) => {
+                if (e.key === 'Escape') {
+                    clearSearch();
+                }
+            });
+        }
+        
+        if (clearSearchBtn) {
+            clearSearchBtn.addEventListener('click', clearSearch);
+        }
 
-        // Show loader on submit
-        const contactForm = document.querySelector('form');
-        const submitOverlay = document.getElementById('submitOverlay');
+        // Form submission enhancement
+        const form = document.querySelector('form');
         const submitBtn = document.querySelector('.submit-btn');
-
-        if (contactForm && submitOverlay && submitBtn) {
-            contactForm.addEventListener('submit', () => {
-                submitOverlay.classList.add('show');
-                submitBtn.dataset.originalText = submitBtn.textContent;
+        
+        if (form && submitBtn) {
+            form.addEventListener('submit', () => {
                 submitBtn.textContent = 'Sending...';
                 submitBtn.disabled = true;
-            });
-
-            window.addEventListener('pageshow', () => {
-                submitOverlay.classList.remove('show');
-                submitBtn.disabled = false;
-                if (submitBtn.dataset.originalText) {
-                    submitBtn.textContent = submitBtn.dataset.originalText;
-                }
             });
         }
     </script>

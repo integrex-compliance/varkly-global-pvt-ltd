@@ -447,7 +447,7 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
 <html lang="en">
 <head>
     <?php include './headSource.php'; ?>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #6c63ff;
@@ -467,9 +467,9 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         }
         
         body {
-            background: #ffffff;
-            font-family: 'Roboto', sans-serif;
-            color: #000000;
+            background: #f5f7fb;
+            font-family: 'Poppins', sans-serif;
+            color: #1f2933;
             min-height: 100vh;
             overflow-x: hidden;
         }
@@ -726,18 +726,15 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         .form-control {
             width: 100%;
             padding: 12px 15px;
-            border: 2px solid #000000;
+            border: 2px solid #e0e0e0;
             border-radius: 8px;
             font-size: 16px;
-            font-family: 'Roboto', sans-serif;
-            background: #ffffff;
-            color: #000000;
             transition: all 0.3s ease;
         }
         
         .form-control:focus {
-            border-color: #000000;
-            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2);
+            border-color: #2196F3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
             outline: none;
         }
         
@@ -1118,14 +1115,14 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                     </div>
                                 </div>
                                 <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700; color: #000000; font-family: 'Roboto', sans-serif;">4. Multisite Information</h4>
+                                    <h4 style="margin-bottom: 15px; font-weight: 700;">4. Multisite Information</h4>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label>Is your organisation having multisite?</label>
                                         <div>
-                                            <label style="margin-right:15px; color: #000000; font-family: 'Roboto', sans-serif;"><input type="radio" name="multisite" value="Yes" <?php echo (isset($_POST['multisite']) && $_POST['multisite'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
-                                            <label style="color: #000000; font-family: 'Roboto', sans-serif;"><input type="radio" name="multisite" value="No" <?php echo (isset($_POST['multisite']) && $_POST['multisite'] === 'No') ? 'checked' : ''; ?>> No</label>
+                                            <label style="margin-right:15px;"><input type="radio" name="multisite" value="Yes" <?php echo (isset($_POST['multisite']) && $_POST['multisite'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
+                                            <label><input type="radio" name="multisite" value="No" <?php echo (isset($_POST['multisite']) && $_POST['multisite'] === 'No') ? 'checked' : ''; ?>> No</label>
                                         </div>
                                     </div>
                                 </div>

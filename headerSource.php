@@ -1214,10 +1214,10 @@
 
                 <div class="navbar-nav nav-primary d-flex">
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'index.php' ? 'active' : ''; ?>" href="index.php">Home</a></div>
-                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'aboutus.php' ? 'active' : ''; ?>" href="aboutus.php">About</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'aboutISO.php' ? 'active' : ''; ?>" href="aboutISO.php">ISO</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'Document.php' ? 'active' : ''; ?>" href="Document.php">Document</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'training.php' ? 'active' : ''; ?>" href="training.php">Training</a></div>
+                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'aboutus.php' ? 'active' : ''; ?>" href="aboutus.php">About Us</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'contactUS.php' ? 'active' : ''; ?>" href="contactUS.php">Contact Us</a></div>
                     <div><a class="nav-link login-btn" href="loginSelection.php">Login</a></div>
                 </div>
@@ -1240,11 +1240,6 @@
                             </a>
                         </li>
                         <li>
-                            <a class="mobile-nav-item" href="aboutus.php">
-                                <span>About</span>
-                            </a>
-                        </li>
-                        <li>
                             <a class="mobile-nav-item" href="aboutISO.php">
                                 <span>ISO</span>
                             </a>
@@ -1257,6 +1252,11 @@
                         <li>
                             <a class="mobile-nav-item" href="training.php">
                                 <span>Training</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="mobile-nav-item" href="aboutus.php">
+                                <span>About Us</span>
                             </a>
                         </li>
                         <li>

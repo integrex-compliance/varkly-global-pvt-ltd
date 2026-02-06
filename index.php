@@ -43,6 +43,151 @@
             background: #111111 !important;
             color: #f5f5f5 !important;
         }
+        /* FAQ Section */
+        .faq-section {
+            padding: 80px 0;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .faq-icon {
+            font-size: 1.2rem;
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 30px 25px;
+            max-height: 500px;
+        }
+
+        /* FAQ Search */
+        .faq-search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+        }
+        
+        .search-icon {
+            color: var(--muted);
+            margin-right: 15px;
+            font-size: 16px;
+        }
+        
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-size: 16px;
+            padding: 5px 0;
+        }
+        
+        .search-input::placeholder {
+            color: var(--muted);
+        }
+        
+        .clear-btn {
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .clear-btn:hover {
+            background: var(--text);
+            color: var(--bg);
+            transform: translateY(-2px);
+        }
+        
+        .search-results {
+            margin-top: 20px;
+            padding: 15px;
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: none;
+        }
+        
+        .search-results.active {
+            display: block;
+        }
+        
+        .no-results {
+            text-align: center;
+            color: var(--muted);
+            padding: 20px;
+            font-style: italic;
+        }
+        
+        .highlight {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
         a { color: inherit; text-decoration: none; }
         
         /* Modern Hero Section */
@@ -1013,6 +1158,116 @@
         </div>
     </section>
 
+    <!-- FAQ Section -->
+    <section class="content-section faq-section">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div style="text-align: center; max-width: 600px; margin: 0 auto 60px; color: var(--muted); line-height: 1.8;">
+            <p style="font-size: 18px;">Find answers to common questions about our certification services and processes, or search for specific topics</p>
+        </div>
+        
+        <!-- Search Box -->
+        <div class="faq-search-container">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="faqSearch" placeholder="Search for questions..." class="search-input">
+                <button id="clearSearch" class="clear-btn">Clear</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is ISO certification and why is it crucial for your business success?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    ISO certification is a formal recognition that an organization meets international standards for quality management, environmental management, or other specific business processes. It enhances credibility, improves operational efficiency, and opens doors to new business opportunities.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is the typical timeline for ISO certification process?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    The certification process typically takes 3-6 months, depending on the size of your organization and the complexity of your operations. This includes documentation review, on-site audits, and corrective actions if needed.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What factors determine the cost of ISO certification?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Certification costs vary based on the standard, organization size, and complexity. Factors include audit fees, documentation costs, and ongoing surveillance audits. Contact us for a customized quote based on your specific requirements.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Do you offer comprehensive training for ISO standards implementation?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Yes, we provide comprehensive training programs for various ISO standards including internal auditor training, implementation training, and awareness programs for your team members.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What are the next steps after achieving ISO certification?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    After certification, you'll receive your certificate and can use the ISO mark on your marketing materials. We conduct annual surveillance audits to ensure continued compliance and support you throughout the 3-year certification cycle.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What are the eligibility requirements for ISO certification?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Any organization, regardless of size or industry, can apply for ISO certification. The basic requirements include: having established processes and procedures, maintaining proper documentation, commitment to continuous improvement, and willingness to comply with the specific ISO standard requirements. No specific educational qualifications are mandatory, but having a quality management team and documented processes is essential.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is the complete process for obtaining ISO certification?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    The ISO certification process involves: 1) Gap Analysis and consultation, 2) Documentation preparation and process implementation, 3) Internal audit and management review, 4) Application to certification body, 5) Stage 1 audit (documentation review), 6) Stage 2 audit (on-site assessment), 7) Corrective actions if needed, 8) Certificate issuance, 9) Annual surveillance audits. The entire process typically takes 3-6 months depending on organization size and complexity.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is the validity period of ISO certificates?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    ISO certificates are typically valid for 3 years from the date of issue. However, this depends on the specific ISO standard and your organization's compliance with surveillance audits. Some certificates may have different validity periods based on the certification body and standard requirements.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Which ISO standards does your team specialize in?</span>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    We specialize in ISO 9001 (Quality Management), ISO 14001 (Environmental Management), ISO 45001 (Occupational Health & Safety), ISO 27001 (Information Security), ISO 22000 (Food Safety), and ISO 50001 (Energy Management).
+                </div>
+            </div>
+        </div>
+    </section>
+
     <?php include './footer.php'; ?>
 
     <script>
@@ -1039,6 +1294,111 @@
                     }
                 });
             });
+
+            // FAQ Accordion functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const faqItem = question.parentElement;
+                    const isActive = faqItem.classList.contains('active');
+                    
+                    // Close all FAQ items
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Open clicked item if it wasn't active
+                    if (!isActive) {
+                        faqItem.classList.add('active');
+                    }
+                });
+            });
+
+            // FAQ Search Functionality
+            const faqSearch = document.getElementById('faqSearch');
+            const clearSearchBtn = document.getElementById('clearSearch');
+            const searchResults = document.getElementById('searchResults');
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            function performSearch() {
+                const searchTerm = faqSearch.value.toLowerCase().trim();
+                
+                if (searchTerm === '') {
+                    // Show all items
+                    faqItems.forEach(item => {
+                        item.style.display = 'block';
+                    });
+                    searchResults.classList.remove('active');
+                    searchResults.innerHTML = '';
+                    return;
+                }
+                
+                let foundCount = 0;
+                const searchTerms = searchTerm.split(' ');
+                
+                faqItems.forEach(item => {
+                    const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                    const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                    
+                    const isRelevant = searchTerms.some(term => 
+                        question.includes(term) || answer.includes(term)
+                    );
+                    
+                    if (isRelevant) {
+                        item.style.display = 'block';
+                        // Highlight matching terms
+                        const questionElement = item.querySelector('.faq-question span');
+                        let highlightedQuestion = question;
+                        
+                        searchTerms.forEach(term => {
+                            if (term.length > 2) {
+                                const regex = new RegExp(`(${term})`, 'gi');
+                                highlightedQuestion = highlightedQuestion.replace(regex, '<span class="highlight">$1</span>');
+                            }
+                        });
+                        
+                        questionElement.innerHTML = highlightedQuestion;
+                        foundCount++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // Show search results message
+                if (foundCount > 0) {
+                    searchResults.classList.add('active');
+                    searchResults.innerHTML = `Found <strong>${foundCount}</strong> relevant question${foundCount > 1 ? 's' : ''}`;
+                } else {
+                    searchResults.classList.add('active');
+                    searchResults.innerHTML = '<div class="no-results">No relevant questions found. Try different keywords.</div>';
+                }
+            }
+            
+            function clearSearch() {
+                faqSearch.value = '';
+                faqItems.forEach(item => {
+                    item.style.display = 'block';
+                    const questionElement = item.querySelector('.faq-question span');
+                    questionElement.innerHTML = questionElement.textContent;
+                });
+                searchResults.classList.remove('active');
+                searchResults.innerHTML = '';
+            }
+            
+            // Event listeners
+            if (faqSearch) {
+                faqSearch.addEventListener('input', performSearch);
+                faqSearch.addEventListener('keyup', (e) => {
+                    if (e.key === 'Escape') {
+                        clearSearch();
+                    }
+                });
+            }
+            
+            if (clearSearchBtn) {
+                clearSearchBtn.addEventListener('click', clearSearch);
+            }
         });
     </script>
 </body>
