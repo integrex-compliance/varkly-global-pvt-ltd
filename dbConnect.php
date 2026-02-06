@@ -17,7 +17,7 @@
 
 try{
 	$hostname = 'mysql:host=localhost;dbname=varkly_web;charset=utf8';
-	// Production database credentials
+	// Varkly Web database credentials only
 	$primaryUser = 'aitf-mcl';
 	$primaryPass = 'aitfmcl';
 	$fallbackUser = 'root';
@@ -26,9 +26,9 @@ try{
 	try {
 		$db = new PDO($hostname, $primaryUser, $primaryPass);
 		$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-		error_log('Primary DB connection succeeded using aitf-mcl credentials.');
+		error_log('Varkly Web DB connection succeeded using aitf-mcl credentials.');
 	} catch (Exception $e) {
-		error_log('Primary DB connection failed: ' . $e->getMessage());
+		error_log('Varkly Web DB connection failed: ' . $e->getMessage());
 		$db = null;
 	}
 
@@ -37,9 +37,9 @@ try{
 		try {
 			$db = new PDO($hostname, $fallbackUser, $fallbackPass);
 			$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-			error_log('Fallback DB connection succeeded using root/empty credentials.');
+			error_log('Varkly Web DB fallback connection succeeded using root credentials.');
 		} catch (Exception $e) {
-			error_log('Fallback DB connection failed: ' . $e->getMessage());
+			error_log('Varkly Web DB fallback connection failed: ' . $e->getMessage());
 			$db = null;
 		}
 	}
