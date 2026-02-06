@@ -1,52 +1,69 @@
 <?php
-// Database connection test
-echo "Testing database connections...<br>";
+// Enhanced database connection test
+echo "Testing multiple database connections...<br>";
 
-// Test 1: aitf-mcl with aitf database
-try {
-    $pdo = new PDO('mysql:host=localhost;dbname=aitf', 'aitf-mcl', 'aitfmcl');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    echo "✓ Connection successful: aitf-mcl@aitf<br>";
-} catch (PDOException $e) {
-    echo "✗ Failed: aitf-mcl@aitf - " . $e->getMessage() . "<br>";
-}
+$possibleDatabases = ['aitf', 'varkly_web', 'aitf_web', 'varklyglobal', 'varkly'];
+$possibleUsers = [
+    ['aitf-mcl', 'aitfmcl'],
+    ['root', ''],
+    ['root', 'root'],
+    ['varkly_web', 'password'],
+    ['varkly_web', 'varkly123'],
+    ['aitfgroup', 'aitfgroup'],
+    ['aitfgroup_varkly', 'password'],
+    ['localhost', ''],
+];
 
-// Test 2: aitf-mcl with varkly_web database
-try {
-    $pdo = new PDO('mysql:host=localhost;dbname=varkly_web', 'aitf-mcl', 'aitfmcl');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    echo "✓ Connection successful: aitf-mcl@varkly_web<br>";
-} catch (PDOException $e) {
-    echo "✗ Failed: aitf-mcl@varkly_web - " . $e->getMessage() . "<br>";
-}
+$workingConnections = [];
 
-// Test 3: root with aitf database
-try {
-    $pdo = new PDO('mysql:host=localhost;dbname=aitf', 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    echo "✓ Connection successful: root@aitf<br>";
-} catch (PDOException $e) {
-    echo "✗ Failed: root@aitf - " . $e->getMessage() . "<br>";
-}
-
-// Test 4: root with varkly_web database
-try {
-    $pdo = new PDO('mysql:host=localhost;dbname=varkly_web', 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    echo "✓ Connection successful: root@varkly_web<br>";
-} catch (PDOException $e) {
-    echo "✗ Failed: root@varkly_web - " . $e->getMessage() . "<br>";
-}
-
-// List available databases
-try {
-    $pdo = new PDO('mysql:host=localhost', 'root', '');
-    $stmt = $pdo->query('SHOW DATABASES');
-    echo "<br>Available databases:<br>";
-    while ($row = $stmt->fetch()) {
-        echo "- " . $row[0] . "<br>";
+foreach ($possibleDatabases as $db) {
+    foreach ($possibleUsers as $user) {
+        $username = $user[0];
+        $password = $user[1];
+        
+        try {
+            $pdo = new PDO("mysql:host=localhost;dbname=$db", $username, $password);
+            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            echo "✓ SUCCESS: $username@$db with password '$password'<br>";
+            $workingConnections[] = ['db' => $db, 'user' => $username, 'pass' => $password];
+            
+            // Test if we can query tables
+            $stmt = $pdo->query("SHOW TABLES");
+            $tableCount = $stmt->rowCount();
+            echo "  └─ Tables found: $tableCount<br>";
+            
+        } catch (PDOException $e) {
+            // Silently fail for this test
+        }
     }
-} catch (PDOException $e) {
-    echo "Could not list databases: " . $e->getMessage() . "<br>";
+}
+
+if (empty($workingConnections)) {
+    echo "<br><strong>❌ No working database connections found!</strong><br>";
+    echo "Please check your hosting control panel for correct database credentials.<br>";
+    
+    // Try to connect without database to list available databases
+    echo "<br>Trying to list available databases...<br>";
+    foreach (['root', 'aitf-mcl', 'varkly_web'] as $user) {
+        try {
+            $pdo = new PDO('mysql:host=localhost', $user, '');
+            $stmt = $pdo->query('SHOW DATABASES');
+            echo "✓ Connected as $user (no password). Available databases:<br>";
+            while ($row = $stmt->fetch()) {
+                echo "  - " . $row[0] . "<br>";
+            }
+            break;
+        } catch (PDOException $e) {
+            echo "✗ Failed to connect as $user: " . $e->getMessage() . "<br>";
+        }
+    }
+} else {
+    echo "<br><strong>✅ Found working connections!</strong><br>";
+    echo "Update your dbConnect.php with one of these configurations:<br>";
+    foreach ($workingConnections as $conn) {
+        echo "\$hostname = 'mysql:host=localhost;dbname={$conn['db']};charset=utf8';<br>";
+        echo "\$primaryUser = '{$conn['user']}';<br>";
+        echo "\$primaryPass = '{$conn['pass']}';<br><br>";
+    }
 }
 ?>
