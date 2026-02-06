@@ -16,7 +16,7 @@
 //}
 
 try{
-	$hostname = 'mysql:host=localhost;dbname=aitf;charset=utf8';
+	$hostname = 'mysql:host=localhost;dbname=varkly_web;charset=utf8';
 	// Production database credentials
 	$primaryUser = 'aitf-mcl';
 	$primaryPass = 'aitfmcl';

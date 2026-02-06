@@ -2,7 +2,7 @@
 // Enhanced database connection test
 echo "Testing multiple database connections...<br>";
 
-$possibleDatabases = ['aitf', 'varkly_web', 'aitf_web', 'varklyglobal', 'varkly'];
+$possibleDatabases = ['varkly_web', 'aitf_web', 'aitf', 'varklyglobal', 'varkly'];
 $possibleUsers = [
     ['aitf-mcl', 'aitfmcl'],
     ['root', ''],
