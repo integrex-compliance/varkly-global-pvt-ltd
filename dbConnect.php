@@ -16,17 +16,18 @@
 //}
 
 try{
-	$hostname = 'mysql:host=localhost;dbname=varkly_web;charset=utf8';
-	// Varkly Web database credentials only
-	$primaryUser = 'aitf-mcl';
-	$primaryPass = 'aitfmcl';
+	// GoDaddy Live Server Configuration
+	$hostname = 'mysql:host=127.0.0.1;dbname=varkly-global;charset=utf8';
+	// GoDaddy database credentials
+	$primaryUser = 'varkly-global';
+	$primaryPass = 'Varklyglobal77@';
 	$fallbackUser = 'root';
 	$fallbackPass = '';
 
 	try {
 		$db = new PDO($hostname, $primaryUser, $primaryPass);
 		$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-		error_log('Varkly Web DB connection succeeded using aitf-mcl credentials.');
+		error_log('Varkly Web DB connection succeeded using GoDaddy credentials.');
 	} catch (Exception $e) {
 		error_log('Varkly Web DB connection failed: ' . $e->getMessage());
 		$db = null;

@@ -370,7 +370,7 @@ function getFlatDate($inputStr) {
         <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff()) { ?>
             <li><a href="auditPage.php" class="animate <?php echo $addAuditClass ?>"><i class="menu-icon fa fa-list-alt"></i><span>AUDIT LIST</span></a></li>
         <?php } ?>
-        <?php if (Utitlity::checkForUserMainAdmin()) { ?>
+        <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin()) { ?>
             <li><a href="addUsers.php" class="animate <?php echo $addUserClass ?>"><i class="menu-icon fa fa-user-plus"></i><span>ADD USER</span></a></li>
         <?php } ?>
         <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
