@@ -394,6 +394,23 @@ and open the template in the editor.
     box-shadow: var(--shadow-soft);
 }
 
+.serviceContent .service-actions,
+.serviceContentwaiting .service-actions,
+.serviceContentCompleted .service-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.serviceContent .service-actions a,
+.serviceContentwaiting .service-actions a,
+.serviceContentCompleted .service-actions a {
+    float: none;
+    display: inline-flex;
+    align-items: center;
+}
+
 /* Original upload styles preserved above */
 
 /* Compact Download Button Styling */

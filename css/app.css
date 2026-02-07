@@ -1792,6 +1792,205 @@ Fix to show in full screen demo
             color: #666;
         }
 
+        .contract-review-section {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contract-review-section .row {
+            margin-left: -8px;
+            margin-right: -8px;
+        }
+
+        .contract-review-section .col-sm-6 {
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+
+        .contract-review-section .serviceContent,
+        .contract-review-section .serviceContentwaiting,
+        .contract-review-section .serviceContentCompleted {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-left: 3px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 0;
+            height: auto;
+            min-height: 52px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .contract-review-section .serviceContentwaiting {
+            border-left-color: #F59E0B;
+        }
+
+        .contract-review-section .serviceContentCompleted {
+            border-left-color: #22C55E;
+        }
+
+        .contract-review-section .serviceContent span,
+        .contract-review-section .serviceContentwaiting span,
+        .contract-review-section .serviceContentCompleted span {
+            font-weight: 600 !important;
+            color: #0F172A !important;
+            font-size: 14px !important;
+            line-height: 1.4;
+            gap: 8px;
+        }
+
+        .contract-review-section .service-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .contract-review-section .service-actions a {
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            color: #334155;
+            padding: 6px 8px !important;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .contract-review-section .service-actions a:hover {
+            background: #E2E8F0;
+            color: #0F172A;
+        }
+
+        .contract-review-section .service-actions i.fa {
+            font-size: 16px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 20px;
+            height: 20px;
+            line-height: 20px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .contract-review-section .image-preview {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 8px;
+            height: auto;
+            float: none !important;
+            margin-left: auto;
+        }
+
+        .contract-review-section .pull-right {
+            float: none !important;
+        }
+
+        .contract-review-section .image-preview-input {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            padding: 0 !important;
+            border-radius: 8px;
+            background: #F1F5F9;
+            color: #475569;
+            border: 1px solid #E2E8F0;
+        }
+
+        .contract-review-section .image-preview-input:hover {
+            background: #E2E8F0;
+            color: #0F172A;
+        }
+
+        .contract-review-section .customerReviewFileDownload {
+            background: #22C55E;
+            color: #FFFFFF;
+            border-radius: 8px;
+            padding: 6px 8px !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #16A34A;
+        }
+
+        .contract-review-section .customerReviewFileDownload:hover {
+            background: #16A34A;
+            color: #FFFFFF;
+        }
+
+        .clean-service-section {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .clean-service-section .row {
+            margin-left: -8px;
+            margin-right: -8px;
+        }
+
+        .clean-service-section .col-sm-6,
+        .clean-service-section .col-xs-12 {
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+
+        .clean-service-section .serviceContent,
+        .clean-service-section .serviceContentwaiting,
+        .clean-service-section .serviceContentCompleted {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-left: 3px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 0;
+            height: auto;
+            min-height: 52px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .clean-service-section .serviceContentwaiting {
+            border-left-color: #F59E0B;
+        }
+
+        .clean-service-section .serviceContentCompleted {
+            border-left-color: #22C55E;
+        }
+
+        .clean-service-section span {
+            font-weight: 600 !important;
+            color: #0F172A !important;
+            font-size: 14px !important;
+        }
+
+        .clean-service-section .image-preview {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 8px;
+            height: auto;
+            float: none !important;
+            margin-left: auto;
+        }
         /* Increase font size for all text in Contract Review section */
         .CR-body h4 {
             font-size: 50px !important;

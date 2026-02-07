@@ -99,7 +99,7 @@
         justify-content: flex-end !important;
         flex: 0 0 auto !important;
         margin-left: auto !important;
-        margin-right: 0 !important;
+        margin-right: 60px !important;
         white-space: nowrap;
         padding: 8px 0px 8px 9px !important;
         width: auto;
@@ -243,24 +243,24 @@
         color: var(--nav-accent) !important;
     }
 
+    /* Remove pseudo-elements that cause unwanted icons */
     .nav-primary .nav-link:not(.login-btn)::after {
-        content: '';
-        position: absolute;
-        left: 12px;
-        top: 50%;
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: rgba(12, 19, 33, 0);
-        border: 2px solid rgba(12, 19, 33, 0);
-        transform: translateY(-50%);
-        transition: all 0.25s ease;
+        display: none !important;
     }
 
+    /* Enhanced active page styling */
+    .nav-primary .nav-link.active {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        border: 2px solid rgba(59, 130, 246, 0.8) !important;
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), inset 0 0 10px rgba(59, 130, 246, 0.2) !important;
+        transform: translateY(-1px) scale(1.02) !important;
+        text-shadow: 0 0 10px rgba(59, 130, 246, 0.8) !important;
+    }
+    
     .nav-primary .nav-link:not(.login-btn):hover,
-    .nav-primary .nav-link:not(.login-btn):focus-visible,
-    .nav-primary .nav-link:not(.login-btn).active,
-    .nav-primary .dropdown:hover>.nav-link:not(.login-btn) {
+    .nav-primary .nav-link:not(.login-btn):focus-visible {
         background: #000000 !important;
         color: var(--nav-text) !important;
         border-color: transparent !important;
@@ -270,12 +270,12 @@
         border-radius: 999px !important;
     }
 
+    /* Remove hover pseudo-elements */
     .nav-primary .nav-link:not(.login-btn):hover::after,
     .nav-primary .nav-link:not(.login-btn):focus-visible::after,
     .nav-primary .nav-link:not(.login-btn).active::after,
     .nav-primary .dropdown:hover>.nav-link:not(.login-btn)::after {
-        background: #0b111c;
-        border-color: rgba(255, 255, 255, 0.8);
+        display: none !important;
     }
 
     /* Force all navigation links to be dark */
@@ -361,6 +361,88 @@
     @media (max-width: 992px) {
         .nav-primary {
             gap: 1rem;
+        }
+        
+        /* Hide desktop nav on mobile */
+        .nav-primary {
+            display: none !important;
+        }
+        
+        /* Show and style mobile toggle button */
+        .navbar-toggler {
+            display: block !important;
+            position: relative !important;
+            width: 40px !important;
+            height: 40px !important;
+            background: transparent !important;
+            border: 2px solid rgba(255, 255, 255, 0.3) !important;
+            border-radius: 8px !important;
+            cursor: pointer !important;
+            padding: 8px !important;
+            margin-left: auto !important;
+        }
+
+        /* Hamburger menu bars */
+        .mobile-toggle-bar {
+            display: block !important;
+            width: 20px !important;
+            height: 2px !important;
+            background: #ffffff !important;
+            margin: 4px 0 !important;
+            transition: all 0.3s ease !important;
+            border-radius: 2px !important;
+        }
+
+        /* Ensure desktop navigation is hidden */
+        .navbar-collapse {
+            display: none !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .navbar-brand {
+            margin-left: 0 !important;
+            width: 200px !important;
+        }
+        
+        .navbar-brand img {
+            width: 200px !important;
+            height: auto !important;
+            max-height: 70px !important;
+            min-height: auto !important;
+            min-width: 200px !important;
+        }
+        
+        .top-header {
+            height: 70px !important;
+        }
+        
+        .navbar {
+            height: 70px !important;
+            min-height: 70px !important;
+            max-height: 70px !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .navbar-brand {
+            width: 160px !important;
+        }
+        
+        .navbar-brand img {
+            width: 160px !important;
+            max-height: 60px !important;
+            min-width: 160px !important;
+        }
+        
+        .top-header {
+            height: 60px !important;
+        }
+        
+        .navbar {
+            height: 60px !important;
+            min-height: 60px !important;
+            max-height: 60px !important;
         }
     }
 
@@ -1090,6 +1172,13 @@
             opacity: 0 !important;
             visibility: hidden !important;
             pointer-events: none !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background-color: rgba(0, 0, 0, 0.5) !important;
+            z-index: 1000 !important;
         }
         .mobile-nav-overlay.is-open {
             display: flex !important;
@@ -1099,9 +1188,28 @@
         }
         
         /* Enhanced Mobile Menu Styling */
+        .mobile-nav-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: rgba(0, 0, 0, 0.5) !important;
+            z-index: 1000 !important;
+            align-items: flex-start !important;
+            justify-content: flex-end !important;
+        }
+        
         .mobile-nav-drawer {
+            width: 100vw !important;
+            height: 100vh !important;
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
-            font-family: 'Poppins', 'Inter', sans-serif !important;
+            box-shadow: none !important;
+            transform: translateX(0) !important;
+            transition: transform 0.3s ease !important;
+            position: relative !important;
+            display: flex !important;
+            flex-direction: column !important;
         }
         
         .mobile-nav-panel-header {
@@ -1180,7 +1288,21 @@
             transform: translateX(8px) scale(1.02) !important;
         }
         
+        .mobile-nav-panels {
+            flex: 1 !important;
+            overflow-y: auto !important;
+            position: relative !important;
+        }
+        
+        .mobile-nav-panel {
+            width: 100% !important;
+            min-height: 100% !important;
+        }
+        
         .mobile-nav-close {
+            position: absolute !important;
+            top: 15px !important;
+            right: 15px !important;
             background: rgba(239, 68, 68, 0.9) !important;
             color: #ffffff !important;
             border: 2px solid rgba(239, 68, 68, 0.5) !important;
@@ -1190,6 +1312,11 @@
             font-size: 20px !important;
             font-weight: 700 !important;
             transition: all 0.3s ease !important;
+            z-index: 10 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer !important;
         }
         
         .mobile-nav-close:hover {

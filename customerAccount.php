@@ -1282,6 +1282,7 @@
                         </div>
                         <div class="cr-service-desc<?php echo $crservice['cr_id'] ?>" style="display: <?php echo $disp ?>;">                               
                             <div class="servicebox-data" id="servicebox-data ">
+                                <div class="contract-review-section">
                                 <div class="row">
                                     <div class="col-sm-6">
                                         <div class="serviceContentCompleted"><span>Application Form </span>
@@ -1373,14 +1374,22 @@
                                         }
                                         ?>
                                         <div class="<?php echo $addClass3 ?>"><span>Contract Review </span>
-                                            <?php if (isset($crservice['certification_aggrement']) && !empty($crservice['certification_aggrement']) && empty($crservice['contractid']))  { ?>
-                                                <a class=" createContractReview pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-row-count="" title="Add contract review" style="padding: 1px 5px;">
-                                                    <i class="fa fa-plus-circle fa-lg " style="padding: 3px"></i>
-                                                </a> 
-                                            <?php } ?>
-                                            <?php if (isset($crservice['contractid']) && !empty($crservice['contractid'])) { ?>
-                                                <a class="updateContractReview  pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-contract="<?php echo $crservice['contractid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-row-count="" title="Edit contract review" style="padding: 1px 5px;"> <i class="fa fa-pencil-square fa-lg " style="padding: 3px"></i></a> 
-                                                <a class="downloadContractReview pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-caservice-id="<?php echo $crservice['cr_id'] ?>" data-contract="<?php echo $crservice['contractid'] ?>" title="Download contract review" style="padding: 1px 5px;"> <i class="fa fa-download fa-lg " style="padding: 3px"></i></a> 
+                                            <?php
+                                            $showAddContractReview = isset($crservice['certification_aggrement']) && !empty($crservice['certification_aggrement']) && empty($crservice['contractid']);
+                                            $showEditContractReview = isset($crservice['contractid']) && !empty($crservice['contractid']);
+                                            ?>
+                                            <?php if ($showAddContractReview || $showEditContractReview) { ?>
+                                                <div class="service-actions">
+                                                    <?php if ($showAddContractReview) { ?>
+                                                        <a class="createContractReview" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-row-count="" title="Add contract review" style="padding: 1px 5px;">
+                                                            <i class="fa fa-plus-circle fa-lg " style="padding: 3px"></i>
+                                                        </a> 
+                                                    <?php } ?>
+                                                    <?php if ($showEditContractReview) { ?>
+                                                        <a class="updateContractReview" data-customer="<?php echo $_GET['customerid'] ?>" data-contract="<?php echo $crservice['contractid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-row-count="" title="Edit contract review" style="padding: 1px 5px;"> <i class="fa fa-pencil-square fa-lg " style="padding: 3px"></i></a> 
+                                                        <a class="downloadContractReview" data-customer="<?php echo $_GET['customerid'] ?>" data-caservice-id="<?php echo $crservice['cr_id'] ?>" data-contract="<?php echo $crservice['contractid'] ?>" title="Download contract review" style="padding: 1px 5px;"> <i class="fa fa-download fa-lg " style="padding: 3px"></i></a> 
+                                                    <?php } ?>
+                                                </div>
                                             <?php } ?>
                                         </div>
                                     </div>
@@ -1397,15 +1406,24 @@
                                         }
                                         ?>
                                         <div class="<?php echo $assessmentClass ?>"><span>Assessment Planning</span>
-                                            <?php if (isset($crservice['contractid']) && !empty($crservice['contractid']) && empty($crservice['assessment_id'])) { ?>
-                                                <a class="addAssessmentPlanning pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" title="Review Report (Annex II)" style="padding: 1px 5px;"><i class="fa fa-plus-circle fa-lg " style="padding: 3px"></i></a>
-                                            <?php } else if (isset($crservice['assessment_id']) && !empty($crservice['assessment_id'])) { ?>
-                                                <a class="editAssessmentPlanning  pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-assessment="<?php echo $crservice['assessment_id'] ?>" title="Add Review Report(Annex II)" style="padding: 1px 5px;"><i class="fa fa-pencil-square fa-lg " style="padding: 3px"></i></a> 
-                                                <a class="downloadAssessmentPlanning pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-caservice-id="<?php echo $crservice['cr_id'] ?>" data-assessment="<?php echo $crservice['assessment_id'] ?>" title="Download Review Report (Annex II)" style="padding: 1px 5px;"><i class="fa fa-download fa-lg " style="padding: 3px"></i></a> 
+                                            <?php
+                                            $showAddAssessment = isset($crservice['contractid']) && !empty($crservice['contractid']) && empty($crservice['assessment_id']);
+                                            $showEditAssessment = isset($crservice['assessment_id']) && !empty($crservice['assessment_id']);
+                                            ?>
+                                            <?php if ($showAddAssessment || $showEditAssessment) { ?>
+                                                <div class="service-actions">
+                                                    <?php if ($showAddAssessment) { ?>
+                                                        <a class="addAssessmentPlanning" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" title="Review Report (Annex II)" style="padding: 1px 5px;"><i class="fa fa-plus-circle fa-lg " style="padding: 3px"></i></a>
+                                                    <?php } else if ($showEditAssessment) { ?>
+                                                        <a class="editAssessmentPlanning" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-assessment="<?php echo $crservice['assessment_id'] ?>" title="Add Review Report(Annex II)" style="padding: 1px 5px;"><i class="fa fa-pencil-square fa-lg " style="padding: 3px"></i></a> 
+                                                        <a class="downloadAssessmentPlanning" data-customer="<?php echo $_GET['customerid'] ?>" data-caservice-id="<?php echo $crservice['cr_id'] ?>" data-assessment="<?php echo $crservice['assessment_id'] ?>" title="Download Review Report (Annex II)" style="padding: 1px 5px;"><i class="fa fa-download fa-lg " style="padding: 3px"></i></a> 
+                                                    <?php } ?>
+                                                </div>
                                             <?php } ?>
                                         </div>
                                     </div>
-                                </div>                       
+                                </div>
+                                </div>                      
                             </div>
                             <input type="hidden" class="customerid" id="customerid" name="customerid" value="<?php echo $_GET['customerid'] ?>"></form>
                         </div>
@@ -1495,6 +1513,7 @@
                                     </div>
                                 </div>
                                 <div class="servicebox-data" id="servicebox-data ">
+                                    <div class="clean-service-section ca-section">
                                     <div class="row">
                                         <div class="col-sm-6">
                                             <div class="serviceContentCompleted"><span>Release - Notification for Stage - I audit</span>
@@ -2445,7 +2464,7 @@
                                         <input class="sa1Teamleader" placeholder="Team Leader, Auditors(s)" data-id="<?php echo $saiService['service'] ?>" data-service="saiService" data-column="audit_date" name="sa1Teamleader" style="color: black" value="<?php if (isset($saiService["sai_auditors"])) echo $saiService["sai_auditors"]; ?>" />
                                     </div>
                                 </div>
-                                <div class="servicebox-data" id="servicebox-data">
+                                <div class="servicebox-data clean-service-section" id="servicebox-data">
                                     <div class="row">
                                         <div class="col-sm-6">
                                             <div class="serviceContentCompleted">
