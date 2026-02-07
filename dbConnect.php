@@ -16,9 +16,9 @@
 //}
 
 try{
-	// GoDaddy Live Server Configuration
+	// Live Server Configuration
 	$hostname = 'mysql:host=127.0.0.1;dbname=varkly-global;charset=utf8';
-	// GoDaddy database credentials
+	// Live database credentials
 	$primaryUser = 'varkly-global';
 	$primaryPass = 'Varklyglobal77@';
 	$fallbackUser = 'root';
@@ -27,9 +27,9 @@ try{
 	try {
 		$db = new PDO($hostname, $primaryUser, $primaryPass);
 		$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-		error_log('Varkly Web DB connection succeeded using GoDaddy credentials.');
+		error_log('Live DB connection succeeded using varkly-global credentials.');
 	} catch (Exception $e) {
-		error_log('Varkly Web DB connection failed: ' . $e->getMessage());
+		error_log('Live DB connection failed: ' . $e->getMessage());
 		$db = null;
 	}
 
@@ -38,9 +38,9 @@ try{
 		try {
 			$db = new PDO($hostname, $fallbackUser, $fallbackPass);
 			$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-			error_log('Varkly Web DB fallback connection succeeded using root credentials.');
+			error_log('Live DB fallback connection succeeded using root credentials.');
 		} catch (Exception $e) {
-			error_log('Varkly Web DB fallback connection failed: ' . $e->getMessage());
+			error_log('Live DB fallback connection failed: ' . $e->getMessage());
 			$db = null;
 		}
 	}

@@ -525,6 +525,12 @@ session_start();
                 <div class="login-header">
                     <h2>Welcome Back</h2>
                     <p>Select login type to continue</p>
+                    <?php if (isset($_SESSION['login_error']) && $_SESSION['login_error']): ?>
+                        <div class="alert alert-danger" style="background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-size: 14px;">
+                            <i class="fas fa-exclamation-triangle"></i> Invalid email or password. Please try again.
+                        </div>
+                        <?php unset($_SESSION['login_error']); ?>
+                    <?php endif; ?>
                 </div>
 
                 <div class="auth-tabs">
@@ -660,21 +666,13 @@ session_start();
                 const forms = document.querySelectorAll('.login-form');
                 forms.forEach(form => {
                     form.addEventListener('submit', function(e) {
+                        // Let the form submit normally
+                        // Just show loading state briefly
                         const submitBtn = this.querySelector('button[type="submit"]');
                         if (submitBtn) {
                             submitBtn.disabled = true;
                             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
                         }
-                        
-                        // Here you would typically make an AJAX call
-                        // For now, we'll just show a loading state
-                        // and re-enable the button after 2 seconds for demo
-                        setTimeout(() => {
-                            if (submitBtn) {
-                                submitBtn.disabled = false;
-                                submitBtn.innerHTML = 'Sign In';
-                            }
-                        }, 2000);
                     });
                 });
             });
