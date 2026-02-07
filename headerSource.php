@@ -1359,7 +1359,7 @@
                 <div class="navbar-nav nav-primary d-flex">
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'index.php' ? 'active' : ''; ?>" href="index.php">Home</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'aboutISO.php' ? 'active' : ''; ?>" href="aboutISO.php">ISO</a></div>
-                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'Document.php' ? 'active' : ''; ?>" href="Document.php">Document</a></div>
+                    <div><a class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) === 'document.php' || basename($_SERVER['PHP_SELF']) === 'Document.php') ? 'active' : ''; ?>" href="document.php">Document</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'training.php' ? 'active' : ''; ?>" href="training.php">Training</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'aboutus.php' ? 'active' : ''; ?>" href="aboutus.php">About Us</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'contactUS.php' ? 'active' : ''; ?>" href="contactUS.php">Contact Us</a></div>

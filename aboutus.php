@@ -11,24 +11,25 @@ include './headSource.php';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #000000;
-            --secondary: #333333;
-            --dark: #000000;
-            --light: #f8f9fa;
-            --gray-100: #f8f9fa;
-            --gray-200: #e9ecef;
-            --gray-300: #dee2e6;
-            --gray-700: #495057;
-            --gray-800: #343a40;
-            --gray-900: #212529;
-            --success: #28a745;
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-            --rounded: 0.5rem;
-            --rounded-lg: 0.75rem;
+            --secondary: #1a1a1a;
+            --dark: #0a0a0a;
+            --light: #f5f5f5;
+            --gray-100: #1a1a1a;
+            --gray-200: #2a2a2a;
+            --gray-300: #3a3a3a;
+            --gray-700: #888888;
+            --gray-800: #666666;
+            --gray-900: #444444;
+            --success: #4CAF50;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4), 0 4px 6px rgba(0, 0, 0, 0.3);
+            --rounded: 8px;
+            --rounded-lg: 12px;
         }
 
         * {
@@ -38,9 +39,9 @@ include './headSource.php';
         }
 
         body {
-            font-family: 'Roboto', sans-serif;
-            background: #ffffff;
-            color: #000000;
+            font-family: 'Poppins', sans-serif;
+            background: #000000;
+            color: #f5f5f5;
             overflow-x: hidden;
             min-height: 100vh;
             line-height: 1.7;
@@ -57,11 +58,12 @@ include './headSource.php';
         .hero {
             padding: 8rem 0;
             text-align: center;
-            background: #ffffff;
-            color: #000000;
-            position: relative;
-            overflow: hidden;
-            border-bottom: 1px solid #e9ecef;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: #f5f5f5;
+            padding: 100px 0;
+            text-align: center;
+            border-top: 1px solid #2a2a2a;
+            border-bottom: 1px solid #2a2a2a;
         }
 
         .hero::before {
@@ -80,7 +82,7 @@ include './headSource.php';
             font-size: 3.5rem;
             font-weight: 700;
             margin-bottom: 1.5rem;
-            color: #000000;
+            color: #f5f5f5;
             position: relative;
             line-height: 1.2;
         }
@@ -93,22 +95,16 @@ include './headSource.php';
             font-weight: 300;
         }
 
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 40px;
-            color: #495057;
-        }
-
         .services {
             padding: 6rem 0;
-            background: #ffffff;
+            background: #0a0a0a;
         }
 
         .services h2 {
             text-align: center;
             font-size: 3rem;
             margin-bottom: 50px;
-            color: #000000;
+            color: #f5f5f5;
         }
 
         .service-grid {
@@ -119,8 +115,8 @@ include './headSource.php';
         }
 
         .service-card {
-            background: linear-gradient(145deg, #ffffff, #f8f9fa);
-            border: 2px solid #e9ecef;
+            background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+            border: 2px solid #2a2a2a;
             padding: 2.5rem 2rem;
             border-radius: 20px;
             text-align: center;
@@ -137,7 +133,7 @@ include './headSource.php';
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05), transparent);
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.03), transparent);
             transition: left 0.6s ease;
         }
 
@@ -148,15 +144,15 @@ include './headSource.php';
         .service-card:hover {
             transform: translateY(-12px) scale(1.02);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-            border-color: #000000;
-            background: linear-gradient(145deg, #ffffff, #ffffff);
+            border-color: #2a2a2a;
+            background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
         }
 
         .service-card i {
             font-size: 3rem;
             margin-bottom: 1.5rem;
-            color: #000000;
-            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: #f5f5f5;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
             width: 90px;
             height: 90px;
             display: inline-flex;
@@ -164,24 +160,17 @@ include './headSource.php';
             justify-content: center;
             border-radius: 20px;
             margin-bottom: 1.5rem;
-            border: 2px solid #e9ecef;
+            border: 2px solid #2a2a2a;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             z-index: 2;
-        }
-        
-        .service-card:hover i {
-            background: linear-gradient(135deg, #000000, #333333);
-            color: #ffffff;
-            border-color: #000000;
-            transform: rotateY(180deg) scale(1.1);
         }
 
         .service-card h3 {
             font-family: 'Poppins', sans-serif;
             font-size: 1.6rem;
             margin-bottom: 1rem;
-            color: #000000;
+            color: #f5f5f5;
             font-weight: 700;
             position: relative;
             z-index: 2;
@@ -197,14 +186,14 @@ include './headSource.php';
 
         .about-section {
             padding: 6rem 0;
-            background: #ffffff;
+            background: #0a0a0a;
         }
 
         .about-section h2 {
             text-align: center;
             font-size: 3rem;
             margin-bottom: 50px;
-            color: #000000;
+            color: #f5f5f5;
             text-transform: uppercase;
             letter-spacing: 2px;
         }
@@ -213,11 +202,19 @@ include './headSource.php';
             max-width: 900px;
             margin: 0 auto;
             padding: 0 1rem;
+            background: #0f0f0f;
+            padding: 3rem;
+            border-radius: var(--rounded);
+            box-shadow: var(--shadow);
+            margin-top: -5rem;
+            position: relative;
+            z-index: 2;
+            border: 1px solid #2a2a2a;
         }
 
         .about-content h2 {
             font-family: 'Poppins', sans-serif;
-            color: #000000;
+            color: #f5f5f5;
             font-size: 2.5rem;
             margin-bottom: 2rem;
             font-weight: 700;
@@ -227,7 +224,7 @@ include './headSource.php';
 
         .about-content h3 {
             font-family: 'Poppins', sans-serif;
-            color: #000000;
+            color: #f5f5f5;
             font-size: 1.75rem;
             margin: 3rem 0 1.5rem;
             font-weight: 600;
@@ -259,8 +256,8 @@ include './headSource.php';
         }
 
         .value-item {
-            background: linear-gradient(145deg, #ffffff, #f8f9fa);
-            border: 2px solid #e9ecef;
+            background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+            border: 2px solid #2a2a2a;
             padding: 2.5rem 2rem;
             border-radius: 20px;
             text-align: center;
@@ -288,15 +285,15 @@ include './headSource.php';
         .value-item:hover {
             transform: translateY(-10px) scale(1.02);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-            border-color: #000000;
-            background: linear-gradient(145deg, #ffffff, #ffffff);
+            border-color: #2a2a2a;
+            background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
         }
 
         .value-item i {
             font-size: 2.5rem;
             margin-bottom: 1.5rem;
-            color: #000000;
-            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: #f5f5f5;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
             width: 85px;
             height: 85px;
             display: inline-flex;
@@ -304,16 +301,16 @@ include './headSource.php';
             justify-content: center;
             border-radius: 20px;
             margin-bottom: 1.5rem;
-            border: 2px solid #e9ecef;
+            border: 2px solid #2a2a2a;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             z-index: 2;
         }
-        
+
         .value-item:hover i {
-            background: linear-gradient(135deg, #000000, #333333);
-            color: #ffffff;
-            border-color: #000000;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: #f5f5f5;
+            border-color: #2a2a2a;
             transform: rotateY(180deg) scale(1.1);
         }
 
@@ -321,7 +318,7 @@ include './headSource.php';
             font-family: 'Poppins', sans-serif;
             font-size: 1.4rem;
             margin-bottom: 1rem;
-            color: #000000;
+            color: #f5f5f5;
             font-weight: 700;
             position: relative;
             z-index: 2;
@@ -338,12 +335,13 @@ include './headSource.php';
         .cta {
             text-align: center;
             padding: 5rem 0;
-            background: #f8f9fa;
-            color: #000000;
-            border-top: 1px solid #e9ecef;
-            border-bottom: 1px solid #e9ecef;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: #f5f5f5;
+            padding: 4rem 0;
             position: relative;
             overflow: hidden;
+            border-top: 1px solid #2a2a2a;
+            border-bottom: 1px solid #2a2a2a;
         }
 
         .cta::before {
@@ -361,7 +359,7 @@ include './headSource.php';
             font-family: 'Poppins', sans-serif;
             font-size: 2.5rem;
             margin-bottom: 1.25rem;
-            color: #000000;
+            color: #f5f5f5;
             position: relative;
             line-height: 1.2;
         }
@@ -380,9 +378,9 @@ include './headSource.php';
             align-items: center;
             justify-content: center;
             padding: 0.875rem 2.5rem;
-            background: #000000;
-            color: white;
-            border: 1px solid #000000;
+            background: #f5f5f5;
+            color: #000000;
+            border: 2px solid #f5f5f5;
             text-decoration: none;
             border-radius: 50px;
             font-family: 'Poppins', sans-serif;
@@ -398,11 +396,11 @@ include './headSource.php';
         }
 
         .btn:hover {
-            background: #333333;
-            color: white;
+            background: transparent;
+            color: #f5f5f5;
+            border-color: #f5f5f5;
             transform: translateY(-3px);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-            border-color: #333333;
         }
 
         .btn:active {

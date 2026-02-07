@@ -3,6 +3,7 @@
 
 <head>
     <?php include './headSource.php'; ?>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --ink: #f5f5f5;
@@ -10,6 +11,14 @@
             --muted: #c0c0c0;
             --soft: #0a0a0a;
             --card: #0f0f0f;
+            --gradient-1: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            --gradient-2: linear-gradient(45deg, #4ECDC4, #556270);
+            --gradient-3: linear-gradient(45deg, #A770EF, #CF8BF3, #FDB99B);
+            --gradient-4: linear-gradient(45deg, #11998E, #38EF7D);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
         }
 
         body {
@@ -54,42 +63,106 @@
             position: sticky;
             top: 80px;
             z-index: 900;
-            padding: 12px 0 20px;
-            background: rgba(0, 0, 0, 0.9);
+            padding: 20px 0;
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
             backdrop-filter: blur(12px);
-            border-radius: 16px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-            margin-top: 20px;
-            border: 1px solid #1a1a1a;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            margin: 30px 0;
+            border: 1px solid #2a2a2a;
         }
 
         .section-nav .nav-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 0 15px;
         }
 
         .section-nav a {
-            display: inline-flex;
+            display: flex;
             align-items: center;
             justify-content: center;
-            padding: 12px 14px;
-            border: 1.5px solid #1f1f1f;
+            padding: 18px 10px;
+            border: 2px solid transparent;
             border-radius: 12px;
-            background: #0f0f0f;
-            color: #f1f1f1;
+            background: linear-gradient(145deg, #1e1e1e, #121212);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
             font-weight: 700;
-            letter-spacing: 0.2px;
+            text-transform: uppercase;
             text-decoration: none;
-            transition: all 0.2s ease;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            min-height: 80px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .section-nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+        
+        .section-nav a:nth-child(1)::before {
+            background: var(--gradient-1);
+        }
+        
+        .section-nav a:nth-child(2)::before {
+            background: var(--gradient-2);
+        }
+        
+        .section-nav a:nth-child(3)::before {
+            background: var(--gradient-3);
+        }
+        
+        .section-nav a:nth-child(4)::before {
+            background: var(--gradient-4);
         }
 
         .section-nav a:hover {
-            background: #111111;
-            border-color: #ffffff;
-            color: #ffffff;
-            transform: translateY(-2px);
+            border-color: transparent;
+            color: #fff;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-nav a:hover::before {
+            opacity: 1;
+        }
+
+        /* Active state for navigation */
+        .section-nav a.active {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .section-nav a.active::before {
+            opacity: 1;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .section-nav .nav-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .section-nav a {
+                padding: 15px 10px;
+                min-height: auto;
+            }
         }
 
         .training-section-block {

@@ -958,22 +958,39 @@ function getFlatDate($inputStr) {
     });
 </script>
 
-<!-- Logout Confirmation Modal -->
-<div class="modal fade" id="logoutConfirmModal" tabindex="-1" role="dialog" aria-labelledby="logoutConfirmLabel">
-    <div class="modal-dialog modal-dialog-centered" role="document">
+<!-- Enhanced Logout Confirmation Modal -->
+<div class="modal fade" id="logoutConfirmModal" tabindex="-1" role="dialog" aria-labelledby="logoutConfirmLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-square" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="logoutConfirmLabel">Confirm Logout</h5>
+                <div class="modal-header-content">
+                    <div class="modal-icon-wrapper">
+                        <i class="fas fa-power-off" style="font-family: 'Font Awesome 5 Free'; font-weight: 900;"></i>
+                    </div>
+                    <h5 class="modal-title">Confirm Logout</h5>
+                </div>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <div class="modal-body text-center">
-                <p>Are you sure you want to logout?</p>
+            <div class="modal-body">
+                <div class="modal-message">
+                    <div class="message-icon">
+                        <i class="fas fa-sign-out-alt" style="font-family: 'Font Awesome 5 Free'; font-weight: 900;"></i>
+                    </div>
+                    <h4>Ready to Leave?</h4>
+                    <p>Are you sure you want to sign out? You'll need to log in again to access your account.</p>
+                </div>
             </div>
-            <div class="modal-footer logout-footer">
-                <button type="button" class="btn logout-btn-cancel" data-dismiss="modal">Cancel</button>
-                <a href="logout.php" class="btn logout-btn-confirm">Yes, Logout</a>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-cancel" data-dismiss="modal">
+                    <i class="fas fa-times-circle" style="font-family: 'Font Awesome 5 Free'; font-weight: 900;"></i>
+                    <span>No, Stay</span>
+                </button>
+                <a href="logout.php" class="btn btn-logout">
+                    <i class="fas fa-check-circle" style="font-family: 'Font Awesome 5 Free'; font-weight: 900;"></i>
+                    <span>Yes, Logout</span>
+                </a>
             </div>
         </div>
     </div>
@@ -983,113 +1000,352 @@ function getFlatDate($inputStr) {
     /* Modal Backdrop with Blur */
     .modal-backdrop.show {
         opacity: 1 !important;
-        background: rgba(0, 0, 0, 0.8) !important;
-        backdrop-filter: blur(8px) brightness(0.6);
-        -webkit-backdrop-filter: blur(8px) brightness(0.6);
+        background: rgba(0, 0, 0, 0.85) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        animation: fadeIn 0.3s ease-out;
     }
     
     /* Remove default Bootstrap backdrop */
     .modal-backdrop.fade {
         opacity: 0;
+        transition: opacity 0.2s ease-out;
     }
     
-    .modal-backdrop.fade.show {
-        opacity: 1 !important;
-    }
-
     /* Modal Animation */
     @keyframes modalSlideIn {
-        from { transform: translateY(30px) scale(0.98); opacity: 0; }
-        to { transform: translateY(0) scale(1); opacity: 1; }
+        from { 
+            transform: translateY(30px) scale(0.98); 
+            opacity: 0; 
+        }
+        to { 
+            transform: translateY(0) scale(1); 
+            opacity: 1; 
+        }
     }
-
+    
     @keyframes fadeIn {
         from { opacity: 0; }
         to { opacity: 1; }
     }
+    
+    @keyframes bounceIn {
+        0% { 
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        50% { 
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        100% { 
+            transform: scale(1);
+        }
+    }
+    
+    @keyframes iconPulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
 
-    #logoutConfirmModal .modal-dialog {
-        max-width: 380px;
+    /* Modal Dialog */
+    #logoutConfirmModal .modal-dialog.modal-square {
+        max-width: 400px;
+        width: 90%;
         margin: 10vh auto;
         animation: modalSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         transform-origin: center center;
         font-family: 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+        padding: 0;
     }
     
     #logoutConfirmModal .modal-content {
-        border-radius: 16px;
+        border-radius: 0;
         border: none;
-        box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
         overflow: hidden;
         transform: translateZ(0);
-        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        background: #fff;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: #ffffff;
         position: relative;
         z-index: 1;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    /* Modal Header */
+    #logoutConfirmModal .modal-header {
+        border: none;
+        padding: 30px 30px 20px;
+        background: #ffffff;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-bottom: 1px solid #f0f0f0;
+        flex-direction: column;
+    }
+    
+    #logoutConfirmModal .modal-header-content {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    #logoutConfirmModal .modal-icon-wrapper {
+        width: 60px;
+        height: 60px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #333;
+        font-size: 24px;
+        margin-bottom: 15px;
+        border: 2px solid #333;
+    }
+    
+    /* Ensure Font Awesome is loaded */
+    @font-face {
+        font-family: 'Font Awesome 5 Free';
+        font-style: normal;
+        font-weight: 900;
+        font-display: block;
+        src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/webfonts/fa-solid-900.woff2") format("woff2"),
+             url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/webfonts/fa-solid-900.woff") format("woff"),
+             url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/webfonts/fa-solid-900.ttf") format("truetype");
+    }
+    
+    #logoutConfirmModal .modal-header .close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.7;
+        padding: 0;
+        margin: 0;
+        transition: all 0.2s ease;
+    }
+    
+    #logoutConfirmModal .modal-header .close:hover {
+        background: #e5e7eb;
+        opacity: 1;
+        transform: rotate(90deg);
+    }
+    
+    #logoutConfirmModal .modal-header .close span {
+        font-size: 20px;
+        line-height: 1;
+        margin-top: -1px;
     }
 
-    #logoutConfirmModal .modal-content::before {
+    /* Modal Title */
+    #logoutConfirmModal .modal-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+        line-height: 1.4;
+        font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+        letter-spacing: -0.2px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    /* Modal Body */
+    #logoutConfirmModal .modal-body {
+        padding: 30px 40px;
+        text-align: center;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    #logoutConfirmModal .modal-message {
+        max-width: 320px;
+        margin: 0 auto;
+    }
+    
+    #logoutConfirmModal .message-icon {
+        font-size: 60px;
+        color: #333;
+        margin-bottom: 25px;
+        animation: iconPulse 3s infinite;
+        opacity: 0.9;
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+    }
+    
+    #logoutConfirmModal .modal-body h4 {
+        font-size: 22px;
+        font-weight: 600;
+        color: #222;
+        margin: 0 0 15px;
+        font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;
+        line-height: 1.4;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    #logoutConfirmModal .modal-body p {
+        color: #666;
+        font-size: 15px;
+        line-height: 1.7;
+        margin: 0;
+        font-weight: 400;
+        max-width: 320px;
+        margin: 0 auto;
+        opacity: 0.9;
+    }
+
+    /* Modal Footer */
+    #logoutConfirmModal .modal-footer {
+        border-top: 1px solid #f0f0f0;
+        padding: 25px 30px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        background: #f8f9fa;
+    }
+    
+    #logoutConfirmModal .btn {
+        min-width: 140px;
+        height: 46px;
+        border-radius: 0;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 0 25px;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 1px solid #ddd;
+        cursor: pointer;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+    
+    #logoutConfirmModal .btn i {
+        font-size: 14px;
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+    }
+    
+    /* Cancel Button */
+    #logoutConfirmModal .btn-cancel {
+        background: #fff;
+        color: #333;
+        border-color: #ddd;
+    }
+    
+    #logoutConfirmModal .btn-cancel:hover {
+        background: #f8f9fa;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-color: #ccc;
+    }
+    
+    #logoutConfirmModal .btn-cancel:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        background: #f1f3f5;
+    }
+    
+    /* Logout Button */
+    #logoutConfirmModal .btn-logout {
+        background: #333;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        border: 1px solid #333;
+    }
+    
+    #logoutConfirmModal .btn-logout::before {
         content: '';
         position: absolute;
         top: 0;
         left: 0;
         right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, #4f46e5, #7c3aed);
+        bottom: 0;
+        background: #000;
+        opacity: 0;
+        transition: all 0.2s ease;
+        z-index: -1;
     }
-
-    #logoutConfirmModal .modal-header {
-        border: none;
-        padding: 24px 28px 16px;
-        background: #fff;
-        position: relative;
+    
+    #logoutConfirmModal .btn-logout:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
-
-    #logoutConfirmModal .modal-title {
-        font-size: 20px;
-        font-weight: 600;
-        color: #1e293b;
-        letter-spacing: -0.4px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-family: 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-        font-weight: 700;
-        letter-spacing: -0.5px;
+    
+    #logoutConfirmModal .btn-logout:hover::before {
+        opacity: 1;
     }
-
-    #logoutConfirmModal .modal-title::before {
-        content: '⚠️';
-        font-size: 22px;
+    
+    #logoutConfirmModal .btn-logout:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        background: #000;
     }
-
-    #logoutConfirmModal .modal-body {
-        padding: 12px 28px 24px;
-        font-size: 15.5px;
-        line-height: 1.7;
-        background: #fff;
-        color: #475569;
-        text-align: center;
-    }
-
-    #logoutConfirmModal .modal-body p {
-        margin: 0;
-        color: #475569;
-        font-size: 16px;
-        line-height: 1.7;
-        font-family: 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-        font-weight: 400;
-        letter-spacing: 0.2px;
-    }
-
-    #logoutConfirmModal .logout-footer {
-        border-top: 1px solid rgba(0, 0, 0, 0.05);
-        padding: 20px 28px 24px;
-        text-align: center;
-        background: #fcfcfd;
-        display: flex;
-        justify-content: center;
-        gap: 12px;
+    
+    /* Responsive Adjustments */
+    @media (max-width: 480px) {
+        #logoutConfirmModal .modal-dialog {
+            margin: 5vh 15px;
+            width: 100%;
+            max-width: 90%;
+        }
+        
+        #logoutConfirmModal .btn {
+            min-width: 120px;
+            height: 44px;
+            padding: 0 20px;
+            font-size: 13px;
+        }
+        
+        #logoutConfirmModal .modal-body {
+            padding: 20px 20px 25px;
+        }
+        
+        #logoutConfirmModal .modal-footer {
+            padding: 15px 20px 20px;
+            flex-direction: row;
+            gap: 10px;
+        }
+        
+        #logoutConfirmModal .modal-header {
+            padding: 20px 20px 15px;
+        }
+        
+        #logoutConfirmModal .modal-title {
+            font-size: 16px;
+        }
+        
+        #logoutConfirmModal .modal-body h4 {
+            font-size: 18px;
+        }
+        
+        #logoutConfirmModal .modal-body p {
+            font-size: 14px;
+        }
     }
 
     /* Button Styles */

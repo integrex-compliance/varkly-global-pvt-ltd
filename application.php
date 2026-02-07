@@ -10,10 +10,10 @@ $mailConfig = [
     'port' => 587,
     'secure' => 'tls',
     'smtp_auth' => true,
-    'username' => 'certification@aitf.co.in',
+    'username' => 'certification@a.co.in',
     'password' => 'foroffice@aitf1122',
     'from_email' => 'certification@aitf.co.in',
-    'from_name' => 'AITF Website'
+    'from_name' => 'Varkly Website'
 ];
 
 if (isset($db)) {
@@ -340,7 +340,7 @@ if (isset($db)) {
                                 $mailer->Password = $mailConfig['password'];
                             }
                             $mailer->CharSet = 'UTF-8';
-                            $mailer->SMTPOptions = $smtpOptions;
+                            $mailer->SMTPOptions = $smtpOptions;a
                             $mailer->Timeout = 8;
                         };
 
@@ -450,9 +450,12 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #6c63ff;
-            --secondary: #4a90e2;
-            --accent: #ff6b6b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #10b981;
+            --secondary-hover: #059669;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
             --dark: #1a1a2e;
             --light: #f8f9fa;
             --glass: rgba(255, 255, 255, 0.1);
@@ -500,17 +503,19 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         }
         
         .form-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
+            background: #0f172a;
             border-radius: 16px;
-            padding: 32px;
-            margin: 16px 0 24px;
-            max-width: 100%;
-            width: 100%;
-            transition: none;
-            position: relative;
-            overflow: visible;
-            box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid #1e293b;
+            color: #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .form-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
         }
         
         /* 3D Button with Hover Effect */
@@ -561,10 +566,16 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         }
         
         .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
             font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+            color: #e2e8f0;
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+        
+        .form-group:focus-within label {
+            color: var(--primary);
         }
         
         /* Remove spinner buttons on number inputs */
@@ -630,10 +641,17 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         }
         
         .submit-btn {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            background: linear-gradient(135deg, var(--primary), #4338ca);
             color: #ffffff;
             border: none;
-            padding: 14px 38px;
+            padding: 16px 42px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             border-radius: 999px;
             font-weight: 800;
             text-transform: uppercase;
@@ -713,9 +731,10 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         }
 
         .required-label {
-            color: #c53030;
+            color: #ef4444;
             font-weight: 700;
             margin-left: 4px;
+            text-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
         }
         
         #add-standard-row {
@@ -724,18 +743,20 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         }
 
         .form-control {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
+            background-color: #1e293b;
+            border: 1px solid #334155;
             border-radius: 8px;
-            font-size: 16px;
-            transition: all 0.3s ease;
+            padding: 12px 15px;
+            font-size: 15px;
+            color: #e2e8f0;
+            transition: all 0.3s;
         }
         
         .form-control:focus {
-            border-color: #2196F3;
-            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
-            outline: none;
+            background-color: #1e293b;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+            color: #ffffff;
         }
         
         /* Submit Button */
@@ -791,15 +812,12 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         .section-header h2 {
             font-size: 3.5rem;
             font-weight: 800;
-            background: linear-gradient(45deg, #fff, #e0e0e0);
+            background: linear-gradient(90deg, #4f46e5, #10b981, #f59e0b);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             position: relative;
             display: inline-block;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
         .section-header h2::after {

@@ -131,7 +131,9 @@ session_start();
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
+                align-items: center;
                 background: #ffffff;
+                width: 100%;
             }
             
             .login-selection-card:hover {
@@ -152,6 +154,8 @@ session_start();
             .login-header {
                 text-align: center;
                 margin-bottom: 40px;
+                width: 100%;
+                max-width: 400px;
             }
 
             .login-header h2 {
@@ -189,9 +193,11 @@ session_start();
                 background: #f5f5f5;
                 border-radius: 8px;
                 padding: 6px;
-                margin-bottom: 30px;
+                margin: 0 auto 30px auto;
                 position: relative;
                 border: 1px solid var(--border-color);
+                max-width: 400px;
+                width: 100%;
             }
 
             .tab-btn {
@@ -277,15 +283,31 @@ session_start();
                 margin-bottom: 24px;
             }
             
-            .input-group i {
+            .input-with-icon i {
                 position: absolute;
-                left: 16px;
+                left: 15px;
                 top: 50%;
                 transform: translateY(-50%);
-                color: #94a3b8;
-                font-size: 18px;
-                transition: color 0.2s ease;
+                color: var(--text-muted);
+                font-size: 1rem;
+                z-index: 2;
+                width: 20px;
+                text-align: center;
             }
+
+            .form-control {
+                width: 100%;
+                padding: 12px 15px 12px 45px;
+                border: 1px solid var(--border-color);
+                border-radius: var(--border-radius);
+                font-size: 0.95rem;
+                transition: var(--transition);
+                height: 48px;
+                background-color: #f9f9f9;
+                box-sizing: border-box;
+                display: block;
+            }
+
             .login-panel input[type="email"]:focus {
                 outline: none;
                 border-color: var(--text-primary);
@@ -407,9 +429,23 @@ session_start();
                 100% { transform: rotate(360deg); }
             }
 
-            .form-footer {
-                margin-top: 25px;
-                text-align: center;
+            .form-group {
+                margin-bottom: 25px;
+                text-align: left;
+                width: 100%;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 500;
+                color: var(--text-dark);
+                font-size: 0.95rem;
+                text-align: left;
+                width: 100%;
             }
 
             .forgot-password {
@@ -459,6 +495,67 @@ session_start();
                 margin-top: auto;
             }
             
+            .form-footer {
+                text-align: center;
+                margin-top: 25px;
+                color: var(--text-muted);
+                font-size: 0.9rem;
+                width: 100%;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .login-form {
+                width: 100%;
+                max-width: 400px;
+                margin: 0 auto;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .login-error-alert {
+                background-color: #fef2f2;
+                border: 1px solid #fecaca;
+                border-left: 4px solid #ef4444;
+                color: #b91c1c;
+                padding: 16px;
+                border-radius: 8px;
+                margin: 0 auto 25px;
+                width: 100%;
+                max-width: 400px;
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                animation: fadeIn 0.3s ease-out;
+            }
+            
+            .alert-icon {
+                font-size: 20px;
+                color: #ef4444;
+                margin-top: 2px;
+            }
+            
+            .alert-content h4 {
+                margin: 0 0 4px 0;
+                font-size: 15px;
+                font-weight: 600;
+            }
+            
+            .alert-content p {
+                margin: 0;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #7f1d1d;
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
             @media (max-width: 768px) {
                 .login-container {
                     flex-direction: column;
@@ -526,8 +623,14 @@ session_start();
                     <h2>Welcome Back</h2>
                     <p>Select login type to continue</p>
                     <?php if (isset($_SESSION['login_error']) && $_SESSION['login_error']): ?>
-                        <div class="alert alert-danger" style="background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-size: 14px;">
-                            <i class="fas fa-exclamation-triangle"></i> Invalid email or password. Please try again.
+                        <div class="login-error-alert">
+                            <div class="alert-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4>Login Failed</h4>
+                                <p>Invalid email or password. Please try again.</p>
+                            </div>
                         </div>
                         <?php unset($_SESSION['login_error']); ?>
                     <?php endif; ?>
@@ -559,7 +662,7 @@ session_start();
                             <i class="fas fa-lock"></i>
                             <div style="position: relative;">
                                 <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required style="padding-right: 40px;">
-                                <button type="button" class="password-toggle" id="togglePassword" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #6c757d; cursor: pointer; padding: 5px; border-radius: 4px; transition: all 0.2s ease;">
+                                <button type="button" class="password-toggle" id="togglePassword" style="position: absolute; right: 1px; top: 1px; bottom: 1px; width: 38px; background: none; border: none; color: #6c757d; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 0 6px 6px 0;">
                                     <i class="far fa-eye"></i>
                                 </button>
                             </div>
@@ -585,7 +688,7 @@ session_start();
                             <i class="fas fa-lock"></i>
                             <div style="position: relative;">
                                 <input type="password" class="form-control" id="clientcid" name="clientcid" placeholder="Enter your password" autocomplete="off" required style="padding-right: 40px;">
-                                <button type="button" class="password-toggle" id="toggleClientPassword" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #6c757d; cursor: pointer; padding: 5px; border-radius: 4px; transition: all 0.2s ease;">
+                                <button type="button" class="password-toggle" id="toggleClientPassword" style="position: absolute; right: 1px; top: 1px; bottom: 1px; width: 38px; background: none; border: none; color: #6c757d; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 0 6px 6px 0;">
                                     <i class="far fa-eye"></i>
                                 </button>
                             </div>

@@ -1,7 +1,7 @@
-<?php include 'headSource.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <?php include 'headSource.php'; ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Documents - Varkley Global</title>
@@ -238,7 +238,13 @@
 </head>
 <body>
     <!-- Header -->
-    <?php include 'headerSource.php'; ?>
+    <header>
+        <?php 
+        // Set the current page for active state
+        $_SERVER['PHP_SELF'] = 'document.php';
+        include 'headerSource.php'; 
+        ?>
+    </header>
 
     <!-- Mobile Navigation Overlay -->
     <div class="mobile-nav-overlay" id="mobile-nav-overlay">

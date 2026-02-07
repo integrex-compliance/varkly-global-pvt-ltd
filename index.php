@@ -197,13 +197,14 @@
         /* Modern Hero Section */
         .hero-fullscreen {
             position: relative;
-            width: 100vw;
+            width: 100%;
             min-height: 100vh;
+            padding-top: 100px; /* Added padding to move content below navbar */
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 100px 0;
+            margin-top: 0;
         }
         
         .hero-background {
@@ -245,12 +246,14 @@
             z-index: 3;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 80px;
+            gap: 30px;
             align-items: center;
             max-width: 1200px;
             width: 100%;
             margin: 0 auto;
             padding: 0 20px;
+            min-height: calc(100vh - 90px);
+            box-sizing: border-box;
         }
         
         .hero-text-content {
@@ -270,6 +273,7 @@
             -webkit-background-clip: unset !important;
             -webkit-text-fill-color: #ffffff !important;
             background-clip: unset !important;
+            max-width: 600px;
         }
         
         .hero-subtitle {
@@ -280,6 +284,7 @@
             color: #D0D0D0;
             line-height: 1.7;
             max-width: 480px;
+            opacity: 0.9;
         }
         
         .hero-cta {
@@ -381,6 +386,81 @@
         /* Dropdown Styles */
         .iso-dropdown-container {
             width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+        
+        @media (max-width: 768px) {
+            .iso-dropdown-container {
+                padding: 0 20px;
+                width: 100%;
+            }
+            
+            .iso-dropdown-item {
+                margin-bottom: 15px;
+                border-radius: 10px !important;
+                overflow: hidden;
+                width: 100%;
+            }
+            
+            .iso-dropdown-header {
+                padding: 18px 15px !important;
+                align-items: center;
+                width: 100%;
+            }
+            
+            .iso-benefit-icon {
+                font-size: 24px !important;
+                margin-right: 15px !important;
+                flex-shrink: 0;
+            }
+            
+            .iso-benefit-text {
+                font-size: 16px !important;
+                line-height: 1.4;
+                margin: 0 !important;
+                flex: 1;
+                text-align: left;
+            }
+            
+            .dropdown-arrow {
+                margin-left: 10px;
+                transition: transform 0.3s ease;
+                flex-shrink: 0;
+            }
+            
+            .iso-dropdown-content {
+                padding: 0 15px 15px 15px !important;
+                font-size: 15px;
+                line-height: 1.5;
+            }
+            
+            .iso-dropdown-content p {
+                margin: 0;
+                padding: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .iso-dropdown-header {
+                padding: 15px !important;
+            }
+            
+            .iso-benefit-icon {
+                font-size: 20px !important;
+                margin-right: 12px !important;
+            }
+            
+            .iso-benefit-text {
+                font-size: 15px !important;
+            }
+            
+            .iso-dropdown-content {
+                padding: 0 15px 12px 15px !important;
+                font-size: 14px;
+            }
         }
         
         .iso-dropdown-item {
@@ -389,6 +469,8 @@
             overflow: hidden;
             background: rgba(255,255,255,0.03);
             border: 1px solid rgba(255,255,255,0.08);
+            width: 100%;
+            box-sizing: border-box;
         }
         
         .iso-dropdown-item:last-child {
@@ -405,6 +487,8 @@
             cursor: pointer;
             transition: all 0.3s ease;
             text-align: left;
+            margin: 0;
+            box-sizing: border-box;
         }
         
         .iso-dropdown-header:hover {
@@ -436,6 +520,8 @@
             overflow: hidden;
             transition: max-height 0.3s ease, padding 0.3s ease;
             padding: 0 16px;
+            margin: 0;
+            box-sizing: border-box;
         }
         
         .iso-dropdown-item.active .iso-dropdown-content {
@@ -910,26 +996,137 @@
             }
         }
 
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 28px !important;
-                line-height: 1.3;
+        @media (max-width: 991px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 80px 15px 40px;
+                min-height: auto;
             }
+            
+            .hero-text-content {
+                order: 1;
+                text-align: center;
+            }
+            
+            .hero-visual {
+                order: 2;
+                margin-top: 0;
+            }
+            
+            .hero-title {
+                font-size: 32px !important;
+                line-height: 1.3;
+                text-align: center;
+                margin: 0 auto 20px !important;
+                max-width: 100%;
+            }
+            
             .hero-subtitle {
                 font-size: 16px !important;
+                text-align: center;
+                margin: 0 auto 30px !important;
+                max-width: 100%;
             }
+            
+            .hero-cta {
+                justify-content: center;
+                max-width: 100% !important;
+                margin: 0 auto;
+            }
+            
             .section-title {
                 font-size: 28px !important;
             }
+            
+            .hero-fullscreen {
+                min-height: auto;
+                padding: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-fullscreen {
+                min-height: auto;
+                padding: 0;
+            }
+            
+            .hero-content {
+                padding: 70px 15px 30px;
+                gap: 25px;
+            }
+            
+            .hero-title {
+                font-size: 26px !important;
+                margin-bottom: 15px !important;
+            }
+            
+            .hero-subtitle {
+                font-size: 15px !important;
+                margin-bottom: 25px !important;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                gap: 12px;
+                width: 100%;
+            }
+            
+            .btn-hero {
+                width: 100%;
+                justify-content: center;
+                padding: 14px 20px;
+            }
+            
+            .hero-visual {
+                margin-top: 20px;
+            }
+            
+            .iso-graphic {
+                padding: 15px !important;
+            }
+            
+            .iso-dropdown-header {
+                padding: 12px 15px !important;
+            }
+            
+            .iso-benefit-icon {
+                font-size: 20px !important;
+                margin-right: 12px !important;
+            }
         }
 
-        @media (max-width: 380px) {
+        @media (max-width: 480px) {
             .hero-content {
-                padding: 0 12px;
+                padding: 60px 12px 30px;
             }
+            
             .hero-title {
-                font-size: 1.3rem;
-                margin-bottom: 8px;
+                font-size: 24px !important;
+                margin-bottom: 12px !important;
+            }
+            
+            .hero-subtitle {
+                font-size: 14px !important;
+                margin-bottom: 20px !important;
+            }
+            
+            .btn-hero {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+            
+            .iso-dropdown-header {
+                padding: 10px 12px !important;
+            }
+            
+            .iso-benefit-icon {
+                font-size: 18px !important;
+                margin-right: 10px !important;
+            }
+            
+            .iso-benefit-text {
+                font-size: 14px !important;
             }
             .hero-subtitle {
                 font-size: 0.85rem;
