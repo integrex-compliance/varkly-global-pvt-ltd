@@ -58,6 +58,14 @@ if (isset($_POST['useremail']) && !empty($_POST['useremail']) && isset($_POST['p
     // Debug: Log incoming data
     error_log('Login attempt - Email: ' . $_POST['useremail'] . ' Password length: ' . strlen($_POST['password']));
     
+    // Check database connection first
+    if (!isset($db) || !$db) {
+        error_log('Login failed: No database connection available');
+        $_SESSION['login_error'] = true;
+        header("Location: loginSelection.php");
+        exit;
+    }
+    
     try {
         // Single query fetch instead of count + fetch
         // Case-insensitive email lookup to avoid mismatch on casing

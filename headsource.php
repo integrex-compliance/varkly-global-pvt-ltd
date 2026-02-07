@@ -6,40 +6,40 @@
     <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
     <!-- Site Metas -->
-    <title>varkly global</title>
+    <title>varkly Global</title>
     <meta name="keywords" content="">
     <meta name="description" content="">
     <meta name="author" content="">
 
     <!-- Site Icons -->
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="shortcut icon" href="aitfImages/fav.ico" type="aitfImages/fav.ico" />
     <link rel="apple-touch-icon" href="#" />
 
     <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="css/outer/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
     
     <!-- Pogo Slider CSS -->
-    <link rel="stylesheet" href="css/outer/pogo-slider.min.css" />
+    <link rel="stylesheet" href="css/pogo-slider.min.css" />
     <!-- Site CSS -->
-    <link rel="stylesheet" href="css/outer/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
     <!-- Responsive CSS -->
-    <link rel="stylesheet" href="css/outer/responsive.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/outer/custom.css" />
+    <link rel="stylesheet" href="css/custom.css" />
 
 
 
 <!-- ALL JS FILES -->
-    <script src="js/outer/jquery.min.js"></script>
-	<script src="js/outer/popper.min.js"></script>
-    <script src="js/outer/bootstrap.min.js"></script>
+    <script src="js/jquery.min.js"></script>
+	<script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
     <!-- ALL PLUGINS -->
-    <script src="js/outer/jquery.magnific-popup.min.js" defer></script>
-    <script src="js/outer/jquery.pogo-slider.min.js" defer></script>
-    <script src="js/outer/slider-index.js" defer></script>
-    <script src="js/outer/smoothscroll.js" defer></script>
-    <script src="js/outer/form-validator.min.js" defer></script>
-    <script src="js/outer/contact-form-script.js" defer></script>
-    <script src="js/outer/isotope.min.js" defer></script>
-    <script src="js/outer/images-loded.min.js" defer></script>
-    <script src="js/outer/custom.js" defer></script>
+    <script src="js/jquery.magnific-popup.min.js" defer></script>
+    <script src="js/jquery.pogo-slider.min.js" defer></script>
+    <script src="js/slider-index.js" defer></script>
+    <script src="js/smoothscroll.js" defer></script>
+    <script src="js/form-validator.min.js" defer></script>
+    <script src="js/contact-form-script.js" defer></script>
+    <script src="js/isotope.min.js" defer></script>
+    <script src="js/images-loded.min.js" defer></script>
+    <script src="js/custom.js" defer></script>

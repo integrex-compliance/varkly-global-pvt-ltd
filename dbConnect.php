@@ -16,33 +16,31 @@
 //}
 
 try{
-	// Live Server Configuration
+	// Live Server Configuration - Updated for proper access
 	$hostname = 'mysql:host=127.0.0.1;dbname=varkly-global;charset=utf8';
-	// Live database credentials
-	$primaryUser = 'varkly-global';
-	$primaryPass = 'Varklyglobal77@';
-	$fallbackUser = 'root';
-	$fallbackPass = '';
+	// Try multiple connection methods
+	$connections = [
+		['user' => 'varkly-global', 'pass' => 'Varklyglobal77@'],
+		['user' => 'root', 'pass' => ''],
+		['user' => 'varkly_global', 'pass' => 'Varklyglobal77@'],
+		['user' => 'varklyglobal', 'pass' => 'Varklyglobal77@']
+	];
 
-	try {
-		$db = new PDO($hostname, $primaryUser, $primaryPass);
-		$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-		error_log('Live DB connection succeeded using varkly-global credentials.');
-	} catch (Exception $e) {
-		error_log('Live DB connection failed: ' . $e->getMessage());
-		$db = null;
-	}
-
-	// Try fallback if the first attempt failed
-	if (!$db) {
+	$db = null;
+	foreach ($connections as $creds) {
 		try {
-			$db = new PDO($hostname, $fallbackUser, $fallbackPass);
+			$db = new PDO($hostname, $creds['user'], $creds['pass']);
 			$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-			error_log('Live DB fallback connection succeeded using root credentials.');
+			error_log('DB connection succeeded with user: ' . $creds['user']);
+			break;
 		} catch (Exception $e) {
-			error_log('Live DB fallback connection failed: ' . $e->getMessage());
-			$db = null;
+			error_log('DB connection failed with user ' . $creds['user'] . ': ' . $e->getMessage());
+			continue;
 		}
+	}
+	
+	if (!$db) {
+		error_log('All database connection attempts failed');
 	}
 }
 catch(Exception $e)
