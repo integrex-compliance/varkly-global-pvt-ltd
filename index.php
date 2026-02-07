@@ -3,12 +3,16 @@
 <head>
     <?php include './headSource.php'; ?>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Varkly | Premium Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS for responsive utilities -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Base Styles */
         :root {
             --bg: #000000;
             --surface: #0a0a0a;
@@ -858,6 +862,67 @@
             }
         }
         
+        /* Responsive Navbar */
+        @media (max-width: 991px) {
+            .navbar-brand {
+                padding: 5px 10px !important;
+            }
+            .navbar-brand img {
+                height: 70px !important;
+                width: 200px !important;
+                max-height: 70px !important;
+                max-width: 200px !important;
+                min-width: 200px !important;
+                min-height: 70px !important;
+            }
+            .navbar {
+                height: 80px !important;
+                min-height: 80px !important;
+                max-height: 80px !important;
+            }
+            .top-header {
+                height: 80px !important;
+            }
+            .navbar-toggler {
+                padding: 0.5rem 0.75rem;
+                font-size: 1.25rem;
+                line-height: 1;
+                background-color: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 0.25rem;
+            }
+            .navbar-collapse {
+                background: #1a1a1a;
+                padding: 20px;
+                margin-top: 10px;
+                border-radius: 8px;
+            }
+            .nav-primary {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-link {
+                padding: 10px 15px !important;
+                border-radius: 6px;
+            }
+            .nav-link:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 28px !important;
+                line-height: 1.3;
+            }
+            .hero-subtitle {
+                font-size: 16px !important;
+            }
+            .section-title {
+                font-size: 28px !important;
+            }
+        }
+
         @media (max-width: 380px) {
             .hero-content {
                 padding: 0 12px;
@@ -1270,6 +1335,9 @@
 
     <?php include './footer.php'; ?>
 
+    <!-- Bootstrap JS for responsive navbar toggler -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
     <script>
         // Page initialization
         document.addEventListener('DOMContentLoaded', function() {

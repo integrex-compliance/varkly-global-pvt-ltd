@@ -89,10 +89,7 @@
         }
 
         .document-card i {
-            font-size: 2.5rem;
-            color: #000000;
-            margin-bottom: 1.5rem;
-            display: block;
+            display: none !important;
         }
 
         .document-card h3 {
@@ -117,24 +114,154 @@
             font-weight: 500;
         }
 
+        /* Navbar Capsule Sizing - Match other pages */
+        .nav-primary {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end !important;
+            flex: 0 0 auto !important;
+            margin-left: auto !important;
+            margin-right: 60px !important;
+            white-space: nowrap;
+            padding: 8px 0px 8px 9px !important;
+            width: auto;
+            height: 100% !important;
+            overflow: visible !important;
+            scrollbar-width: none;
+            gap: 4px;
+            background: #000000;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        @media (max-width: 992px) {
+            /* Hide desktop nav on mobile */
+            .nav-primary {
+                display: none !important;
+            }
+            
+            /* Show and style mobile toggle button */
+            .navbar-toggler {
+                display: block !important;
+                position: relative !important;
+                width: 40px !important;
+                height: 40px !important;
+                background: transparent !important;
+                border: 2px solid rgba(0, 0, 0, 0.3) !important;
+                border-radius: 8px !important;
+                cursor: pointer !important;
+                padding: 8px !important;
+                margin-left: auto !important;
+            }
+
+            /* Hamburger menu bars */
+            .mobile-toggle-bar {
+                display: block !important;
+                width: 20px !important;
+                height: 2px !important;
+                background: #000000 !important;
+                margin: 4px 0 !important;
+                transition: all 0.3s ease !important;
+                border-radius: 2px !important;
+            }
+
+            /* Ensure desktop navigation is hidden */
+            .navbar-collapse {
+                display: none !important;
+            }
+        }
+
         @media (max-width: 768px) {
-            .documents-header h1 {
-                font-size: 2.25rem;
+            .navbar-brand {
+                margin-left: 0 !important;
+                width: 200px !important;
             }
             
-            .documents-header p {
-                font-size: 1.1rem;
+            .navbar-brand img {
+                width: 200px !important;
+                height: auto !important;
+                max-height: 70px !important;
+                min-height: auto !important;
+                min-width: 200px !important;
             }
             
-            .documents-grid {
-                grid-template-columns: 1fr;
+            .top-header {
+                height: 70px !important;
             }
+            
+            .navbar {
+                height: 70px !important;
+                min-height: 70px !important;
+                max-height: 70px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-brand {
+                width: 160px !important;
+            }
+            
+            .navbar-brand img {
+                width: 160px !important;
+                max-height: 60px !important;
+                min-width: 160px !important;
+            }
+            
+            .top-header {
+                height: 60px !important;
+            }
+            
+            .navbar {
+                height: 60px !important;
+                min-height: 60px !important;
+                max-height: 60px !important;
+            }
+        }
+
+        /* Default desktop logo sizing */
+        .navbar-brand {
+            display: flex !important;
+            align-items: center !important;
+        }
+        
+        .navbar-brand img {
+            height: 90px !important;
+            width: 260px !important;
+            max-height: 90px !important;
+            object-fit: contain !important;
+            transition: all 0.3s ease !important;
         }
     </style>
 </head>
 <body>
     <!-- Header -->
     <?php include 'headerSource.php'; ?>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+        <div class="mobile-nav-drawer">
+            <button class="mobile-nav-close mobile-nav-close-fab" type="button" data-mobile-nav-close aria-label="Close menu">&times;</button>
+            <div class="mobile-nav-panels">
+                <section class="mobile-nav-panel" data-panel="root">
+                    <div class="mobile-nav-panel-header">
+                        <div class="mobile-nav-title">Menu</div>
+                    </div>
+                    <ul class="mobile-nav-list">
+                        <li><a class="mobile-nav-item" href="index.php"><span>Home</span></a></li>
+                        <li><a class="mobile-nav-item" href="aboutISO.php"><span>ISO</span></a></li>
+                        <li><a class="mobile-nav-item" href="Document.php"><span>Document</span></a></li>
+                        <li><a class="mobile-nav-item" href="training.php"><span>Training</span></a></li>
+                        <li><a class="mobile-nav-item" href="aboutus.php"><span>About Us</span></a></li>
+                        <li><a class="mobile-nav-item" href="contactUS.php"><span>Contact Us</span></a></li>
+                        <li><a class="mobile-nav-item mobile-login-btn" href="loginSelection.php"><span>Login</span></a></li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
 
     <!-- Documents Header -->
     <header class="documents-header">

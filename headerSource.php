@@ -37,26 +37,40 @@
     }
 
     /* Fixed Navbar */
+    @keyframes gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
     .top-header {
         position: fixed;
         top: 0;
         left: 0;
         right: 0;
         width: 100%;
-        z-index: 1030;
-        background: linear-gradient(90deg, #111827 0%, #1e293b 20%, #334155 40%, #475569 60%, #64748b 80%, #94a3b8 100%);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        z-index: 9999;
+        background: #f8f9fa; /* Solid light background */
+        border-bottom: 1px solid #e9ecef;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         box-sizing: border-box;
         font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
         height: 90px;
+        overflow: hidden; /* Prevent content from bleeding */
     }
 
     /* Navbar full width styling */
     .navbar {
-        background: transparent !important;
+        background: linear-gradient(90deg, 
+            #e8eaee 0%, 
+            #d8dcee 20%, 
+            #c8cde0 40%, 
+            #b8bfd2 60%, 
+            #a8b0c4 80%,
+            #98a2b6 100%
+        ) !important;
+        background-size: 400% 100%;
+        animation: gradient 8s ease infinite;
         border: none !important;
         border-radius: 0 !important;
         padding: 0 !important;
@@ -174,13 +188,20 @@
         transform: scale(1.02);
     }
 
+    .navbar-brand {
+        background-color: #e8eaee; /* Light gray background to match the logo */
+        padding: 5px 15px;
+        border-radius: 4px;
+        margin-right: 15px;
+    }
+    
     .navbar-brand img {
-        height: 90px !important;
-        width: 260px !important;
-        max-height: 90px !important;
-        max-width: 260px !important;
-        min-width: 260px !important;
-        min-height: 90px !important;
+        height: 120px !important;
+        width: 300px !important;
+        max-height: 120px !important;
+        max-width: 300px !important;
+        min-width: 300px !important;
+        min-height: 120px !important;
         object-fit: contain !important;
         filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
     }
@@ -296,10 +317,19 @@
     }
 
     .header-nav .nav-link.login-btn {
-        padding: 12px 20px !important;
-        background: linear-gradient(135deg, #f59e0b 0%, #f97316 25%, #ea580c 50%, #dc2626 75%, #b91c1c 100%) !important;
+        padding: 12px 24px !important;
+        background: linear-gradient(135deg, 
+            #4f46e5 0%, 
+            #7c3aed 25%, 
+            #9333ea 50%, 
+            #c026d3 75%, 
+            #db2777 100%
+        ) !important;
         color: #ffffff !important;
-        border: 2px solid rgba(255, 255, 255, 0.2) !important;
+        font-weight: 600 !important;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.2) !important;
+        border: none !important;
+        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3) !important;
         border-radius: 999px !important;
         font-weight: 700 !important;
         font-size: 15px !important;
@@ -335,19 +365,6 @@
         transform: translateY(-2px) scale(1.05) !important;
         box-shadow: 0 12px 35px rgba(245, 158, 11, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
         color: #ffffff !important;
-        text-decoration: none;
-        border-color: rgba(255, 255, 255, 0.4) !important;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4) !important;
-    }
-
-    .header-nav .nav-link.login-btn:active {
-        transform: translateY(0) scale(0.98) !important;
-        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-        background: linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #b91c1c 100%) !important;
-    }
-
-    .header-nav b {
-        font-weight: 500;
         letter-spacing: 0.03em;
         text-transform: uppercase;
     }
