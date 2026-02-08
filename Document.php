@@ -8,31 +8,43 @@
     <style>
         :root {
             --primary: #000000;
+            --primary-dark: #000000;
             --secondary: #333333;
             --dark: #000000;
-            --light: #f8f9fa;
-            --gray-100: #f8f9fa;
-            --gray-200: #e9ecef;
-            --gray-300: #dee2e6;
-            --gray-700: #495057;
-            --gray-800: #343a40;
-            --gray-900: #212529;
-            --success: #28a745;
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+            --light: #ffffff;
+            --gray-50: #ffffff;
+            --gray-100: #f5f5f5;
+            --gray-200: #e0e0e0;
+            --gray-300: #bdbdbd;
+            --gray-400: #9e9e9e;
+            --gray-500: #757575;
+            --gray-600: #616161;
+            --gray-700: #424242;
+            --gray-800: #212121;
+            --gray-900: #000000;
+            --success: #000000;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
             --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
             --rounded: 0.5rem;
             --rounded-lg: 0.75rem;
+            --rounded-xl: 1rem;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         body {
-            font-family: 'Roboto', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
             background: #ffffff;
-            color: #000000;
+            color: var(--gray-800);
             line-height: 1.7;
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             margin: 0;
             padding: 0;
+            font-size: 1rem;
+            font-weight: 400;
         }
 
         .container {
@@ -44,48 +56,110 @@
 
         .documents-header {
             text-align: center;
-            padding: 5rem 0 3rem;
-            background: #ffffff;
+            padding: 6rem 0 4rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .documents-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #000000, #333333);
         }
 
         .documents-header h1 {
             font-family: 'Poppins', sans-serif;
             font-size: 3rem;
-            color: #000000;
-            margin-bottom: 1.5rem;
+            color: var(--gray-900);
+            margin: 0 0 1.5rem;
             font-weight: 700;
+            line-height: 1.2;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .documents-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -0.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
         }
 
         .documents-header p {
             font-size: 1.25rem;
-            color: #495057;
+            color: var(--gray-600);
             max-width: 700px;
-            margin: 0 auto 2rem;
+            margin: 2rem auto 0;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
         }
 
         .documents-container {
-            padding: 3rem 0 6rem;
+            padding: 4rem 0 6rem;
+            background: #ffffff;
+            position: relative;
         }
 
         .documents-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .documents-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
         }
 
         .document-card {
             background: #ffffff;
-            border: 1px solid #e9ecef;
-            border-radius: var(--rounded);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--rounded-lg);
             padding: 2rem;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow);
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        
+        .document-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: #000000;
+            transition: var(--transition);
         }
 
         .document-card:hover {
             transform: translateY(-5px);
             box-shadow: var(--shadow-lg);
+            border-color: var(--gray-300);
+        }
+        
+        .document-card:hover::before {
+            height: 100%;
         }
 
         .document-card i {
@@ -94,9 +168,23 @@
 
         .document-card h3 {
             font-family: 'Poppins', sans-serif;
-            font-size: 1.5rem;
-            color: #000000;
-            margin-bottom: 1rem;
+            font-size: 1.375rem;
+            color: var(--gray-900);
+            margin: 0 0 1rem 0;
+            font-weight: 600;
+            line-height: 1.4;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .document-card h3::before {
+            content: '📄';
+            position: absolute;
+            left: -1.5rem;
+            top: 0;
+            font-size: 1.25em;
+            opacity: 0.8;
+            filter: grayscale(100%) contrast(200%);
         }
 
         .document-card p {
@@ -327,11 +415,27 @@
     </section>
 
     <!-- Call to Action -->
-    <section style="background: #f8f9fa; padding: 4rem 0; text-align: center; border-top: 1px solid #e9ecef; border-bottom: 1px solid #e9ecef;">
+    <section class="cta-section" style="background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%); padding: 5rem 0; text-align: center; position: relative; overflow: hidden; border-top: 1px solid #e0e0e0;">
         <div class="container">
-            <h2 style="font-family: 'Poppins', sans-serif; font-size: 2rem; margin-bottom: 1.5rem; color: #000000;">Need Help Finding a Document?</h2>
-            <p style="font-size: 1.1rem; color: #495057; max-width: 700px; margin: 0 auto 2rem;">If you can't find what you're looking for, our team is here to help.</p>
-            <a href="contactUS.php" style="display: inline-block; background: #000000; color: #ffffff; padding: 0.875rem 2.5rem; text-decoration: none; border-radius: 50px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease; border: 1px solid #000000; margin-top: 1rem;">Contact Us</a>
+            <div class="cta-content" style="position: relative; z-index: 1;">
+                <h2 style="font-family: 'Poppins', sans-serif; font-size: 2.25rem; margin-bottom: 1.5rem; color: #000000; font-weight: 700; line-height: 1.3;">Need Help Finding a Document?</h2>
+                <p style="font-size: 1.125rem; color: #424242; max-width: 700px; margin: 0 auto 2.5rem; line-height: 1.7;">If you can't find what you're looking for, our dedicated team is here to assist you with any questions or special requests.</p>
+                <a href="contactUS.php" class="cta-button" style="display: inline-flex; align-items: center; justify-content: center; background: #000000; color: white; padding: 0.875rem 2.5rem; text-decoration: none; border-radius: 0; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 1.1rem; transition: all 0.3s ease; border: 2px solid #000000; margin-top: 1rem; letter-spacing: 0.5px; text-transform: uppercase; font-size: 0.875rem;">
+                    <span>Contact Us</span>
+                    <svg style="margin-left: 0.75rem; width: 1rem; height: 1rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+            </div>
+            <div class="cta-pattern" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0.03; pointer-events: none;">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <pattern id="grid-pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45 0 0)">
+                        <rect x="0" y="0" width="100%" height="100%" fill="none"/>
+                        <path d="M 10,0 v40 M 0,10 h40" stroke="#000000" stroke-width="0.5"/>
+                    </pattern>
+                    <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+                </svg>
+            </div>
         </div>
     </section>
 
