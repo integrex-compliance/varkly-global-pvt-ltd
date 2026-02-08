@@ -649,11 +649,19 @@ if (isset($_GET['auditors_Id']) && !empty($_GET['auditors_Id']) && isset($_GET['
     }
 } else if (isset($_GET["updateCertNo"]) && !empty($_GET["updateCertNo"]) && isset($_GET["firm_id"]) && !empty($_GET["firm_id"])) {
     try {
-        $certnoupdate = "UPDATE consulting_firm SET certification_no = :no WHERE firm_id = :id";
-        $statement = $db->prepare($certnoupdate);
-        $statement->bindParam(":no", $_GET["updateCertNo"]);
-        $statement->bindParam(":id", $_GET["firm_id"]);
-        $statement->execute();
+        $newCertNoRaw = trim((string) $_GET["updateCertNo"]);
+        $firmIdRaw = trim((string) $_GET["firm_id"]);
+
+        if (preg_match('/^\d{1,3}$/', $newCertNoRaw) && preg_match('/^\d+$/', $firmIdRaw)) {
+            $newCertNo = (int) $newCertNoRaw;
+            $firmId = (int) $firmIdRaw;
+
+            $certnoupdate = "UPDATE consulting_firm SET certification_no = :no WHERE firm_id = :id";
+            $statement = $db->prepare($certnoupdate);
+            $statement->bindParam(":no", $newCertNo, PDO::PARAM_INT);
+            $statement->bindParam(":id", $firmId, PDO::PARAM_INT);
+            $statement->execute();
+        }
 
         $sql = "SELECT certification_no, firm_id FROM consulting_firm";
         $statement = $db->prepare($sql);

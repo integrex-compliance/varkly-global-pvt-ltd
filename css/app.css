@@ -1034,7 +1034,7 @@ Fix to show in full screen demo
             /*    font-family: 'Lucida Sans Unicode', 'Lucida Grande', sans-serif;*/
             font-family: 'Copperplate', 'Copperplate Gothic Light', 'sans-serif';
             /*    background: slategray;*/
-            background: #053c6d;
+            background: #2c3e50;
             text-transform: uppercase;
         }
 
@@ -1406,14 +1406,14 @@ Fix to show in full screen demo
 
         .qms_complete_btn {
             border: 1px solid white;
-            background: #f5821f;
+            background: #6c757d;
             color: white;
             border-radius: 0px;
         }
 
         .qms_complete_btn:hover,
         .qms_complete_btn:active {
-            background: #f5821f;
+            background: #5a6268;
         }
 
         /* 🎯 CLEAN COMPACT PROFESSIONAL DASHBOARD - UNIFORM DESIGN */
@@ -1756,6 +1756,95 @@ Fix to show in full screen demo
 
         .image-preview .fa-upload {
             margin: 0 !important;
+        }
+
+        .serviceContent .image-preview,
+        .serviceContentwaiting .image-preview,
+        .serviceContentCompleted .image-preview {
+            gap: 8px;
+            height: auto;
+        }
+
+        .serviceContent .image-preview > div,
+        .serviceContentwaiting .image-preview > div,
+        .serviceContentCompleted .image-preview > div {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .serviceContent .image-preview span,
+        .serviceContentwaiting .image-preview span,
+        .serviceContentCompleted .image-preview span {
+            display: inline-flex !important;
+            align-items: center;
+            flex: 0 0 auto !important;
+            gap: 0 !important;
+        }
+
+        .serviceContent .image-preview-input.fa,
+        .serviceContentwaiting .image-preview-input.fa,
+        .serviceContentCompleted .image-preview-input.fa {
+            font-family: FontAwesome !important;
+            font-style: normal;
+            font-weight: normal;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .serviceContent .image-preview-input.fa-upload::before,
+        .serviceContentwaiting .image-preview-input.fa-upload::before,
+        .serviceContentCompleted .image-preview-input.fa-upload::before {
+            content: "\f093";
+            font-family: FontAwesome !important;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .serviceContent .image-preview-input.fa-upload,
+        .serviceContentwaiting .image-preview-input.fa-upload,
+        .serviceContentCompleted .image-preview-input.fa-upload {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='17 8 12 3 7 8'/%3E%3Cline x1='12' y1='3' x2='12' y2='15'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: 16px 16px !important;
+        }
+
+        .serviceContent .image-preview-input.fa-upload::before,
+        .serviceContentwaiting .image-preview-input.fa-upload::before,
+        .serviceContentCompleted .image-preview-input.fa-upload::before {
+            content: none !important;
+        }
+
+        .serviceContent .customerReviewFileDownload,
+        .serviceContentwaiting .customerReviewFileDownload,
+        .serviceContentCompleted .customerReviewFileDownload {
+            width: 34px;
+            height: 34px;
+            padding: 0 !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: #10B981;
+            border: 1px solid #059669;
+        }
+
+        .serviceContent .customerReviewFileDownload:hover,
+        .serviceContentwaiting .customerReviewFileDownload:hover,
+        .serviceContentCompleted .customerReviewFileDownload:hover {
+            background: #059669;
+        }
+
+        .serviceContent .customerReviewFileDownload .fa,
+        .serviceContentwaiting .customerReviewFileDownload .fa,
+        .serviceContentCompleted .customerReviewFileDownload .fa {
+            width: auto;
+            height: auto;
+            background: transparent;
+            color: inherit !important;
+            transform: none;
         }
 
         /* File input styling */

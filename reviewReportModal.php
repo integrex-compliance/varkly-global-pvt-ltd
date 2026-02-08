@@ -843,7 +843,7 @@ removeUnwantedOptions('.ReviewerName1', optionsToRemove);
                         var today = new Date();
                         var month = today.toLocaleDateString('en-US', {month: 'short'});
                         var year = today.getFullYear().toString().substr(-2);
-                        agreementNumber = 'AITF/' + month + '-' + year + '/' + today.getFullYear();
+                        agreementNumber = 'VGPL/' + month + '-' + year + '/' + today.getFullYear();
                     }
                     $('.referenceNumber').val(agreementNumber);
                     var auditDate = data[1]['audit_dates'].split(', ');

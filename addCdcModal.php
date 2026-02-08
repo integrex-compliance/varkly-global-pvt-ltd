@@ -46,6 +46,41 @@ function parseFormDate($key, &$dateObject = null) {
     return 'null';
 }
 
+function normaliseAuditDateForDb($rawValue) {
+    $rawValue = trim((string) $rawValue);
+    if ($rawValue === '') {
+        return '';
+    }
+    if (strpos($rawValue, ',') !== false) {
+        return $rawValue;
+    }
+    $rawValue = preg_replace('/\s+/', '', $rawValue);
+
+    if (preg_match('/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})$/', $rawValue, $m)) {
+        $d = (int) $m[1];
+        $mo = (int) $m[2];
+        $yRaw = $m[3];
+        $y = (int) $yRaw;
+        if (strlen($yRaw) === 2) {
+            $y += 2000;
+        }
+        if (checkdate($mo, $d, $y)) {
+            return sprintf('%04d-%02d-%02d', $y, $mo, $d);
+        }
+    }
+
+    if (preg_match('/^(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})$/', $rawValue, $m)) {
+        $y = (int) $m[1];
+        $mo = (int) $m[2];
+        $d = (int) $m[3];
+        if (checkdate($mo, $d, $y)) {
+            return sprintf('%04d-%02d-%02d', $y, $mo, $d);
+        }
+    }
+
+    return $rawValue;
+}
+
 function validateCdcDates($applicationDateObj, $receivedDateObj, $reviewDateObj, $customerId) {
     if (!$applicationDateObj) {
         $_SESSION['cdc_error'] = 'Application Date is required.';
@@ -154,7 +189,7 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                 $receivedDateObj = null;
                 $audit_date_raw = isset($_POST['audit_date_CDC']) ? trim($_POST['audit_date_CDC']) : '';
                 error_log("CDC UPDATE - audit_date_CDC field value: " . ($audit_date_raw !== '' ? $audit_date_raw : 'NOT SET'));
-                $audit_date_for_db = $audit_date_raw;
+                $audit_date_for_db = normaliseAuditDateForDb($audit_date_raw);
                 $revDate = parseFormDate('revDatecdc', $reviewDateObj);
                 $expiredate = parseFormDate('expiredate');
                 $periodicaldate = parseFormDate('periodicalaudit');
@@ -617,7 +652,7 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                     $receivedDateObj = null;
                     $audit_date_raw = isset($_POST['audit_date_CDC']) ? trim($_POST['audit_date_CDC']) : '';
                     error_log("CDC INSERT - audit_date_CDC field value: " . ($audit_date_raw !== '' ? $audit_date_raw : 'NOT SET'));
-                    $audit_date_for_db = $audit_date_raw;
+                    $audit_date_for_db = normaliseAuditDateForDb($audit_date_raw);
                     $revDate = parseFormDate('revDatecdc', $reviewDateObj);
                     $expiredate = parseFormDate('expiredate');
                     $periodicaldate = parseFormDate('periodicalaudit');

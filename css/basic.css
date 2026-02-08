@@ -139,15 +139,16 @@ and open the template in the editor.
     color: var(--white);
     padding: 12px 16px;
     margin: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: 1.15rem;
+    font-weight: 700;
     text-transform: none;
     letter-spacing: -0.025em;
     border-radius: var(--radius-md) var(--radius-md) 0 0;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     position: relative;
+    text-align: center;
 }
 
 .service_title::before {
@@ -167,11 +168,23 @@ and open the template in the editor.
     padding: 4px !important;
     border-radius: var(--radius-sm);
     font-size: 0.8rem !important;
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 .service_title .deleteServiceCR:hover {
     opacity: 1;
     background: rgba(255, 255, 255, 0.1);
+}
+
+.service_title .pull-right {
+    float: none !important;
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 /* Compact Content Container */
@@ -240,9 +253,9 @@ and open the template in the editor.
 }
 
 .servicebox-data .col-sm-6:first-child .serviceContentwaiting span::before {
-    content: '📋';
-    margin-right: 8px;
-    font-size: 0.9rem;
+    content: '';
+    margin-right: 0;
+    display: none;
 }
 
 /* Completed Step - Full Green Box */
@@ -259,26 +272,16 @@ and open the template in the editor.
 }
 
 .servicebox-data .col-sm-6:first-child .serviceContentCompleted span::before {
-    content: '✓';
-    margin-right: 8px;
-    font-size: 0.9rem;
-    background: var(--success-green);
-    color: var(--white);
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
+    content: '';
+    margin-right: 0;
+    display: none;
 }
 
 /* Pending Step */
 .servicebox-data .col-sm-6:first-child .serviceContent span::before {
-    content: '○';
-    margin-right: 8px;
-    font-size: 0.9rem;
-    color: var(--gray-border);
+    content: '';
+    margin-right: 0;
+    display: none;
 }
 
 /* Compact Content Cards (Right Column) */
@@ -324,17 +327,36 @@ and open the template in the editor.
 }
 
 /* Active Content Card */
+.servicebox-data .col-sm-6:last-child .serviceContentwaiting {
+    background: var(--accent-blue) !important;
+}
+
 .servicebox-data .col-sm-6:last-child .serviceContentwaiting span {
-    background: linear-gradient(135deg, rgba(20, 184, 166, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
-    color: var(--navy-deep);
+    background: transparent !important;
+    color: var(--white) !important;
     font-weight: 600;
-    border-left: 2px solid var(--accent-teal);
+}
+
+.servicebox-data .col-sm-6:last-child .serviceContentwaiting a {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: var(--white);
+}
+
+.servicebox-data .col-sm-6:last-child .serviceContentwaiting a:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: var(--white);
+}
+
+.servicebox-data .col-sm-6:last-child .serviceContentwaiting i {
+    color: var(--white) !important;
 }
 
 .servicebox-data .col-sm-6:last-child .serviceContentwaiting span::before {
-    content: '📄';
-    margin-right: 8px;
-    font-size: 0.9rem;
+    content: '';
+    margin-right: 0;
+    display: none;
 }
 
 /* Completed Content Card - Full Green Box */
@@ -351,9 +373,9 @@ and open the template in the editor.
 }
 
 .servicebox-data .col-sm-6:last-child .serviceContentCompleted span::before {
-    content: '✅';
-    margin-right: 8px;
-    font-size: 0.9rem;
+    content: '';
+    margin-right: 0;
+    display: none;
 }
 
 /* Pending Content Card */
@@ -362,10 +384,46 @@ and open the template in the editor.
 }
 
 .servicebox-data .col-sm-6:last-child .serviceContent span::before {
-    content: '📋';
-    margin-right: 8px;
-    font-size: 0.9rem;
-    opacity: 0.6;
+    content: '';
+    margin-right: 0;
+    display: none;
+}
+
+.servicebox-data .image-preview .image-preview-input.fa {
+    width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    border-radius: 8px;
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    color: #475569 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-family: FontAwesome !important;
+    font-style: normal;
+    font-weight: normal;
+}
+
+.servicebox-data .image-preview .image-preview-input.fa-upload {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='17 8 12 3 7 8'/%3E%3Cline x1='12' y1='3' x2='12' y2='15'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 16px 16px !important;
+}
+
+.servicebox-data .image-preview .image-preview-input.fa-upload::before {
+    content: none !important;
+    display: none !important;
+}
+
+.servicebox-data .col-sm-6:first-child .serviceContent span.image-preview-input.fa::before,
+.servicebox-data .col-sm-6:first-child .serviceContentwaiting span.image-preview-input.fa::before,
+.servicebox-data .col-sm-6:first-child .serviceContentCompleted span.image-preview-input.fa::before,
+.servicebox-data .col-sm-6:last-child .serviceContent span.image-preview-input.fa::before,
+.servicebox-data .col-sm-6:last-child .serviceContentwaiting span.image-preview-input.fa::before,
+.servicebox-data .col-sm-6:last-child .serviceContentCompleted span.image-preview-input.fa::before {
+    display: inline-block !important;
 }
 
 /* Compact Action Buttons */

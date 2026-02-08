@@ -1898,10 +1898,12 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
             $statement->execute();
             $firmDetails = $statement->fetch();
 
-            // Determine current master certificate sequence from consulting_firm
             $currentSequence = 0;
             if ($firmDetails && isset($firmDetails['certification_no'])) {
                 $currentSequence = (int) $firmDetails['certification_no'];
+            }
+            if ($currentSequence < 99) {
+                $currentSequence = 99;
             }
 
             // How many certificate numbers will be effectively used for this client
@@ -1912,6 +1914,9 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
 
             // Last sequence that will be used (for the last ISO)
             $lastSequence = $nextSequence + ($isoCount - 1);
+            if ($lastSequence > 999) {
+                throw new Exception('Certificate sequence exceeded 999');
+            }
 
             // Persist the LAST used sequence back to the master (Master Creator)
             $updateMaster = "UPDATE consulting_firm SET certification_no = :no";
@@ -1919,15 +1924,16 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
             $statement->bindParam(':no', $lastSequence, PDO::PARAM_INT);
             $statement->execute();
 
-            // Helper to generate a 12-digit certificate number for a given sequence:
-            // 7 random digits + fixed "14" + 3-digit suffix derived from sequence
             $buildCertificate = function (int $sequence) {
-                $suffix = str_pad((string) $sequence, 3, '0', STR_PAD_LEFT);
-                if (strlen($suffix) > 3) {
-                    $suffix = substr($suffix, -3);
+                if ($sequence < 100) {
+                    $sequence = 100;
                 }
-                $random7 = rand(1000000, 9999999);
-                return (string) $random7 . '14' . $suffix;
+                if ($sequence > 999) {
+                    throw new Exception('Certificate sequence exceeded 999');
+                }
+                $suffix = str_pad((string) $sequence, 3, '0', STR_PAD_LEFT);
+                $random5 = str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+                return '26' . $random5 . $suffix;
             };
 
             if (!empty($isoLabelList)) {

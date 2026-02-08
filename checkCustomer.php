@@ -683,12 +683,12 @@ $lastDate = $lastDate->format('Y-m-d');
         // Increment counter
         $newCounter = ($countResult && $countResult['max_count']) ? ($countResult['max_count'] + 1) : 1;
         
-        // Format the allotment number: AITF/MonthName-YY/Counter
+        // Format the allotment number: VGPL/MonthName-YY/Counter
         $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         $monthName = $monthNames[intval($currentMonth) - 1];
         $year = date('y'); // 2-digit year
         
-        $allotmentNumber = 'AITF/' . $monthName . '-' . $year . '/' . $newCounter;
+        $allotmentNumber = 'VGPL/' . $monthName . '-' . $year . '/' . $newCounter;
         
         echo json_encode(array(
             'success' => true,

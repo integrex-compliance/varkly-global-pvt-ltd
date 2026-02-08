@@ -3400,42 +3400,35 @@ removeUnwantedOptions('.granted-by', optionsToRemove);
                     console.log('data[6] audit_dates:', data[6] ? data[6]["audit_dates"] : 'N/A');
                     
                     if (data[0]['audit_date'] && data[0]['audit_date'] !== null && data[0]['audit_date'] !== '') {
-                        // If audit_date is saved in CDC report, format and use it
-                        // SPECIAL HANDLING: For SA-II we must not allow day/month to flip (10.01.26 -> 01.10.26)
-                        var rawAuditDate = data[0]['audit_date'];
+                        // If audit_date is saved in CDC report, normalise and use it.
+                        // IMPORTANT: Avoid ambiguous parsing that flips day/month (10.02.2026 -> 02.10.2026).
+                        var rawAuditDate = String(data[0]['audit_date']).trim();
                         var savedAuditDate = rawAuditDate;
 
-                        if ($cdcbyservice === "SA2" || $cdcbyservice === "SA1" || $cdcbyservice === "RC") {
-                            // Try to normalise common "dd.mm.yy" / "dd.mm.yyyy" formats without re-interpreting d/m
-                            var dotPattern = /^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})$/;
-                            var m = dotPattern.exec(rawAuditDate);
-                            if (m) {
-                                var d = ('0' + m[1]).slice(-2);
-                                var mo = ('0' + m[2]).slice(-2);
-                                var y = m[3];
-                                if (y.length === 2) {
-                                    // Assume 20xx for two-digit years
-                                    y = '20' + y;
-                                }
-                                savedAuditDate = d + '.' + mo + '.' + y;
-                            } else {
-                                // Fallback: only if moment can parse reliably, otherwise keep raw string
-                                var mObj = moment(rawAuditDate, [
-                                    moment.ISO_8601,
-                                    'DD.MM.YYYY',
-                                    'DD.MM.YY',
-                                    'DD-MM-YYYY',
-                                    'DD/MM/YYYY'
-                                ], true);
-                                if (mObj.isValid()) {
-                                    savedAuditDate = mObj.format('DD.MM.YYYY');
-                                }
+                        // First: normalise explicit dd.mm.yy / dd.mm.yyyy strings without re-interpreting d/m.
+                        var dotPattern = /^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})$/;
+                        var m = dotPattern.exec(rawAuditDate);
+                        if (m) {
+                            var d = ('0' + m[1]).slice(-2);
+                            var mo = ('0' + m[2]).slice(-2);
+                            var y = m[3];
+                            if (y.length === 2) {
+                                y = '20' + y;
                             }
+                            savedAuditDate = d + '.' + mo + '.' + y;
                         } else {
-                            // Existing behaviour for CA, SA-I, RC, SP
-                            var mObjGeneric = moment(rawAuditDate);
-                            if (mObjGeneric.isValid()) {
-                                savedAuditDate = mObjGeneric.format('DD.MM.YYYY');
+                            // Second: strict parsing for ISO / known formats only.
+                            var mObj = moment(rawAuditDate, [
+                                moment.ISO_8601,
+                                'YYYY-MM-DD',
+                                'YYYY/MM/DD',
+                                'DD.MM.YYYY',
+                                'DD.MM.YY',
+                                'DD-MM-YYYY',
+                                'DD/MM/YYYY'
+                            ], true);
+                            if (mObj.isValid()) {
+                                savedAuditDate = mObj.format('DD.MM.YYYY');
                             }
                         }
 
@@ -3951,7 +3944,6 @@ removeUnwantedOptions('.granted-by', optionsToRemove);
     });
 
 </script>    
-
 
 
 

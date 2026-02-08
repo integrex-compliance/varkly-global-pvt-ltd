@@ -1,3 +1,4 @@
+
 <?php
 require_once './dbConnect.php';
 
@@ -10,10 +11,10 @@ $mailConfig = [
     'port' => 587,
     'secure' => 'tls',
     'smtp_auth' => true,
-    'username' => 'certification@a.co.in',
+    'username' => 'certification@aitf.co.in',
     'password' => 'foroffice@aitf1122',
     'from_email' => 'certification@aitf.co.in',
-    'from_name' => 'Varkly Website'
+    'from_name' => 'AITF Website'
 ];
 
 if (isset($db)) {
@@ -340,7 +341,7 @@ if (isset($db)) {
                                 $mailer->Password = $mailConfig['password'];
                             }
                             $mailer->CharSet = 'UTF-8';
-                            $mailer->SMTPOptions = $smtpOptions;a
+                            $mailer->SMTPOptions = $smtpOptions;
                             $mailer->Timeout = 8;
                         };
 
@@ -450,17 +451,29 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
-            --secondary: #10b981;
-            --secondary-hover: #059669;
-            --accent: #f59e0b;
-            --accent-hover: #d97706;
-            --dark: #1a1a2e;
-            --light: #f8f9fa;
-            --glass: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --text: #2d3436;
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --accent-color: #3b82f6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --border-radius: 12px;
+            --border-radius-lg: 16px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
         
         * {
@@ -470,52 +483,61 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         }
         
         body {
-            background: #f5f7fb;
-            font-family: 'Poppins', sans-serif;
-            color: #1f2933;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--gray-800);
+            line-height: 1.6;
             min-height: 100vh;
-            overflow-x: hidden;
         }
         
         /* Header Styling */
         .heading_main h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            background: linear-gradient(45deg, #2196F3, #00BCD4);
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            background-clip: text;
+            text-transform: none;
+            letter-spacing: -0.025em;
             position: relative;
             display: inline-block;
-            padding-bottom: 15px;
+            padding-bottom: 16px;
         }
         
         .heading_main h2:after {
             content: '';
             position: absolute;
-            width: 60%;
-            height: 4px;
-            background: linear-gradient(90deg, #2196F3, #00BCD4);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
             bottom: 0;
-            left: 20%;
+            left: 50%;
+            transform: translateX(-50%);
             border-radius: 2px;
         }
         
         .form-card {
-            background: #0f172a;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            background: #ffffff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--border-radius-lg);
             padding: 40px;
-            margin-bottom: 40px;
-            border: 1px solid #1e293b;
-            color: #e2e8f0;
-            transition: all 0.3s ease;
+            margin: 24px 0;
+            max-width: 100%;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
         }
         
-        .form-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
         }
         
         /* 3D Button with Hover Effect */
@@ -559,23 +581,91 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
             max-width: 100%;
         }
         
+        /* Form Section Headers */
+        .form-section-header {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--gray-200);
+            position: relative;
+        }
+        
+        .form-section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+        
         /* Form Styling */
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 24px;
             position: relative;
         }
         
         .form-group label {
-            font-weight: 500;
-            margin-bottom: 8px;
             display: block;
-            color: #e2e8f0;
-            font-size: 15px;
-            transition: all 0.2s ease;
+            margin-bottom: 8px;
+            color: var(--gray-700);
+            font-weight: 500;
+            font-size: 0.95rem;
         }
         
-        .form-group:focus-within label {
-            color: var(--primary);
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            background: #ffffff;
+            color: var(--gray-800);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            outline: none;
+            transform: translateY(-1px);
+        }
+        
+        .form-control:hover {
+            border-color: var(--gray-300);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        select.form-control {
+            cursor: pointer;
+        }
+        
+        /* Radio and Checkbox Styling */
+        .form-group input[type="radio"],
+        .form-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            accent-color: var(--primary-color);
+        }
+        
+        .form-group input[type="radio"]:checked,
+        .form-group input[type="checkbox"]:checked {
+            accent-color: var(--primary-color);
+        }
+        
+        /* Required field indicator */
+        .required-label {
+            color: var(--error-color);
+            font-weight: 600;
+            margin-left: 4px;
         }
         
         /* Remove spinner buttons on number inputs */
@@ -592,44 +682,63 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         .signature-upload {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            background: #f8fafc;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 16px;
+            gap: 16px;
+            background: var(--gray-50);
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            transition: all 0.2s ease;
+        }
+        
+        .signature-upload:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.02);
         }
         
         .signature-upload-input {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
         
         .signature-upload-input input[type="file"] {
             width: 100%;
-            border: 1px dashed #cbd5e1;
-            padding: 10px;
-            border-radius: 10px;
-            background: #fff;
+            border: 2px dashed var(--gray-300);
+            padding: 16px;
+            border-radius: var(--border-radius);
+            background: #ffffff;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .signature-upload-input input[type="file"]:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.02);
         }
         
         .signature-upload-input small {
-            color: #6b7280;
+            color: var(--gray-500);
+            font-size: 0.875rem;
         }
         
         .signature-preview {
-            min-height: 130px;
+            min-height: 140px;
             max-width: 320px;
-            border: 1px dashed #cbd5e1;
-            border-radius: 10px;
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--border-radius);
             background: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 10px;
-            color: #94a3b8;
+            padding: 16px;
+            color: var(--gray-400);
             font-size: 0.9rem;
-            margin-top: 4px;
+            margin-top: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .signature-preview:hover {
+            border-color: var(--gray-400);
         }
         
         #sign-image-preview img {
@@ -638,77 +747,118 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
             width: auto;
             height: auto;
             object-fit: contain;
+            border-radius: 6px;
         }
         
+        /* Submit Button */
         .submit-btn {
-            background: linear-gradient(135deg, var(--primary), #4338ca);
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
             color: #ffffff;
             border: none;
-            padding: 16px 42px;
+            padding: 16px 48px;
+            border-radius: var(--border-radius);
             font-weight: 600;
-            letter-spacing: 0.5px;
+            font-size: 1rem;
             text-transform: uppercase;
-            font-size: 15px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            border-radius: 999px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
+            letter-spacing: 0.05em;
             cursor: pointer;
-            transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
-            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-lg);
             width: 100%;
-            max-width: 240px;
+            max-width: 300px;
             display: block;
-            margin: 20px auto 0;
+            margin: 32px auto 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
         }
         
         .submit-btn:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 14px 28px rgba(29, 78, 216, 0.4);
+            box-shadow: var(--shadow-xl);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+        }
+        
+        .submit-btn:hover:not(:disabled)::before {
+            left: 100%;
         }
         
         .submit-btn:active:not(:disabled) {
             transform: translateY(0);
-            box-shadow: 0 8px 18px rgba(29, 78, 216, 0.35);
+            box-shadow: var(--shadow);
         }
         
         .submit-btn:disabled,
         .submit-btn.disabled {
-            opacity: 0.55;
+            opacity: 0.6;
             cursor: not-allowed;
-            box-shadow: none;
+            box-shadow: var(--shadow-sm);
+            transform: none;
+        }
+        
+        /* Alert Messages */
+        .alert {
+            padding: 16px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 24px;
+            border: none;
+            font-weight: 500;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
+            border-left: 4px solid var(--error-color);
         }
         
         .required-warning {
             text-align: center;
-            color: #d97706;
-            font-weight: 700;
+            color: var(--error-color);
+            font-weight: 600;
             font-size: 0.95rem;
-            margin-top: 8px;
+            margin-top: 12px;
             display: none;
+            padding: 12px;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(239, 68, 68, 0.2);
         }
 
         /* Submit overlay */
         .submit-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 20, 25, 0.72);
-            backdrop-filter: blur(4px);
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
-            gap: 16px;
-            color: #e7e9ea;
-            font-weight: 700;
-            letter-spacing: 0.2px;
+            gap: 20px;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 0.025em;
             z-index: 2000;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.2s ease;
+            transition: opacity 0.3s ease;
         }
 
         .submit-overlay.show {
@@ -717,13 +867,13 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         }
 
         .loader-ring {
-            width: 56px;
-            height: 56px;
-            border: 4px solid rgba(255,255,255,0.16);
-            border-top-color: #2563eb;
+            width: 64px;
+            height: 64px;
+            border: 4px solid rgba(255,255,255,0.2);
+            border-top-color: var(--primary-color);
             border-radius: 50%;
             animation: spin 1s linear infinite;
-            box-shadow: 0 0 0 1px rgba(255,255,255,0.05);
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.1);
         }
 
         @keyframes spin {
@@ -731,56 +881,215 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         }
 
         .required-label {
-            color: #ef4444;
+            color: #c53030;
             font-weight: 700;
             margin-left: 4px;
-            text-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+        }
+        
+        /* Table Styling */
+        .table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .table th {
+            background: var(--gray-50);
+            color: var(--gray-700);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--gray-200);
+        }
+        
+        .table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--gray-100);
+            vertical-align: middle;
+        }
+        
+        .table tbody tr:hover {
+            background: var(--gray-50);
+        }
+        
+        .table-bordered {
+            border: 1px solid var(--gray-200);
+        }
+        
+        .table-bordered th,
+        .table-bordered td {
+            border: 1px solid var(--gray-200);
+        }
+        
+        /* Button Styling */
+        .btn {
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            font-size: 0.875rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        
+        .btn-success {
+            background: var(--success-color);
+            color: #ffffff;
+            border-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background: #059669;
+            border-color: #059669;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-default {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            border-color: var(--gray-300);
+        }
+        
+        .btn-default:hover {
+            background: var(--gray-200);
+            border-color: var(--gray-400);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
         }
         
         #add-standard-row {
             margin-left: 12px;
-            padding: 6px 12px;
-        }
-
-        .form-control {
-            background-color: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 12px 15px;
-            font-size: 15px;
-            color: #e2e8f0;
-            transition: all 0.3s;
-        }
-        
-        .form-control:focus {
-            background-color: #1e293b;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+            padding: 8px 16px;
+            background: var(--success-color);
             color: #ffffff;
-        }
-        
-        /* Submit Button */
-        .submit-btn {
-            background: linear-gradient(45deg, #4CAF50, #8BC34A);
-            color: white;
             border: none;
-            padding: 14px 35px;
-            border-radius: 50px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            border-radius: var(--border-radius);
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
-            width: 100%;
-            max-width: 200px;
-            display: block;
-            margin: 20px auto 0;
+            transition: all 0.2s ease;
         }
         
-        .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 7px 20px rgba(76, 175, 80, 0.4);
+        #add-standard-row:hover {
+            background: #059669;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+        
+        /* Note and Info Boxes */
+        .note-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 1px solid #f59e0b;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .note-box p {
+            color: #92400e;
+            margin-bottom: 8px;
+        }
+        
+        .note-box ul {
+            color: #78350f;
+        }
+        
+        .note-box li {
+            margin-bottom: 6px;
+        }
+        
+        .signature-info-box {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .declaration-box {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border: 1px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-top: 20px;
+        }
+        
+        .declaration-box label {
+            color: var(--gray-700);
+        }
+        
+        /* Employee Structure Table */
+        .employee-structure-wrapper {
+            background: var(--gray-50);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .employee-structure-table {
+            font-size: 0.875rem;
+        }
+        
+        .employee-structure-table th {
+            background: var(--gray-100);
+            font-size: 0.8rem;
+            padding: 8px 12px;
+        }
+        
+        .employee-structure-table td {
+            padding: 8px 12px;
+        }
+        
+        .employee-structure-table input {
+            padding: 6px 8px;
+            font-size: 0.875rem;
+        }
+        
+        /* Other Certificates */
+        .other-certificates-wrapper {
+            background: var(--gray-50);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .other-cert-table {
+            font-size: 0.875rem;
+        }
+        
+        .other-cert-table th {
+            background: var(--gray-100);
+            font-size: 0.8rem;
+            padding: 8px 12px;
+        }
+        
+        .other-cert-table td {
+            padding: 8px 12px;
+        }
+        
+        .other-cert-table input {
+            padding: 6px 8px;
+            font-size: 0.875rem;
+        }
+        
+        .add-row-btn {
+            margin-top: 12px;
         }
         
         /* PDF Viewer Styling */
@@ -812,12 +1121,15 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         .section-header h2 {
             font-size: 3.5rem;
             font-weight: 800;
-            background: linear-gradient(90deg, #4f46e5, #10b981, #f59e0b);
+            background: linear-gradient(45deg, #fff, #e0e0e0);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
             position: relative;
             display: inline-block;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
         .section-header h2::after {
@@ -873,41 +1185,98 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
             display: none;
         }
         
+        /* Standard rows spacing */
+        .standard-row {
+            margin-bottom: 16px;
+        }
+        
+        /* Other certificates details */
+        #other-certificates-details {
+            margin-top: 12px;
+        }
+        
+        /* Card hover effects */
+        .text-center.p-4:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+        
         /* Responsive Design */
         @media (max-width: 768px) {
             .heading_main h2 {
-                font-size: 2.2rem;
-            }
-            
-            .pdf-container embed {
-                height: 500px;
+                font-size: 2rem;
             }
             
             .form-card {
-                padding: 20px 15px;
+                padding: 24px 20px;
+                margin: 16px 0;
             }
             
-            /* Header responsive adjustments */
-            .section[style*="background: linear-gradient"] h1 {
-                font-size: 2.5rem !important;
+            .form-section-header {
+                font-size: 1.125rem;
+                margin-bottom: 20px;
             }
             
-            .section[style*="background: linear-gradient"] p {
-                font-size: 1rem !important;
+            .form-group {
+                margin-bottom: 20px;
             }
             
-            .section[style*="background: linear-gradient"] {
-                padding: 140px 0 40px !important;
+            .submit-btn {
+                padding: 14px 32px;
+                font-size: 0.95rem;
+                max-width: 250px;
+            }
+            
+            .table th,
+            .table td {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .employee-structure-table th,
+            .employee-structure-table td {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+            }
+            
+            .signature-upload {
+                padding: 16px;
+            }
+            
+            .signature-preview {
+                min-height: 120px;
+                max-width: 280px;
             }
         }
         
         @media (max-width: 576px) {
-            .section[style*="background: linear-gradient"] h1 {
-                font-size: 2rem !important;
+            .heading_main h2 {
+                font-size: 1.75rem;
             }
             
-            .section[style*="background: linear-gradient"] {
-                padding: 120px 0 40px !important;
+            .form-card {
+                padding: 20px 16px;
+            }
+            
+            .form-section-header {
+                font-size: 1rem;
+                margin-bottom: 16px;
+            }
+            
+            .submit-btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+                max-width: 200px;
+            }
+            
+            .table {
+                font-size: 0.75rem;
+            }
+            
+            .table th,
+            .table td {
+                padding: 6px 8px;
             }
         }
     </style>
@@ -919,19 +1288,20 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
     </head>
     
     <!-- Online Form Header -->
-    <div class="section" style="padding: 180px 0 60px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); position: relative;">
-        <div class="container">
+    <div class="section" style="padding: 120px 0 80px; background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);"></div>
+        <div class="container" style="position: relative; z-index: 1;">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
                     <div style="text-align: center;">
-                        <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 20px; line-height: 1.6;">
+                        <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 24px; line-height: 1.6; font-weight: 400;">
                             Please fill out the form below to submit your application for certification.
                         </p>
-                        <h1 style="color: #fff; font-size: 3.5rem; font-weight: 800; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 2px; position: relative; display: inline-block;">
+                        <h1 style="color: #fff; font-size: 3rem; font-weight: 700; margin-bottom: 20px; text-transform: none; letter-spacing: -0.025em; position: relative; display: inline-block;">
                             APPLICATION FORM
-                            <span style="display: block; width: 80px; height: 4px; background: linear-gradient(90deg, #2196F3, #00BCD4); margin: 15px auto 0; border-radius: 2px;"></span>
+                            <span style="display: block; width: 80px; height: 3px; background: linear-gradient(90deg, var(--primary-color), var(--accent-color)); margin: 16px auto 0; border-radius: 2px;"></span>
                         </h1>
-                        <p style="color: rgba(255,255,255,0.8); font-size: 1.2rem; max-width: 700px; margin: 25px auto 0; line-height: 1.8;">
+                        <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem; max-width: 700px; margin: 24px auto 0; line-height: 1.7;">
                             Begin your journey to ISO Certification with our streamlined application process.<br>
                             Fill the form below and take the first step towards excellence.
                         </p>
@@ -940,17 +1310,17 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
             </div>
         </div>
     </div>
-    <div class="section" id="online-application-form" style="padding: 40px 0;">
+    <div class="section" id="online-application-form" style="padding: 60px 0 80px;">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
-                    <div class="form-card" style="background: rgba(255, 255, 255, 0.98); color: #1f2933;">
+                    <div class="form-card">
                         <?php if (!empty($success_message)) { ?>
-                            <div class="alert alert-success" style="border-radius: 8px; padding: 12px 16px; margin-bottom: 20px;">
+                            <div class="alert alert-success">
                                 <?php echo htmlspecialchars($success_message, ENT_QUOTES, 'UTF-8'); ?>
                             </div>
                         <?php } elseif (!empty($error_message)) { ?>
-                            <div class="alert alert-danger" style="border-radius: 8px; padding: 12px 16px; margin-bottom: 20px;">
+                            <div class="alert alert-danger">
                                 <?php echo htmlspecialchars($error_message, ENT_QUOTES, 'UTF-8'); ?>
                             </div>
                         <?php } ?>
@@ -958,21 +1328,21 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                             <input type="hidden" name="public_audit_application" value="1">
                             <div class="row">
                                 <div class="col-md-12">
-                                    <h4 style="margin-bottom: 20px; font-weight: 700;">1. Data of Organisation Applying for Certification</h4>
+                                    <h4 class="form-section-header">1. Data of Organisation Applying for Certification</h4>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label>Organization name <span class="required-label">*</span></label>
                                         <input type="text" name="org_name" class="form-control" required value="<?php echo isset($_POST['org_name']) ? htmlspecialchars($_POST['org_name'], ENT_QUOTES, 'UTF-8') : ''; ?>">
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label>Contact person with designation <span class="required-label">*</span></label>
                                         <input type="text" name="contact_person" class="form-control" required value="<?php echo isset($_POST['contact_person']) ? htmlspecialchars($_POST['contact_person'], ENT_QUOTES, 'UTF-8') : ''; ?>">
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label>Designation</label>
                                         <input type="text" name="contact_designation" class="form-control" value="<?php echo isset($_POST['contact_designation']) ? htmlspecialchars($_POST['contact_designation'], ENT_QUOTES, 'UTF-8') : ''; ?>">
@@ -1014,8 +1384,8 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                         <input type="text" name="gstin" class="form-control" required value="<?php echo isset($_POST['gstin']) ? htmlspecialchars($_POST['gstin'], ENT_QUOTES, 'UTF-8') : ''; ?>">
                                     </div>
                                 </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">2. Company Structure</h4>
+                                <div class="col-md-12">
+                                    <h4 class="form-section-header">2. Company Structure</h4>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -1051,8 +1421,8 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                         <textarea name="legal_obligations" class="form-control" rows="2" placeholder="If yes, please specify."><?php echo isset($_POST['legal_obligations']) ? htmlspecialchars($_POST['legal_obligations'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
                                     </div>
                                 </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">3. Certification Requirement</h4>
+                                <div class="col-md-12">
+                                    <h4 class="form-section-header">3. Certification Requirement</h4>
                                 </div>
                                 <div class="col-md-12">
                                     <div class="form-group">
@@ -1097,7 +1467,7 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                                 $stdVal = isset($stdInput[$i]) ? $stdInput[$i] : '';
                                                 $accVal = isset($accInput[$i]) ? $accInput[$i] : '';
                                             ?>
-                                            <div class="row align-items-end standard-row" style="margin-bottom:10px;">
+                                            <div class="row align-items-end standard-row">
                                                 <div class="col-md-6">
                                                     <label>Standard applied for</label>
                                                     <select name="standard_applied[]" class="form-control">
@@ -1132,8 +1502,8 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                         <textarea name="scope_requirement" class="form-control" rows="3"><?php echo isset($_POST['scope_requirement']) ? htmlspecialchars($_POST['scope_requirement'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
                                     </div>
                                 </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">4. Multisite Information</h4>
+                                <div class="col-md-12">
+                                    <h4 class="form-section-header">4. Multisite Information</h4>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -1156,8 +1526,8 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                         <textarea name="multisite_sites" class="form-control" rows="3" placeholder="Site 1: Address, Processes / Operations&#10;Site 2: Address, Processes / Operations&#10;..."><?php echo isset($_POST['multisite_sites']) ? htmlspecialchars($_POST['multisite_sites'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
                                     </div>
                                 </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">5. Employee Structure</h4>
+                                <div class="col-md-12">
+                                    <h4 class="form-section-header">5. Employee Structure</h4>
                                 </div>
                                 <div class="col-md-12">
                                     <div class="employee-structure-wrapper">
@@ -1278,8 +1648,8 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                         <textarea name="employees_excluded_details" class="form-control" rows="2" placeholder="If yes, please explain."><?php echo isset($_POST['employees_excluded_details']) ? htmlspecialchars($_POST['employees_excluded_details'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
                                     </div>
                                 </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">6. Describe your organisation</h4>
+                                <div class="col-md-12">
+                                    <h4 class="form-section-header">6. Describe your organisation</h4>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
@@ -1333,12 +1703,34 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">7. Other information</h4>
-                                </div>
                                 <div class="col-md-12">
+                                    <h4 class="form-section-header">7. Other information</h4>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Date of system implementation</label>
+                                        <input type="text" name="system_implementation_date" class="form-control" placeholder="dd-mm-yyyy" value="<?php echo isset($_POST['system_implementation_date']) ? htmlspecialchars($_POST['system_implementation_date'], ENT_QUOTES, 'UTF-8') : ''; ?>">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Proposed month-year to conduct the audit</label>
+                                        <input type="text" name="proposed_audit_month" class="form-control" placeholder="MM-YYYY" value="<?php echo isset($_POST['proposed_audit_month']) ? htmlspecialchars($_POST['proposed_audit_month'], ENT_QUOTES, 'UTF-8') : ''; ?>">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Have any management system consultancy services been taken?</label>
+                                        <div>
+                                            <label style="margin-right:15px;"><input type="radio" name="consultancy_services_taken" value="Yes" <?php echo (isset($_POST['consultancy_services_taken']) && $_POST['consultancy_services_taken'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
+                                            <label><input type="radio" name="consultancy_services_taken" value="No" <?php echo (isset($_POST['consultancy_services_taken']) && $_POST['consultancy_services_taken'] === 'No') ? 'checked' : ''; ?>> No</label>
+                                        </div>
+                                        <textarea name="consultancy_details" class="form-control" rows="2" placeholder="If yes, by whom and period of services."><?php echo isset($_POST['consultancy_details']) ? htmlspecialchars($_POST['consultancy_details'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
                                     <div class="other-certificates-wrapper">
-                                        <div class="form-group" style="margin-bottom: 10px;">
+                                        <div class="form-group">
                                             <label style="display:block; margin-bottom:6px;">Does the company have any other valid certificate(s)?</label>
                                             <label style="margin-right:15px; font-weight: 500;"><input type="radio" name="other_certificates_flag" value="Yes"> Yes</label>
                                             <label style="font-weight: 500;"><input type="radio" name="other_certificates_flag" value="No" checked> No</label>
@@ -1379,28 +1771,6 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                         <textarea name="other_certificates" id="other_certificates_field" style="display:none;"><?php echo isset($_POST['other_certificates']) ? htmlspecialchars($_POST['other_certificates'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Date of system implementation</label>
-                                        <input type="text" name="system_implementation_date" class="form-control" placeholder="dd-mm-yyyy" value="<?php echo isset($_POST['system_implementation_date']) ? htmlspecialchars($_POST['system_implementation_date'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Proposed month-year to conduct the audit</label>
-                                        <input type="text" name="proposed_audit_month" class="form-control" placeholder="MM-YYYY" value="<?php echo isset($_POST['proposed_audit_month']) ? htmlspecialchars($_POST['proposed_audit_month'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>Have any management system consultancy services been taken?</label>
-                                        <div>
-                                            <label style="margin-right:15px;"><input type="radio" name="consultancy_services_taken" value="Yes" <?php echo (isset($_POST['consultancy_services_taken']) && $_POST['consultancy_services_taken'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
-                                            <label><input type="radio" name="consultancy_services_taken" value="No" <?php echo (isset($_POST['consultancy_services_taken']) && $_POST['consultancy_services_taken'] === 'No') ? 'checked' : ''; ?>> No</label>
-                                        </div>
-                                        <textarea name="consultancy_details" class="form-control" rows="2" placeholder="If yes, by whom and period of services."><?php echo isset($_POST['consultancy_details']) ? htmlspecialchars($_POST['consultancy_details'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-                                    </div>
-                                </div>
                                 <div class="col-md-12" style="margin-top: 20px;">
                                     <div class="row">
                                         <div class="col-md-7">
@@ -1414,15 +1784,15 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                         </div>
                                         <div class="col-md-5">
                                             <div class="signature-info-box">
-                                                <div class="form-group" style="margin-bottom: 10px;">
+                                                <div class="form-group">
                                                     <label>Name</label>
                                                     <input type="text" name="sign_name" class="form-control" required value="<?php echo isset($_POST['sign_name']) ? htmlspecialchars($_POST['sign_name'], ENT_QUOTES, 'UTF-8') : ''; ?>">
                                                 </div>
-                                                <div class="form-group" style="margin-bottom: 10px;">
+                                                <div class="form-group">
                                                     <label>Designation <span class="required-label">*</span></label>
                                                     <input type="text" name="sign_designation" class="form-control" required value="<?php echo isset($_POST['sign_designation']) ? htmlspecialchars($_POST['sign_designation'], ENT_QUOTES, 'UTF-8') : ''; ?>">
                                                 </div>
-                                                <div class="form-group" style="margin-bottom: 0;">
+                                                <div class="form-group">
                                                     <label>Date <span class="required-label">*</span></label>
                                                     <input type="text" name="sign_date" class="form-control" placeholder="dd-mm-yyyy" required value="<?php echo isset($_POST['sign_date']) ? htmlspecialchars($_POST['sign_date'], ENT_QUOTES, 'UTF-8') : ''; ?>">
                                                 </div>
@@ -1432,7 +1802,7 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                 </div>
                                 <div class="col-md-12">
                                     <div class="declaration-box">
-                                        <div class="form-group" style="margin-bottom: 10px;">
+                                        <div class="form-group">
                                             <label style="display:flex; align-items:flex-start; gap:8px; font-weight: 500;">
                                                 <input type="checkbox" name="declaration_confirmed" value="1" required style="margin-top: 4px;" <?php echo isset($_POST['declaration_confirmed']) ? 'checked' : ''; ?>>
                                                 <span style="font-size: 0.9rem; color: #111827;">I hereby declare that the information provided above is true, correct and complete and that we agree to abide by the applicable certification requirements of A.I.T.F. Management Certification Limited. <span class="required-label">*</span></span>
@@ -1518,13 +1888,13 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
     </style>
 
     <!-- Main Content Section - Full Width -->
-    <div class="section margin-top_50" style="padding: 60px 0; width: 100%;">
+    <div class="section margin-top_50" style="padding: 80px 0; width: 100%;">
         <div class="container" style="max-width: 100%; width: 100%; padding: 0 15px;">
             <div class="row justify-content-center" style="margin: 0 auto; max-width: 1200px; width: 100%;">
                 <div class="col-12">
-                    <div class="form-card" style="background: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 15px; padding: 40px; width: 100%;">
-                        <h3 class="text-center mb-4" style="color: #1a1a2e; font-size: 2rem; font-weight: 700;">ISO Certification Application</h3>
-                        <p class="text-center" style="color: #4a5568; font-size: 1.1rem; line-height: 1.8; max-width: 800px; margin: 0 auto 30px;">
+                    <div class="form-card" style="background: #ffffff; border: 1px solid var(--gray-200); border-radius: var(--border-radius-lg); padding: 48px; width: 100%; box-shadow: var(--shadow-lg);">
+                        <h3 class="text-center mb-4" style="color: var(--gray-800); font-size: 2rem; font-weight: 600; margin-bottom: 16px;">ISO Certification Application</h3>
+                        <p class="text-center" style="color: var(--gray-600); font-size: 1.05rem; line-height: 1.7; max-width: 800px; margin: 0 auto 40px;">
                            Our dedicated team is available to support you at every stage of the ISO certification process.
 If you are completing the application offline, please download our Audit Application Form. After filling it out, submit the form through our portal or email it to our support team for further assistance.
                         </p>
@@ -1533,38 +1903,41 @@ If you are completing the application offline, please download our Audit Applica
                         <div class="row mt-5">
                             <div class="col-md-4 mb-4">
                                 <a href="contactUS.php" style="text-decoration: none; display: block; height: 100%;">
-                                    <div class="text-center p-4" style="background: #ffffff; border-radius: 12px; height: 100%; transition: all 0.3s ease; border: 1px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #6c63ff, #4a90e2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; transition: all 0.3s ease;">
+                                    <div class="text-center p-4" style="background: #ffffff; border-radius: var(--border-radius); height: 100%; transition: all 0.3s ease; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); position: relative; overflow: hidden;">
+                                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary-color), var(--accent-color));"></div>
+                                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; transition: all 0.3s ease; box-shadow: var(--shadow);">
                                             <i class="fa fa-phone" style="font-size: 1.5rem; color: white;"></i>
                                         </div>
-                                        <h5 style="color: #1a1a2e; font-weight: 600; margin-bottom: 10px;">Need Help?</h5>
-                                        <p style="color: #4a5568; font-size: 0.95rem; margin-bottom: 0;">Contact our support team for any questions about the application process.</p>
+                                        <h5 style="color: var(--gray-800); font-weight: 600; margin-bottom: 12px;">Need Help?</h5>
+                                        <p style="color: var(--gray-600); font-size: 0.95rem; margin-bottom: 0;">Contact our support team for any questions about the application process.</p>
                                     </div>
                                 </a>
                             </div>
                             
                             <div class="col-md-4 mb-4">
-                                <div class="text-center p-4" style="background: #ffffff; border-radius: 12px; height: 100%; border: 1px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                                   <a href="contactUS.php" style="text-decoration: none;">    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #6c63ff, #4a90e2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
-                                        <i class="fa fa-clock-o" style="font-size: 1.5rem; color: white;"></i>
+                                <a href="contactUS.php" style="text-decoration: none; display: block; height: 100%;">
+                                   <div class="text-center p-4" style="background: #ffffff; border-radius: var(--border-radius); height: 100%; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; transition: all 0.3s ease;">
+                                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary-color), var(--accent-color));"></div>
+                                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; transition: all 0.3s ease; box-shadow: var(--shadow);">
+                                            <i class="fa fa-clock-o" style="font-size: 1.5rem; color: white;"></i>
+                                        </div>
+                                        <h5 style="color: var(--gray-800); font-weight: 600; margin-bottom: 12px;">Processing Time</h5>
+                                        <p style="color: var(--gray-600); font-size: 0.95rem; margin-bottom: 0;">Applications are typically processed within 2-3 business days of submission.</p>
                                     </div>
-                                    <h5 style="color: #1a1a2e; font-weight: 600; margin-bottom: 10px;">Processing Time</h5>
-                                    <p style="color: #4a5568; font-size: 0.95rem; margin-bottom: 0;">Applications are typically processed within 2-3 business days of submission.</p>
-                                </div></a>
-                                
-                             
+                                </a>
                             </div>
                             
                             <div class="col-md-4 mb-4">
-                                <div class="text-center p-4" style="background: #ffffff; border-radius: 12px; height: 100%; border: 1px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                                   <a href="contactUS.php" style="text-decoration: none;">   <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #6c63ff, #4a90e2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
-                                        <i class="fa fa-envelope" style="font-size: 1.5rem; color: white;"></i>
+                                <a href="contactUS.php" style="text-decoration: none; display: block; height: 100%;">
+                                   <div class="text-center p-4" style="background: #ffffff; border-radius: var(--border-radius); height: 100%; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; transition: all 0.3s ease;">
+                                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary-color), var(--accent-color));"></div>
+                                        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; transition: all 0.3s ease; box-shadow: var(--shadow);">
+                                            <i class="fa fa-envelope" style="font-size: 1.5rem; color: white;"></i>
+                                        </div>
+                                        <h5 style="color: var(--gray-800); font-weight: 600; margin-bottom: 12px;">Email Support</h5>
+                                        <p style="color: var(--gray-600); font-size: 0.95rem; margin-bottom: 0;">Send your completed forms to: <a href="mailto:aitfindia@gmail.com" style="color: var(--primary-color); text-decoration: none; font-weight: 500;">varklyglobal@gmail.com</a></p>
                                     </div>
-                                    <h5 style="color: #1a1a2e; font-weight: 600; margin-bottom: 10px;">Email Support</h5>
-                                    <p style="color: #4a5568; font-size: 0.95rem; margin-bottom: 0;">Send your completed forms to: <a href="mailto:aitfindia@gmail.com" style="color: #2563eb; text-decoration: none; font-weight: 500;">aitfindia@gmail.com</a></p>
-                                </div></a>
-                                
-                              
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -1575,7 +1948,7 @@ If you are completing the application offline, please download our Audit Applica
 
     <!-- Full Width Footer Wrapper -->
     <div style="width: 100vw; margin-left: calc(50% - 50vw); overflow-x: hidden;">
-        <?php include './footerSource.php'; ?>
+        <?php include './footer.php'; ?>
     </div>
     <div class="submit-overlay" id="submitOverlay" aria-live="polite" aria-busy="true">
         <div class="loader-ring" aria-hidden="true"></div>

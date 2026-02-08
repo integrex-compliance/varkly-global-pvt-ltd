@@ -2522,7 +2522,7 @@ $csgttax = $taxationDetails["rate"];
                             var monthNumber = parseInt(dateArray[1], 10) - 1;
                             var monthName = monthNames[monthNumber] || dateArray[1];
                             var year = (typeof moment !== 'undefined') ? moment(dateArray[2], 'YYYY').format('YY') : dateArray[2].slice(-2);
-                            var newAllotment = 'AITF/' + monthName + '-' + year + '/' + data;
+                            var newAllotment = 'VGPL/' + monthName + '-' + year + '/' + data;
                             console.log('✅ Generated NEW allotment:', newAllotment);
                             $('.allotmentNo').val(newAllotment);
                             $(".newCount").val(data);

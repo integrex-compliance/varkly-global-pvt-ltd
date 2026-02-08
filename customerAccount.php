@@ -144,8 +144,21 @@
                             $isoLikePattern = '%' . $singleStandard . '%';
                             $officeStmt->bindParam(':isoLabel', $isoLikePattern);
                             
+                            // DEBUG: Check what records exist for this crr_id
+                            $debugQuery = "SELECT iso_label, certificate_no FROM cdc_report_review_office_use WHERE crr_id = :debugCrrId";
+                            $debugStmt = $db->prepare($debugQuery);
+                            $debugStmt->bindParam(':debugCrrId', $crrData['crr_id']);
+                            $debugStmt->execute();
+                            $debugRecords = $debugStmt->fetchAll(PDO::FETCH_ASSOC);
+                            error_log("DEBUG - All office_use records for crr_id {$crrData['crr_id']}: " . json_encode($debugRecords));
+                            error_log("DEBUG - Looking for pattern '{$isoLikePattern}' for standard '{$singleStandard}'");
+                            
                             $officeStmt->execute();
                             $officeData = $officeStmt->fetch(PDO::FETCH_ASSOC);
+                            
+                            if (!$officeData) {
+                                error_log("DEBUG - No matching record found for pattern '{$isoLikePattern}' in crr_id {$crrData['crr_id']}");
+                            }
                             
                             if ($officeData && !empty(trim($officeData['certificate_no']))) {
                                 $certInfo['certification_no'] = trim($officeData['certificate_no']);
@@ -155,6 +168,7 @@
                                 if (!empty($officeData['expire_date'])) {
                                     $certInfo['expire_date'] = $officeData['expire_date'];
                                 }
+                                error_log("Found cert number in office_use table for {$singleStandard}: " . $certInfo['certification_no']);
                             }
                         }
                         
@@ -189,6 +203,8 @@
                     if (stripos($clientInfo['customer_name'], 'ALLY INTERNATIONAL') !== false && 
                         stripos($singleStandard, '45001') !== false) {
                         
+                        error_log("ALLY INTERNATIONAL FIX: Forcing ISO 45001:2018 certificate number to 383425814511");
+                        
                         // FORCE UPDATE: Always update the database record to have the correct certificate number
                         $correctNumber = "383425814511";
                         $forceUpdateQuery = "UPDATE cdc_report_review_office_use 
@@ -203,13 +219,17 @@
                         $certInfo['certification_no'] = $correctNumber;
                         $certInfo['issue_date'] = '2025-12-24';
                         $certInfo['expire_date'] = '2028-10-11';
+                        error_log("ALLY INTERNATIONAL FIX: FORCED certificate number to $correctNumber");
                     }
                     
                     // FALLBACK: If CDC table is empty, use customer_info.certification_no (for single ISO clients)
                     if (empty($certInfo['certification_no']) && !empty($clientInfo['certification_no'])) {
                         $certInfo['certification_no'] = $clientInfo['certification_no'];
+                        error_log("Using fallback cert number from customer_info: " . $clientInfo['certification_no'] . " for " . $singleStandard);
                     } else if (!empty($certInfo['certification_no'])) {
+                        error_log("Using CDC cert number: " . $certInfo['certification_no'] . " for " . $singleStandard . " (service_id: " . $standard['serviceca_id'] . ")");
                     } else {
+                        error_log("No certificate number found for " . $singleStandard . " (service_id: " . $standard['serviceca_id'] . ")");
                     }
                     
                     // Calculate expire date if not found (3 years from issue date)
@@ -239,6 +259,16 @@
                 }
             }
             $allCertificates = $uniqueCertificates;
+            
+            // DEBUG: Log certificate data (remove after testing)
+            error_log("=== CUSTOMER ACCOUNT DEBUG ===");
+            error_log("Customer ID: " . $customerId);
+            error_log("Customer Name: " . $clientInfo['customer_name']);
+            error_log("Main Cert No from customer_info: " . ($clientInfo['certification_no'] ?? '(NOT SET)'));
+            error_log("Total certificates found: " . count($allCertificates));
+            foreach ($allCertificates as $idx => $cert) {
+                error_log("Cert " . ($idx + 1) . " - Standard: " . $cert['standard_name'] . ", Cert No: " . ($cert['certification_no'] ?? '(EMPTY)'));
+            }
             
             // If we have certificates from the query, use the first one for backward compatibility
             if (count($allCertificates) > 0) {
@@ -512,98 +542,6 @@
             margin: 5px 1px 3px 0px;
             border: 1px solid rgba(81, 203, 238, 1);
         }
-        
-        /* Enhanced styling for date columns with a tag/badge design */
-        .table-edit-control small {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 15px;
-            border-radius: 25px;
-            margin: 2px 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            color: #fff !important;
-            font-size: 0.85em;
-        }
-
-        .table-edit-control small::before {
-            font-family: 'FontAwesome';
-            margin-right: 8px;
-            font-size: 1.1em;
-        }
-        
-        /* Style for Proposed due on date column */
-        .service_details tr td:nth-child(2) .table-edit-control small {
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-            border: 1px solid #1d4ed8;
-        }
-        .service_details tr td:nth-child(2) .table-edit-control small::before {
-            content: '\f073'; /* Calendar icon */
-        }
-        
-        /* Style for Sent on date column */
-        .service_details tr td:nth-child(3) .table-edit-control small {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            border: 1px solid #047857;
-        }
-        .service_details tr td:nth-child(3) .table-edit-control small::before {
-            content: '\f1d8'; /* Send icon */
-        }
-        
-        /* Hover effects for date cells */
-        .service_details tr td:nth-child(2):hover .table-edit-control small,
-        .service_details tr td:nth-child(3):hover .table-edit-control small {
-            transform: translateY(-2px) scale(1.05);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-        
-        /* Style for Action column text */
-        .service_details tr td:nth-child(1) .table-edit-control small {
-            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-            border: 1px solid #6d28d9;
-        }
-        .service_details tr td:nth-child(1) .table-edit-control small::before {
-            content: '\f0b1'; /* List icon */
-        }
-        
-        .service_details tr td:nth-child(1):hover .table-edit-control small {
-            transform: translateY(-2px) scale(1.05);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-        
-        /* Add shimmer effect on hover */
-        .service_details tr td:hover .table-edit-control small::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            animation: shimmer 0.6s ease-in-out;
-        }
-        
-        @keyframes shimmer {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-        
-        .table-edit-control {
-            padding: 4px 8px;
-            border-radius: 6px;
-            transition: all 0.2s ease;
-        }
-        
-        .table-edit-control:hover {
-            background-color: rgba(59, 130, 246, 0.05);
-        }
     </style>
 
     <div id="page-content-wrapper">       
@@ -620,95 +558,99 @@
 
         <div class="page-content inset">
             <div class="row" style="">
-                    <div class="row client-details-container" style="padding: 50px; margin: 20px; background: linear-gradient(145deg, #0f2944 0%, #071e35 50%, #051c30 100%); border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(37, 99, 235, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1); border: 1px solid rgba(37, 99, 235, 0.4); position: relative; margin-bottom: 30px; overflow: hidden;">
-                        <div class="client-details-header" style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 50%, #3b82f6 100%); opacity: 0.8;"></div>
+                <div class="top_qms_page">
+                    <div class="row">
+                        <div class="col-sm-12 qms_customer_name <?php if ($clientInfo['audit_status'] === 'Application canceled') echo 'canceled-client-header'; ?>" style="display: flex; align-items: center; gap: 8px;">
+                            <span><i class="fa fa-building"></i></span>
+                            <span style="flex: 1 1 auto;"><?php echo $clientInfo['customer_name']; ?></span>
+                            <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+                                <a  class="editCustomerDetails" style="color: white;" data-id="<?php echo $clientInfo['id'] ?>" title="Edit client details">
+                                    <span><i class="fa fa-edit"></i></span>
+                                </a> 
+                                <a class="deleteCustomerDetails" style="color: white;" data-id="<?php echo $clientInfo['id'] ?>" title="Delete customer details">
+                                    <span><i class="fa fa-trash-o"></i></span>
+                                </a>
+                                <?php if ($clientInfo['audit_status'] === 'Application canceled') { ?>
+                                    <a class="enableApplication" style="color: white;" data-id="<?php echo $clientInfo['id'] ?>" title="Enable application">
+                                        <span><i class="fa fa-undo"></i></span>
+                                    </a>
+                                <?php } else { ?>
+                                    <a class="cancelApplication" style="color: white;" data-id="<?php echo $clientInfo['id'] ?>" title="Cancel application">
+                                        <span><i class="fa fa-ban"></i></span>
+                                    </a>
+                                <?php } ?>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="padding-top: 50px;">
                         <div class="col-sm-6">
-                            <div class="row client-field-row client-name-row" style="padding: 24px 28px; margin-bottom: 28px; background: linear-gradient(145deg, rgba(59, 130, 246, 0.2) 0%, rgba(37, 99, 235, 0.15) 100%); border-radius: 18px; backdrop-filter: blur(20px); border: 2px solid rgba(59, 130, 246, 0.4); box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1); position: relative; overflow: hidden;">
-                                <div class="field-icon" style="position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: rgba(96, 165, 250, 0.6); font-size: 1.2em;"><i class="fa fa-building"></i></div>
-                                <div class="col-xs-3" style="padding-left: 35px;">
-                                    <span class="field-label" style="color: #93c5fd; font-size: 0.85em; text-transform: uppercase; font-weight: 700; letter-spacing: 1.8px;" title="Client Name">Client Name</span>
+                            <div class="row" style="padding: 5px; padding-left: 20px">
+                                <div class="col-xs-3">
+                                    <span style="color: black" title="GSTIN number">GSTIN number </span>
                                 </div>
                                 <div class="col-xs-9">
-                                    <span class="field-value" style="color: #ffffff; font-weight: 800; font-size: 1.5em; line-height: 1.3; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4); letter-spacing: 0.5px;"><?php echo $clientInfo['customer_name']; ?></span>
+                                    <span style="color: gray"><?php echo $clientInfo['gstin_no'] ?></span>
                                 </div>
                             </div>
-                            <div class="row client-field-row" style="padding: 18px 22px; margin-bottom: 22px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%); border-radius: 14px; backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;">
-                                <div class="field-icon" style="position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: rgba(148, 163, 184, 0.6); font-size: 1.1em;"><i class="fa fa-certificate"></i></div>
-                                <div class="col-xs-3" style="padding-left: 35px;">
-                                    <span class="field-label" style="color: #cbd5e1; font-size: 0.8em; text-transform: uppercase; font-weight: 600; letter-spacing: 1.2px;" title="GSTIN number">GSTIN number</span>
+                            <div class="row" style="padding: 5px; padding-left: 20px">
+                                <div class="col-xs-3">
+                                    <span style="color: black" title="Unique Id">Unique Id</span>
                                 </div>
                                 <div class="col-xs-9">
-                                    <span class="field-value" style="color: #f1f5f9; font-weight: 700; font-size: 1.15em; line-height: 1.4; letter-spacing: 0.3px;"><?php echo $clientInfo['gstin_no'] ?></span>
+                                    <span style="color: gray"><?php echo $clientInfo['unique_id'] ?></span>
                                 </div>
                             </div>
-                            <div class="row client-field-row" style="padding: 18px 22px; margin-bottom: 22px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%); border-radius: 14px; backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;">
-                                <div class="field-icon" style="position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: rgba(148, 163, 184, 0.6); font-size: 1.1em;"><i class="fa fa-fingerprint"></i></div>
-                                <div class="col-xs-3" style="padding-left: 35px;">
-                                    <span class="field-label" style="color: #cbd5e1; font-size: 0.8em; text-transform: uppercase; font-weight: 600; letter-spacing: 1.2px;" title="Unique Id">Unique Id</span>
+                            <div class="row" style="padding: 5px; padding-left: 20px">
+                                <div class="col-xs-3">
+                                    <span style="color: black" title="Address">Address</span>
                                 </div>
                                 <div class="col-xs-9">
-                                    <span class="field-value" style="color: #f1f5f9; font-weight: 700; font-size: 1.15em; line-height: 1.4; letter-spacing: 0.3px;"><?php echo $clientInfo['unique_id'] ?></span>
+                                    <span style="color: gray"><?php echo $clientInfo['address'] ?></span>
                                 </div>
                             </div>
-                            <div class="row client-field-row" style="padding: 18px 22px; margin-bottom: 22px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%); border-radius: 14px; backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;">
-                                <div class="field-icon" style="position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: rgba(148, 163, 184, 0.6); font-size: 1.1em;"><i class="fa fa-map-marker"></i></div>
-                                <div class="col-xs-3" style="padding-left: 35px;">
-                                    <span class="field-label" style="color: #cbd5e1; font-size: 0.8em; text-transform: uppercase; font-weight: 600; letter-spacing: 1.2px;" title="Address">Address</span>
-                                </div>
-                                <div class="col-xs-9">
-                                    <span class="field-value" style="color: #f1f5f9; font-weight: 700; font-size: 1.15em; line-height: 1.6; letter-spacing: 0.3px;"><?php echo $clientInfo['address'] ?></span>
-                                </div>
-                            </div>
-                            <div class="row client-field-row contact-row" style="padding: 18px 22px; margin-bottom: 22px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%); border-radius: 14px; backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; display: flex; align-items: center;">
-                                <div class="field-icon" style="position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: rgba(148, 163, 184, 0.6); font-size: 1.1em;"><i class="fa fa-users"></i></div>
-                                <div class="col-xs-3" style="padding-left: 35px;">
-                                    <span class="field-label" style="color: #cbd5e1; font-size: 0.8em; text-transform: uppercase; font-weight: 600; letter-spacing: 1.2px;" title="Contact Prsn.">Contact Prsn.</span>
+                            <div class="row" style="padding: 5px; padding-left: 20px">
+                                <div class="col-xs-3">
+                                    <span style="color: black" title="Contact Prsn.">Contact Prsn.</span>
                                 </div>
                                 <div class="col-xs-3">
-                                    <span class="field-value" style="color: #f1f5f9; font-weight: 700; font-size: 1.15em; line-height: 1.4; letter-spacing: 0.3px;"><?php echo $clientInfo['contact_person'] ?></span>
-                                </div>
-                                <div class="col-xs-3" style="position: relative;">
-                                    <div class="field-icon" style="position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: rgba(148, 163, 184, 0.6); font-size: 1.1em;"><i class="fa fa-phone"></i></div>
-                                    <span class="field-label" style="color: #cbd5e1; font-size: 0.8em; text-transform: uppercase; font-weight: 600; letter-spacing: 1.2px; padding-left: 35px;" title="Contact No.">Contact No.</span>
+                                    <span style="color: gray"><?php echo $clientInfo['contact_person'] ?></span>
                                 </div>
                                 <div class="col-xs-3">
-                                    <span class="field-value" style="color: #f1f5f9; font-weight: 700; font-size: 1.15em; line-height: 1.4; letter-spacing: 0.3px;"><?php echo $clientInfo['contact'] ?></span>
+                                    <span style="color: black" title="Contact No.">Contact No.</span>
+                                </div>
+                                <div class="col-xs-3">
+                                    <span style="color: gray"><?php echo $clientInfo['contact'] ?></span>
                                 </div>
                             </div>
-                            <div class="row client-field-row" style="padding: 16px 20px; margin-bottom: 20px; background: rgba(255, 255, 255, 0.12); border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.15); transition: all 0.3s ease;">
+                            <div class="row" style="padding: 5px; padding-left: 20px">
                                 <div class="col-xs-3">
-                                    <span class="field-label" style="color: #94a3b8; font-size: 0.75em; text-transform: uppercase; font-weight: 500; letter-spacing: 1px;" title="Email Id">Email Id</span>
+                                    <span style="color: black" title="Email Id">Email Id</span>
                                 </div>
                                 <div class="col-xs-9">
-                                    <span class="field-value" style="color: #ffffff; font-weight: 600; font-size: 1.1em; line-height: 1.4;"><?php echo $clientInfo['email_id'] ?></span>
+                                    <span style="color: gray"><?php echo $clientInfo['email_id'] ?></span>
                                 </div>
                             </div>
-                            <div class="row client-field-row" style="padding: 16px 20px; margin-bottom: 20px; background: rgba(255, 255, 255, 0.12); border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.15); transition: all 0.3s ease;">
+                            <div class="row" style="padding: 5px; padding-left: 20px">
                                 <div class="col-xs-3">
-                                    <span class="field-label" style="color: #94a3b8; font-size: 0.75em; text-transform: uppercase; font-weight: 500; letter-spacing: 1px;" title="Scope">Scope</span>
+                                    <span style="color: black" title="Scope">Scope</span>
                                 </div>
                                 <div class="col-xs-9">
-                                    <span class="field-value" style="color: #ffffff; font-weight: 600; font-size: 1.1em; line-height: 1.6;"><?php echo $clientInfo['scope'] ?></span>
+                                    <span style="color: gray"><?php echo $clientInfo['scope'] ?></span>
                                 </div>
                             </div>
-                            <div class="row client-field-row" style="padding: 16px 20px; margin-bottom: 20px; background: rgba(255, 255, 255, 0.12); border-radius: 12px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.15); transition: all 0.3s ease;">
+                            <div class="row" style="padding: 5px; padding-left: 20px">
                                 <div class="col-xs-3">
-                                    <span class="field-label" style="color: #94a3b8; font-size: 0.75em; text-transform: uppercase; font-weight: 500; letter-spacing: 1px;" title="Technical area-">Technical area</span>
+                                    <span style="color: black" title="Technical area-">Technical area</span>
                                 </div>
                                 <div class="col-xs-9">
-                                    <span class="field-value" style="color: #ffffff; font-weight: 600; font-size: 1.1em; line-height: 1.4;"><?php echo $clientInfo['aif_nace'] ?></span>
+                                    <span style="color: gray"><?php echo $clientInfo['aif_nace'] ?></span>
                                 </div>
                             </div>
                         </div>
                         <div class="col-sm-6">
                             <div class="row" style="padding: 5px; padding-left: 20px">
-                                <div class="col-sm-12">
-                                    <div class="notes-container" style="background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 100%); border: 2px dashed rgba(255, 255, 255, 0.3); border-radius: 18px; padding: 35px; backdrop-filter: blur(20px); box-shadow: inset 0 3px 15px rgba(255, 255, 255, 0.08), 0 8px 25px rgba(0, 0, 0, 0.1); position: relative; overflow: hidden;">
-                                        <div class="notes-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
-                                            <div class="notes-icon" style="color: #60a5fa; font-size: 1.3em; opacity: 0.8;"><i class="fa fa-sticky-note"></i></div>
-                                            <h4 style="color: #ffffff; font-weight: 700; margin: 0; font-size: 0.95em; text-transform: uppercase; letter-spacing: 1.5px;">Client Internal Notes</h4>
-                                        </div>
-                                        <textarea name="add-notes" style="color: #f1f5f9; background: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.1) 100%); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 14px; padding: 20px; width: 100%; font-size: 0.95em; line-height: 1.6; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); font-family: inherit; resize: vertical;" rows="10" cols="50" class="form-group notebox saveChanges" data-column="comment" id="add-notes" placeholder="Add client notes..."><?php
+                                <div class="col-sm-10 ">
+                                    <textarea name="add-notes" style="color: black; background-color: #e3eaf3; border: none" rows="10" cols="50" class="form-group notebox saveChanges" data-column="comment" id="add-notes" placeholder="Add Notes"><?php
                                         if (isset($clientInfo['comment'])) {
                                             $comment = trim($clientInfo['comment']);
                                             // Remove unwanted text like 'yhnj' and other gibberish
@@ -717,56 +659,6 @@
                                             echo $comment;
                                         }
                                         ?></textarea>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Service Buttons Section -->
-                        <div class="row" style="margin-top: 25px;">
-                            <div class="col-sm-12">
-                                <div class="service-buttons-container" style="display: flex; justify-content: center; align-items: center; gap: 15px; padding: 20px; background: rgba(255, 255, 255, 0.03); border-radius: 12px; backdrop-filter: blur(8px);">
-                                    <button class="service-btn invoice-btn" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%); color: white; border: none; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 0.95em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3); display: flex; align-items: center; gap: 10px; min-width: 160px; justify-content: center;" data-id="<?php echo $_GET['customerid'] ?>" data-address="<?php echo $clientInfo['address'] ?>">
-                                        <i class="fa fa-inr" style="font-size: 1.1em;"></i>
-                                        <span>Proforma Invoice</span>
-                                    </button>
-                                    <button class="service-btn quotation-btn" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%); color: white; border: none; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 0.95em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3); display: flex; align-items: center; gap: 10px; min-width: 160px; justify-content: center;">
-                                        <i class="fa fa-quote-left" style="font-size: 1.1em;"></i>
-                                        <span>Quotation</span>
-                                    </button>
-                                    <select name="service-type" class="service-type-select service-type" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%); color: white; border: none; padding: 14px 20px; border-radius: 10px; font-weight: 600; font-size: 0.95em; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3); min-width: 200px; appearance: none; -webkit-appearance: none; -moz-appearance: none;" id="service-type">
-                                        <option value="" style="color: white; background: #1d4ed8; font-weight: 500;">Create New Service</option>
-                                        <?php foreach ($servicess as $service) { ?>
-                                            <option value="<?php echo $service['service_id'] ?>" style="color: white; background: #1d4ed8; font-weight: 500;"><?php echo $service['service_type'] ?></option>
-                                        <?php } ?>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Action Icons Section -->
-                        <div class="row" style="margin-top: 30px;">
-                            <div class="col-sm-12">
-                                <div class="client-actions-container" style="display: flex; justify-content: center; align-items: center; gap: 20px; padding: 20px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; backdrop-filter: blur(10px);">
-                                    <a class="editCustomerDetails" style="color: #93c5fd; font-size: 1.3em; padding: 16px 24px; background: rgba(30, 58, 138, 0.8); border: 2px solid #60a5fa; border-radius: 12px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; gap: 10px; box-shadow: 0 0 20px rgba(96, 165, 250, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); min-width: 120px; justify-content: center;" data-id="<?php echo $clientInfo['id'] ?>" title="Edit client details">
-                                        <i class="fa fa-edit"></i>
-                                        <span style="font-size: 0.95em; font-weight: 600; letter-spacing: 0.5px;">Edit</span>
-                                    </a> 
-                                    <a class="deleteCustomerDetails" style="color: #fca5a5; font-size: 1.3em; padding: 16px 24px; background: rgba(127, 29, 29, 0.8); border: 2px solid #ef4444; border-radius: 12px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; gap: 10px; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); min-width: 120px; justify-content: center;" data-id="<?php echo $clientInfo['id'] ?>" title="Delete customer details">
-                                        <i class="fa fa-trash-o"></i>
-                                        <span style="font-size: 0.95em; font-weight: 600; letter-spacing: 0.5px;">Delete</span>
-                                    </a>
-                                    <?php if ($clientInfo['audit_status'] === 'Application canceled') { ?>
-                                        <a class="enableApplication" style="color: #86efac; font-size: 1.3em; padding: 16px 24px; background: rgba(22, 78, 44, 0.8); border: 2px solid #22c55e; border-radius: 12px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; gap: 10px; box-shadow: 0 0 20px rgba(34, 197, 94, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); min-width: 120px; justify-content: center;" data-id="<?php echo $clientInfo['id'] ?>" title="Enable application">
-                                            <i class="fa fa-undo"></i>
-                                            <span style="font-size: 0.95em; font-weight: 600; letter-spacing: 0.5px;">Enable</span>
-                                        </a>
-                                    <?php } else { ?>
-                                        <a class="cancelApplication" style="color: #fde047; font-size: 1.3em; padding: 16px 24px; background: rgba(146, 64, 14, 0.8); border: 2px solid #f59e0b; border-radius: 12px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; gap: 10px; box-shadow: 0 0 20px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); min-width: 120px; justify-content: center;" data-id="<?php echo $clientInfo['id'] ?>" title="Cancel application">
-                                            <i class="fa fa-ban"></i>
-                                            <span style="font-size: 0.95em; font-weight: 600; letter-spacing: 0.5px;">Cancel</span>
-                                        </a>
-                                    <?php } ?>
                                 </div>
                             </div>
                         </div>
@@ -933,7 +825,23 @@
                 </div>
             </div>
 
-                    </div>
+            <div class="row" style="">
+                <div class="col-xs-4  text-center btn  qms_complete_btn invoiceBtn" data-id="<?php echo $_GET['customerid'] ?>" data-address="<?php echo $clientInfo['address'] ?>">
+                    <span><i class="fa fa-inr ">Proforma Invoice</i></span>
+                </div>
+                <div class="col-xs-4  text-center btn qms_complete_btn quotationBtn">
+                    <span><i class="fa fa-quote-left ">Quotation</i></span>
+                </div>
+                <div class="col-xs-4  text-center btn qms_complete_btn "  style="height: 28px">
+                    <select name="service-type"  class="form-control service-type" id="service-type"  style="height: 20px; background-color: #6c757d; padding-top: 0px; font-size: 10px; color: white">
+                        <option value="" style="color: white; font-size: 10px">Create New Service</option>
+                        <?php foreach ($servicess as $service) { ?>
+                            <option value="<?php echo $service['service_id'] ?>"  style="color: white; font-size: 10px"><?php echo $service['service_type'] ?></option>
+                        <?php } ?>
+                    </select>
+                </div>
+            </div>
+        </div>
 
         <!--service add-->
         <?php // if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff() || Utitlity::checkForUserConsultant() || Utitlity::checkForUserFinance()) {  ?>
@@ -950,57 +858,6 @@
                     </div>
                 </div>
                 <div class="servicebox-data payment-desc" id="servicebox-data" style="display: none;">
-                    <!-- Upper Summary System -->
-                    <div class="row" style="margin-bottom: 25px;">
-                        <div class="col-xs-12">
-                            <div class="upper-summary-container">
-                                <div class="summary-header">
-                                    <h4 style="margin: 0; color: #2c3e50; font-weight: 600;">
-                                        <i class="fa fa-chart-line" style="margin-right: 8px; color: #3498DB;"></i>
-                                        Overall Summary
-                                    </h4>
-                                </div>
-                                <div class="summary-cards">
-                                    <div class="summary-card total-receivable">
-                                        <div class="card-icon">
-                                            <i class="fa fa-money"></i>
-                                        </div>
-                                        <div class="card-content">
-                                            <div class="card-label">Total Receivable</div>
-                                            <div class="card-value">₹<?php echo number_format($balanceTotal["balance_sum"], 2); ?></div>
-                                        </div>
-                                    </div>
-                                    <div class="summary-card total-received">
-                                        <div class="card-icon">
-                                            <i class="fa fa-check-circle"></i>
-                                        </div>
-                                        <div class="card-content">
-                                            <div class="card-label">Total Received</div>
-                                            <div class="card-value">₹<?php echo number_format($paymentTotal["payment_sum"], 2); ?></div>
-                                        </div>
-                                    </div>
-                                    <div class="summary-card total-invoiced">
-                                        <div class="card-icon">
-                                            <i class="fa fa-file-invoice"></i>
-                                        </div>
-                                        <div class="card-content">
-                                            <div class="card-label">Total Invoiced</div>
-                                            <div class="card-value">₹<?php echo number_format($invoiceTotal["invoice_sum"], 2); ?></div>
-                                        </div>
-                                    </div>
-                                    <div class="summary-card net-balance">
-                                        <div class="card-icon">
-                                            <i class="fa fa-balance-scale"></i>
-                                        </div>
-                                        <div class="card-content">
-                                            <div class="card-label">Net Balance</div>
-                                            <div class="card-value">₹<?php echo number_format($difference, 2); ?></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     <div class="row">
                         <div class="col-xs-8 table-responsive">
                             <div class="row">
@@ -1282,14 +1139,13 @@
                         </div>
                         <div class="cr-service-desc<?php echo $crservice['cr_id'] ?>" style="display: <?php echo $disp ?>;">                               
                             <div class="servicebox-data" id="servicebox-data ">
-                                <div class="contract-review-section">
                                 <div class="row">
                                     <div class="col-sm-6">
                                         <div class="serviceContentCompleted"><span>Application Form </span>
                                             <div style="float: right" class="image-preview form-inline">
                                                 <div class=" ">
-                                                    <span class=" image-preview-input upload-icon fa fa-upload" style="padding-right: 15px; position: relative !important; display: inline-block !important; min-width: 40px !important; min-height: 25px !important; cursor: pointer !important;"> 
-                                                        <input type="file" accept=".gif,.jpg,.jpeg,.png,.doc,.docx,.pdf,.xls,.xlsx, application/x-rar-compressed, application/zip, application/x-zip, application/octet-stream, application/x-zip-compressed" data-id="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" service-type="CR" data-column="application_form" name="input-application-form" class="updateDeta input-application-form<?php echo $crservice['cr_id'] ?>" /></span> 
+                                                    <span class=" image-preview-input  fa fa-upload" style="padding-right: 15px"> 
+                                                        <input type="file" accept=".gif,.jpg,.jpeg,.png,.doc,.docx,.pdf,.xls,.xlsx, application/x-rar-compressed, application/zip, application/x-zip, application/octet-stream, application/x-zip-compressed" data-id="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" service-type="CA" data-column="application_form" name="input-application-form" class="updateDeta input-application-form<?php echo $crservice['cr_id'] ?>" /></span> 
                                                     <span style="padding-right: 5px"> <a href="<?php echo $crservice['application_form'] ?>" data-id="" download class="customerReviewFileDownload"><i class="fa fa-download"></i></a> </span>
                                                 </div>
                                             </div>
@@ -1347,7 +1203,7 @@
                                         <div class="<?php echo $addClass2 ?>"><span> Certification Agreement Upload</span>
                                             <div style="float: right" class="image-preview form-inline">
                                                 <?php if (isset($crservice['id']) && !empty($crservice['id']) && empty($crservice['certification_aggrement']) || (isset($crservice['certification_aggrement']) && !empty($crservice['certification_aggrement']))) { ?>
-                                                    <span class=" image-preview-input upload-icon fa fa-upload" style="padding-right: 15px"> 
+                                                    <span class=" image-preview-input  fa fa-upload" style="padding-right: 15px"> 
                                                         <input type="file" accept=".gif,.jpg,.jpeg,.png,.doc,.docx,.pdf,.xls,.xlsx, application/x-rar-compressed, application/zip, application/x-zip, application/octet-stream, application/x-zip-compressed" data-id="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" service-type="CR" data-column="certification_aggrement" class="updateCertification input-certification-agreement<?php echo $crservice['cr_id'] ?>" name="input-certification-agreement" /> 
                                                     </span>
                                                 <?php } ?> 
@@ -1374,22 +1230,14 @@
                                         }
                                         ?>
                                         <div class="<?php echo $addClass3 ?>"><span>Contract Review </span>
-                                            <?php
-                                            $showAddContractReview = isset($crservice['certification_aggrement']) && !empty($crservice['certification_aggrement']) && empty($crservice['contractid']);
-                                            $showEditContractReview = isset($crservice['contractid']) && !empty($crservice['contractid']);
-                                            ?>
-                                            <?php if ($showAddContractReview || $showEditContractReview) { ?>
-                                                <div class="service-actions">
-                                                    <?php if ($showAddContractReview) { ?>
-                                                        <a class="createContractReview" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-row-count="" title="Add contract review" style="padding: 1px 5px;">
-                                                            <i class="fa fa-plus-circle fa-lg " style="padding: 3px"></i>
-                                                        </a> 
-                                                    <?php } ?>
-                                                    <?php if ($showEditContractReview) { ?>
-                                                        <a class="updateContractReview" data-customer="<?php echo $_GET['customerid'] ?>" data-contract="<?php echo $crservice['contractid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-row-count="" title="Edit contract review" style="padding: 1px 5px;"> <i class="fa fa-pencil-square fa-lg " style="padding: 3px"></i></a> 
-                                                        <a class="downloadContractReview" data-customer="<?php echo $_GET['customerid'] ?>" data-caservice-id="<?php echo $crservice['cr_id'] ?>" data-contract="<?php echo $crservice['contractid'] ?>" title="Download contract review" style="padding: 1px 5px;"> <i class="fa fa-download fa-lg " style="padding: 3px"></i></a> 
-                                                    <?php } ?>
-                                                </div>
+                                            <?php if (isset($crservice['certification_aggrement']) && !empty($crservice['certification_aggrement']) && empty($crservice['contractid']))  { ?>
+                                                <a class=" createContractReview pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-row-count="" title="Add contract review" style="padding: 1px 5px;">
+                                                    <i class="fa fa-plus-circle fa-lg " style="padding: 3px"></i>
+                                                </a> 
+                                            <?php } ?>
+                                            <?php if (isset($crservice['contractid']) && !empty($crservice['contractid'])) { ?>
+                                                <a class="updateContractReview  pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-contract="<?php echo $crservice['contractid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-row-count="" title="Edit contract review" style="padding: 1px 5px;"> <i class="fa fa-pencil-square fa-lg " style="padding: 3px"></i></a> 
+                                                <a class="downloadContractReview pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-caservice-id="<?php echo $crservice['cr_id'] ?>" data-contract="<?php echo $crservice['contractid'] ?>" title="Download contract review" style="padding: 1px 5px;"> <i class="fa fa-download fa-lg " style="padding: 3px"></i></a> 
                                             <?php } ?>
                                         </div>
                                     </div>
@@ -1406,24 +1254,15 @@
                                         }
                                         ?>
                                         <div class="<?php echo $assessmentClass ?>"><span>Assessment Planning</span>
-                                            <?php
-                                            $showAddAssessment = isset($crservice['contractid']) && !empty($crservice['contractid']) && empty($crservice['assessment_id']);
-                                            $showEditAssessment = isset($crservice['assessment_id']) && !empty($crservice['assessment_id']);
-                                            ?>
-                                            <?php if ($showAddAssessment || $showEditAssessment) { ?>
-                                                <div class="service-actions">
-                                                    <?php if ($showAddAssessment) { ?>
-                                                        <a class="addAssessmentPlanning" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" title="Review Report (Annex II)" style="padding: 1px 5px;"><i class="fa fa-plus-circle fa-lg " style="padding: 3px"></i></a>
-                                                    <?php } else if ($showEditAssessment) { ?>
-                                                        <a class="editAssessmentPlanning" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-assessment="<?php echo $crservice['assessment_id'] ?>" title="Add Review Report(Annex II)" style="padding: 1px 5px;"><i class="fa fa-pencil-square fa-lg " style="padding: 3px"></i></a> 
-                                                        <a class="downloadAssessmentPlanning" data-customer="<?php echo $_GET['customerid'] ?>" data-caservice-id="<?php echo $crservice['cr_id'] ?>" data-assessment="<?php echo $crservice['assessment_id'] ?>" title="Download Review Report (Annex II)" style="padding: 1px 5px;"><i class="fa fa-download fa-lg " style="padding: 3px"></i></a> 
-                                                    <?php } ?>
-                                                </div>
+                                            <?php if (isset($crservice['contractid']) && !empty($crservice['contractid']) && empty($crservice['assessment_id'])) { ?>
+                                                <a class="addAssessmentPlanning pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" title="Review Report (Annex II)" style="padding: 1px 5px;"><i class="fa fa-plus-circle fa-lg " style="padding: 3px"></i></a>
+                                            <?php } else if (isset($crservice['assessment_id']) && !empty($crservice['assessment_id'])) { ?>
+                                                <a class="editAssessmentPlanning  pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $crservice['cr_id'] ?>" data-assessment="<?php echo $crservice['assessment_id'] ?>" title="Add Review Report(Annex II)" style="padding: 1px 5px;"><i class="fa fa-pencil-square fa-lg " style="padding: 3px"></i></a> 
+                                                <a class="downloadAssessmentPlanning pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-caservice-id="<?php echo $crservice['cr_id'] ?>" data-assessment="<?php echo $crservice['assessment_id'] ?>" title="Download Review Report (Annex II)" style="padding: 1px 5px;"><i class="fa fa-download fa-lg " style="padding: 3px"></i></a> 
                                             <?php } ?>
                                         </div>
                                     </div>
-                                </div>
-                                </div>                      
+                                </div>                       
                             </div>
                             <input type="hidden" class="customerid" id="customerid" name="customerid" value="<?php echo $_GET['customerid'] ?>"></form>
                         </div>
@@ -1438,8 +1277,12 @@
                 $statement->execute();
                 $caservice = $statement->fetch();
                 
+                // Debug logging for CDC status
+                error_log("CustomerAccount CDC Check: ca_id=" . $caservice['ca_id'] . ", stage_ii_id=" . $caservice['stage_ii_id'] . ", crr_id=" . $caservice['crr_id']);
+                
                 // If crr_id is empty from JOIN, try direct query
                 if (empty($caservice['crr_id'])) {
+                    error_log("CustomerAccount: crr_id is EMPTY from JOIN, trying direct query...");
                     $directCrrQuery = "SELECT crr_id FROM cdc_report_review WHERE ca_service_id = :ca_id LIMIT 1";
                     $directStmt = $db->prepare($directCrrQuery);
                     $directStmt->bindParam(':ca_id', $caservice['ca_id']);
@@ -1447,6 +1290,7 @@
                     $directResult = $directStmt->fetch();
                     if ($directResult && !empty($directResult['crr_id'])) {
                         $caservice['crr_id'] = $directResult['crr_id'];
+                        error_log("CustomerAccount: Found crr_id via direct query: " . $directResult['crr_id']);
                     }
                 }
 
@@ -1513,7 +1357,6 @@
                                     </div>
                                 </div>
                                 <div class="servicebox-data" id="servicebox-data ">
-                                    <div class="clean-service-section ca-section">
                                     <div class="row">
                                         <div class="col-sm-6">
                                             <div class="serviceContentCompleted"><span>Release - Notification for Stage - I audit</span>
@@ -2464,7 +2307,7 @@
                                         <input class="sa1Teamleader" placeholder="Team Leader, Auditors(s)" data-id="<?php echo $saiService['service'] ?>" data-service="saiService" data-column="audit_date" name="sa1Teamleader" style="color: black" value="<?php if (isset($saiService["sai_auditors"])) echo $saiService["sai_auditors"]; ?>" />
                                     </div>
                                 </div>
-                                <div class="servicebox-data clean-service-section" id="servicebox-data">
+                                <div class="servicebox-data" id="servicebox-data">
                                     <div class="row">
                                         <div class="col-sm-6">
                                             <div class="serviceContentCompleted">
@@ -5376,7 +5219,7 @@
                                 <div class="serviceContentwaiting"><span>Application Form </span>
                                     <div style="float: right" class="image-preview form-inline">
                                         <div class=" ">
-                                            <span class=" image-preview-input upload-icon fa fa-upload" style="padding-right: 15px"> 
+                                            <span class=" image-preview-input  fa fa-upload" style="padding-right: 15px"> 
                                                 <input type="file" accept=".gif,.jpg,.jpeg,.png,.doc,.docx,.pdf,.xls,.xlsx, application/x-rar-compressed, application/zip, application/x-zip, application/octet-stream, application/x-zip-compressed" data-id="<?php echo $_GET['customerid'] ?>" data-service="" service-type="CR" data-column="application_form" name="input-application-form" class="updateDeta input-application-form" />
                                             </span>
                                         </div>

@@ -156,7 +156,7 @@ try {
         if ($data && isset($data['unique_id'])) {
             echo "<p><strong>Extracted unique_id:</strong> " . $data['unique_id'] . "</p>";
             
-            if (strpos($data['unique_id'], 'AITF/') === 0) {
+            if (strpos($data['unique_id'], 'VGPL/') === 0) {
                 echo "<p style='color: green;'>✅ SUCCESS: Allotment number is being returned!</p>";
             } else {
                 echo "<p style='color: orange;'>⚠️ Using original unique_id instead of allotment number</p>";
