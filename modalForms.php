@@ -25,10 +25,10 @@ $lastinvdate = $statement->fetch();
 $sql = "SELECT * FROM `firm_services`";
 $statement = $db->prepare($sql);
 $statement->execute();
-$aitf globalservices = $statement->fetchAll();
+$globalservices = $statement->fetchAll();
 
 $svclist = "";
-foreach ($aitf globalservices as $svc) {
+foreach ($globalservices as $svc) {
     $svclist .= $svc["firm_service"] . ",";
 }
 
@@ -552,7 +552,7 @@ $csgttax = $taxationDetails["rate"];
                                     <label for="">Service</label>
                                     <input type="text" class="form-control invoiceService dropdown-toggle" name="invoiceService[]" value="" placeholder="Service">
                                     <ul class="dropdown-menu">
-                                        <?php foreach ($aitf globalservices as $service) { ?>
+                                        <?php foreach ($globalservices as $service) { ?>
                                             <li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li>
                                         <?php } ?>
                                     </ul>
@@ -687,7 +687,7 @@ $csgttax = $taxationDetails["rate"];
                                                         <label for="">Service</label>
                                                         <select name="finalInvoiceService[]" class="form-control finalInvoiceService" id="finalInvoiceService">
                                                             <option value="">Select Service</option>
-                        <?php foreach ($aitf globalservices as $service) { ?> 
+                        <?php foreach ($globalservices as $service) { ?> 
                                                                                                 <option value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></option>
                         <?php } ?>
                                                         </select>
@@ -2713,7 +2713,7 @@ $csgttax = $taxationDetails["rate"];
                                         <div class="input-group dropdown">\n\
                                         <label for="">Service</label>\n\
                                         <input type="text" class="form-control invoiceService dropdown-toggle" name="invoiceService[]" value="" placeholder="Service">\n\
-                                        <ul class="dropdown-menu"><?php foreach ($aitf globalservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
+                                        <ul class="dropdown-menu"><?php foreach ($globalservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
                                         <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control" style = "padding-top:10px;" > \n\
                                         <label for = "" > Amount </label>\n\
                                         <input type= "number" name= "invoiceServiceAmt[]" class ="form-control form-group invoiceServiceAmt" id = "invoiceService" placeholder = "Amount" > </input>\n\
@@ -2748,7 +2748,7 @@ $csgttax = $taxationDetails["rate"];
                                         <div class="input-group dropdown">\n\
                                         <label for="">Service</label>\n\
                                         <input type="text" class="form-control finalInvoiceService dropdown-toggle" name="finalInvoiceService[]" value="" placeholder="Service">\n\
-                                        <ul class="dropdown-menu"><?php foreach ($aitf globalservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
+                                        <ul class="dropdown-menu"><?php foreach ($globalservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
                                         <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control" style = "padding-top:10px;" > \n\
                                         <label for = "" > Amount </label>\n\
                                         <input type= "number" name= "finalInvoiceServiceAmt[]" class ="form-control form-group finalInvoiceServiceAmt" id = "finalInvoiceServiceAmt" placeholder = "Amount" value=""> </input>\n\
