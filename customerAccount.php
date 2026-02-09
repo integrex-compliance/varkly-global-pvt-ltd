@@ -5827,7 +5827,7 @@
 
             // Auto-populate certificate details based on certificate number
             function loadCertificateDetails() {
-                var certNo = '<?php echo isset($clientInfo["certification_no"]) ? trim($clientInfo["certification_no"]) : ""; ?>';
+                var certNo = <?php echo json_encode(isset($clientInfo["certification_no"]) ? trim($clientInfo["certification_no"]) : ""); ?>;
                 
                 console.log('=== LOADING CERTIFICATE DETAILS ===');
                 console.log('Certificate Number:', certNo);
@@ -5909,7 +5909,7 @@
             
             // Update customer_info table with certificate details
             function updateCertificateFields(data) {
-                var customerId = '<?php echo $_GET['customerid']; ?>';
+                var customerId = <?php echo json_encode($_GET['customerid'] ?? ""); ?>;
                 
                 // Update standard name
                 if (data.standard_name) {
@@ -6061,7 +6061,7 @@
                     
                     console.log('>>> Comment field blur event triggered <<<');
                     var commentValue = $(this).val().trim();
-                    var customerId = '<?php echo $_GET['customerid']; ?>';
+                    var customerId = <?php echo json_encode($_GET['customerid'] ?? ""); ?>;
                     
                     console.log('Comment Value Length:', commentValue.length);
                     console.log('Customer ID:', customerId);
@@ -6169,8 +6169,18 @@
                         $('.invoiceFirmId').val(data[0]['firm_id']);
                         $('.invoiceId').val(data[0]['invoice_id']);
                         $('.finalserviceAmtTd').empty();
+                        var dropdownItems = <?php 
+                            $htmlItems = "";
+                            if (isset($aitfservices) && is_array($aitfservices)) {
+                                foreach ($aitfservices as $service) {
+                                    $svc = htmlspecialchars($service["firm_service"] ?? "", ENT_QUOTES);
+                                    $htmlItems .= '<li><a href="#" data-value="' . $svc . '">' . $svc . '</a></li>';
+                                }
+                            }
+                            echo json_encode($htmlItems);
+                        ?>;
                         var option1 = "";
-                        var svcs = '<?php echo $svclist ?>';
+                        var svcs = <?php echo json_encode($svclist ?? ""); ?>;
                         var services = svcs.split(',');
                         var serviceLen = services.length;
                         var max = (Math.max(serviceLen));
@@ -6187,7 +6197,7 @@
                                     <div class="input-group dropdown">\n\
                                     <label for="">Service</label>\n\
                                     <input type="text" class="form-control finalInvoiceService dropdown-toggle" name="finalInvoiceService[]" value="' + data[1][key]['service_desc'] + '" placeholder="Service">\n\
-                                    <ul class="dropdown-menu"><?php foreach ($aitfservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
+                                    <ul class="dropdown-menu">' + dropdownItems + '</ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
                                     <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control" style = "padding-top:10px;" > \n\
                                     <label for = "" > Amount </label>\n\
                                     <input type= "number" name= "finalInvoiceServiceAmt[]" class ="form-control form-group finalInvoiceServiceAmt" id = "finalInvoiceServiceAmt" placeholder = "Amount" value="' + data[1][key]['service_amount'] + '"> </input>\n\
@@ -6257,7 +6267,7 @@
                 var $element = $(this);
                 var columnName = $element.attr('data-column');
                 var columnValue = $element.val();
-                var customerId = '<?php echo $_GET['customerid']; ?>';
+                var customerId = <?php echo json_encode($_GET['customerid'] ?? ""); ?>;
                 
                 console.log('=== SAVING OTHER FIELD ===');
                 console.log('Column:', columnName);
@@ -12268,7 +12278,7 @@
             });
 
             $('.service-type').change(function () {
-                $svctype = '<?php echo $letestServiceType["service_type"]; ?>';
+                $svctype = <?php echo json_encode($letestServiceType["service_type"] ?? ""); ?>;
                 //            alert($svctype);
                 if ($('.service-type').val() == "1") {
                     if ($svctype == "CR") {
@@ -12427,7 +12437,7 @@
         $('.savePayment').click(function () {
             //        alert($(this).attr('data-row-id'));
             var paymentID = $(this).attr('data-row-id');
-            var customerID = '<?php echo $_GET['customerid'] ?>';
+            var customerID = <?php echo json_encode($_GET['customerid'] ?? ""); ?>;
 
             var serviceTypeArray = [];
             $(".serviceTypeName").each(function () {
