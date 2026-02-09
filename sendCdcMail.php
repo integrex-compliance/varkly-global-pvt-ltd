@@ -143,18 +143,18 @@ try {
         exit;
     }
 
-    $adminEmail = 'certification@aitf.co.in'; // admin/office mailbox
+    $adminEmail = 'certification@aitf global.co.in'; // admin/office mailbox
 
-    // SMTP config: use certification@aitf.co.in (same as application form)
+    // SMTP config: use certification@aitf global.co.in (same as application form)
     $mailConfig = [
         'host'       => 'smtpout.secureserver.net',
         'port'       => 587,
         'secure'     => 'tls',
         'smtp_auth'  => true,
-        'username'   => 'certification@aitf.co.in',
-        'password'   => 'foroffice@aitf1122',
-        'from_email' => 'certification@aitf.co.in',
-        'from_name'  => 'AITF Certification Team'
+        'username'   => 'certification@aitf global.co.in',
+        'password'   => 'foroffice@aitf global1122',
+        'from_email' => 'certification@aitf global.co.in',
+        'from_name'  => 'aitf global Certification Team'
     ];
 
     $configureSmtp = function (PHPMailer $mailer, array $cfg) {
@@ -196,12 +196,12 @@ try {
         }
         $clientMailer->Subject = 'Certificate Issued - ' . $customer['customer_name'];
         $clientMailer->Body    = '<p>Dear ' . htmlspecialchars($customer['customer_name']) . ',</p>'
-            . '<p>Greetings from AITF Management Certification Limited.</p>'
+            . '<p>Greetings from aitf global Management Certification Limited.</p>'
             . '<p>We are pleased to inform you that your ISO ' . htmlspecialchars($standardDisplay) . ' certificate has been successfully issued.</p>'
             . '<p>Please find the certificate attached for your reference. The certificate is valid as per the defined scope and validity dates mentioned therein.</p>'
             . '<p>Thank you for your cooperation.</p>'
-            . '<p>Warm regards,<br><strong>AITF Certification Team</strong><br>AITF Management Certification Limited<br>Devi Indrayani, Wing B-26,<br>Near IT Park, Talawade,<br>Pune – 411062, Maharashtra, India</p>'
-            . '<p>Website: <a href="http://www.aitf.co.in">www.aitf.co.in</a><br>Phone: +91 94220 11836 / +91 94220 11837</p>';
+            . '<p>Warm regards,<br><strong>aitf global Certification Team</strong><br>aitf global Management Certification Limited<br>Devi Indrayani, Wing B-26,<br>Near IT Park, Talawade,<br>Pune – 411062, Maharashtra, India</p>'
+            . '<p>Website: <a href="http://www.aitf global.co.in">www.aitf global.co.in</a><br>Phone: +91 94220 11836 / +91 94220 11837</p>';
         foreach ($attachments as $att) {
             $clientMailer->addAttachment($att['path'], $att['name']);
         }
@@ -261,3 +261,6 @@ try {
     echo json_encode(['success' => false, 'message' => 'Unexpected error: ' . $ex->getMessage()]);
     exit;
 }
+
+
+

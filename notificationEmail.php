@@ -11,11 +11,11 @@ $statement->execute();
 $noticeDue = $statement->fetchAll();
 
 foreach ($noticeDue as $notice) {
-    $mailSender = new AITFServiceEmailSender();
+    $mailSender = new aitf globalServiceEmailSender();
 
     $body = '<html>
                     <body>
-                        <pre>Ref: AITF-MCl/QMS/SELF/002                                         Date: 01-01-2016</pre>
+                        <pre>Ref: aitf global-MCl/QMS/SELF/002                                         Date: 01-01-2016</pre>
     <p style="text-align: justify;text-justify: inter-word;"><font size="2">
     <span>TO: </span>
     <br><br>
@@ -38,17 +38,17 @@ foreach ($noticeDue as $notice) {
          <br>During last assessment of Quality Management System it is observed that number of employee, including contract
          workers of your organization</span>
    <br><span>2)You are required to intimate to us in case of any organization covered or change in the manpower,address,scope
-   (reduction or extension sought),or any major changes in the organization since from last audit conducted by AITF-MCL.
+   (reduction or extension sought),or any major changes in the organization since from last audit conducted by aitf global-MCL.
    With submission of Information updating form F 7.31</span> 
    <br><span>3)<u>We have earlier sent to you the following documents: </u><br>
-             - Copy of the contract signed by you and AITF-MCL unanimously.<br>
+             - Copy of the contract signed by you and aitf global-MCL unanimously.<br>
              - Report of Last audit along with the nonconformity reports (NCRs), if any, and other encolsures mentioned there in.<br>
              - Guidelines on the use of longos.<br>
              Please inform us in case you have not received any of the above documents.</span>
     <br><span>Please ensure that the above documents are retained by you for future reference.</span> 
     <br><span>4)You are required to continue to maintain the quality management system as per ISO 9001:2006 standard requirements including documentation,records keeping,effective conduct 
     of Internal audits and management reviews as scheduled, monitoring of quality objectives and demonstration of continual improvement,etc.</span>
-   <br><span>5)Please ensure that the logos,If used,are asper the guildelines issued by AITF-MCL</span>
+   <br><span>5)Please ensure that the logos,If used,are asper the guildelines issued by aitf global-MCL</span>
    <br><span>6)Your first Surveillance audit falls due on 13-01-2015
          <br>- Kindly let us know  the convenient dates for the audits within 30 days from the due date so 
             can plan the audit accordingly.
@@ -63,7 +63,7 @@ foreach ($noticeDue as $notice) {
     <br><span>  Sign</span>
     <br>
     <br>Your faithfully,(certification manager)
-    <br>AITF Management Certification Ltd.
+    <br>aitf global Management Certification Ltd.
     
 </font></p>
                     </body>
@@ -74,3 +74,6 @@ foreach ($noticeDue as $notice) {
     $mailSender->sendEmail($notice['email_id'], "", $body, $subject);
     echo "success";
 }
+
+
+

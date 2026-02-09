@@ -21,13 +21,13 @@ class MYPDF extends TCPDF {
     //Page header
     public function Header() {
         // Logo
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        $image_file = K_PATH_IMAGES . 'aitf global.jpg';
         $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'aitf global MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
@@ -53,10 +53,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('aitf global');
 $pdf->SetTitle('Reminder/Intimation');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('aitf global');
+$pdf->SetKeywords('aitf global, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -154,7 +154,7 @@ $html = '<span style="text-align:justify;">'
     <br>
     <br><br><br><br><br><span>Thanks & regards,</span>
     <br><br><br><br>(STO)
-    <br>(AITF Management Certification Ltd.)
+    <br>(aitf global Management Certification Ltd.)
     
 </font></p></span>';
 
@@ -164,4 +164,7 @@ $pdf->writeHTML($html, true, false, true, false, '');
 
 //Close and output PDF document
 $pdf->Output('reminder.pdf', 'I');
+
+
+
 

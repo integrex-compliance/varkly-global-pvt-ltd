@@ -4,7 +4,7 @@
     <?php include 'headSource.php'; ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Documents - Varkley Global</title>
+    <title>Documents - Varkly Global</title>
     <style>
         :root {
             --primary: #000000;
@@ -350,6 +350,8 @@
                         <li><a class="mobile-nav-item" href="training.php"><span>Training</span></a></li>
                         <li><a class="mobile-nav-item" href="aboutus.php"><span>About Us</span></a></li>
                         <li><a class="mobile-nav-item" href="contactUS.php"><span>Contact Us</span></a></li>
+                        <li><a class="mobile-nav-item" href="certificationProcess.php"><span>Certification Process</span></a></li>
+                        <li><a class="mobile-nav-item" href="complaintsAppeals.php"><span>Complaints & Appeals</span></a></li>
                         <li><a class="mobile-nav-item mobile-login-btn" href="loginSelection.php"><span>Login</span></a></li>
                     </ul>
                 </section>
@@ -361,7 +363,7 @@
     <header class="documents-header">
         <div class="container">
             <h1>Important Documents</h1>
-            <p>Access all necessary documents and resources in one place. We regularly update this section with the latest information and forms you might need.</p>
+            <p>Access application forms, assessment procedures, and reference material related to audits and assessments. This section is updated as documents are released.</p>
         </div>
     </header>
 
@@ -372,42 +374,42 @@
                 <div class="document-card">
                     <i class="fas fa-file-alt"></i>
                     <h3>Application Forms</h3>
-                    <p>Download the latest application forms for our certification services.</p>
+                    <p>Forms to initiate an assessment or audit engagement and confirm scope details.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
                 <div class="document-card">
                     <i class="fas fa-book"></i>
                     <h3>Guidelines</h3>
-                    <p>Comprehensive guides and manuals for our certification process.</p>
+                    <p>Audit program overview, assessment procedure, and reporting structure.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
                 <div class="document-card">
                     <i class="fas fa-file-pdf"></i>
                     <h3>Brochures</h3>
-                    <p>Download our latest brochures and informational materials.</p>
+                    <p>Overview of our assessment and audit services, scope, and engagement boundaries.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
                 <div class="document-card">
                     <i class="fas fa-clipboard-list"></i>
                     <h3>Checklists</h3>
-                    <p>Helpful checklists to prepare for your certification audit.</p>
+                    <p>Evidence and document list typically reviewed during audits and assessments.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
                 <div class="document-card">
                     <i class="fas fa-file-contract"></i>
                     <h3>Policies</h3>
-                    <p>Our company policies and terms of service.</p>
+                    <p>Varkly Global policies, impartiality commitments, and terms of service.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
                 <div class="document-card">
                     <i class="fas fa-question-circle"></i>
                     <h3>FAQs</h3>
-                    <p>Frequently asked questions about our services and certification process.</p>
+                    <p>Frequently asked questions about audits, assessments, and reporting.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
             </div>
@@ -418,8 +420,8 @@
     <section class="cta-section" style="background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%); padding: 5rem 0; text-align: center; position: relative; overflow: hidden; border-top: 1px solid #e0e0e0;">
         <div class="container">
             <div class="cta-content" style="position: relative; z-index: 1;">
-                <h2 style="font-family: 'Poppins', sans-serif; font-size: 2.25rem; margin-bottom: 1.5rem; color: #000000; font-weight: 700; line-height: 1.3;">Need Help Finding a Document?</h2>
-                <p style="font-size: 1.125rem; color: #424242; max-width: 700px; margin: 0 auto 2.5rem; line-height: 1.7;">If you can't find what you're looking for, our dedicated team is here to assist you with any questions or special requests.</p>
+                <h2 style="font-family: 'Poppins', sans-serif; font-size: 2.25rem; margin-bottom: 1.5rem; color: #000000; font-weight: 700; line-height: 1.3;">Looking for a Specific Document?</h2>
+                <p style="font-size: 1.125rem; color: #424242; max-width: 700px; margin: 0 auto 2.5rem; line-height: 1.7;">Contact us with the document name and your reference details so we can respond with the correct version for your assessment or audit.</p>
                 <a href="contactUS.php" class="cta-button" style="display: inline-flex; align-items: center; justify-content: center; background: #000000; color: white; padding: 0.875rem 2.5rem; text-decoration: none; border-radius: 0; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 1.1rem; transition: all 0.3s ease; border: 2px solid #000000; margin-top: 1rem; letter-spacing: 0.5px; text-transform: uppercase; font-size: 0.875rem;">
                     <span>Contact Us</span>
                     <svg style="margin-left: 0.75rem; width: 1rem; height: 1rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

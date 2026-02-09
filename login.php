@@ -23,15 +23,15 @@ try {
         $seed->execute([
             ':name' => 'Administrator',
             ':abbr' => 'ADM',
-            ':email' => 'admin@varkley.com',
+            ':email' => 'admin@aitf.com',
             ':pwd' => $seedPassword,
             ':role' => 'Admin'
         ]);
-        error_log('Seeded default admin user admin@varkley.com / Admin@123');
+        error_log('Seeded default admin user admin@aitf.com / Admin@123');
     } else {
         // Check if admin user exists and has correct password
         $checkAdmin = $db->prepare("SELECT * FROM user WHERE LOWER(email_id) = LOWER(:email) LIMIT 1");
-        $checkAdmin->execute([':email' => 'admin@varkley.com']);
+        $checkAdmin->execute([':email' => 'admin@aitf.com']);
         $adminUser = $checkAdmin->fetch();
         
         if (!$adminUser) {
@@ -41,11 +41,11 @@ try {
             $seed->execute([
                 ':name' => 'Administrator',
                 ':abbr' => 'ADM',
-                ':email' => 'admin@varkley.com',
+                ':email' => 'admin@aitf.com',
                 ':pwd' => $seedPassword,
                 ':role' => 'Admin'
             ]);
-            error_log('Created admin user admin@varkley.com / Admin@123');
+            error_log('Created admin user admin@aitf.com / Admin@123');
         }
     }
 } catch (Exception $e) {
@@ -76,7 +76,7 @@ if (isset($_POST['useremail']) && !empty($_POST['useremail']) && isset($_POST['p
         $statement->bindParam(':useremail', $postedEmail);
 
         // If attempting admin login, clean duplicates and reset password to known default
-        if (strtolower($postedEmail) === 'admin@varkley.com') {
+        if (strtolower($postedEmail) === 'admin@aitf.com') {
             try {
                 // Delete duplicate admin rows, keep the highest user_id
                 $cleanup = $db->prepare("DELETE u1 FROM user u1 JOIN user u2 ON u1.email_id = u2.email_id AND u1.user_id < u2.user_id WHERE LOWER(u1.email_id) = LOWER(:email)");
@@ -288,3 +288,5 @@ if (isset($_POST['useremail']) && !empty($_POST['useremail']) && isset($_POST['p
         exit;
     }
 }
+
+

@@ -137,7 +137,7 @@ class MYPDF extends TCPDF {
         // Set font
         $this->SetFont('helvetica', '', 20);
         // Title
-        $this->Cell(0, 15, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 15, 'aitf global MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->SetFont('helvetica', 'B', 12);
         $this->Ln(7);
@@ -161,10 +161,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 //// set document information
 //$pdf->SetCreator(PDF_CREATOR);
-//$pdf->SetAuthor('AITF');
+//$pdf->SetAuthor('aitf global');
 //$pdf->SetTitle('CERTIFICATION SERVICE AGREEMENT (FESS STRUCTURE)');
-//$pdf->SetSubject('AITF');
-//$pdf->SetKeywords('AITF, PDF, example, test, guide');
+//$pdf->SetSubject('aitf global');
+//$pdf->SetKeywords('aitf global, PDF, example, test, guide');
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
 
@@ -316,7 +316,7 @@ $html = '<table border="1"  cellpadding="4" cellspacing="0" >
         <br>
         <b>Client acceptance -Authorise sign with duly stamped</b>
         </td>
-        <td colspan="3.5" >AITF MANAGEMENT CERTIFICATION LIMITED
+        <td colspan="3.5" >aitf global MANAGEMENT CERTIFICATION LIMITED
         <br>
         <br>
         <br>
@@ -325,7 +325,7 @@ $html = '<table border="1"  cellpadding="4" cellspacing="0" >
 </tr> 
 <tr>        
         <td colspan="6" align="center" ><b>Registered office Address</b>:-Devi Indrayani Project, Wing.-B 26, Near IT Park, Talawade,
-        <br>Pune-412 119.(PH) 020- 65116677, E mail : aitfmktg@gmail.com , Web – www.aitf.co.in </td>         
+        <br>Pune-412 119.(PH) 020- 65116677, E mail : aitf globalmktg@gmail.com , Web – www.aitf global.co.in </td>         
 </tr>
 <tr>        
         <td colspan="7" align="center" >*Subject to Pune Jurisdiction only.
@@ -355,3 +355,6 @@ function convertcash($num) {
     }
     return $thecash . ".00"; // writes the final format where $currency is the currency symbol. 
 }
+
+
+

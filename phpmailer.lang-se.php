@@ -19,3 +19,6 @@ $PHPMAILER_LANG['instantiate']          = 'Kunde inte initiera e-postfunktion.';
 $PHPMAILER_LANG['provide_address']      = 'Du måste ange minst en mottagares e-postadress.';
 $PHPMAILER_LANG['mailer_not_supported'] = ' mailer stöds inte.';
 $PHPMAILER_LANG['recipients_failed']    = 'SMTP fel: Följande mottagare är felaktig: ';
+
+
+

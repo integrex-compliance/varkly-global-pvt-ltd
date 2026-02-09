@@ -105,7 +105,7 @@
         text-transform: capitalize !important;
     }
 
-    /* AITF Logo Styling */
+    /* aitf global Logo Styling */
     .navbar-brand {
         padding: 0;
         height: 70px;
@@ -786,7 +786,7 @@
 <header class="top-header">
     <nav class="navbar header-nav navbar-expand-lg">
         <div class="container-fluid">
-            <a class="navbar-brand" href="index.php"><img src="aitfImages/newlogo.png" alt="AITF Logo" class="img-fluid" style="height: 100px !important; width: auto !important; max-height: 100px !important;"></a>
+            <a class="navbar-brand" href="index.php"><img src="aitf globalImages/newlogo.png" alt="aitf global Logo" class="img-fluid" style="height: 100px !important; width: auto !important; max-height: 100px !important;"></a>
             <button class="navbar-toggler" type="button" aria-controls="navbar-wd" aria-expanded="false" aria-label="Toggle navigation" data-mobile-nav-toggle>
                 <span class="mobile-toggle-bar"></span>
                 <span class="mobile-toggle-bar"></span>
@@ -1446,3 +1446,6 @@
         });
     });
 </script>
+
+
+

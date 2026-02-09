@@ -1,9 +1,9 @@
 <?php
 
     $server = "localhost";
-    $username = "aitf-mcl";
-    $password='aitfmcl';
-    $dbname = "aitf_web";
+    $username = "aitf global-mcl";
+    $password='aitf globalmcl';
+    $dbname = "aitf global_web";
     
     $conn = mysqli_connect($server,$username,$password,$dbname);
     
@@ -112,3 +112,5 @@
     
     
 ?>
+
+

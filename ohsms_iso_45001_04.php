@@ -361,7 +361,7 @@
     </head>
     <!-- Start Banner -->
     <div class="hero-banner">
-        <img class="gfg" src="aitfImages/occupitional_safety_iso01.jpg" alt="Occupational Health & Safety">
+        <img class="gfg" src="aitf globalImages/occupitional_safety_iso01.jpg" alt="Occupational Health & Safety">
         <div class="hero-content">
             <h1 class="mb-4">Occupational Health & Safety Management System <br><span class="text-gradient">ISO 45001:2018</span></h1>
             <p class="lead mb-4" style="color: #fff; font-size: 1.25rem; max-width: 800px; margin: 0 auto;">Enhance workplace safety and ensure compliance with international standards through our comprehensive training programs</p>
@@ -546,7 +546,7 @@
                 </div>
                 <div class="col-md-9">
                     <div class="full">
-                        <p>To apply for this course please obtain/download our Participant Nomination Form and mail to training1@aitf.co.in/training2@aitf.co.in. Please make advance payment* to reserve a seat in our course. For any cancellation please request at least 2 days in advance to the commencement of the course. Transfer of Nomination is acceptable.</p>
+                        <p>To apply for this course please obtain/download our Participant Nomination Form and mail to training1@aitf global.co.in/training2@aitf global.co.in. Please make advance payment* to reserve a seat in our course. For any cancellation please request at least 2 days in advance to the commencement of the course. Transfer of Nomination is acceptable.</p>
                     </div>
                 </div>
             </div>
@@ -558,3 +558,5 @@
     <?php include './footerSource.php'; ?>
 </body>
 </html>
+
+

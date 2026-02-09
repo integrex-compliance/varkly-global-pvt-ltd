@@ -6,7 +6,7 @@ session_start();
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Validate Certificate - AITF</title>
+    <title>Validate Certificate - aitf global</title>
     <?php include './headSource.php'; ?>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -324,7 +324,7 @@ session_start();
             <h1 class="page-title">Certificate Validation</h1>
             
             <p class="form-description">
-                Verify the current status of your AITF certification by entering your organization's details and certificate number below.
+                Verify the current status of your aitf global certification by entering your organization's details and certificate number below.
             </p>
             
             <form action="login.php" method="post" class="needs-validation" novalidate>
@@ -475,3 +475,5 @@ session_start();
 
 </body>
 </html>
+
+

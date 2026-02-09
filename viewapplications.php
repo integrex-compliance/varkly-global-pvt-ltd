@@ -5,7 +5,7 @@
 <!--[if (gt IE 9)|!(IE)]><!--> <html lang="en-gb" class="no-js"> <!--<![endif]-->
 
 <head>
-	<title>AITF - Assessment &amp; Institute for Technical Forum</title>
+	<title>aitf global - Assessment &amp; Institute for Technical Forum</title>
 	
 	<meta charset="utf-8">
 	<meta name="keywords" content="" />
@@ -99,9 +99,9 @@
 try{
    // Connect $dbh = new PDO("odbc:Driver={Microsoft Access Driver (*.mdb)};Dbq=".realpath("database/olapplications.mdb"));
 $hostname='localhost';
-$username='aitf-mcl';
-$password='aitfmcl';
-$dbh = new PDO("mysql:host=$hostname;dbname=aitfweb",$username,$password);
+$username='aitf global-mcl';
+$password='aitf globalmcl';
+$dbh = new PDO("mysql:host=$hostname;dbname=aitf globalweb",$username,$password);
 $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $stmt = $dbh->query("SELECT * FROM `olapplications`");
 $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -153,3 +153,6 @@ catch(PDOException $e){
     </div>	
  	</div>
     </div>
+
+
+

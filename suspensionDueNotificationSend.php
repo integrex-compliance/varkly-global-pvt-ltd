@@ -26,13 +26,13 @@ class MYPDF extends TCPDF {
     //Page header
     public function Header() {
         // Logo
-         $image_file = K_PATH_IMAGES . 'aitf.jpg';
+         $image_file = K_PATH_IMAGES . 'aitf global.jpg';
         $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'aitf global MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -57,10 +57,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('aitf global');
 $pdf->SetTitle('Suspension Of ISO 9001');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('aitf global');
+$pdf->SetKeywords('aitf global, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -157,7 +157,7 @@ $html = '<span style="text-align:justify;">'
     <br>
     <br>
      <br><span>Thanks & regards,</span>
-    <br>AITF Management Certification Ltd.
+    <br>aitf global Management Certification Ltd.
     <br>(Technical Operational Staff)
     
 </font></p></span>';
@@ -171,16 +171,16 @@ $pdf->Output(__DIR__ . '/notification/' . $otp . 'suspension.pdf', 'F');
 $body = '<html><body><p>Dear Sir / Mam,</p>'
         . '<p>Your Suspension Of ISO 9001 Certificate has been sent, please find an attachment.</p>'
         . '<p>Thanks,</p>'
-        . '<p>AITF-MCL</p>'
+        . '<p>aitf global-MCL</p>'
         . '<body></html>';
 
 $email = new PHPMailer();
-$email->From = 'aitfmcl@gmail.com';
-$email->FromName = 'AITF-MCL';
+$email->From = 'aitf globalmcl@gmail.com';
+$email->FromName = 'aitf global-MCL';
 $email->Subject = 'Suspension Of ISO 9001 Certificate - '.$customer['customer_name'];
 $email->Body = $body;
 $email->IsHTML(true);
-$email->addCC('aitf.intimation@gmail.com');
+$email->addCC('aitf global.intimation@gmail.com');
 foreach($contactEmail as $e)
 {
     if($e != NULL)
@@ -212,3 +212,6 @@ if (isset($_POST["redirect"]) && !empty($_POST["redirect"])) {
 } else {
     header("Location: intimationLetter.php");
 }
+
+
+

@@ -19,10 +19,10 @@ $mailConfig = [
     'port' => 465,              // CHANGE: GoDaddy allows 465 (SSL) more often than 587
     'secure' => 'ssl',          // CHANGE: Must match port 465
     'smtp_auth' => true,
-    'username' => 'aitfmcl@gmail.com',
+    'username' => 'aitf globalmcl@gmail.com',
     'password' => 'opwuzmftxpzmwyjy',
-    'from_email' => 'aitfmcl@gmail.com', // domain you manage (per GoDaddy guidance)
-    'from_name' => 'AITF Website'
+    'from_email' => 'aitf globalmcl@gmail.com', // domain you manage (per GoDaddy guidance)
+    'from_name' => 'aitf global Website'
     
 ];
  
@@ -38,3 +38,5 @@ if (
     }
 
     system.out.println ("success");
+
+

@@ -19,3 +19,6 @@ $PHPMAILER_LANG['instantiate']          = '不能实现mail方法。';
 $PHPMAILER_LANG['mailer_not_supported'] = ' 您所选择的发送邮件的方法并不支持。';
 $PHPMAILER_LANG['provide_address']      = '您必须提供至少一个 收信人的email地址。';
 $PHPMAILER_LANG['recipients_failed']    = 'SMTP 错误： 下面的 收件人失败了： ';
+
+
+

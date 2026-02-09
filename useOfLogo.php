@@ -43,8 +43,8 @@
                 <div class="col-md-12">
                     <div class="card mb-4 shadow-sm">
                         <div class="card-body">
-                            <h3 class="card-title text-primary">AITF Logo Usage Guidelines</h3>
-                            <p class="card-text">The following guidelines establish requirements for the use of AITF and NABCB logos, statements, and references to certification. Please ensure compliance with these standards to maintain certification integrity.</p>
+                            <h3 class="card-title text-primary">aitf global Logo Usage Guidelines</h3>
+                            <p class="card-text">The following guidelines establish requirements for the use of aitf global and NABCB logos, statements, and references to certification. Please ensure compliance with these standards to maintain certification integrity.</p>
                             
                             <div class="guideline-section mt-4">
                                 <h4><i class="fa fa-check-circle text-success me-2"></i>Key Requirements</h4>
@@ -192,3 +192,5 @@
 
 </body>
 </html>
+
+

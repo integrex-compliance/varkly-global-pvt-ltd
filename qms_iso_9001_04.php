@@ -252,7 +252,7 @@
                 </div>
                 <div class="col-md-6">
                     <h4><i class="fas fa-file-signature text-primary mr-2"></i> How to Apply</h4>
-                    <p>Download the Participant Nomination Form and email to <a href="mailto:training1@aitf.co.in">training1@aitf.co.in</a> or <a href="mailto:training2@aitf.co.in">training2@aitf.co.in</a>.</p>
+                    <p>Download the Participant Nomination Form and email to <a href="mailto:training1@aitf global.co.in">training1@aitf global.co.in</a> or <a href="mailto:training2@aitf global.co.in">training2@aitf global.co.in</a>.</p>
                     <p class="mt-2"><small>* Advance payment required to reserve your seat. Cancellation policy: 2 days prior notice required.</small></p>
                 </div>
             </div>
@@ -262,3 +262,5 @@
     <?php include './footerSource.php'; ?>
 </body>
 </html>
+
+

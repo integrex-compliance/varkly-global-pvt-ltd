@@ -28,3 +28,6 @@ $headers .= 'From: SC SPORTS <DONOTREPLY@example.com>' . "\r\n";
 $headers .= 'to: SC SPORTS <pallavidevane8@gmail.com>' . "\r\n";
 
 echo mail($email, $subject, $message, $headers);
+
+
+

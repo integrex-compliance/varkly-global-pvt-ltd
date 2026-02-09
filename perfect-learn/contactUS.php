@@ -38,14 +38,14 @@
                         <h2>Address Info</h2>
                         <ul>
                             <li>
-                                <strong>AITF Management Certification Limited</strong><br />
+                                <strong>aitf global Management Certification Limited</strong><br />
                                 Devi Indrayani Wing B 26,<br />
                                 Gat No. 382+3+4/1, Near IT Park,<br/>
                                 Talwade, Pune - 411 062. Maharashtra, India.<br/>
 
                                 Mobile : +91 9881691012<br />
-                                E-mail: <a href="mailto:aitfindia@gmail.com">aitfindia@gmail.com</a><br />
-                                Website: <a href="index.html">www.aitf.co.in</a>
+                                E-mail: <a href="mailto:aitf globalindia@gmail.com">aitf globalindia@gmail.com</a><br />
+                                Website: <a href="index.html">www.aitf global.co.in</a>
                             </li>
                             <li>
                                 <br />
@@ -122,3 +122,5 @@
 
 </body>
 </html>
+
+

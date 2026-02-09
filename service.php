@@ -192,7 +192,7 @@ include './headerSource.php';
                         <i class="fas fa-bullhorn"></i>
                     </div>
                     <h4 style="color: #0f172a; margin-bottom: 15px;">Latest Updates</h4>
-                    <p style="color: #64748b; margin-bottom: 20px;">Stay updated with the latest circulars, announcements, and industry news from AITF.</p>
+                    <p style="color: #64748b; margin-bottom: 20px;">Stay updated with the latest circulars, announcements, and industry news from aitf global.</p>
                     <a href="circuler.php" class="btn btn-outline-info">View Circulars</a>
                 </div>
             </div>
@@ -269,3 +269,6 @@ include './headerSource.php';
         border-color: #2563eb;
     }
 </style>
+
+
+

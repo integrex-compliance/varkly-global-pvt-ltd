@@ -1,13 +1,13 @@
 <?php
 include_once './dbConnect.php';
 
-echo "Populating service data from aitf_web to varkly_web...<br>";
+echo "Populating service data from aitf global_web to varkly_web...<br>";
 
-// Connect to source database (aitf_web)
+// Connect to source database (aitf global_web)
 try {
-    $source_conn = new PDO('mysql:host=localhost;dbname=aitf_web;charset=utf8', 'root', '');
+    $source_conn = new PDO('mysql:host=localhost;dbname=aitf global_web;charset=utf8', 'root', '');
     $source_conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    echo "Connected to source database (aitf_web)<br>";
+    echo "Connected to source database (aitf global_web)<br>";
 } catch (Exception $e) {
     die("Failed to connect to source database: " . $e->getMessage());
 }
@@ -98,3 +98,6 @@ foreach ($verification_tables as $table) {
 
 $source_conn = null;
 ?>
+
+
+

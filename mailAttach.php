@@ -79,13 +79,13 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        $image_file = K_PATH_IMAGES . 'aitf global.jpg';
         $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'aitf global MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->SetFont('times', 'B', 12);
         $this->Ln(7);
@@ -122,10 +122,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('aitf global');
 $pdf->SetTitle('Final Invoice');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('aitf global');
+$pdf->SetKeywords('aitf global, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -264,13 +264,13 @@ $html = '<br><br>
     <tr><td colspan="3"><b>
     NOTE-</b>
     <ul style= "list-style-type:none; ">
-    <li>* Please issue cheque in favor of AITF Management Certification Limited. Cash Payment is not acceptable</li>
+    <li>* Please issue cheque in favor of aitf global Management Certification Limited. Cash Payment is not acceptable</li>
     <li>* <b>GSTIN No.: 27AAJCA6651K1ZB,</b></li>
     <li>* PAN Number : ' . $firmInfo['pan_no'] . '</li>
     <li>* Bank details: ' . $firmInfo['firm_bank'] . ' Address - ' . $firmInfo['bank_address'] . '</li>
     <li>* Current Account No.- ' . $firmInfo['bank_ac_no'] . ',IFSC Code - ' . $firmInfo['bank_ifsc_code'] . ', MICR No.- ' . $firmInfo['bank_micr_no'] . '</li>
     <li>* For late payment interest will be charged at a rate of 10 % per month.</li>
-    <li>* Signature not required if invoice is computer generated and send by AITF registered A/c mail ID i.e. "aitfacct@gmail.com".</li>
+    <li>* Signature not required if invoice is computer generated and send by aitf global registered A/c mail ID i.e. "aitf globalacct@gmail.com".</li>
     </ul>
     </td></tr>
     </table>
@@ -279,9 +279,9 @@ $html = '<br><br>
     ' . $firmInfo['firm_address'] . '<br/>
     (PH) ' . $firmInfo['firm_contact'] . '<br/>
     E mail : ' . $firmInfo['firm_email'] . ' <br/> 
-    Web – www.aitf.co.in <br/> 
+    Web – www.aitf global.co.in <br/> 
     </td>
-    <td style="text-align:right;border-bottom:0.1px solid white"><b>AITF MANAGEMENT CERTIFICATION LIMITED</b><br/>
+    <td style="text-align:right;border-bottom:0.1px solid white"><b>aitf global MANAGEMENT CERTIFICATION LIMITED</b><br/>
     <img src="' . $firmSign . '" alt="logo" height="50" width="90"><br/>
     Administrator
     </td>
@@ -297,17 +297,17 @@ $pdf->Output(__DIR__ . '/notification/' . $otp . 'invoice.pdf', 'F');
 $body = '<html><body><p>Dear Sir / Mam,</p>'
         . '<p>'.$_POST["msgforClientFinalInvoice"].'</p>'
         . '<p>Thanks,</p>'
-        . '<p>AITF-MCL</p>'
+        . '<p>aitf global-MCL</p>'
         . '<body></html>';
 
 $email = new PHPMailer();
-$email->From = 'aitfmcl@gmail.com';
-$email->FromName = 'AITF-MCL';
+$email->From = 'aitf globalmcl@gmail.com';
+$email->FromName = 'aitf global-MCL';
 $email->Subject = 'Final invoice';
 $email->Body = $body;
 $email->IsHTML(true);
 $email->AddAddress($customerInfo['email_id']);
-$email->addCC('aitf.intimation@gmail.com');
+$email->addCC('aitf global.intimation@gmail.com');
 
 $file_to_attach = __DIR__ . '/notification/' . $otp . 'invoice.pdf';
 
@@ -322,3 +322,6 @@ $statement->bindParam(':id', $_POST['invoiceid']);
 $statement->execute();
 
 header("Location: invoicePage.php?mailsend=" . $invoice);
+
+
+

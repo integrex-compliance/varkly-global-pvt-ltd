@@ -33,7 +33,7 @@
                 <div class="col-md-12 layout_padding_2">
                     <div class="full">
                         <div class="full">
-                            <p>To communicate AITF Methodology of maintaining relevant formats of certification process, while transition period of ISO 9001:2008 to ISO 9001:2015</p>
+                            <p>To communicate aitf global Methodology of maintaining relevant formats of certification process, while transition period of ISO 9001:2008 to ISO 9001:2015</p>
                         </div>
                     </div>
                 </div>
@@ -60,3 +60,5 @@
 
 </body>
 </html>
+
+

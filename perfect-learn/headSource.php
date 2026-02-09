@@ -12,7 +12,7 @@
     <meta name="author" content="">
 
     <!-- Site Icons -->
-    <link rel="shortcut icon" href="aitfImages/fav.ico" type="aitfImages/fav.ico" />
+    <link rel="shortcut icon" href="aitf globalImages/fav.ico" type="aitf globalImages/fav.ico" />
     <link rel="apple-touch-icon" href="#" />
 
     <!-- Bootstrap CSS -->
@@ -43,3 +43,5 @@
     <script src="js/isotope.min.js" defer></script>
     <script src="js/images-loded.min.js" defer></script>
     <script src="js/custom.js" defer></script>
+
+

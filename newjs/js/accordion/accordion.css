@@ -1,4 +1,4 @@
-﻿/*	ACCORDION */
+/*	ACCORDION */
 
 .acc-trigger { cursor: pointer; display: block; margin: 0 0 0 0; width: 100%;	}
 .acc-trigger:last-of-type, .acc-container:last-of-type { margin-bottom: 20px; }
@@ -11,3 +11,5 @@
 .acc-trigger.active:last-of-type { border-bottom: none; margin-bottom: 0; }
 .acc-trigger.active a { background-position: 20px -58px; cursor: default;	}
 .acc-container .content {  padding: 0px 14px 15px 50px; color: #999;  margin-bottom: 4px; background-color: #fff; border: 1px solid #eee; border-top: 0px solid #eee;  }
+
+

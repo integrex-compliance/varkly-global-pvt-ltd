@@ -38,7 +38,7 @@
             height: 90vh;
             min-height: 600px;
             background: linear-gradient(135deg, rgba(26, 54, 93, 0.9) 0%, rgba(43, 108, 176, 0.9) 100%), 
-                        url('aitfImages/occupitional_safety_iso01.jpg') no-repeat center center/cover fixed;
+                        url('aitf globalImages/occupitional_safety_iso01.jpg') no-repeat center center/cover fixed;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -830,3 +830,5 @@
     </script>
 </body>
 </html>
+
+

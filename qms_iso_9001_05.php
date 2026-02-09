@@ -37,7 +37,7 @@
     <!-- Start Banner -->
     <div class="conatiner"> 
         <!-- background image -->
-        <img class="gfg" src="aitfImages/quality-iso-training-02.jpg"> 
+        <img class="gfg" src="aitf globalImages/quality-iso-training-02.jpg"> 
         <!-- title and tag line with button -->
     </div> 
     <!-- End Banner -->
@@ -129,7 +129,7 @@
                 </div>
                 <div class="col-md-9">
                     <div class="full">
-                        <p>All course facilitators are highly qualified and experienced both in training and assessment of quality management systems. We strongly believe that the experience in Quality Management Assessment and Training skills is a right combination to deliver a practical training course. They are selected on their ability to make AITF courses both practical and enjoyable.</p>
+                        <p>All course facilitators are highly qualified and experienced both in training and assessment of quality management systems. We strongly believe that the experience in Quality Management Assessment and Training skills is a right combination to deliver a practical training course. They are selected on their ability to make aitf global courses both practical and enjoyable.</p>
                     </div>
                 </div>
             </div>
@@ -182,7 +182,7 @@
                 </div>
                 <div class="col-md-9">
                     <div class="full">
-                        <p>To apply for this course please obtain/download our Participant Nomination Form and mail to training1@aitf.co.in/training2@aitf.co.in. Please make advance payment* to reserve a seat in our course. For any cancellation please request at least 2 days in advance to the commencement of the course. Transfer of Nomination is acceptable.</p>
+                        <p>To apply for this course please obtain/download our Participant Nomination Form and mail to training1@aitf global.co.in/training2@aitf global.co.in. Please make advance payment* to reserve a seat in our course. For any cancellation please request at least 2 days in advance to the commencement of the course. Transfer of Nomination is acceptable.</p>
                     </div>
                 </div>
             </div>
@@ -192,3 +192,5 @@
     <?php include './footerSource.php'; ?>
 </body>
 </html>
+
+

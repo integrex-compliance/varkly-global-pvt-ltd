@@ -179,7 +179,7 @@
 
     <!-- Hero Banner -->
     <div class="hero-banner">
-        <img src="aitfImages/information-security-iso-01.jpg" alt="Information Security Management System">
+        <img src="aitf globalImages/information-security-iso-01.jpg" alt="Information Security Management System">
         <div class="hero-content">
             <h1>Information Security Management System</h1>
             <h3 class="text-white">ISO 27001:2013 Training Program</h3>
@@ -283,7 +283,7 @@
                                     <p>Enrollment process:</p>
                                     <ol>
                                         <li>Download the Participant Nomination Form</li>
-                                        <li>Email the completed form to: <a href="mailto:training1@aitf.co.in">training1@aitf.co.in</a> or <a href="mailto:training2@aitf.co.in">training2@aitf.co.in</a></li>
+                                        <li>Email the completed form to: <a href="mailto:training1@aitf global.co.in">training1@aitf global.co.in</a> or <a href="mailto:training2@aitf global.co.in">training2@aitf global.co.in</a></li>
                                         <li>Complete the advance payment to secure your seat</li>
                                     </ol>
                                     <p class="mt-3"><em>Note: For cancellations, please notify us at least two business days before the course commencement. Transfer of nomination to another participant is permitted.</em></p>
@@ -300,3 +300,5 @@
     <?php include './footerSource.php'; ?>
 </body>
 </html>
+
+

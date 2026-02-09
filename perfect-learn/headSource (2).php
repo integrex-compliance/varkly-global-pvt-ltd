@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
     <!-- Site Metas -->
-    <title>AITF - Assessment &amp; Institute for Technical Forum</title>
+    <title>aitf global - Assessment &amp; Institute for Technical Forum</title>
     <meta name="keywords" content="">
     <meta name="description" content="">
     <meta name="author" content="">
 
     <!-- Site Icons -->
-    <link rel="shortcut icon" href="aitfImages/fav.ico" type="aitfImages/fav.ico" />
+    <link rel="shortcut icon" href="aitf globalImages/fav.ico" type="aitf globalImages/fav.ico" />
     <link rel="apple-touch-icon" href="#" />
 
     <!-- Bootstrap CSS -->
@@ -46,3 +46,5 @@
     <script src="js/outer/isotope.min.js"></script>
     <script src="js/outer/images-loded.min.js"></script>
     <script src="js/outer/custom.js"></script>
+
+

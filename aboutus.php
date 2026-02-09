@@ -6,7 +6,7 @@ include './headSource.php';
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - Varkley Management Certification Limited</title>
+    <title>About Us - Varkley Global</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -1211,7 +1211,7 @@ body {
         <div class="container">
             <div class="about-content">
                 <h2>Varkly Global</h2>
-                <p>Varkly Global stands as a premier international certification authority devoted to empowering enterprises through superior management system solutions. We deliver end-to-end certification services enabling organizations globally to attain operational brilliance, regulatory adherence, and sustainable development.</p>
+                <p>Varkly Global operates as an certification body committed to supporting organizations through effective management system certification. We provide end-to-end certification services that help organizations demonstrate compliance, improve operational performance, and support sustainable growth.</p>
                 <p>Leveraging worldwide reach with localized knowledge, we connect international benchmarks with practical business execution, transforming certification into a powerful catalyst for genuine organizational evolution.</p>
                 
                 <h3>Our Aspiration</h3>

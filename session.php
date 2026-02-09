@@ -1,9 +1,9 @@
 <?php
 // Establishing Connection with Server by passing server_name, user_id and password as a parameter
 $hostname='localhost';
-$username='aitf-mcl';
-$password='aitfmcl';
-$dbh = new PDO("mysql:host=$hostname;dbname=aitfweb",$username,$password);
+$username='aitf global-mcl';
+$password='aitf globalmcl';
+$dbh = new PDO("mysql:host=$hostname;dbname=aitf globalweb",$username,$password);
 $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 session_start();// Starting Session
 // Storing Session
@@ -17,3 +17,5 @@ if(!isset($login_session)){
 header('Location: index.html'); // Redirecting To Home Page
 }
 ?>
+
+

@@ -71,3 +71,6 @@ if (document.readyState === 'loading') {
 } else {
     initSliderControl();
 }
+
+
+

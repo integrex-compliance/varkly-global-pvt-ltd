@@ -633,7 +633,7 @@
                             <th><i class="fas fa-cogs"></i> Service Type</th>
                             <th><i class="fas fa-calendar"></i> Audit Date</th>
                             <th><i class="fas fa-star"></i> Rating (A) (50 Marks)</th>
-                            <th><i class="fas fa-certificate"></i> AITF Activities (B) (35 Marks)</th>
+                            <th><i class="fas fa-certificate"></i> aitf global Activities (B) (35 Marks)</th>
                             <th><i class="fas fa-user"></i> Auditor</th>
                             <th><i class="fas fa-trophy"></i> Individual Marks</th>
                             <th><i class="fas fa-chart-bar"></i> Assessment Process (A+B)</th>
@@ -1015,3 +1015,5 @@
         }
     `).appendTo('head');
     </script>
+
+

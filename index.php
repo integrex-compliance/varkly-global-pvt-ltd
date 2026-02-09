@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <?php include './headSource.php'; ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Varkly | Premium Solutions</title>
+    <title>Varkly Global | Assessments and Audits</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Bootstrap CSS for responsive utilities -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -1238,8 +1238,8 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <div class="hero-text-content">
-                <h1 class="hero-title">We Help Organizations Achieve ISO Standards With Expert Auditing Services</h1>
-                <p class="hero-subtitle">Professional ISO auditing for 90001, 45001, and 14001 standards. Get certified faster with our systematic assessment process.</p>
+                <h1 class="hero-title">Independent ISO Assessments and Structured Audits</h1>
+                <p class="hero-subtitle">We conduct audits against ISO requirements (ISO 9001, ISO 45001, ISO 14001). We evaluate systems, processes, and documented information and issue assessment reports with findings.</p>
                 <div class="hero-cta">
                   
                     
@@ -1266,21 +1266,21 @@
                         <div class="iso-dropdown-item">
                             <button class="iso-dropdown-header">
                                 <div class="iso-benefit-icon">📈</div>
-                                <p class="iso-benefit-text">Enhanced Market Credibility</p>
+                                <p class="iso-benefit-text">Independent Conformity Evidence</p>
                                 <span class="dropdown-arrow">▼</span>
                             </button>
                             <div class="iso-dropdown-content">
-                                <p>ISO certification significantly boosts your organization's reputation and trustworthiness in the market, attracting more clients and partners. This leads to increased business opportunities and sustainable growth across various industries.</p>
+                                <p>ISO certification audits provide independent evaluation against defined requirements. Audit reports record objective evidence, findings, and nonconformities for the agreed scope.</p>
                             </div>
                         </div>
                         <div class="iso-dropdown-item">
                             <button class="iso-dropdown-header">
                                 <div class="iso-benefit-icon">⚡</div>
-                                <p class="iso-benefit-text">Improved Operational Efficiency</p>
+                                <p class="iso-benefit-text">Process Consistency</p>
                                 <span class="dropdown-arrow">▼</span>
                             </button>
                             <div class="iso-dropdown-content">
-                                <p>By implementing ISO standards, organizations streamline their processes, reduce waste, and optimize resource utilization. This results in significant cost savings, higher productivity, and a more efficient workflow, directly contributing to industry growth.</p>
+                                <p>Audits evaluate whether processes are defined, followed, and supported by records. Findings highlight gaps between planned arrangements and actual practice.</p>
                             </div>
                         </div>
                         <div class="iso-dropdown-item">
@@ -1290,17 +1290,17 @@
                                 <span class="dropdown-arrow">▼</span>
                             </button>
                             <div class="iso-dropdown-content">
-                                <p>ISO certification helps identify, assess, and mitigate potential risks effectively. This proactive approach minimizes disruptions, ensures business continuity, and protects your assets, fostering a stable environment for industry expansion.</p>
+                                <p>Audits evaluate how risks and opportunities are identified and addressed within the management system, based on evidence reviewed during the audit.</p>
                             </div>
                         </div>
                         <div class="iso-dropdown-item">
                             <button class="iso-dropdown-header">
                                 <div class="iso-benefit-icon">🌍</div>
-                                <p class="iso-benefit-text">Global Recognition & Compliance</p>
+                                <p class="iso-benefit-text">Internationally Recognized Standards</p>
                                 <span class="dropdown-arrow">▼</span>
                             </button>
                             <div class="iso-dropdown-content">
-                                <p>Achieving ISO certification demonstrates adherence to international standards, opening doors to global markets and facilitating international trade. This worldwide recognition is crucial for industries aiming for global reach and sustained growth.</p>
+                                <p>ISO standards are used globally. Certification audits evaluate conformity to the selected standard and provide a basis for certification decisions and ongoing surveillance.</p>
                             </div>
                         </div>
                     </div>
@@ -1311,7 +1311,7 @@
 
     <!-- Features Section -->
     <section class="content-section">
-        <h2 class="section-title">Why Choose Varkly</h2>
+        <h2 class="section-title">Why Organizations Select Varkly Global</h2>
         <div class="features-grid">
             <div class="feature-card quality-audit-card">
                 <div class="quality-audit-image">
@@ -1319,7 +1319,7 @@
                 </div>
                 <div class="quality-audit-content">
                     <h3 class="feature-title">Quality Audit</h3>
-                    <p class="feature-description">Comprehensive quality audit services ensuring compliance with international standards and best practices for your organization.</p>
+                    <p class="feature-description">Planned audits with defined scope, audit criteria, and objective evidence sampling.</p>
                 </div>
             </div>
             <div class="feature-card quality-audit-card">
@@ -1328,7 +1328,7 @@
                 </div>
                 <div class="quality-audit-content">
                     <h3 class="feature-title">Auditing Excellence</h3>
-                    <p class="feature-description">Professional auditing solutions with meticulous attention to detail and systematic evaluation of your quality management systems.</p>
+                    <p class="feature-description">Consistent methodology, competent auditors, and structured reporting based on evidence.</p>
                 </div>
             </div>
             <div class="feature-card quality-audit-card">
@@ -1336,8 +1336,8 @@
                     <img src="aitfImages/ISO_9001-2015.jpg" alt="Certification Assessment" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
                 </div>
                 <div class="quality-audit-content">
-                    <h3 class="feature-title">Certification Assessment</h3>
-                    <p class="feature-description">Expert certification assessment services with thorough evaluation and documentation to ensure successful compliance outcomes.</p>
+                    <h3 class="feature-title">Certification Audits</h3>
+                    <p class="feature-description">Certification audits aligned to ISO requirements, including document review and on-site evaluation.</p>
                 </div>
             </div>
         </div>
@@ -1347,37 +1347,37 @@
     <section class="content-section">
         <h2 class="section-title">ISO Auditing Excellence</h2>
         <div style="text-align: center; max-width: 800px; margin: 0 auto 60px; color: var(--muted); line-height: 1.8;">
-            <p style="font-size: 18px; margin-bottom: 20px;">Professional ISO auditing services that ensure your organization meets international standards. Our expert auditors provide comprehensive assessment and evaluation across multiple ISO standards.</p>
+            <p style="font-size: 18px; margin-bottom: 20px;">We conduct ISO management system audits and assessments. Each engagement is defined by scope and audit criteria, and results are issued as a structured assessment report.</p>
         </div>
         
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon">🏅</div>
                 <h3 class="feature-title">ISO 90001 Quality Management</h3>
-                <p class="feature-description">Comprehensive quality management system auditing ensuring your organization meets ISO 90001 standards. Our auditors evaluate processes, documentation, and implementation to guarantee quality excellence and continuous improvement.</p>
+                <p class="feature-description">We evaluate the quality management system within scope, including processes and documented information, and report conformity status and nonconformities.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">⚡</div>
                 <h3 class="feature-title">ISO 45001 Occupational Health & Safety</h3>
-                <p class="feature-description">Professional occupational health and safety management system auditing. We assess your organization's compliance with ISO 45001 standards, ensuring workplace safety, risk management, and employee wellbeing protocols.</p>
+                <p class="feature-description">We evaluate OH&S management system controls, hazard and risk processes, and records, and issue findings based on objective evidence.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🌱</div>
                 <h3 class="feature-title">ISO 14001 Environmental Management</h3>
-                <p class="feature-description">Expert environmental management system auditing for ISO 14001 compliance. Our auditors evaluate environmental impact, sustainability practices, and regulatory compliance to ensure responsible environmental stewardship.</p>
+                <p class="feature-description">We evaluate environmental management controls, compliance obligations, and evidence of system operation, and report findings and nonconformities.</p>
             </div>
         </div>
         
         <div style="text-align: center; margin-top: 50px;">
             <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; margin-bottom: 20px; color: var(--text);">Assessment Auditing Process</h3>
             <p style="color: var(--muted); max-width: 700px; margin: 0 auto 30px; line-height: 1.7;">
-                Our systematic assessment auditing approach ensures thorough evaluation of your management systems. We conduct detailed audits, identify non-conformities, and provide actionable recommendations for continuous improvement and certification success.
+                Our audit process is evidence-based and structured. We plan the audit, review documented information, conduct interviews and observations, and issue a report with findings and nonconformities. We do not make changes to client systems; the organization addresses findings.
             </p>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
                 <div style="text-align: center;">
                     <div style="font-size: 2.5rem; margin-bottom: 10px;">📊</div>
-                    <h4 style="color: var(--text); margin-bottom: 10px;">Pre-Assessment</h4>
-                    <p style="color: var(--muted); font-size: 14px;">Initial evaluation and gap analysis</p>
+                    <h4 style="color: var(--text); margin-bottom: 10px;">Readiness Assessment</h4>
+                    <p style="color: var(--muted); font-size: 14px;">Optional review of scope, evidence availability, and readiness</p>
                 </div>
                 <div style="text-align: center;">
                     <div style="font-size: 2.5rem; margin-bottom: 10px;">🔍</div>
@@ -1387,12 +1387,12 @@
                 <div style="text-align: center;">
                     <div style="font-size: 2.5rem; margin-bottom: 10px;">🏭</div>
                     <h4 style="color: var(--text); margin-bottom: 10px;">On-Site Audit</h4>
-                    <p style="color: var(--muted); font-size: 14px;">Physical verification and implementation check</p>
+                    <p style="color: var(--muted); font-size: 14px;">On-site evaluation and objective evidence sampling</p>
                 </div>
                 <div style="text-align: center;">
                     <div style="font-size: 2.5rem; margin-bottom: 10px;">📋</div>
-                    <h4 style="color: var(--text); margin-bottom: 10px;">Certification</h4>
-                    <p style="color: var(--muted); font-size: 14px;">Final assessment and certification recommendation</p>
+                    <h4 style="color: var(--text); margin-bottom: 10px;">Audit Conclusion</h4>
+                    <p style="color: var(--muted); font-size: 14px;">Reporting of findings and audit conclusion for the defined scope</p>
                 </div>
             </div>
         </div>
@@ -1400,22 +1400,22 @@
 
     <!-- Additional Content Section -->
     <section class="content-section">
-        <h2 class="section-title">Our Commitment</h2>
+        <h2 class="section-title">Our Approach</h2>
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon">🏆</div>
-                <h3 class="feature-title">Expert Craftsmanship</h3>
-                <p class="feature-description">Years of expertise combined with innovative thinking to deliver exceptional results.</p>
+                <h3 class="feature-title">Independent Evaluation</h3>
+                <p class="feature-description">We evaluate against defined criteria and maintain clear engagement boundaries.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🤝</div>
-                <h3 class="feature-title">Premium Service</h3>
-                <p class="feature-description">White-glove treatment for every client partnership with dedicated support.</p>
+                <h3 class="feature-title">Evidence-Based Auditing</h3>
+                <p class="feature-description">Findings are based on objective evidence reviewed during audits and assessments.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🌍</div>
-                <h3 class="feature-title">Global Excellence</h3>
-                <p class="feature-description">World-class solutions with local expertise and comprehensive support worldwide.</p>
+                <h3 class="feature-title">Clear Reporting</h3>
+                <p class="feature-description">Reports state scope, criteria, evidence sampled, and findings in a structured format.</p>
             </div>
         </div>
     </section>
@@ -1424,7 +1424,7 @@
     <section class="content-section faq-section">
         <h2 class="section-title">Frequently Asked Questions</h2>
         <div style="text-align: center; max-width: 600px; margin: 0 auto 60px; color: var(--muted); line-height: 1.8;">
-            <p style="font-size: 18px;">Find answers to common questions about our certification services and processes, or search for specific topics</p>
+            <p style="font-size: 18px;">Common questions about ISO audits, assessments, and certification audit cycles</p>
         </div>
         
         <!-- Search Box -->
@@ -1440,11 +1440,11 @@
         <div class="faq-container">
             <div class="faq-item">
                 <div class="faq-question">
-                    <span>What is ISO certification and why is it crucial for your business success?</span>
+                    <span>What is ISO certification?</span>
                     <i class="fas fa-plus faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    ISO certification is a formal recognition that an organization meets international standards for quality management, environmental management, or other specific business processes. It enhances credibility, improves operational efficiency, and opens doors to new business opportunities.
+                    ISO certification indicates that an independent audit has evaluated a management system against an ISO standard. Certification decisions are based on audit results and applicable rules for the defined scope.
                 </div>
             </div>
 
@@ -1454,7 +1454,7 @@
                     <i class="fas fa-plus faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    The certification process typically takes 3-6 months, depending on the size of your organization and the complexity of your operations. This includes documentation review, on-site audits, and corrective actions if needed.
+                    Timing depends on audit scope, number of sites, readiness, and scheduling. The certification audit cycle typically includes Stage 1 (document review) and Stage 2 (on-site audit), followed by reporting and any required verification of nonconformity closure.
                 </div>
             </div>
 
@@ -1464,17 +1464,17 @@
                     <i class="fas fa-plus faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    Certification costs vary based on the standard, organization size, and complexity. Factors include audit fees, documentation costs, and ongoing surveillance audits. Contact us for a customized quote based on your specific requirements.
+                    Audit fees depend on the standard, scope, number of sites, audit duration (audit days), and complexity. Costs are determined by audit time and the effort required to evaluate the defined scope.
                 </div>
             </div>
 
             <div class="faq-item">
                 <div class="faq-question">
-                    <span>Do you offer comprehensive training for ISO standards implementation?</span>
+                    <span>Do you provide training or system preparation services?</span>
                     <i class="fas fa-plus faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    Yes, we provide comprehensive training programs for various ISO standards including internal auditor training, implementation training, and awareness programs for your team members.
+                    No. Varkly Global performs independent assessments and audits only. We do not design, develop, or maintain client management systems.
                 </div>
             </div>
 
@@ -1484,7 +1484,7 @@
                     <i class="fas fa-plus faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    After certification, you'll receive your certificate and can use the ISO mark on your marketing materials. We conduct annual surveillance audits to ensure continued compliance and support you throughout the 3-year certification cycle.
+                    After certification, surveillance audits are conducted periodically within the certification cycle to evaluate ongoing conformity. Organizations address any nonconformities raised during audits.
                 </div>
             </div>
 
@@ -1494,7 +1494,7 @@
                     <i class="fas fa-plus faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    Any organization, regardless of size or industry, can apply for ISO certification. The basic requirements include: having established processes and procedures, maintaining proper documentation, commitment to continuous improvement, and willingness to comply with the specific ISO standard requirements. No specific educational qualifications are mandatory, but having a quality management team and documented processes is essential.
+                    Any organization can be audited when scope and criteria are defined. Relevant documented information and records must be available for evaluation, and responsible personnel should be available during the audit.
                 </div>
             </div>
 
@@ -1504,7 +1504,7 @@
                     <i class="fas fa-plus faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    The ISO certification process involves: 1) Gap Analysis and consultation, 2) Documentation preparation and process implementation, 3) Internal audit and management review, 4) Application to certification body, 5) Stage 1 audit (documentation review), 6) Stage 2 audit (on-site assessment), 7) Corrective actions if needed, 8) Certificate issuance, 9) Annual surveillance audits. The entire process typically takes 3-6 months depending on organization size and complexity.
+                    A typical certification audit cycle includes: 1) Define scope and selected ISO standard(s), 2) Application and contract review, 3) Stage 1 audit (document review), 4) Stage 2 audit (on-site audit), 5) Nonconformities are addressed by the organization and verified as applicable, 6) Certification decision and certificate issuance, 7) Surveillance audits, 8) Recertification audit at the end of the cycle.
                 </div>
             </div>
 

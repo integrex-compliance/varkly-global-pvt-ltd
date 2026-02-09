@@ -655,7 +655,7 @@
                 <div class="col-lg-6 mb-4 mb-lg-0">
                     <div class="policy-card">
                         <h3>Our Commitment to Excellence</h3>
-                        <p>AITF-MCL is dedicated to providing exceptional assessment services for QMS certification in strict compliance with ISO/IEC 17021 standards and accreditation board guidelines. We uphold the highest levels of professionalism and ethical conduct in all our operations.</p>
+                        <p>aitf global-MCL is dedicated to providing exceptional assessment services for QMS certification in strict compliance with ISO/IEC 17021 standards and accreditation board guidelines. We uphold the highest levels of professionalism and ethical conduct in all our operations.</p>
                         
                         <div class="policy-feature">
                             <div class="feature-icon">
@@ -681,7 +681,7 @@
                 
                 <div class="col-lg-6">
                     <div class="policy-image">
-                        <img src="aitfImages/policy-iso-01.jpg" alt="Quality Management System" class="img-fluid">
+                        <img src="aitf globalImages/policy-iso-01.jpg" alt="Quality Management System" class="img-fluid">
                     </div>
                 </div>
             </div>
@@ -770,3 +770,5 @@
     </script>
 </body>
 </html>
+
+

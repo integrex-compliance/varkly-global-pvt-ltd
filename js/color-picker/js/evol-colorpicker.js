@@ -560,3 +560,6 @@ $.widget( "evol.colorpicker", {
 });
 
 })(jQuery);
+
+
+

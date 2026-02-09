@@ -195,7 +195,7 @@
             <div class="row">
                 <div class="col-12 text-center">
                     <h1>TRANSITION GUIDELINE</h1>
-                    <p class="guideline-subtitle">AITF Transition Guideline for ISO 9001:2015</p>
+                    <p class="guideline-subtitle">aitf global Transition Guideline for ISO 9001:2015</p>
                 </div>
             </div>
         </div>
@@ -233,7 +233,7 @@
             <div class="row justify-content-center">
                 <div class="col-lg-10">
                     <div class="document-container">
-                        <h2 class="document-title">AITF MANAGEMENT CERTIFICATION LIMITED</h2>
+                        <h2 class="document-title">aitf global MANAGEMENT CERTIFICATION LIMITED</h2>
                         <h3 class="mb-4">GUIDELINE FOR TRANSITION - ISO 9001:2015</h3>
                         
                         <div class="guideline-container">
@@ -779,3 +779,5 @@
 
 </body>
 </html>
+
+

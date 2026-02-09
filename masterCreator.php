@@ -143,7 +143,7 @@
                     <div class="col-sm-6">
                         <div class="row" style="">
                             <div class="col-xs-12  text-center btn  qms_complete_btn ">
-                                <span><i class="fa fa-building"> Varkley</i></span>
+                                <span><i class="fa fa-building"> aitf</i></span>
                             </div>
                         </div>
                         <div class="row" style="">
@@ -151,8 +151,8 @@
                                 <ul class="list-group checked-list-box operateTaxation">
                                     <?php //foreach ($firmDetails as $firm) { ?>
                                     <li class="list-group-item">
-                                        <a class="editFirm" data-id="<?php echo $firmDetails['firm_id'] ?>" style="float: left" title="Edit Varkley"><i class="fa fa-edit"></i></a>&emsp;<i class="fa fa-building"></i> <?php echo $firmDetails['firm_name'] ?>
-                                        <a class="deleteFirm" data-id="<?php echo $firmDetails['firm_id'] ?>" style="float: right" title="Delete Varkley"><i class="fa fa-trash"></i></a>
+                                        <a class="editFirm" data-id="<?php echo $firmDetails['firm_id'] ?>" style="float: left" title="Edit aitf"><i class="fa fa-edit"></i></a>&emsp;<i class="fa fa-building"></i> <?php echo $firmDetails['firm_name'] ?>
+                                        <a class="deleteFirm" data-id="<?php echo $firmDetails['firm_id'] ?>" style="float: right" title="Delete aitf"><i class="fa fa-trash"></i></a>
                                     </li>
                                     <?php // } ?>
                                 </ul>
@@ -1937,3 +1937,5 @@
             height: 100%;
         }
     </style>
+
+

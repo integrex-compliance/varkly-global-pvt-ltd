@@ -520,8 +520,8 @@
                     <h3 class="card-title">Our Certification Methodology</h3>
                 </div>
                 <div class="card-body">
-                    <p>We deliver comprehensive ISO certification solutions that transform organizations through structured management systems. Our approach ensures not just compliance, but measurable improvements in operational efficiency, risk mitigation, and stakeholder confidence.</p>
-                    
+                    <p>Our ISO certification services are designed to evaluate and strengthen structured management systems within organizations. Beyond demonstrating compliance, the process supports improved operational effectiveness, better risk control, and enhanced trust among interested parties.</p>
+                
                     <div style="margin: 2.5rem 0; text-align: center;">
                         <a href="application.php" class="btn btn-primary" style="background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%); color: #ffffff; padding: 14px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; display: inline-block; transition: all 0.3s ease; border: none; box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3); text-transform: uppercase; font-size: 1.05rem; letter-spacing: 0.5px;">
                             Apply Now <i class="fas fa-arrow-right" style="margin-left: 10px; transition: transform 0.3s ease;"></i>

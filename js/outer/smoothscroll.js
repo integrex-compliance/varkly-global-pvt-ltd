@@ -44,3 +44,5 @@ return pulse_(x);}
 var isChrome=/chrome/i.test(window.navigator.userAgent);var wheelEvent=null;if("onwheel"in document.createElement("div"))
 wheelEvent="wheel";else if("onmousewheel"in document.createElement("div"))
 wheelEvent="mousewheel";if(wheelEvent&&isChrome){addEvent(wheelEvent,wheel);addEvent("mousedown",mousedown);addEvent("load",init);}})();
+
+

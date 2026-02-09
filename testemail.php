@@ -3,7 +3,7 @@
 require 'PHPMailerAutoload.php';
 $mail = new PHPMailer(true);
 
-class AITFServiceEmailSender {
+class aitf globalServiceEmailSender {
 
     function sendEmail($toEmails, $toName, $body, $subject) {
         //function sendEmail($toEmails, $toName , $body, $subject,$ismultiple){		
@@ -25,7 +25,7 @@ class AITFServiceEmailSender {
 
         $mail->AddAddress($toEmails, $toName);
         $mail->From = 'test@gmail.com';
-        $mail->FromName = 'AITF Service';
+        $mail->FromName = 'aitf global Service';
         $mail->Subject = $subject; //"Please join Puzzleme; this is really challanging";
         $mail->Body = $body; //
         $mail->IsHTML(true);
@@ -57,7 +57,7 @@ class AITFServiceEmailSender {
 
         $mail->AddAddress($toEmails, $toName);
         $mail->From = 'test@gmail.com';
-        $mail->FromName = 'AITF Service';
+        $mail->FromName = 'aitf global Service';
         $mail->Subject = $subject; //"Please join Puzzleme; this is really challanging";
         $mail->Body = $body; //
         $file_to_attach = $attachment;
@@ -116,3 +116,5 @@ class AITFServiceEmailSender {
 }
 
 ?>
+
+

@@ -114,3 +114,5 @@ window.addEventListener('beforeunload', () => {
         slider.destroy();
     }
 });
+
+

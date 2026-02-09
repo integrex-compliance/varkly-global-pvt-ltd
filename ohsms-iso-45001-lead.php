@@ -37,7 +37,7 @@
     <!-- Start Banner -->
     <div class="conatiner"> 
         <!-- background image -->
-        <img class="gfg" src="aitfImages/quality-iso-training-02.jpg"> 
+        <img class="gfg" src="aitf globalImages/quality-iso-training-02.jpg"> 
         <!-- title and tag line with button -->
     </div> 
     <!-- End Banner -->
@@ -133,3 +133,6 @@
     <?php include './footerSource.php'; ?>
     </body>
 </html>
+
+
+

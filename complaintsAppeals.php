@@ -3,393 +3,878 @@
     <head>
         <?php include './headSource.php'; ?>
         <style>
-            :root {
-                --primary-color: #0056b3;
-                --secondary-color: #17a2b8;
-                --accent-color: #ff6b6b;
-                --light-bg: #f8f9fa;
-                --dark-text: #2c3e50;
-                --gradient-primary: linear-gradient(135deg, #0056b3 0%, #17a2b8 100%);
+            /* Wikipedia-style Documentation Layout with Horizontal Cards */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+        
+        /* Container */
+        .documentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            background: #ffffff;
+        }
+        
+        /* Content Sections with Horizontal Layout */
+        .content-section {
+            margin: 3em 0;
+            padding: 0;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 2em 0;
+        }
+        
+        /* Content Cards - Enhanced Horizontal Styling */
+        .content-card {
+            background: #ffffff;
+            border: 1px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .content-card:hover {
+            border-color: #3498db;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .content-card:hover::before {
+            opacity: 1;
+        }
+        
+        .content-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .content-card h3::before {
+            content: '📋';
+            font-size: 1.2rem;
+        }
+        
+        .content-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #34495e;
+            font-weight: 600;
+            border-bottom: 1px solid #ecf0f1;
+            padding-bottom: 8px;
+        }
+        
+        .content-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #555555;
+            margin-bottom: 20px;
+        }
+        
+        .content-card ul {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .content-card li {
+            font-size: 0.9rem;
+            color: #555555;
+            padding: 8px 15px;
+            position: relative;
+            line-height: 1.6;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            flex: 1 1 calc(50% - 15px);
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .content-card li::before {
+            content: '✓';
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .content-card strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        /* Horizontal content layout */
+        .horizontal-content {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin: 20px 0;
+        }
+        
+        .horizontal-content .content-text {
+            flex: 1;
+        }
+        
+        .horizontal-content .content-list {
+            flex: 1;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: normal;
+            color: #000000;
+            line-height: 1.3;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            text-align: left;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #a2a9b1;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 2em 0 1em 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #a2a9b1;
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            margin: 1.5em 0 0.8em 0;
+            font-weight: bold;
+        }
+        
+        h4 {
+            font-size: 1.2rem;
+            margin: 1.2em 0 0.6em 0;
+            font-weight: bold;
+        }
+        
+        p {
+            margin-bottom: 0.8em;
+            line-height: 1.7;
+            text-align: justify;
+        }
+        
+        /* Links */
+        a {
+            color: #0645ad;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Lists */
+        ul, ol {
+            margin: 1em 0;
+            padding-left: 2em;
+        }
+        
+        li {
+            margin-bottom: 0.5em;
+        }
+        
+        /* Process Steps - Wikipedia-style */
+        .process-section {
+            margin: 3em 0;
+            padding: 0;
+        }
+        
+        .process-step {
+            margin: 2.5em 0;
+            padding: 1.5em 0;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        
+        .process-step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-number {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 0.8em;
+            display: block;
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.2em;
+            color: #000000;
+            line-height: 1.3;
+        }
+        
+        .step-description {
+            margin: 1.2em 0;
+            line-height: 1.7;
+        }
+        
+        .step-description h4 {
+            font-size: 1.1rem;
+            margin: 1.5em 0 0.8em 0;
+            color: #000000;
+            font-weight: bold;
+        }
+        
+        .step-description h4:first-child {
+            margin-top: 0;
+        }
+        
+        /* Information Box */
+        .info-box {
+            background: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            padding: 15px 20px;
+            margin: 1.5em 0;
+            font-size: 0.9em;
+        }
+        
+        .info-box-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #000000;
+        }
+        
+        /* Timeline - Simple List Style */
+        .timeline-list {
+            list-style: none;
+            padding: 0;
+            margin: 1em 0;
+        }
+        
+        .timeline-item {
+            margin: 1em 0;
+            padding-left: 1.5em;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #000000;
+            font-weight: bold;
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: #000000;
+            font-size: 0.9em;
+        }
+        
+        /* Feature List */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 1em 0;
+        }
+        
+        .feature-item {
+            margin: 0.8em 0;
+            padding-left: 1.5em;
+            position: relative;
+        }
+        
+        .feature-item::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #000000;
+            font-weight: bold;
+        }
+        
+        /* Highlight Box - Simple */
+        .highlight-box {
+            background: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            padding: 15px 20px;
+            margin: 1.5em 0;
+        }
+        
+        .highlight-box p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+        
+        /* Button - Simple Link Style */
+        .btn {
+            display: inline-block;
+            color: #0645ad;
+            text-decoration: none;
+            border: none;
+            background: none;
+            padding: 0;
+            font-size: 1em;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-primary {
+            font-weight: bold;
+        }
+        
+        /* Table of Contents */
+        .toc {
+            background: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+        
+        .toc-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .toc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .toc-item {
+            margin: 5px 0;
+        }
+        
+        .toc-item a {
+            color: #0645ad;
+            text-decoration: none;
+        }
+        
+        .toc-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            margin: 3em 0;
+            padding: 0;
+        }
+        
+        .subsection {
+            margin: 2em 0;
+            padding: 0;
+        }
+        
+        .subsection:first-child {
+            margin-top: 0;
+        }
+        
+        /* Section spacing */
+        .process-section {
+            margin: 3em 0;
+            padding: 0;
+        }
+        
+        .process-step {
+            margin: 2.5em 0;
+            padding: 1.5em 0;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        
+        .process-step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-number {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 0.8em;
+            display: block;
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.2em;
+            color: #000000;
+            line-height: 1.3;
+        }
+        
+        .step-description {
+            margin: 1.2em 0;
+            line-height: 1.7;
+        }
+        
+        .step-description h4 {
+            font-size: 1.1rem;
+            margin: 1.5em 0 0.8em 0;
+            color: #000000;
+            font-weight: bold;
+        }
+        
+        .step-description h4:first-child {
+            margin-top: 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .documentation-container {
+                padding: 15px 20px;
             }
             
-            body {
-                font-family: 'Poppins', sans-serif;
-                color: var(--dark-text);
-                line-height: 1.8;
-                background-color: #f5f7fa;
+            h1 {
+                font-size: 2rem;
             }
             
-            .section {
-                padding: 80px 0;
-                position: relative;
-                overflow: hidden;
+            h2 {
+                font-size: 1.5rem;
             }
             
-            .heading_main h2 {
-                position: relative;
-                display: inline-block;
-                margin-bottom: 30px;
-                font-weight: 700;
-                text-transform: uppercase;
-                color: var(--primary-color);
+            h3 {
+                font-size: 1.3rem;
             }
-            
-            .heading_main h2:after {
-                content: '';
-                position: absolute;
-                left: 0;
-                bottom: -10px;
-                width: 60px;
-                height: 3px;
-                background: var(--gradient-primary);
-                border-radius: 3px;
-            }
-            
-            .heading_main h2 span {
-                color: var(--secondary-color);
-                position: relative;
-                z-index: 1;
-            }
-            
-            .card-style {
-                background: white;
-                border-radius: 15px;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-                padding: 30px;
-                margin-bottom: 30px;
-                transition: transform 0.3s ease, box-shadow 0.3s ease;
-                border: none;
-                height: 100%;
-            }
-            
-            .card-style:hover {
-                transform: translateY(-10px);
-                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-            }
-            
-            .card-style i {
-                font-size: 50px;
-                margin-bottom: 20px;
-                background: var(--gradient-primary);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-            }
-            
-            .btn-download {
-                background: var(--gradient-primary);
-                color: white !important;
-                border: none;
-                padding: 12px 30px;
-                border-radius: 50px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                transition: all 0.3s ease;
-                box-shadow: 0 4px 15px rgba(0, 86, 179, 0.3);
-            }
-            
-            .btn-download:hover {
-                transform: translateY(-3px);
-                box-shadow: 0 7px 20px rgba(0, 86, 179, 0.4);
-                color: white;
-            }
-            
-            .process-step {
-                position: relative;
-                padding-left: 80px;
-                margin-bottom: 40px;
-            }
-            
-            .step-number {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 60px;
-                height: 60px;
-                background: var(--gradient-primary);
-                color: white;
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 24px;
-                font-weight: 700;
-                box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
-            }
-            
-            .process-content h4 {
-                color: var(--primary-color);
-                margin-bottom: 15px;
-                font-weight: 600;
-            }
-            
-            .img-container {
-                position: relative;
-                border-radius: 15px;
-                overflow: hidden;
-                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-                height: 100%;
-            }
-            
-            .img-container img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                transition: transform 0.5s ease;
-            }
-            
-            .img-container:hover img {
-                transform: scale(1.05);
-            }
-            
-            .section-title {
-                text-align: center;
-                margin-bottom: 60px;
-            }
-            
-            .section-title h2 {
-                font-size: 42px;
-                font-weight: 700;
-                margin-bottom: 20px;
-                position: relative;
-                display: inline-block;
-            }
-            
-            .section-title h2:after {
-                content: '';
-                position: absolute;
-                left: 50%;
-                bottom: -15px;
-                transform: translateX(-50%);
-                width: 80px;
-                height: 4px;
-                background: var(--gradient-primary);
-                border-radius: 2px;
-            }
-            
-            .section-title p {
-                font-size: 18px;
-                color: #666;
-                max-width: 700px;
-                margin: 0 auto;
-            }
-            
-            @media (max-width: 991px) {
-                .section {
-                    padding: 60px 0;
-                }
-                
-                .section-title h2 {
-                    font-size: 32px;
-                }
-            }
-            
-            @media (max-width: 767px) {
-                .section {
-                    padding: 40px 0;
-                }
-                
-                .section-title h2 {
-                    font-size: 28px;
-                }
-                
-                .process-step {
-                    padding-left: 0;
-                    padding-top: 70px;
-                    text-align: center;
-                }
-                
-                .step-number {
-                    left: 50%;
-                    transform: translateX(-50%) translateY(-50%);
-                    top: 0;
-                }
-            }
-        </style>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    </head>
+        }
+        
+        /* Simple horizontal rule */
+        hr {
+            border: none;
+            border-top: 1px solid #a2a9b1;
+            margin: 2em 0;
+        }
+        
+        /* Citation style */
+        .citation {
+            font-size: 0.8em;
+            color: #555;
+            vertical-align: super;
+        }
+    </style>
+</head>
 
-    <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
-    <head>
-        <?php include './headerSource.php'; ?>
-    </head>
-    <!-- Start Banner -->
+<body>
+    <!-- Header -->
+    <?php include './headerSource.php'; ?>
 
-    <!-- Hero Section -->
-    <div class="section margin-top_80" style="background: linear-gradient(135deg, rgba(0, 86, 179, 0.05) 0%, rgba(23, 162, 184, 0.05) 100%);">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <h1 class="display-4 font-weight-bold mb-4" style="color: var(--primary-color);">Complaints & <span style="color: var(--secondary-color);">Appeals</span></h1>
-                    <p class="lead mb-4" style="color: #555;">Your feedback is important to us. We take all complaints and appeals seriously and are committed to resolving them fairly and efficiently.</p>
-                    <a href="#complaint-section" class="btn btn-primary btn-lg px-4 py-3" style="background: var(--gradient-primary); border: none; border-radius: 50px; font-weight: 600; letter-spacing: 0.5px;">
-                        File a Complaint <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
-                <div class="col-lg-6 mt-5 mt-lg-0">
-                    <img src="images/complaint-hero.svg" alt="Complaints & Appeals" class="img-fluid" onerror="this.src='https://img.freepik.com/free-vector/customer-feedback-concept-illustration_114360-2802.jpg?w=740&t=st=1678901234~exp=1678901834~hmac=...';">
-                </div>
-            </div>
+    <!-- Main Content -->
+    <div class="documentation-container">
+        <!-- Page Title -->
+        <h1>Complaints & Appeals</h1>
+        
+        <!-- Table of Contents -->
+        <div class="toc">
+            <div class="toc-title">Contents</div>
+            <ul class="toc-list">
+                <li class="toc-item"><a href="#overview">1. Overview</a></li>
+                <li class="toc-item"><a href="#complaint-process">2. Complaint Process</a></li>
+                <li class="toc-item"><a href="#appeals-process">3. Appeals Process</a></li>
+                <li class="toc-item"><a href="#confidentiality">4. Confidentiality</a></li>
+                <li class="toc-item"><a href="#independency">5. Independency</a></li>
+            </ul>
         </div>
-    </div>
-
-    <!-- Complaint Process -->
-    <div id="complaint-section" class="section margin-top_50">
-        <div class="container">
-            <div class="section-title">
-                <h2>Our <span>Complaint</span> Process</h2>
-                <p>We follow a structured approach to ensure all complaints are handled fairly and efficiently</p>
+        
+        <!-- Overview Section -->
+        <section id="overview" class="content-section">
+            <h2>Overview</h2>
+            <p>Complaints and appeals are managed as formal processes, ensuring fair, consistent, and timely handling. Each case is reviewed in a professional and objective manner, with outcomes communicated transparently.</p>
+            
+            <div class="info-box">
+                <div class="info-box-title">Key Features</div>
+                <ul class="feature-list">
+                    <li class="feature-item">Consistent handling of complaints</li>
+                    <li class="feature-item">Clear and transparent appeals route</li>
+                    <li class="feature-item">Complaint response within 48 hours</li>
+                    <li class="feature-item">Appeal decision within 60 days</li>
+                    <li class="feature-item">Impartial review by the Technical Committee</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Complaint Process Section -->
+        <section id="complaint-process" class="content-section">
+            <h2>Complaint Process</h2>
+            
+            <div class="process-section">
+                <div class="process-step">
+                    <div class="step-number">1.</div>
+                    <div class="step-title">Submission</div>
+                    <div class="step-description">
+                        <p>Complaints may be submitted either verbally or in writing. Upon receipt, the Technical Committee formally acknowledges the complaint and initiates the review process.</p>
+                        
+                        <h4>Submission Methods</h4>
+                        <ul class="feature-list">
+                            <li class="feature-item">Verbal complaints accepted</li>
+                            <li class="feature-item">Written complaints recommended</li>
+                            <li class="feature-item">Complaint form available for download</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2.</div>
+                    <div class="step-title">Analysis & Response</div>
+                    <div class="step-description">
+                        <p>We review the details and provide a written response, typically within 48 hours of receipt.</p>
+                        
+                        <h4>Response Timeline</h4>
+                        <ul class="timeline-list">
+                            <li class="timeline-item">
+                                <span class="timeline-date">0-24 hours:</span>
+                                Receipt acknowledged
+                            </li>
+                            <li class="timeline-item">
+                                <span class="timeline-date">24-48 hours:</span>
+                                Detailed response issued
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3.</div>
+                    <div class="step-title">Resolution</div>
+                    <div class="step-description">
+                        <p>The organization works toward a fair and objective resolution and implements corrective actions when required, providing updates at appropriate stages of the process.</p>
+                        
+                        <h4>Resolution Actions</h4>
+                        <ul class="feature-list">
+                            <li class="feature-item">Corrective actions initiated where applicable</li>
+                            <li class="feature-item">Status updates provided</li>
+                            <li class="feature-item">Follow-up verification performed</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
             
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="process-step">
-                        <div class="step-number">1</div>
-                        <div class="process-content">
-                            <h4>Submission</h4>
-                            <p>Complaints can be submitted verbally or in writing. Our Technical Committee will acknowledge receipt and begin the review process.</p>
-                        </div>
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Impartial Handling</h3>
+                    <p>If a complaint cannot be resolved at the initial level, it is escalated to the Stakeholder Committee to ensure impartial handling and appropriate action.</p>
+                </div>
+                
+                <div class="content-card">
+                    <h3>Thorough Investigation</h3>
+                    <p>For written complaints related to certified management systems, Varkly Global conducts an investigation to identify the underlying cause and determine appropriate action.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Appeals Process Section -->
+        <section id="appeals-process" class="content-section">
+            <h2>Appeals Process</h2>
+            
+            <div class="process-section">
+                <div class="process-step">
+                    <div class="step-number">1.</div>
+                    <div class="step-title">Submission of Appeal</div>
+                    <div class="step-description">
+                        <p>Submit the appeal in writing and include the relevant supporting documents along with the specific decision being appealed.</p>
+                        
+                        <h4>Required Documentation</h4>
+                        <ul class="feature-list">
+                            <li class="feature-item">Written appeal statement</li>
+                            <li class="feature-item">Supporting documents and evidence</li>
+                            <li class="feature-item">Clear reference to the decision being appealed</li>
+                        </ul>
                     </div>
-                    
-                    <div class="process-step">
-                        <div class="step-number">2</div>
-                        <div class="process-content">
-                            <h4>Analysis & Response</h4>
-                            <p>We conduct a thorough analysis and provide a detailed response, typically within 48 hours of receipt.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="process-step">
-                        <div class="step-number">3</div>
-                        <div class="process-content">
-                            <h4>Resolution</h4>
-                            <p>We work towards a fair resolution, implementing corrective actions when necessary, with regular updates throughout the process.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2.</div>
+                    <div class="step-title">Review by Technical Committee</div>
+                    <div class="step-description">
+                        <p>Our Technical Committee reviews the submitted documentation and evidence related to the appeal.</p>
+                        
+                        <div class="highlight-box">
+                            <p><strong>Note:</strong> The Technical Committee reviews all appeals impartially.</p>
                         </div>
                     </div>
                 </div>
                 
-                <div class="col-lg-6">
-                    <div class="card-style">
-                        <i class="fas fa-comment-dots"></i>
-                        <h3 class="mb-4" style="color: var(--primary-color);">Submit a Complaint</h3>
-                        <p>In the event of a complaint received against AITF, our Technical Committee will perform a thorough analysis and respond to the complainant, outlining how we will address the issue.</p>
-                        <p>We implement appropriate corrective actions within two months, which are approved by the approval committee and communicated to all relevant parties to prevent recurrence.</p>
-                        <div class="mt-4">
-                            <a href="text/complaint_form.DOC" class="btn-download">
-                                <i class="fas fa-download mr-2"></i> Download Complaint Form
-                            </a>
-                        </div>
+                <div class="process-step">
+                    <div class="step-number">3.</div>
+                    <div class="step-title">Decision & Communication</div>
+                    <div class="step-description">
+                        <p>A written response is issued within 60 days, describing the outcome and any actions to be taken.</p>
+                        
+                        <h4>Decision Timeline</h4>
+                        <ul class="timeline-list">
+                            <li class="timeline-item">
+                                <span class="timeline-date">Day 1-30:</span>
+                                Review period
+                            </li>
+                            <li class="timeline-item">
+                                <span class="timeline-date">Day 31-60:</span>
+                                Decision finalization and communication
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
+        </section>
+        
+        <!-- Confidentiality Section -->
+        <section id="confidentiality" class="content-section">
+            <h2>Confidentiality</h2>
             
-            <div class="row mt-5">
-                <div class="col-md-6 mb-4">
-                    <div class="card-style h-100">
-                        <i class="fas fa-shield-alt"></i>
-                        <h4>Impartial Handling</h4>
-                        <p>If a complaint cannot be resolved by AITF-MCL, it is escalated to the Stakeholder Committee, which ensures impartial handling and appropriate action.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-4">
-                    <div class="card-style h-100">
-                        <i class="fas fa-search"></i>
-                        <h4>Thorough Investigation</h4>
-                        <p>For written complaints regarding certified management systems, AITF is committed to conducting a comprehensive investigation to identify and address the root cause.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Appeals Process -->
-    <div class="section margin-top_50" style="background-color: #f9fbfe;">
-        <div class="container">
-            <div class="section-title">
-                <h2>Appeals <span>Process</span></h2>
-                <p>We ensure a fair and transparent appeals process for all certification decisions</p>
-            </div>
+            <p>Confidentiality is maintained through signed commitments by personnel and procedures that require controlled distribution of records and secure, lockable storage for archiving.</p>
             
-            <div class="row align-items-center">
-                <div class="col-lg-6 order-lg-2 pl-lg-5">
-                    <div class="process-step">
-                        <div class="step-number">1</div>
-                        <div class="process-content">
-                            <h4>Submission of Appeal</h4>
-                            <p>Submit your appeal in writing, including all relevant documentation and the specific decision you wish to appeal.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="process-step">
-                        <div class="step-number">2</div>
-                        <div class="process-content">
-                            <h4>Review by Technical Committee</h4>
-                            <p>Our Technical Committee conducts a thorough review of all documentation and evidence related to the appeal.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="process-step">
-                        <div class="step-number">3</div>
-                        <div class="process-content">
-                            <h4>Decision & Communication</h4>
-                            <p>You will receive a written response within 60 days, detailing our findings and any actions to be taken.</p>
-                        </div>
-                    </div>
+            <p>In addition to restricting circulation of auditee and certification unit documents, Varkly Global maintains confidentiality of information arising from any contact, visit, or audit. This information will not be disclosed to any third party except with the customer’s prior written consent or when required by the accreditation authority.</p>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Personnel Commitments</h3>
+                    <ul>
+                        <li>Signed confidentiality agreements</li>
+                        <li>Periodic confidentiality training</li>
+                        <li>Strict access-control protocols</li>
+                        <li>Secure document-handling procedures</li>
+                    </ul>
                 </div>
                 
-                <div class="col-lg-6 order-lg-1">
-                    <div class="img-container">
-                        <img src="images/appeals-process.jpg" alt="Appeals Process" class="img-fluid" onerror="this.src='https://img.freepik.com/free-vector/appeals-process-concept-illustration_114360-2832.jpg?w=740&t=st=1678901456~exp=1678902056~hmac=...';">
-                    </div>
+                <div class="content-card">
+                    <h3>Information Protection</h3>
+                    <ul>
+                        <li>Controlled document distribution</li>
+                        <li>Secure archiving facilities</li>
+                        <li>Limited-circulation policies</li>
+                        <li>Restrictions on third-party disclosure</li>
+                    </ul>
                 </div>
             </div>
+        </section>
+        
+        <!-- Independency Section -->
+        <section id="independency" class="content-section">
+            <h2>Independency</h2>
             
-            <div class="row mt-5">
-                <div class="col-md-12">
-                    <div class="card-style">
-                        <div class="row align-items-center">
-                            <div class="col-md-8">
-                                <h3 class="mb-3" style="color: var(--primary-color);">Need to File an Appeal?</h3>
-                                <p class="mb-0">If you wish to appeal a decision made by AITF regarding certification, please ensure you provide all relevant documentation to support your case. Our Technical Committee will review your appeal thoroughly and respond within the stipulated timeframe.</p>
+            <p>Varkly Global does not outsource certification activities and remains fully responsible for decisions relating to granting, maintaining, extending, reducing, suspending, and withdrawing certifications.</p>
+            
+            <p>Varkly Global activities are not marketed or offered in any way that links them with organizations providing management system consultancy. The certification body takes action to correct inappropriate claims by any consultancy organization stating or implying that certification would be simpler, easier, faster, or less expensive if taken by Varkly Global. Varkly Global does not recognize any consultancy organization or consultant that makes such claims, including claims that certification would be simpler, easier, faster, or less expensive if a specified consultancy organization were used.</p>
+            
+            <div class="highlight-box">
+                <p><strong>Independence Commitment:</strong> We maintain independence from consultancy organizations to ensure impartial certification decisions.</p>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section class="content-section">
+            <h2>Contact Information</h2>
+            <p>For questions about complaints, appeals, or any certification-related concerns, please contact our team.</p>
+            
+            <div class="highlight-box">
+                <p><strong>Need to file a complaint or appeal?</strong></p>
+                <p>Download the appropriate forms and submit them to our team for prompt attention.</p>
+                <p><a href="text/complaint_form.DOC" class="btn btn-primary">Download Complaint Form</a></p>
+                <p><a href="#" class="btn btn-primary">Download Appeal Form</a></p>
+            </div>
+        </section>
+        
+        <!-- References -->
+        <section class="content-section">
+            <h2>References</h2>
+            <ul class="feature-list">
+                <li class="feature-item">ISO/IEC 17021-1:2015 - Conformity assessment</li>
+                <li class="feature-item">Varkly Global Certification Service Agreement</li>
+                <li class="feature-item">Technical Committee Operating Procedures</li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>
+<?php exit; ?>
+                    <p>We follow a structured approach to ensure all complaints are handled fairly and efficiently</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="process-content">
+                                <h4>Submission</h4>
+                                <p>Complaints can be submitted verbally or in writing. Our Technical Committee will acknowledge receipt and begin the review process.</p>
                             </div>
-                            <div class="col-md-4 text-md-right mt-3 mt-md-0">
-                                <a href="#" class="btn-download">
-                                    <i class="fas fa-file-alt mr-2"></i> Download Appeal Form
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="process-content">
+                                <h4>Analysis & Response</h4>
+                                <p>We conduct a thorough analysis and provide a detailed response, typically within 48 hours of receipt.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="process-content">
+                                <h4>Resolution</h4>
+                                <p>We work towards a fair resolution, implementing corrective actions when necessary, with regular updates throughout the process.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="card-style">
+                            <i class="fas fa-comment-dots"></i>
+                            <h3 class="mb-4" style="color: var(--primary-color);">Submit a Complaint</h3>
+                            <p>In the event of a complaint received against Varkly Global, our Technical Committee will perform a thorough analysis and respond to the complainant, outlining how we will address the issue.</p>
+                            <p>We implement appropriate corrective actions within two months, which are approved by the approval committee and communicated to all relevant parties to prevent recurrence.</p>
+                            <div class="mt-4">
+                                <a href="text/complaint_form.DOC" class="btn-download">
+                                    <i class="fas fa-download mr-2"></i> Download Complaint Form
                                 </a>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
+                
+                <div class="row mt-5">
+                    <div class="col-md-6 mb-4">
+                        <div class="card-style h-100">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Impartial Handling</h4>
+                            <p>If a complaint cannot be resolved by Varkly Global, it is escalated to the Stakeholder Committee, which ensures impartial handling and appropriate action.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card-style h-100">
+                            <i class="fas fa-search"></i>
+                            <h4>Thorough Investigation</h4>
+                            <p>For written complaints regarding certified management systems, Varkly Global is committed to conducting a comprehensive investigation to identify and address the root cause.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    
-    <!-- Confidentiality Section -->
-    <div class="section margin-top_50" style="background-color: #f8fafd;">
-        <div class="container">
-            <div class="section-title text-left text-md-center">
-                <h2><span>Confidentiality</span></h2>
-                <p>Ensuring the highest level of information security and privacy</p>
-            </div>
-            
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="card-style">
-                        <div class="row align-items-center">
-                            <div class="col-lg-4 text-center mb-4 mb-lg-0">
-                                <i class="fas fa-lock" style="font-size: 80px; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+
+        <!-- Appeals Process -->
+        <div class="section margin-top_50" style="background-color: #f9fbfe;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Appeals <span>Process</span></h2>
+                    <p>We ensure a fair and transparent appeals process for all certification decisions</p>
+                </div>
+                
+                <div class="row align-items-center">
+                    <div class="col-lg-6 order-lg-2 pl-lg-5">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="process-content">
+                                <h4>Submission of Appeal</h4>
+                                <p>Submit your appeal in writing, including all relevant documentation and the specific decision you wish to appeal.</p>
                             </div>
-                            <div class="col-lg-8">
-                                <div class="process-step">
-                                    <div class="process-content">
-                                        <p>Confidentiality is committed and facilitated through signed commitments by personnel and procedures requiring limited controlled distribution of records and properly lockable facilities for archiving.</p>
-                                        <p class="mb-0">In addition to the restriction of the circulation of documents of the auditee and the certifying unit, AITF-MCL is committed to maintaining confidentiality of information arising from any contact, visit or audit. This information will not be disclosed to any third party except with the customer's prior written consent or when required by the accreditation authority.</p>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="process-content">
+                                <h4>Review by Technical Committee</h4>
+                                <p>Our Technical Committee conducts a thorough review of all documentation and evidence related to the appeal.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="process-content">
+                                <h4>Decision & Communication</h4>
+                                <p>You will receive a written response within 60 days, detailing our findings and any actions to be taken.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 order-lg-1">
+                        <div class="img-container">
+                            <img src="images/appeals-process.jpg" alt="Appeals Process" class="img-fluid" onerror="this.src='https://img.freepik.com/free-vector/appeals-process-concept-illustration_114360-2832.jpg?w=740&t=st=1678901456~exp=1678902056~hmac=...';">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-5">
+                    <div class="col-md-12">
+                        <div class="card-style">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h3 class="mb-3" style="color: var(--primary-color);">Need to File an Appeal?</h3>
+                                    <p class="mb-0">If you wish to appeal a decision made by Varkly Global regarding certification, please ensure you provide all relevant documentation to support your case. Our Technical Committee will review your appeal thoroughly and respond within the stipulated timeframe.</p>
+                                </div>
+                                <div class="col-md-4 text-md-right mt-3 mt-md-0">
+                                    <a href="#" class="btn-download">
+                                        <i class="fas fa-file-alt mr-2"></i> Download Appeal Form
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Confidentiality Section -->
+        <div class="section margin-top_50" style="background-color: #f8fafd;">
+            <div class="container">
+                <div class="section-title text-left text-md-center">
+                    <h2><span>Confidentiality</span></h2>
+                    <p>Ensuring the highest level of information security and privacy</p>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="card-style">
+                            <div class="row align-items-center">
+                                <div class="col-lg-4 text-center mb-4 mb-lg-0">
+                                    <i class="fas fa-lock" style="font-size: 80px; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="process-step">
+                                        <div class="process-content">
+                                            <p>Confidentiality is committed and facilitated through signed commitments by personnel and procedures requiring limited controlled distribution of records and properly lockable facilities for archiving.</p>
+                                            <p class="mb-0">In addition to the restriction of the circulation of documents of the auditee and the certifying unit, Varkly Global is committed to maintaining confidentiality of information arising from any contact, visit or audit. This information will not be disclosed to any third party except with the customer's prior written consent or when required by the accreditation authority.</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -398,38 +883,41 @@
                 </div>
             </div>
         </div>
-    </div>
     
-    <!-- Independency Section -->
-    <div class="section margin-top_50">
-        <div class="container">
-            <div class="section-title text-left text-md-center">
-                <h2><span>Independency</span></h2>
-                <p>Maintaining impartiality and objectivity in all our certification activities</p>
-            </div>
-            
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="card-style">
-                        <div class="row align-items-center">
-                            <div class="col-lg-8 order-lg-1 order-2">
-                                <div class="process-step">
-                                    <div class="process-content">
-                                        <p>AITF has not outsourced and is fully responsible for its decisions relating to granting, maintaining, extending, reducing, suspending, and withdrawing certifications.</p>
-                                        <p class="mb-0">AITF-MCL activities are not marketed or offered in any way linked with the activities of organizations that provide management system consultancy. The certification body is committed to taking action to correct inappropriate claims by any consultancy organization stating or implying that certification would be simpler, easier, faster, or less expensive if taken by AITF-MCL. Furthermore, AITF-MCL does not recognize any consultancy organization or consultant that suggests certification would be simpler, easier, faster, or less expensive if a specified consultancy organization were used.</p>
+        <!-- Independency Section -->
+        <div class="section margin-top_50">
+            <div class="container">
+                <div class="section-title text-left text-md-center">
+                    <h2><span>Independency</span></h2>
+                    <p></p>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="card-style">
+                            <div class="row align-items-center">
+                                <div class="col-lg-8 order-lg-1 order-2">
+                                    <div class="process-step">
+                                        <div class="process-content">
+                                            <p>Varkly Global operates independently and does not outsource certification decision activities. The organization maintains full authority and responsibility for decisions concerning the granting, maintenance, extension, reduction, suspension, and withdrawal of certifications.</p>
+                                            <p class="mb-0">Varkly Global ensures that its certification services are presented independently and are not linked, promoted, or packaged together with the services of management system consultancy organizations.
+
+The certification body actively responds to and seeks to correct any false or misleading statements made by consultancy firms that suggest certification through Varkly Global would be easier, faster, simpler, or less costly.
+
+Varkly Global neither recommends nor formally recognizes any consultancy organization or individual consultant that implies certification success or advantage is connected to using a specific consultancy provider.</p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-lg-4 text-center mb-4 mb-lg-0 order-lg-2 order-1">
-                                <i class="fas fa-balance-scale" style="font-size: 80px; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                                <div class="col-lg-4 text-center mb-4 mb-lg-0 order-lg-2 order-1">
+                                    <i class="fas fa-balance-scale" style="font-size: 80px; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
     
-    <?php include './footerSource.php'; ?>
-</body>
+        <?php include './footer.php'; ?>
+    </body>
 </html>

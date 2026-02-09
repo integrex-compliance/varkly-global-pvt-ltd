@@ -32,7 +32,7 @@
 
 
    <div class="container-fluid">
-            <a class="navbar-brand" href="index.html"><img src="aitfImages/aitf.jpg" alt="image"></a>
+            <a class="navbar-brand" href="index.html"><img src="aitf globalImages/aitf global.jpg" alt="image"></a>
 
             <h1>
 
@@ -46,5 +46,8 @@
 
 
             </div>
+
+
+
 
 

@@ -345,3 +345,5 @@ if (isset($_POST["customerDlt"]) && !empty($_POST["customerDlt"])) {
         echo $ex->getMessage();
     }
 }
+
+

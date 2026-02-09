@@ -22,3 +22,5 @@
 <script type="text/javascript" src="./tinymce/tinymce.min.js"></script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+

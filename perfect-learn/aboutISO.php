@@ -41,7 +41,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="full">
-                        <img src="aitfImages/aboutUS-iso-02.png" alt="#" />
+                        <img src="aitf globalImages/aboutUS-iso-02.png" alt="#" />
                     </div>
                 </div>
             </div>
@@ -58,7 +58,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="full">
-                        <img src="aitfImages/aboutUS-iso-03.png" alt="#" />
+                        <img src="aitf globalImages/aboutUS-iso-03.png" alt="#" />
                     </div>
                 </div>
 
@@ -116,3 +116,5 @@
     <?php include './footerSource.php'; ?>
 </body>
 </html>
+
+

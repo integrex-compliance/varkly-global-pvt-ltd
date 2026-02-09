@@ -25,3 +25,6 @@ $PHPMAILER_LANG['smtp_connect_failed']  = 'Помилка з\'єднання і�
 $PHPMAILER_LANG['smtp_error']           = 'Помилка SMTP-сервера: ';
 $PHPMAILER_LANG['variable_set']         = 'Неможливо встановити або перевстановити змінну: ';
 //$PHPMAILER_LANG['extension_missing']    = 'Extension missing: ';
+
+
+

@@ -26,7 +26,7 @@ include 'schedule2servelance.php';
 include 'utility.php';
 ?>
 <head>
-    <title>AITF</title>
+    <title>aitf global</title>
 </head>
 <style>
     /*@media print{@page {size: landscape}}*/
@@ -201,7 +201,7 @@ function getFlatDate($inputStr) {
 
 <div id="sidebar-wrapper" class="hidden-xs">
     <ul id="sidebar_menu" class="sidebar-nav">
-        <li class="sidebar-brand"><a class="" id="menu-toggle" href="#">AITF<span id="main_icon" class="glyphicon glyphicon-align-justify"></span></a></li>
+        <li class="sidebar-brand"><a class="" id="menu-toggle" href="#">aitf global<span id="main_icon" class="glyphicon glyphicon-align-justify"></span></a></li>
     </ul>
     <ul class="sidebar-nav" id="sidebar">
         <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff()) { ?>
@@ -694,3 +694,5 @@ function getFlatDate($inputStr) {
         opacity: 0.9;
     }
 </style>
+
+

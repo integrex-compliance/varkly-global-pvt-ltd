@@ -336,7 +336,7 @@
 
     <!-- Hero Banner -->
     <div class="hero-banner">
-        <img src="aitfImages/information-security-iso-01.jpg" alt="MD-QMS ISO 13485:2016">
+        <img src="aitf globalImages/information-security-iso-01.jpg" alt="MD-QMS ISO 13485:2016">
         <div class="banner-content">
             <h1>MD-QMS ISO 13485:2016</h1>
             <p class="lead">Ensuring Excellence in Medical Device Quality Management Systems</p>
@@ -449,3 +449,5 @@
     <?php include './footerSource.php'; ?>
 </body>
 </html>
+
+
