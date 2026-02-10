@@ -845,7 +845,7 @@
 
         <!--service add-->
         <?php // if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff() || Utitlity::checkForUserConsultant() || Utitlity::checkForUserFinance()) {  ?>
-        <div class="servicebox-bunch">
+        <div class="servicebox-bunch payment-system-section">
             <div class="servicebox" style="display: ">
                 <div class="row" id="service-row" class="service-row">
                     <div class="col-sm-11 service_title payment-title" style="text-align: center; background:   #7393B3; color: #fff; font-family: 'Copperplate', 'Copperplate Gothic Light', 'sans-serif';" >

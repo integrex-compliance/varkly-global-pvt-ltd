@@ -101,20 +101,48 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        // Logo
-       $image_file = K_PATH_IMAGES . 'aitf.jpg';
-        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        // Set font
-        $this->SetFont('helvetica', 'B', 17.5);
-        // Title
-          $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
-        
-        $this->SetXY(50, 18);
-        $this->SetFont('helvetica', 'B', 12);
-       // $this->Ln(7);
-        //SubTitle
-        $this->Cell(0, 15, 'Audit Plan - Stage2 / Recertification', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $headerTop = 6;
+        $watermarkFile = K_PATH_IMAGES . 'aitfWatermark.jpg';
+        if (@file_exists($watermarkFile)) {
+            $margins = $this->getMargins();
+            $pageW = $this->getPageWidth();
+            $pageH = $this->getPageHeight();
+            $usableW = $pageW - $margins['left'] - $margins['right'];
+            $usableH = $pageH - $margins['top'] - $margins['bottom'];
+            $targetW = $usableW * 0.72;
+            $targetH = $usableH * 0.72;
+            $imgInfo = @getimagesize($watermarkFile);
+            if ($imgInfo && !empty($imgInfo[0]) && !empty($imgInfo[1])) {
+                $ratio = $imgInfo[1] / $imgInfo[0];
+                $targetH = $targetW * $ratio;
+                if ($targetH > ($usableH * 0.72)) {
+                    $targetH = $usableH * 0.72;
+                    $targetW = $targetH / $ratio;
+                }
+            }
+            $x = $margins['left'] + (($usableW - $targetW) / 2);
+            $y = $margins['top'] + (($usableH - $targetH) / 2);
+            $this->SetAlpha(0.10);
+            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'JPG', '', '', false, 300, '', false, false, 0, false, false, false);
+            $this->SetAlpha(1);
+        }
+
+        $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
+        $logoX = 17;
+        $logoY = $headerTop;
+        if (@file_exists($logoFile)) {
+            $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        } else {
+            $image_file = K_PATH_IMAGES . 'aitf.jpg';
+            $this->Image($image_file, $logoX, $logoY, 22, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        }
+        $this->SetFont('helvetica', 'B', 20);
+        $this->SetXY(0, $headerTop + 1);
+        $this->Cell(0, 9, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+
+        $this->SetFont('helvetica', 'B', 13);
+        $this->SetXY(0, $headerTop + 10);
+        $this->Cell(0, 9, 'Audit Plan - Stage2 / Recertification', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -148,10 +176,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('Varkly Global');
 $pdf->SetTitle('Audit Schedule 2');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global');
+$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -164,7 +192,7 @@ $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
 $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
 
 // set margins
-$pdf->SetMargins(PDF_MARGIN_LEFT, 22, 5);
+$pdf->SetMargins(PDF_MARGIN_LEFT, 32, 5);
 $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
 $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
 
@@ -302,7 +330,7 @@ $html = '<br>
 <span align="right"><b>Prepared by: ' . $audit2info["prepared_by"] . '</b></span><br>
 <span align="right"><b>Date : ' . date('d.m.Y', strtotime($audit2info["prepared_date"])) . '</b></span>
 
-<br><b>Distributed to: <img src="./images/checkboxChecked.png"  width="10" height="10"> Client &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="./images/checkboxChecked.png"  width="10" height="10"> Auditor / Technical Experts &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img src="./images/checkboxChecked.png"  width="10" height="10"> AITF-MCL</b>
+<br><b>Distributed to: <img src="./images/checkboxChecked.png"  width="10" height="10"> Client &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="./images/checkboxChecked.png"  width="10" height="10"> Auditor / Technical Experts &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img src="./images/checkboxChecked.png"  width="10" height="10"> Varkly Global</b>
 <br><b>Note:</b>
 <p style="text-align: justify; text-justify: inter-word;"><font size="9">&emsp;&emsp;&emsp;1. Auditors shall verify and report the capability of the client to meet all product requirements that forms the basis of the contract
 <br>&emsp;&emsp;&emsp;2.Internal communication, risk analysis, QMS awareness, QOs, documents & records control, to be verified as relevant in all depts. audited.

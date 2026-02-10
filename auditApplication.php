@@ -756,20 +756,48 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        // Logo
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
-        $this->Image($image_file, 17, 5, 43, '', 'JPEG', '', 'T', false, 500, '', false, false, 0, false, false, false);
-        // Set font
-        $this->SetFont('helvetica', 'B', 17.5);
-        // Title
-        $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $headerTop = 6;
+        $watermarkFile = K_PATH_IMAGES . 'aitfWatermark.jpg';
+        if (@file_exists($watermarkFile)) {
+            $margins = $this->getMargins();
+            $pageW = $this->getPageWidth();
+            $pageH = $this->getPageHeight();
+            $usableW = $pageW - $margins['left'] - $margins['right'];
+            $usableH = $pageH - $margins['top'] - $margins['bottom'];
+            $targetW = $usableW * 0.72;
+            $targetH = $usableH * 0.72;
+            $imgInfo = @getimagesize($watermarkFile);
+            if ($imgInfo && !empty($imgInfo[0]) && !empty($imgInfo[1])) {
+                $ratio = $imgInfo[1] / $imgInfo[0];
+                $targetH = $targetW * $ratio;
+                if ($targetH > ($usableH * 0.72)) {
+                    $targetH = $usableH * 0.72;
+                    $targetW = $targetH / $ratio;
+                }
+            }
+            $x = $margins['left'] + (($usableW - $targetW) / 2);
+            $y = $margins['top'] + (($usableH - $targetH) / 2);
+            $this->SetAlpha(0.10);
+            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'JPG', '', '', false, 300, '', false, false, 0, false, false, false);
+            $this->SetAlpha(1);
+        }
 
-        $this->SetXY(60, 18);
-        $this->SetFont('helvetica', 'B', 12);
-        //$this->Ln(14);
-        //SubTitle
-        $this->Cell(0, 25, 'REVIEW OF AUDIT APPLICATION', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
+        $logoX = 17;
+        $logoY = $headerTop;
+        if (@file_exists($logoFile)) {
+            $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 500, '', false, false, 0, false, false, false);
+        } else {
+            $image_file = K_PATH_IMAGES . 'aitf.jpg';
+            $this->Image($image_file, $logoX, $logoY, 22, '', 'JPEG', '', 'T', false, 500, '', false, false, 0, false, false, false);
+        }
+        $this->SetFont('helvetica', 'B', 20);
+        $this->SetXY(0, $headerTop + 1);
+        $this->Cell(0, 9, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+
+        $this->SetFont('helvetica', 'B', 13);
+        $this->SetXY(0, $headerTop + 10);
+        $this->Cell(0, 9, 'REVIEW OF AUDIT APPLICATION', 0, false, 'C', 0, '', 0, false, 'T', 'M');
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
 //        $this->Line(5, 5, $this->getPageWidth() - 5, 5);
@@ -804,10 +832,10 @@ class MYPDF extends TCPDF {
 $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('Varkly Global');
 $pdf->SetTitle('Review Of Audit Application');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global');
+$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
 // set header and footer fonts
@@ -816,7 +844,7 @@ $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
 // set default monospaced font
 $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
 // set margins
-$pdf->SetMargins(PDF_MARGIN_LEFT, 22, 5);
+$pdf->SetMargins(PDF_MARGIN_LEFT, 32, 5);
 $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
 $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
 // set auto page breaks
@@ -837,9 +865,9 @@ $pdf->AddPage();
 
 //html content Start Here
 $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9">
-    <table border="1"  cellpadding="4" cellspacing="0" >
+    <table border="1"  cellpadding="4" cellspacing="0" width="100%" >
 <tr  bgcolor="#DCDCDC">
-     <td align="" colspan="15"><b><u>Input(From Audit application- F 7.01)</u></b></td>     
+     <td colspan="15" style="padding-left:6px;"><b><u>Input(From Audit application- F 7.01)</u></b></td>     
 </tr>
   <tr>
         <td colspan="15">
@@ -1169,7 +1197,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 <tr>
         <td colspan="15">
         <br><u>Feasibility &amp; Risk Analysis Considerations</u>
-      <br><br>AITF team considered the following questions, intended to be all-inclusive in performing certification 
+      <br><br>Varkly Global team considered the following questions, intended to be all-inclusive in performing certification 
       assessment service. The audit application form and/or Information provided by client have been used as a basis 
       for analyse.  All "no" answers are supported with comments identifying our concerns and/or proposed changes to 
       enable requirements with the decision of accepting/Refusing application.
@@ -1183,13 +1211,13 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 </tr> 
 <tr>
       <td colspan="1" align="center">1. </td>
-      <td colspan="10" >Is AITF having adequate capacity for providing assessment & certification service.</td>
+      <td colspan="10" >Is Varkly Global having adequate capacity for providing assessment & certification service.</td>
       <td colspan="2" align="center"> <span> ' . $yes . '</span></td>
       <td colspan="2" align="center"> <span>' . $no . ' </span> </td>
 </tr> 
 <tr>
       <td colspan="1" align="center">2. </td>
-      <td colspan="10" >Does AITF having adequate resources to render the service.</td>
+      <td colspan="10" >Does Varkly Global having adequate resources to render the service.</td>
       <td colspan="2" align="center"><span> ' . $yes1 . '</span>  </td>
       <td colspan="2" align="center"><span>' . $no1 . ' </span> </td>
 </tr> 
@@ -1207,7 +1235,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 </tr> 
 <tr>
       <td colspan="1" align="center">5. </td>
-      <td colspan="10" >AITF having scope auditor including competent team for the certification decision.</td>
+      <td colspan="10" >Varkly Global having scope auditor including competent team for the certification decision.</td>
       <td colspan="2" align="center"><span> ' . $yes4 . '</span>   </td>
       <td colspan="2" align="center"> <span> ' . $no4 . '</span> </td>
 </tr> 
@@ -1225,7 +1253,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 </tr> 
 <tr>
       <td colspan="1" align="center">8. </td>
-      <td colspan="10" >Verified that there is no risk involved regarding conflict of interest or any  breach of AITF policies</td>
+      <td colspan="10" >Verified that there is no risk involved regarding conflict of interest or any  breach of Varkly Global policies</td>
       <td colspan="2" align="center"><span> ' . $yes7 . '</span> </td>
       <td colspan="2" align="center"> <span> ' . $no7 . '</span> </td>
 </tr> 
@@ -1238,7 +1266,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
         <td colspan="15">
         <br>A. Feasible: Certification service can perform.
         <br>B. Feasible but changes recommended to perform the service(see attached)
-        <br>C. Not Feasible AITF refuse to application
+        <br>C. Not Feasible Varkly Global refuse to application
         </td>
 </tr> 
 <tr>

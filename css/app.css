@@ -1324,6 +1324,15 @@ Fix to show in full screen demo
 /*            margin-left: 80px;*/
             font-size: 0.9em;
         }
+
+        .payment-system-section .servicebox {
+            margin: 0px;
+        }
+
+        .payment-system-section {
+            margin-top: -100px;
+            padding-top: 0px;
+        }
         
         .table-striped>tbody>tr:nth-child(odd)>td,
         .table-striped>tbody>tr:nth-child(odd)>th {
