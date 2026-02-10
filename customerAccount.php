@@ -833,7 +833,7 @@
                     <span><i class="fa fa-quote-left ">Quotation</i></span>
                 </div>
                 <div class="col-xs-4  text-center btn qms_complete_btn "  style="height: 28px">
-                    <select name="service-type"  class="form-control service-type" id="service-type"  style="height: 20px; background-color: #6c757d; padding-top: 0px; font-size: 10px; color: white">
+                    <select name="service-type"  class="form-control service-type" id="service-type"  style="height: 20px; background-color: #f5821f; padding-top: 0px; font-size: 10px; color: white">
                         <option value="" style="color: white; font-size: 10px">Create New Service</option>
                         <?php foreach ($servicess as $service) { ?>
                             <option value="<?php echo $service['service_id'] ?>"  style="color: white; font-size: 10px"><?php echo $service['service_type'] ?></option>
@@ -5793,6 +5793,16 @@
         </div>
     </div>
 
+    <?php
+    $aitfServiceMenuItemsHtml = '';
+    if (isset($aitfservices) && is_array($aitfservices)) {
+        foreach ($aitfservices as $service) {
+            $firmService = htmlspecialchars($service['firm_service'] ?? '', ENT_QUOTES, 'UTF-8');
+            $aitfServiceMenuItemsHtml .= '<li><a href="#" data-value="' . $firmService . '">' . $firmService . '</a></li>';
+        }
+    }
+    ?>
+
     <script type="text/javascript">
         // Function to toggle ISO certificate sections
         function toggleISOSection(headerElement) {
@@ -5809,6 +5819,8 @@
                 detailsDiv.style.display = 'none';
             }
         }
+
+        var aitfMenuItemsHtml = <?php echo json_encode($aitfServiceMenuItemsHtml); ?>;
         
         $(function () {
             $('#certificationDate').datepicker({

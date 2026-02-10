@@ -17,7 +17,7 @@
                 <li><a href="aboutISO.php">Quality Audits</a></li>
                 <li><a href="aboutISO.php">Certification Assessments</a></li>
                 <li><a href="soft-skills-training.php">Training & Workshops</a></li>
-                <li><a href="aboutus.php">Compliance Consulting</a></li>
+               
             </ul>
         </div>
         <div class="footer-column">
