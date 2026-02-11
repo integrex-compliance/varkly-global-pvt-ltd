@@ -9,7 +9,32 @@
 
     $ststus = "YES";
 //    $customerList = "SELECT * FROM customer_info where is_deleted <> 'YES' ORDER BY unique_id";
-    $customerList = "SELECT ci.* , ac.certification_date FROM customer_info ci left join allotment_count ac on ci.id = ac.client_id where is_deleted <> 'YES' ORDER BY ac.certification_date DESC";
+    $customerList = "SELECT ci.*,
+                        ac.certification_date,
+                        ca.aggrement_no,
+                        ca.aggrement_date
+                    FROM customer_info ci
+                    LEFT JOIN (
+                        SELECT ac1.client_id, ac1.certification_date
+                        FROM allotment_count ac1
+                        INNER JOIN (
+                            SELECT client_id, MAX(client_count) AS max_client_count
+                            FROM allotment_count
+                            GROUP BY client_id
+                        ) ac2 ON ac1.client_id = ac2.client_id AND ac1.client_count = ac2.max_client_count
+                    ) ac ON ci.id = ac.client_id
+                    LEFT JOIN (
+                        SELECT ca1.customer_id, ca1.aggrement_no, ca1.aggrement_date
+                        FROM certification_aggrement ca1
+                        INNER JOIN (
+                            SELECT customer_id, MAX(id) AS max_id
+                            FROM certification_aggrement
+                            WHERE aggrement_no IS NOT NULL AND aggrement_no != ''
+                            GROUP BY customer_id
+                        ) ca2 ON ca1.customer_id = ca2.customer_id AND ca1.id = ca2.max_id
+                    ) ca ON ci.id = ca.customer_id
+                    WHERE ci.is_deleted <> 'YES'
+                    ORDER BY ca.aggrement_date DESC, ac.certification_date DESC";
     $statement = $db->prepare($customerList);
     $statement->execute();
     $listOfCustomer = $statement->fetchAll();
@@ -453,10 +478,28 @@
                                             <small><?php echo $count ?></small>
                                         </td>
                                         <td class="customerAccount" data-id="<?php echo $customer['id'] ?>" data-name="sel" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                            <small><?php if (isset($customer['unique_id'])) echo $customer['unique_id'] ?></small>
+                                            <small>
+                                                <?php
+                                                $displayUniqueId = '';
+                                                if (isset($customer['aggrement_no']) && $customer['aggrement_no'] !== '') {
+                                                    $displayUniqueId = $customer['aggrement_no'];
+                                                } else if (isset($customer['unique_id'])) {
+                                                    $displayUniqueId = $customer['unique_id'];
+                                                }
+                                                echo $displayUniqueId;
+                                                ?>
+                                            </small>
                                         </td>
                                         <td class="customerAccount" data-id="<?php echo $customer['id'] ?>" data-name="mail" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
-                                            <small><a ><?php echo $customer['certification_date'] ?></a></small>
+                                            <small><a>
+                                                <?php
+                                                $agreementDate = '';
+                                                if (isset($customer['aggrement_date']) && $customer['aggrement_date'] !== '' && $customer['aggrement_date'] !== '0000-00-00') {
+                                                    $agreementDate = simpleDateConversion($customer['aggrement_date']);
+                                                }
+                                                echo $agreementDate;
+                                                ?>
+                                            </a></small>
                                         </td>
                                         <td class="customerAccount<?php echo ($customer['audit_status'] === 'Application canceled') ? ' canceled-status-cell' : ''; ?>" data-id="<?php echo $customer['id'] ?>" data-name="mail" style="border-top: 1px solid #ffffff; border-right: 1px solid #ffffff;">
                                             <small><a ><?php echo $customer['customer_name'] ?></a></small>
