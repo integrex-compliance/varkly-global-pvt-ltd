@@ -789,7 +789,7 @@
                             <span>Certification Decision Date:</span>
                         </div>
                         <div class="col-sm-2" >
-                            <input class="lookslike-label<?php if ($i == 0) echo ' saveChanges'; ?>" style="color: <?php echo (!empty($decisionDate) ? 'black' : 'gray'); ?>" placeholder="<?php echo ($i > 0 && empty($decisionDate)) ? 'No date for this ISO' : 'Click to enter'; ?>" data-column="certification_stage_date" data-iso-index="<?php echo $i; ?>" value="<?php if (!empty($decisionDate)) echo simpleDateConversion($decisionDate); ?>" <?php if ($i == 0) echo 'id="certificationDate"'; ?> <?php if ($i > 0) echo 'readonly'; ?> />
+                            <input class="lookslike-label" style="color: <?php echo (!empty($decisionDate) ? 'black' : 'gray'); ?>" placeholder="<?php echo empty($decisionDate) ? 'Not Assigned Yet' : ''; ?>" data-column="certification_stage_date" data-iso-index="<?php echo $i; ?>" value="<?php if (!empty($decisionDate)) echo simpleDateConversion($decisionDate); ?>" <?php if ($i == 0) echo 'id="certificationDate"'; ?> readonly />
                         </div>                                                               
                     </div>
                     <div class="row" >
@@ -5843,20 +5843,6 @@
         
         $(function () {
             updateISOOpenState();
-
-            $('#certificationDate').datepicker({
-                minDate: '-100Y',
-                maxDate: '+100Y',
-                changeYear: true,
-                changeMonth: true,
-                yearRange: "-20:+100",
-                dateFormat: 'dd.mm.yy',
-                autoclose: true
-            });
-
-            $("#certificationDate").keydown(function (e) {
-                //            e.preventDefault();
-            });
 
             // Auto-populate certificate details based on certificate number
             function loadCertificateDetails() {

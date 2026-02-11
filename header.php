@@ -70,7 +70,7 @@ include 'utility.php';
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 10px 16px;
+        padding: 8px 12px;
         border-radius: 10px;
         font-weight: 600;
         color: #e2e8f0;
@@ -80,7 +80,17 @@ include 'utility.php';
         box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
     }
 
-    .topbar-btn i { font-size: 14px; }
+    .topbar-btn i { font-size: 12px; }
+    .topbar-btn .glyphicon { font-size: 12px; }
+
+    .add-client-icon-btn {
+        width: 44px;
+        padding: 10px 0;
+        justify-content: center;
+        gap: 0;
+    }
+    .add-client-icon-btn span { display: none; }
+    .add-client-icon-btn i { font-size: 20px; }
 
     .dash-btn { background: linear-gradient(135deg, #0f2a4f, #164a8a); }
     .dash-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(22,74,138,0.35); }
@@ -786,6 +796,13 @@ function getFlatDate($inputStr) {
                         <!--<li class="client-list" data-id="" style="text-align: left">aabbcc</li>-->
                     </ul>
                 </div>
+
+                <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
+                <a href="#" class="topbar-btn client-btn add-client-icon-btn" data-toggle="modal" data-target="#customerAdd">
+                    <i class="fa fa-plus"></i>
+                    <span>Add Client</span>
+                </a>
+                <?php } ?>
                 
                 <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
                 <a href="intimationLetter.php" class="topbar-btn due-btn" style="margin-left: 10px;">
@@ -804,10 +821,6 @@ function getFlatDate($inputStr) {
                 </a>
                 <?php } ?>
                 <!-- Intimation Due moved to topbar-center -->
-                <a href="#" class="topbar-btn client-btn" data-toggle="modal" data-target="#customerAdd">
-                    <i class="fa fa-plus"></i>
-                    <span>Add Client</span>
-                </a>
                 <?php if (isset($_SESSION['username'])) { ?>
                 <a href="#" data-toggle="modal" data-target="#logoutConfirmModal" class="topbar-btn logout-btn">
                     <i class="fa fa-sign-out"></i>
