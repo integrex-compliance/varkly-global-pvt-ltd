@@ -818,7 +818,7 @@
                         echo '</div></div>'; // Close iso-details and iso-cert-section
                         
                         if ($i < $certCount - 1) {
-                            echo '<div style="margin: 0; border-bottom: 3px double #999; padding-bottom: 0;"></div>';
+                            echo '<div class="iso-section-separator"></div>';
                         }
                     } // End for loop
                     ?>
@@ -5804,12 +5804,29 @@
     ?>
 
     <script type="text/javascript">
+        function updateISOOpenState() {
+            var sections = document.querySelectorAll('.iso-cert-section');
+            var anyOpen = false;
+            
+            for (var i = 0; i < sections.length; i++) {
+                var details = sections[i].querySelector('.iso-details');
+                var isOpen = !!details && details.style.display !== 'none' && details.style.display !== '';
+                if (isOpen) anyOpen = true;
+                sections[i].classList.toggle('is-open', isOpen);
+            }
+            
+            if (document.body) {
+                document.body.classList.toggle('iso-any-open', anyOpen);
+            }
+        }
+
         // Function to toggle ISO certificate sections
         function toggleISOSection(headerElement) {
             var section = headerElement.closest('.iso-cert-section');
             if (!section) return;
             
             var detailsDiv = section.querySelector('.iso-details');
+            if (!detailsDiv) return;
             
             if (detailsDiv.style.display === 'none' || detailsDiv.style.display === '') {
                 // Expand
@@ -5818,11 +5835,15 @@
                 // Collapse
                 detailsDiv.style.display = 'none';
             }
+            
+            updateISOOpenState();
         }
 
         var aitfMenuItemsHtml = <?php echo json_encode($aitfServiceMenuItemsHtml); ?>;
         
         $(function () {
+            updateISOOpenState();
+
             $('#certificationDate').datepicker({
                 minDate: '-100Y',
                 maxDate: '+100Y',

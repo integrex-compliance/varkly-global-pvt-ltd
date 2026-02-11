@@ -184,6 +184,7 @@ $statement->execute();
 $customerInfo = $statement->fetch();
 
 $id = "";
+$agreementNo = isset($customerInfo['unique_id']) ? (string)$customerInfo['unique_id'] : '';
 
 if (isset($_POST['contractid'])) {
 
@@ -192,6 +193,35 @@ if (isset($_POST['contractid'])) {
     $statement->bindParam(':id', $_POST['contractid']);
     $statement->execute();
     $contractInfo = $statement->fetch();
+
+    try {
+        $customerId = isset($_POST['customer']) ? $_POST['customer'] : null;
+        $caServiceId = isset($contractInfo['ca_service_id']) ? $contractInfo['ca_service_id'] : null;
+
+        if ($customerId && $caServiceId) {
+            $agreementSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :customer_id AND service = :service_id AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1";
+            $agreementStmt = $db->prepare($agreementSql);
+            $agreementStmt->bindParam(':customer_id', $customerId);
+            $agreementStmt->bindParam(':service_id', $caServiceId);
+            $agreementStmt->execute();
+            $agreementRow = $agreementStmt->fetch();
+            if ($agreementRow && !empty($agreementRow['aggrement_no'])) {
+                $agreementNo = (string)$agreementRow['aggrement_no'];
+            }
+        }
+
+        if (($agreementNo === '' || trim($agreementNo) === '') && $customerId) {
+            $agreementFallbackSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :customer_id AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1";
+            $agreementFallbackStmt = $db->prepare($agreementFallbackSql);
+            $agreementFallbackStmt->bindParam(':customer_id', $customerId);
+            $agreementFallbackStmt->execute();
+            $agreementFallbackRow = $agreementFallbackStmt->fetch();
+            if ($agreementFallbackRow && !empty($agreementFallbackRow['aggrement_no'])) {
+                $agreementNo = (string)$agreementFallbackRow['aggrement_no'];
+            }
+        }
+    } catch (Exception $ex) {
+    }
 
     if (isset($contractInfo['review_date']) && !empty($contractInfo['review_date'])) {
         $dateOfReview = date("d-m-Y", strtotime($contractInfo['review_date']));
@@ -743,7 +773,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="8"
                         <font size="8"><i> Contract Agreement No:</i></font>     
                     </td>
                     <td colspan="70%">
-                        <font size="8"><i>' . $customerInfo['unique_id'] . '</i></font>
+                        <font size="8"><i>' . $agreementNo . '</i></font>
                     </td>        
                 </tr>    
             </table>

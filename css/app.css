@@ -1330,8 +1330,29 @@ Fix to show in full screen demo
         }
 
         .payment-system-section {
-            margin-top: -100px;
+            margin-top: -140px;
             padding-top: 0px;
+        }
+
+        .iso-cert-section.is-open .qms_customer_name {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .iso-details {
+            background: #fff;
+            border: 1px solid #d5dfe9;
+            border-top: 0;
+            padding: 10px 0 6px;
+        }
+
+        .iso-section-separator {
+            margin: 8px 0;
+            border-bottom: 3px double #999;
+        }
+
+        body.iso-any-open .payment-system-section {
+            margin-top: 20px;
         }
         
         .table-striped>tbody>tr:nth-child(odd)>td,
