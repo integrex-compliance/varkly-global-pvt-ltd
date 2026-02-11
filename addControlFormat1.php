@@ -73,13 +73,18 @@ if (isset($_POST['control-format-id']) && !empty($_POST['control-format-id'])) {
                 } else {
                     $riskDegreeVal = "";
                 }
+                $questionText = str_replace(
+                    ['AITF-MCL', "AITF's", 'AITF’s', 'AITF'],
+                    ['Varkly Global', "Varkly Global's", "Varkly Global's", 'Varkly Global'],
+                    $question[$i]
+                );
                 $controlFormat = "INSERT INTO control_formati(control_id, caservice, control_sr, control_title, control_question, comments, risks, risk_degree, controls) VALUES (:id,:service,:srno,:title,:question,:comment,:risk,:riskDegree,:controls)";
                 $statement = $db->prepare($controlFormat);
                 $statement->bindParam(':id', $cfid);
                 $statement->bindParam(':service', $service);
                 $statement->bindParam(':srno', $srno[$i]);
                 $statement->bindParam(':title', $title[$i]);
-                $statement->bindParam(':question', $question[$i]);
+                $statement->bindParam(':question', $questionText);
                 $statement->bindParam(':comment', $comment[$i]);
                 $statement->bindParam(':risk', $risk[$i]);
                 $statement->bindParam(':riskDegree', $riskDegreeVal);
@@ -157,13 +162,18 @@ if (isset($_POST['control-format-id']) && !empty($_POST['control-format-id'])) {
                         } else {
                             $riskDegreeVal = "";
                         }
+                        $questionText = str_replace(
+                            ['AITF-MCL', "AITF's", 'AITF’s', 'AITF'],
+                            ['Varkly Global', "Varkly Global's", "Varkly Global's", 'Varkly Global'],
+                            $question[$i]
+                        );
                         $controlFormat = "INSERT INTO control_formati(control_id, caservice, control_sr, control_title, control_question, comments, risks, risk_degree, controls) VALUES (:id,:service,:srno,:title,:question,:comment,:risk,:riskDegree,:controls)";
                         $statement = $db->prepare($controlFormat);
                         $statement->bindParam(':id', $controlid);
                         $statement->bindParam(':service', $service);
                         $statement->bindParam(':srno', $srno[$i]);
                         $statement->bindParam(':title', $title[$i]);
-                        $statement->bindParam(':question', $question[$i]);
+                        $statement->bindParam(':question', $questionText);
                         $statement->bindParam(':comment', $comment[$i]);
                         $statement->bindParam(':risk', $risk[$i]);
                         $statement->bindParam(':riskDegree', $riskDegreeVal);
@@ -223,13 +233,18 @@ if (isset($_POST['control-format-id']) && !empty($_POST['control-format-id'])) {
 
                 for ($i = 0; $i < count($question); ++$i) {
                     if ($question[$i] != "") {
+                        $questionText = str_replace(
+                            ['AITF-MCL', "AITF's", 'AITF’s', 'AITF'],
+                            ['Varkly Global', "Varkly Global's", "Varkly Global's", 'Varkly Global'],
+                            $question[$i]
+                        );
                         $controlFormat = "INSERT INTO control_formati(control_id, caservice, control_sr, control_title, control_question, comments, risks, risk_degree, controls) VALUES (:id,:service,:srno,:title,:question,:comment,:risk,:riskDegree,:controls)";
                         $statement = $db->prepare($controlFormat);
                         $statement->bindParam(':id', $controlid);
                         $statement->bindParam(':service', $service);
                         $statement->bindParam(':srno', $srno[$i]);
                         $statement->bindParam(':title', $title[$i]);
-                        $statement->bindParam(':question', $question[$i]);
+                        $statement->bindParam(':question', $questionText);
                         $statement->bindParam(':comment', $comment[$i]);
                         $statement->bindParam(':risk', $risk[$i]);
                         $statement->bindParam(':riskDegree', $riskDegree[$i]);
@@ -418,10 +433,10 @@ if (isset($_POST['control-format-id']) && !empty($_POST['control-format-id'])) {
 
 // set document information
             $pdf->SetCreator(PDF_CREATOR);
-            $pdf->SetAuthor('AITF');
+            $pdf->SetAuthor('Varkly Global');
             $pdf->SetTitle('CONTROLFORMAT-1');
-            $pdf->SetSubject('AITF');
-            $pdf->SetKeywords('AITF, PDF, example, test, guide');
+            $pdf->SetSubject('Varkly Global');
+            $pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
 
 // remove default header/footer
             $pdf->setPrintHeader(false);
@@ -453,7 +468,7 @@ if (isset($_POST['control-format-id']) && !empty($_POST['control-format-id'])) {
             $html = ' <table border="1"  cellpadding="4" cellspacing="0" width="100%" >
     
 <tr bgcolor="#dcd8c4">
-   <td align="center"><font size="9" style="text-align:justify;">In compliance with the requirements of ISO 17021, AITF is performing a review of its certification activities to address the issue of conflict of Interest (COI) and analyze any existing or potential risk to impartiality of its activities.  
+   <td align="center"><font size="9" style="text-align:justify;">In compliance with the requirements of ISO 17021, Varkly Global is performing a review of its certification activities to address the issue of conflict of Interest (COI) and analyze any existing or potential risk to impartiality of its activities.  
 "Control Points” are established and analysis is carried out for each client while initial/ Recertification assessment and whenever need arrives.
 
        

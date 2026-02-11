@@ -92,6 +92,11 @@ if (isset($_POST['control_id'])) {
         $other = '<img src="./images/uncheckedCheckbox.png"  width="10" height="10">';
     }
     foreach ($formatiDetails as $value) {
+        $question = str_replace(
+            ['AITF-MCL', "AITF's", 'AITF’s', 'AITF'],
+            ['Varkly Global', "Varkly Global's", "Varkly Global's", 'Varkly Global'],
+            $value['control_question']
+        );
 
         if ($value['control_title'] == "CONSULTANCY") {
 
@@ -100,7 +105,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $question . '
 </font></p>
 </td> 
 
@@ -129,7 +134,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $question . '
 </font></p>
 </td> 
 
@@ -158,7 +163,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $question . '
 </font></p>
 </td> 
 
@@ -187,7 +192,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $question . '
 </font></p>
 </td> 
 

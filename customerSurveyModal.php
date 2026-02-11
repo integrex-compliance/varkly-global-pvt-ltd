@@ -126,7 +126,7 @@
                     </div>
                     <div class="row" style="">
                         <div class="col-xs-12  text-center btn  qms_complete_btn ">
-                            <span><i class="fa  ">3. Rating for AITF Management Certification Limited (Including certification division staff & committees).</i></span>
+                            <span><i class="fa  ">3. Rating for Varkly Global (Including certification division staff & committees).</i></span>
                         </div>
                     </div>
                     <div class="row " style="padding-top: 10px">

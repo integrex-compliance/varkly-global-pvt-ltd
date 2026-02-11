@@ -102,26 +102,31 @@ if (isset($_POST['control2_id'])) {
     $formatiiDetails = $statement->fetchAll();
 
     foreach ($formatiiDetails as $value) {
+        $question = str_replace(
+            ['AITF-MCL', "AITF's", 'AITF’s', 'AITF'],
+            ['Varkly Global', "Varkly Global's", "Varkly Global's", 'Varkly Global'],
+            $value['control2_question']
+        );
 
-        if ($value['control2_question'] == "Was there any evidence or information to indicate that AITF-MCL has offered or provided consultancy services to the client?") {
+        if ($question == "Was there any evidence or information to indicate that Varkly Global has offered or provided consultancy services to the client?") {
             $comments1 = $value['comments2'];
             $risks1 = $value['risks2'];
             $risk_degree1 = $value['risk_degree2'];
             $controls1 = $value['controls2'];
         }
-        if ($value['control2_question'] == "Did AITF offer any services other than certification services to the client?") {
+        if ($question == "Did Varkly Global offer any services other than certification services to the client?") {
             $comments2 = $value['comments2'];
             $risks2 = $value['risks2'];
             $risk_degree2 = $value['risk_degree2'];
             $controls2 = $value['controls2'];
         }
-        if ($value['control2_question'] == "Has the auditor signed AITF's policy statement on Confidentiality & Conflict of Interest?") {
+        if ($question == "Has the auditor signed Varkly Global's policy statement on Confidentiality & Conflict of Interest?") {
             $comments3 = $value['comments2'];
             $risks3 = $value['risks2'];
             $risk_degree3 = $value['risk_degree2'];
             $controls3 = $value['controls2'];
         }
-        if ($value['control2_question'] == "Has the auditor signed AITF's Confidentiality & Impartiality Undertaking F 11.03") {
+        if ($question == "Has the auditor signed Varkly Global's Confidentiality & Impartiality Undertaking F 11.03") {
             $comments4 = $value['comments2'];
             $risks4 = $value['risks2'];
             $risk_degree4 = $value['risk_degree2'];
@@ -291,7 +296,7 @@ $pdf->AddPage();
 $html = '<br><p style="text-align: justify;text-justify: inter-word;"><font size="8"> <table border="1"  cellpadding="4" cellspacing="0" width="100%" >
    
 <tr bgcolor="#dcd8c4">
-   <td align="center"><font size="10" style="text-align:justify;">In compliance with the requirements of ISO 17021, AITF is 
+   <td align="center"><font size="10" style="text-align:justify;">In compliance with the requirements of ISO 17021, Varkly Global is 
    performing a review of its management system to address the issue of Conflict of Interest (COI) and analyze any existing or 
    potential risk to impartiality of its activities related to certification.  "Control Points” are established and exercised, for 
    each client, and analysis is done and the results are recorded.
@@ -362,7 +367,7 @@ $html = '<br><p style="text-align: justify;text-justify: inter-word;"><font size
 <tr>
 <td width="7%" align="center"><br><br>1</td> 
 <td width="30%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">Was there any evidence or information to indicate that AITF-MCL has offered or provided consultancy services to the client?
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">Was there any evidence or information to indicate that Varkly Global has offered or provided consultancy services to the client?
 </font></p>
 </td> 
 <td width="15.75%" >
@@ -386,7 +391,7 @@ $html = '<br><p style="text-align: justify;text-justify: inter-word;"><font size
 <tr>
 <td width="7%" align="center"><br><br>2</td> 
 <td width="30%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">Did AITF-MCL offer any services other than certification services to the client?
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">Did Varkly Global offer any services other than certification services to the client?
 </font></p>
 </td> 
 <td width="15.75%" >
@@ -410,7 +415,7 @@ $html = '<br><p style="text-align: justify;text-justify: inter-word;"><font size
 <tr>
 <td width="7%" align="center"><br><br>3</td> 
 <td width="30%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">Has the auditor signed AITF-MCL’s policy statement on Confidentiality & Conflict of Interest? 
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">Has the auditor signed Varkly Global’s policy statement on Confidentiality & Conflict of Interest? 
 </font></p>
 </td> 
 <td width="15.75%" >
@@ -429,7 +434,7 @@ $html = '<br><p style="text-align: justify;text-justify: inter-word;"><font size
 <tr>
 <td width="7%" align="center"><br><br>4</td> 
 <td width="30%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">Has the auditor signed AITF-MCL’s Confidentiality & Impartiality Undertaking                  
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">Has the auditor signed Varkly Global’s Confidentiality & Impartiality Undertaking                  
 F 11.03
 services to the client?
 </font></p>

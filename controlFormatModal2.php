@@ -75,9 +75,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>1. Was there any evidence or information to indicate that AITF-MCL has offered or provided consultancy services to the client?</span>
+                                    <span>1. Was there any evidence or information to indicate that Varkly Global has offered or provided consultancy services to the client?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Was there any evidence or information to indicate that AITF-MCL has offered or provided consultancy services to the client?">
+                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Was there any evidence or information to indicate that Varkly Global has offered or provided consultancy services to the client?">
                                 <input type="hidden" class="hiddensrno2" name="hiddensrno2" value="1">
                                 <input type="hidden" class="hiddentitle2" name="hiddentitle2" value="CONSULTANCY">
                             </div>
@@ -118,9 +118,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>2. Did AITF offer any services other than certification services to the client?</span>
+                                    <span>2. Did Varkly Global offer any services other than certification services to the client?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Did AITF offer any services other than certification services to the client?">
+                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Did Varkly Global offer any services other than certification services to the client?">
                                 <input type="hidden" class="hiddensrno2" name="hiddensrno2" value="1">
                                 <input type="hidden" class="hiddentitle2" name="hiddentitle2" value="OTHER SERVICES">
                             </div>
@@ -161,9 +161,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>3. Has the auditor signed AITF's policy statement on Confidentiality & Conflict of Interest?</span>
+                                    <span>3. Has the auditor signed Varkly Global's policy statement on Confidentiality & Conflict of Interest?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Has the auditor signed AITF's policy statement on Confidentiality & Conflict of Interest?">
+                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Has the auditor signed Varkly Global's policy statement on Confidentiality & Conflict of Interest?">
                                 <input type="hidden" class="hiddensrno2" name="hiddensrno2" value="1">
                                 <input type="hidden" class="hiddentitle2" name="hiddentitle2" value="AUDITOR ALLOCATION">
                             </div>
@@ -199,9 +199,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>4.Has the auditor signed AITF's Confidentiality & Impartiality Undertaking F 11.03</span>
+                                    <span>4.Has the auditor signed Varkly Global's Confidentiality & Impartiality Undertaking F 11.03</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Has the auditor signed AITF's Confidentiality & Impartiality Undertaking F 11.03">
+                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Has the auditor signed Varkly Global's Confidentiality & Impartiality Undertaking F 11.03">
                                 <input type="hidden" class="hiddensrno2" name="hiddensrno2" value="2">
                                 <input type="hidden" class="hiddentitle2" name="hiddentitle2" value="AUDITOR SELECTION/ALLOCATION">
                             </div>

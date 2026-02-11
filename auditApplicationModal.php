@@ -545,7 +545,7 @@ $accreditationList = $statement->fetchAll();
                                 <span >1.</span>
                             </div>
                             <div class="col-xs-9  ">
-                                <span >Is AITF having adequate capacity for providing assessment & certification service.</span>
+                                <span >Is Varkly Global having adequate capacity for providing assessment & certification service.</span>
                             </div>
                             <div class="col-sm-2 form-group float-label-control">
                                 <label></label>
@@ -561,7 +561,7 @@ $accreditationList = $statement->fetchAll();
                                 <span >2.</span>
                             </div>
                             <div class="col-xs-9  ">
-                                <span >Does AITF having adequate resources to render the service.</span>
+                                <span >Does Varkly Global having adequate resources to render the service.</span>
                             </div>
                             <div class="col-sm-2 form-group float-label-control">
                                 <label></label>
@@ -609,7 +609,7 @@ $accreditationList = $statement->fetchAll();
                                 <span>5.</span>
                             </div>
                             <div class="col-xs-9  ">
-                                <span >AITF having scope auditor including competent team for the certification decision.</span>
+                                <span >Varkly Global having scope auditor including competent team for the certification decision.</span>
                             </div>
                             <div class="col-sm-2 form-group float-label-control">
                                 <label></label>
@@ -657,7 +657,7 @@ $accreditationList = $statement->fetchAll();
                                 <span >8.</span>
                             </div>
                             <div class="col-xs-9  ">
-                                <span >Verified that there is no risk involved regarding conflict of interest or any  breach of AITF policies.</span>
+                                <span >Verified that there is no risk involved regarding conflict of interest or any  breach of Varkly Global policies.</span>
                             </div>
                             <div class="col-sm-2 form-group float-label-control">
                                 <label></label>
@@ -687,7 +687,7 @@ $accreditationList = $statement->fetchAll();
                         </div>
                         <div class="row" style="">
                             <div class="col-xs-12  ">
-                                <span >C. Not Feasible AITF refuse to application.</span>
+                                <span >C. Not Feasible Varkly Global refuse to application.</span>
                             </div>
                         </div>
                         <div class="row" style="">

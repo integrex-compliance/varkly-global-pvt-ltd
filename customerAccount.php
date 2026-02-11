@@ -1916,7 +1916,7 @@
                                                 $cf1Class = 'serviceContent';
                                             }
                                             ?>
-                                            <div class="<?php echo $cf1Class ?>"><span>CONTROL FORMAT -1 (To be filled by AITF-MCL)</span> 
+                                            <div class="<?php echo $cf1Class ?>"><span>CONTROL FORMAT -1 (To be filled by Varkly Global)</span> 
                                                 <?php if (empty($caservice['control_id'])) { ?>
                                                     <a class="createControlFormat1 pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $caservice['ca_id'] ?>" data-row-id="<?php echo $caservice['control_id'] ?>" title="Add control format 1" style="padding: 1px 5px;">
                                                         <i class="fa fa-plus-circle fa-lg " style="padding: 3px"></i>
@@ -4368,7 +4368,7 @@
                                             }
                                             ?>
                                             <div class="<?php echo $rcCF1Class ?>">
-                                                <span>CONTROL FORMAT -1 (To be filled by AITF-MCL)</span> 
+                                                <span>CONTROL FORMAT -1 (To be filled by Varkly Global-MCL)</span> 
                                                 <?php if (empty($rcServiceinfo['control_id'])) { ?>
                                                     <a class="createControlFormat1 pull-right" data-customer="<?php echo $_GET['customerid'] ?>" data-service="<?php echo $rcServiceinfo['rc_id'] ?>" title="Add control format 1" style="padding: 1px 5px;">
                                                         <i class="fa fa-plus-circle fa-lg " style="padding: 3px"></i>
@@ -5333,7 +5333,7 @@
                                 <div class="serviceContent"><span>Review Report - Review of feedback </span></div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="serviceContent"><span>CONTROL FORMAT -1 (To be filled by AITF-MCL)</span></div>
+                                <div class="serviceContent"><span>CONTROL FORMAT -1 (To be filled by Varkly Global-MCL)</span></div>
                             </div>
                         </div>
                         <div class="row">                            
@@ -5620,7 +5620,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <div class="serviceContent"><span>CONTROL FORMAT -1 (To be filled by AITF-MCL)</span></div>
+                                <div class="serviceContent"><span>CONTROL FORMAT -1 (To be filled by Varkly Global-MCL)</span></div>
                             </div>                            
                             <div class="col-sm-6">
                                 <div class="serviceContent"><span>CONTROL FORMAT -2 (SHC Comments while meeting)</span></div>

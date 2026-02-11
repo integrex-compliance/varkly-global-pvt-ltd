@@ -383,6 +383,22 @@ if(isset($_GET['customerId']) && !empty($_GET['customerId']) && isset($_GET['con
         $statement->bindParam(':serviceid',$_GET['serviceId']);
         $statement->execute();
         $controlid = $statement->fetch();
+
+        $fixQuestionsSql = "UPDATE control_formati
+            SET control_question = REPLACE(
+                REPLACE(
+                    REPLACE(
+                        REPLACE(control_question, 'AITF-MCL', 'Varkly Global'),
+                        'AITF''s', 'Varkly Global''s'
+                    ),
+                    'AITF’s', 'Varkly Global''s'
+                ),
+                'AITF', 'Varkly Global'
+            )
+            WHERE control_id = :id AND control_question LIKE '%AITF%'";
+        $statement = $db->prepare($fixQuestionsSql);
+        $statement->bindParam(':id', $_GET['control_Id']);
+        $statement->execute();
         
         $controlDetails = "SELECT * FROM control_formati WHERE control_id = :id";
         $statement = $db->prepare($controlDetails);
@@ -402,6 +418,22 @@ if(isset($_GET['customerId']) && !empty($_GET['customerId']) && isset($_GET['con
         $statement->bindParam(':serviceid',$_GET['service2_Id']);
         $statement->execute();
         $controlid = $statement->fetch();
+
+        $fixQuestionsSql = "UPDATE control_formatii
+            SET control2_question = REPLACE(
+                REPLACE(
+                    REPLACE(
+                        REPLACE(control2_question, 'AITF-MCL', 'Varkly Global'),
+                        'AITF''s', 'Varkly Global''s'
+                    ),
+                    'AITF’s', 'Varkly Global''s'
+                ),
+                'AITF', 'Varkly Global'
+            )
+            WHERE control2_id = :id AND control2_question LIKE '%AITF%'";
+        $statement = $db->prepare($fixQuestionsSql);
+        $statement->bindParam(':id', $_GET['control2_id']);
+        $statement->execute();
         
         $controlDetails = "SELECT * FROM control_formatii WHERE control2_id = :id";
         $statement = $db->prepare($controlDetails);
