@@ -66,11 +66,11 @@ include 'headersource.php';
             <div class="down_arrow"></div>
 
             <div class="one_third">
-                <div class="footer_logo">AITF<i></i></div>
+                <div class="footer_logo">Varkly Global<i></i></div>
                 <ul class="address-liste">
-                    <li class="icon1">Devi Indrayani Wing B 26, Gat No. 382+3+4/1, Near IT Park,Talawade, Pune - 411 062,<br /> Maharashtra, India</li>
-                    <li class="icon2">+91-9422011836</li>
-                    <li class="icon4"><a href="mailto:aitfmcl@gmail.com">aitfmcl@gmail.com</a></li>
+                    <li class="icon1">Office No. F, Stilt Floor, Building C-3, Suryoday Complex, Kalbhornagar, Akurdi, Tahsil-Haveli, Dist-Pune-411019, Maharashtra, India</li>
+                    <li class="icon2">8624942427</li>
+                    <li class="icon4"><a href="mailto:varklyglobal@gmail.com">varklyglobal@gmail.com</a></li>
                 </ul>
             </div><!-- end section -->
 

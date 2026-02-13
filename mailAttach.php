@@ -79,19 +79,21 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        $image_file = K_PATH_IMAGES . 'aitf global.jpg';
-        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
+        if (@file_exists($logoFile)) {
+            $this->Image($logoFile, 17, 5, 40, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        }
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'aitf global MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
-        $this->SetFont('times', 'B', 12);
-        $this->Ln(7);
-        $this->SetXY(60, 15);
-        $this->SetTextColor(128, 184, 224);
-        $this->Cell(0, 15, '(NABCB ACCREDITED CERTIFICATION REGISTRAR FOR QMS)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+//        $this->SetFont('times', 'B', 12);
+//        $this->Ln(7);
+//        $this->SetXY(60, 15);
+//        $this->SetTextColor(128, 184, 224);
+//        $this->Cell(0, 15, '(NABCB ACCREDITED CERTIFICATION REGISTRAR FOR QMS)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->SetFont('times', 'B', 12);
         $this->Ln(7);
@@ -122,10 +124,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('aitf global');
+$pdf->SetAuthor('Varkly Global');
 $pdf->SetTitle('Final Invoice');
-$pdf->SetSubject('aitf global');
-$pdf->SetKeywords('aitf global, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global');
+$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -264,24 +266,25 @@ $html = '<br><br>
     <tr><td colspan="3"><b>
     NOTE-</b>
     <ul style= "list-style-type:none; ">
-    <li>* Please issue cheque in favor of aitf global Management Certification Limited. Cash Payment is not acceptable</li>
+    <li>* Please issue cheque in favor of Varkly Global. Cash Payment is not acceptable</li>
     <li>* <b>GSTIN No.: 27AAJCA6651K1ZB,</b></li>
     <li>* PAN Number : ' . $firmInfo['pan_no'] . '</li>
     <li>* Bank details: ' . $firmInfo['firm_bank'] . ' Address - ' . $firmInfo['bank_address'] . '</li>
     <li>* Current Account No.- ' . $firmInfo['bank_ac_no'] . ',IFSC Code - ' . $firmInfo['bank_ifsc_code'] . ', MICR No.- ' . $firmInfo['bank_micr_no'] . '</li>
     <li>* For late payment interest will be charged at a rate of 10 % per month.</li>
-    <li>* Signature not required if invoice is computer generated and send by aitf global registered A/c mail ID i.e. "aitf globalacct@gmail.com".</li>
+    <li>* Signature not required if invoice is computer generated and send by registered A/c mail ID i.e. "varklyglobal@gmail.com".</li>
     </ul>
     </td></tr>
     </table>
     <table border="1" cellspacing="1" cellpadding="4">
     <tr><td style="text-align:left;border-top:0.1px solid white"><b>Registered office Address -</b><br/>
-    ' . $firmInfo['firm_address'] . '<br/>
-    (PH) ' . $firmInfo['firm_contact'] . '<br/>
-    E mail : ' . $firmInfo['firm_email'] . ' <br/> 
-    Web – www.aitf global.co.in <br/> 
+    Office No. F, Stilt Floor, Building C-3, Suryoday Complex, Kalbhornagar, Akurdi,<br/>
+    Tahsil-Haveli, Dist-Pune-411019, Maharashtra, India<br/>
+    (PH) 8624942427<br/>
+    Mail : varklyglobal@gmail.com <br/> 
+    Web – www.varklyglobal.com <br/> 
     </td>
-    <td style="text-align:right;border-bottom:0.1px solid white"><b>aitf global MANAGEMENT CERTIFICATION LIMITED</b><br/>
+    <td style="text-align:right;border-bottom:0.1px solid white"><b>Varkly Global</b><br/>
     <img src="' . $firmSign . '" alt="logo" height="50" width="90"><br/>
     Administrator
     </td>
@@ -297,17 +300,17 @@ $pdf->Output(__DIR__ . '/notification/' . $otp . 'invoice.pdf', 'F');
 $body = '<html><body><p>Dear Sir / Mam,</p>'
         . '<p>'.$_POST["msgforClientFinalInvoice"].'</p>'
         . '<p>Thanks,</p>'
-        . '<p>aitf global-MCL</p>'
+        . '<p>Varkly Global</p>'
         . '<body></html>';
 
 $email = new PHPMailer();
-$email->From = 'aitf globalmcl@gmail.com';
-$email->FromName = 'aitf global-MCL';
+$email->From = 'varklyglobal@gmail.com';
+$email->FromName = 'Varkly Global';
 $email->Subject = 'Final invoice';
 $email->Body = $body;
 $email->IsHTML(true);
 $email->AddAddress($customerInfo['email_id']);
-$email->addCC('aitf global.intimation@gmail.com');
+$email->addCC('varklyglobal@gmail.com');
 
 $file_to_attach = __DIR__ . '/notification/' . $otp . 'invoice.pdf';
 
@@ -322,6 +325,4 @@ $statement->bindParam(':id', $_POST['invoiceid']);
 $statement->execute();
 
 header("Location: invoicePage.php?mailsend=" . $invoice);
-
-
 

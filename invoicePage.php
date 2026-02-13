@@ -24,6 +24,16 @@
     $statement->execute();
     $firmInfo = $statement->fetch();
 
+    $serviceDropdownHtml = '<ul class="dropdown-menu">';
+    if (isset($globalservices) && is_array($globalservices)) {
+        foreach ($globalservices as $service) {
+            $label = isset($service['firm_service']) ? (string) $service['firm_service'] : '';
+            $labelEsc = htmlspecialchars($label, ENT_QUOTES, 'UTF-8');
+            $serviceDropdownHtml .= '<li><a href="#" data-value="' . $labelEsc . '">' . $labelEsc . '</a></li>';
+        }
+    }
+    $serviceDropdownHtml .= '</ul>';
+
     // Batch-load invoice services to avoid per-row queries
     $proformaSvcMap = array();
     if (!empty($proformaDetails)) {
@@ -106,7 +116,7 @@
                 width: 100%;
                 height: 100%;
                 background-color: rgba(255, 255, 255, 0.9);
-                display: flex;
+                display: none;
                 justify-content: center;
                 align-items: center;
                 z-index: 9999;
@@ -538,105 +548,13 @@
 </style>
 
 <script type="text/javascript">
-    var table = $('#table_proforma_invoice').DataTable({
-        "sScrollX": "100%",
-        "scrollY": '70vh',
-        "scrollCollapse": true,
-        "paging": false,
-        "ordering": false,
-        "lengthChange": false,
-//            "pageLength": 10,
-        "paging": false,
-        "columnDefs": [
-            {
-                "width": "5%",
-                "targets": 0
-            },
-            {
-                "width": "10%",
-                "targets": 1
-            },
-            {
-                "width": "10%",
-                "targets": 2
-            },
-            {
-                "width": "10%",
-                "targets": 3
-            },
-            {
-                "width": "10%",
-                "targets": 4
-            },
-            {
-                "width": "10%",
-                "targets": 5
-            },
-            {
-                "width": "25%",
-                "targets": 6
-            },
-        ]
-                //        "paging":         false
-    });
-
-    var table = $('#table_final_invoice').DataTable({
-        "sScrollX": "100%",
-        "scrollY": '70vh',
-        "scrollCollapse": true,
-        "paging": false,
-        "ordering": false,
-        "lengthChange": false,
-//            "pageLength": 10,
-        "paging": false,
-        "columnDefs": [
-            {
-                "width": "5%",
-                "targets": 0
-            },
-            {
-                "width": "10%",
-                "targets": 1
-            },
-            {
-                "width": "10%",
-                "targets": 2
-            },
-            {
-                "width": "10%",
-                "targets": 3
-            },
-            {
-                "width": "10%",
-                "targets": 4
-            },
-            {
-                "width": "10%",
-                "targets": 5
-            },
-            {
-                "width": "25%",
-                "targets": 6
-            },
-        ]
-    });
-
-    $('.filterFromDate, .filterToDate').change(function () {
-        var fromDate = $(".filterFromDate").val();
-        var toDate = $(".filterToDate").val();
-        if (fromDate != "" && toDate != "") {
-            if (!compareMinDates(fromDate, toDate)) {
-                alert("To Date can't be after From Date");
-                $(".filterToDate").val("");
-            }
-        }
-        //            alert("t");
-        table.draw();
-    });
+    var serviceDropdownHtml = <?php echo json_encode($serviceDropdownHtml, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?>;
+    var proformaTable = null;
+    var finalTable = null;
 
     function ShowProgressAnimation() {
 //        alert("called");
-        $("#loading-div-background").show();
+        $("#loading-div-background").css('display', 'flex');
 //        $("#loading-div-background-resend").show();
     }
     function HideProgressAnimation() {
@@ -644,6 +562,133 @@
         $("#loading-div-background").hide();
 //        $("#loading-div-background-resend").show();
     }
+
+    $(function () {
+        if ($.fn.DataTable) {
+            $.fn.DataTable.ext.search.push(
+                    function (settings, data, dataIndex) {
+                        var fromDate = $(".filterFromDate").val();
+                        var toDate = $(".filterToDate").val();
+                        var isfromDate = false;
+                        var isToDate = false;
+                        if (fromDate == "" && toDate == "") {
+                            return true;
+                        }
+                        var dateValue = data[4] || "";
+                        var dateSplit = dateValue.split("~");
+                        if (fromDate != "") {
+                            isfromDate = compareMinDates(fromDate, dateSplit[1]);
+                        } else {
+                            isfromDate = true;
+                        }
+                        if (toDate != "") {
+                            isToDate = compareMaxDates(toDate, dateSplit[1]);
+                        } else {
+                            isToDate = true;
+                        }
+                        finalResult = (isfromDate && isToDate);
+                        return finalResult;
+                    }
+            );
+
+            proformaTable = $('#table_proforma_invoice').DataTable({
+                "sScrollX": "100%",
+                "scrollY": '70vh',
+                "scrollCollapse": true,
+                "paging": false,
+                "ordering": false,
+                "lengthChange": false,
+                "paging": false,
+                "columnDefs": [
+                    {
+                        "width": "5%",
+                        "targets": 0
+                    },
+                    {
+                        "width": "10%",
+                        "targets": 1
+                    },
+                    {
+                        "width": "10%",
+                        "targets": 2
+                    },
+                    {
+                        "width": "10%",
+                        "targets": 3
+                    },
+                    {
+                        "width": "10%",
+                        "targets": 4
+                    },
+                    {
+                        "width": "10%",
+                        "targets": 5
+                    },
+                    {
+                        "width": "25%",
+                        "targets": 6
+                    },
+                ]
+            });
+
+            finalTable = $('#table_final_invoice').DataTable({
+                "sScrollX": "100%",
+                "scrollY": '70vh',
+                "scrollCollapse": true,
+                "paging": false,
+                "ordering": false,
+                "lengthChange": false,
+                "paging": false,
+                "columnDefs": [
+                    {
+                        "width": "5%",
+                        "targets": 0
+                    },
+                    {
+                        "width": "10%",
+                        "targets": 1
+                    },
+                    {
+                        "width": "10%",
+                        "targets": 2
+                    },
+                    {
+                        "width": "10%",
+                        "targets": 3
+                    },
+                    {
+                        "width": "10%",
+                        "targets": 4
+                    },
+                    {
+                        "width": "10%",
+                        "targets": 5
+                    },
+                    {
+                        "width": "25%",
+                        "targets": 6
+                    },
+                ]
+            });
+        }
+
+        $('.filterFromDate, .filterToDate').on('change', function () {
+            var fromDate = $(".filterFromDate").val();
+            var toDate = $(".filterToDate").val();
+            if (fromDate != "" && toDate != "") {
+                if (!compareMinDates(fromDate, toDate)) {
+                    alert("To Date can't be after From Date");
+                    $(".filterToDate").val("");
+                }
+            }
+            if (proformaTable) {
+                proformaTable.draw();
+            }
+            if (finalTable) {
+                finalTable.draw();
+            }
+        });
+    });
 
     function compareMinDates(filterDate, rowDate) {
         var filterDateSplit = filterDate.split(".");
@@ -688,48 +733,6 @@
         return false;
     }
 
-    $.fn.DataTable.ext.search.push(
-            function (settings, data, dataIndex) {
-//                var serviceType = $(".service-type").val();
-                var fromDate = $(".filterFromDate").val();
-                var toDate = $(".filterToDate").val();
-//                var isServiceType = false;
-                var isfromDate = false;
-                var isToDate = false;
-                //            alert(serviceType);
-                if (fromDate == "" && toDate == "") {
-                    return true;
-                }
-//                if (serviceType != "") {
-//                    var servieTypeStr = data[6] || ""; // use data for the age column
-////                    alert(servieTypeStr);
-//                    if (servieTypeStr.toUpperCase().trim() == serviceType.toUpperCase().trim()) {
-//                        //                alert("test");
-//                        isServiceType = true;
-//                    }
-//                } else {
-//                    isServiceType = true;
-//                }
-                var dateValue = data[4] || "";
-                var dateSplit = dateValue.split("~");
-                //            alert(dateSplit[1]);
-                //            alert(fromDate);
-                if (fromDate != "") {
-//                      alert(dateValue);
-                    isfromDate = compareMinDates(fromDate, dateSplit[1]);
-                } else {
-                    isfromDate = true;
-                }
-                if (toDate != "") {
-                    isToDate = compareMaxDates(toDate, dateSplit[1]);
-                } else {
-                    isToDate = true;
-                }
-                finalResult = (isfromDate && isToDate);
-                return finalResult;
-            }
-    );
-
     $(document).ready(function () {
 
         $('#filterFromDate').datepicker({
@@ -758,7 +761,8 @@
             //            e.preventDefault();
         });
 
-        $('.viewInvoice').click(function () {
+        $(document).on('click', '.viewInvoice', function (e) {
+            e.preventDefault();
             var customerID = $(this).attr('data-customer');
             var firmId = $(this).attr('data-firm');
             var invoiceid = $(this).attr('data-id');
@@ -773,7 +777,8 @@
             form.submit();
         });
 
-        $('.viewFinalInvoice').click(function () {
+        $(document).on('click', '.viewFinalInvoice', function (e) {
+            e.preventDefault();
             var customerID = $(this).attr('data-customer');
             var firmId = $(this).attr('data-firm');
             var invoiceid = $(this).attr('data-id');
@@ -788,7 +793,8 @@
             form.submit();
         });
 
-        $(".mailProformaInvoice").click(function () {
+        $(document).on('click', '.mailProformaInvoice', function (e) {
+            e.preventDefault();
 //            var firmanme = $(this).attr('data-firmname');
 //            alert($(this).attr('data-firmname'));
             $(".invoiceFirmId").val($(this).attr('data-firm'));
@@ -811,7 +817,8 @@
 //            form.submit();
         });
 
-        $(".cancelInvSent").click(function () {
+        $(document).on('click', '.cancelInvSent', function (e) {
+            e.preventDefault();
             $(".invoiceFirmId").val("");
             $(".invoiceCustomerId").val("");
             $(".invoiceid").val("");
@@ -819,7 +826,8 @@
             $("#invoice-msg-sent").modal("hide");
         });
 
-        $(".mailInvoice").click(function () {
+        $(document).on('click', '.mailInvoice', function (e) {
+            e.preventDefault();
 
             $(".finalInvoiceFirmId").val($(this).attr('data-firm'));
             $(".finalInvoiceCustomerId").val($(this).attr('data-customer'));
@@ -829,7 +837,8 @@
 
         });
 
-        $(".cancelFinalInvSent").click(function () {
+        $(document).on('click', '.cancelFinalInvSent', function (e) {
+            e.preventDefault();
             $(".finalInvoiceFirmId").val("");
             $(".finalInvoiceCustomerId").val("");
             $(".finalInvoiceid").val("");
@@ -837,7 +846,8 @@
             $("#final-invoice-msg-sent").modal("hide");
         });
 
-        $('.customerAccount').click(function () {
+        $(document).on('click', '.customerAccount', function (e) {
+            e.preventDefault();
             var customerID = $(this).attr('data-id');
 //            alert(customerID);
             // open popup
@@ -856,25 +866,8 @@
             $(".container").toggleClass("active");
         });
 
-        // Enable DataTables with paging to reduce render cost; guard against reinit
-        if ($.fn.DataTable) {
-            if (!$.fn.DataTable.isDataTable('#table_proforma_invoice')) {
-                $("#table_proforma_invoice").DataTable({
-                    pageLength: 50,
-                    deferRender: true,
-                    lengthChange: false
-                });
-            }
-            if (!$.fn.DataTable.isDataTable('#table_final_invoice')) {
-                $("#table_final_invoice").DataTable({
-                    pageLength: 50,
-                    deferRender: true,
-                    lengthChange: false
-                });
-            }
-        }
-
-        $('.finalInvoice').click(function () {
+        $(document).on('click', '.finalInvoice', function (e) {
+            e.preventDefault();
             var invoice = $(this).attr('data-id');
             var customer = $(this).attr('data-customer');
             var invoiceNo = $(this).attr('data-invoice');
@@ -888,7 +881,8 @@
             form.submit();
         });
 
-        $('.editFinalInvoice').click(function () {
+        $(document).on('click', '.editFinalInvoice', function (e) {
+            e.preventDefault();
             $.ajax({
                 url: "getInvoiceInfo.php",
                 type: "GET",
@@ -924,7 +918,7 @@
                     $('.invoiceId').val(data[0]['invoice_id']);
                     $('.finalserviceAmtTd').empty();
                     var option1 = "";
-                    var svcs = '<?php echo $svclist ?>';
+                    var svcs = <?php echo json_encode($svclist ?? '', JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?>;
                     var services = svcs.split(',');
                     var serviceLen = services.length;
                     var max = (Math.max(serviceLen));
@@ -936,20 +930,21 @@
 
                     for (var key in data[1]) {
                         var option2 = '<option value="' + data[1][key]['service_desc'] + '"selected>' + data[1][key]['service_desc'] + '</option>';
-                        $('.finalserviceAmtTd').append('<div class="row finalRemoveServiceAmtRow">\n\
-                                        <div class="col-sm-8 form-group float-label-control">\n\
-                                        <div class="input-group dropdown">\n\
-                                        <label for="">Service</label>\n\
-                                        <input type="text" class="form-control finalInvoiceService dropdown-toggle" name="finalInvoiceService[]" value="' + data[1][key]['service_desc'] + '" placeholder="Service">\n\
-                                        <ul class="dropdown-menu"><?php foreach ($aitfservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
-                                        <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control" style = "padding-top:10px;" > \n\
-                                        <label for = "" > Amount </label>\n\
-                                        <input type= "number" name= "finalInvoiceServiceAmt[]" class ="form-control form-group finalInvoiceServiceAmt" id = "finalInvoiceServiceAmt" placeholder = "Amount" value="' + data[1][key]['service_amount'] + '"> </input>\n\
-                                        </div>\n\
-                                        <div class = "col-sm-1 finalRemoveServiceAmtCol form-group float-label-control" style = "padding-top:10px;" >\n\
-                                        <a  class="finalRemoveServiceAmt pull-right" id="finalRemoveServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a>\n\
-                                        </div>\n\
-                                        </div>');
+                        var rowHtml = '<div class="row finalRemoveServiceAmtRow">' +
+                                '<div class="col-sm-8 form-group float-label-control">' +
+                                '<div class="input-group dropdown">' +
+                                '<label for="">Service</label>' +
+                                '<input type="text" class="form-control finalInvoiceService dropdown-toggle" name="finalInvoiceService[]" value="' + data[1][key]['service_desc'] + '" placeholder="Service">' +
+                                serviceDropdownHtml + '<span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>' +
+                                '<div class="col-sm-3 removeSvcAmtVal form-group float-label-control" style="padding-top:10px;">' +
+                                '<label for="">Amount</label>' +
+                                '<input type="number" name="finalInvoiceServiceAmt[]" class="form-control form-group finalInvoiceServiceAmt" id="finalInvoiceServiceAmt" placeholder="Amount" value="' + data[1][key]['service_amount'] + '"></input>' +
+                                '</div>' +
+                                '<div class="col-sm-1 finalRemoveServiceAmtCol form-group float-label-control" style="padding-top:10px;">' +
+                                '<a class="finalRemoveServiceAmt pull-right" id="finalRemoveServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a>' +
+                                '</div>' +
+                                '</div>';
+                        $('.finalserviceAmtTd').append(rowHtml);
                     }
                     $('input[type="text"]').trigger('change');
                     $('input[type="number"]').trigger('change');
@@ -962,7 +957,8 @@
             });
         });
 
-        $('.editInvoice').click(function () {
+        $(document).on('click', '.editInvoice', function (e) {
+            e.preventDefault();
             $.ajax({
                 url: "getInvoiceInfo.php",
                 type: "GET",
@@ -997,7 +993,7 @@
                     $('.invoiceId').val(data[0]['invoice_id']);
                     $('.serviceAmtTd').empty();
                     var option1 = "";
-                    var svcs = '<?php echo $svclist ?>';
+                    var svcs = <?php echo json_encode($svclist ?? '', JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?>;
                     var services = svcs.split(',');
                     var serviceLen = services.length;
                     var max = (Math.max(serviceLen));
@@ -1009,20 +1005,21 @@
 
                     for (var key in data[1]) {
                         var option2 = '<option value="' + data[1][key]['service_desc'] + '"selected>' + data[1][key]['service_desc'] + '</option>';
-                        $('.serviceAmtTd').append('<div class="row removeServiceAmtRow">\n\
-                                        <div class="col-sm-8 form-group float-label-control">\n\
-                                        <div class="input-group dropdown">\n\
-                                        <label for="">Service</label>\n\
-                                        <input type="text" class="form-control invoiceService dropdown-toggle" name="invoiceService[]" value="' + data[1][key]['service_desc'] + '" placeholder="Service">\n\
-                                        <ul class="dropdown-menu"><?php foreach ($aitfservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
-                                        <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control" style = "padding-top:10px;" > \n\
-                                        <label for = "" > Amount </label>\n\
-                                        <input type= "number" name= "invoiceServiceAmt[]" class ="form-control form-group invoiceServiceAmt" id = "invoiceService" placeholder = "Amount" value="' + data[1][key]['service_amount'] + '"> </input>\n\
-                                        </div>\n\
-                                        <div class = "col-sm-1 removeServiceAmtCol form-group float-label-control" style = "padding-top:10px;" >\n\
-                                        <a  class="removeServiceAmt pull-right" id="removeServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a>\n\
-                                        </div>\n\
-                                        </div>');
+                        var rowHtml = '<div class="row removeServiceAmtRow">' +
+                                '<div class="col-sm-8 form-group float-label-control">' +
+                                '<div class="input-group dropdown">' +
+                                '<label for="">Service</label>' +
+                                '<input type="text" class="form-control invoiceService dropdown-toggle" name="invoiceService[]" value="' + data[1][key]['service_desc'] + '" placeholder="Service">' +
+                                serviceDropdownHtml + '<span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>' +
+                                '<div class="col-sm-3 removeSvcAmtVal form-group float-label-control" style="padding-top:10px;">' +
+                                '<label for="">Amount</label>' +
+                                '<input type="number" name="invoiceServiceAmt[]" class="form-control form-group invoiceServiceAmt" id="invoiceService" placeholder="Amount" value="' + data[1][key]['service_amount'] + '"></input>' +
+                                '</div>' +
+                                '<div class="col-sm-1 removeServiceAmtCol form-group float-label-control" style="padding-top:10px;">' +
+                                '<a class="removeServiceAmt pull-right" id="removeServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a>' +
+                                '</div>' +
+                                '</div>';
+                        $('.serviceAmtTd').append(rowHtml);
                     }
                     $('input[type="text"]').trigger('change');
                     $('input[type="number"]').trigger('change');
@@ -1036,11 +1033,13 @@
         });
 
 
-        $("body").on("click", ".deleteInvoice", function () {
+        $("body").on("click", ".deleteInvoice", function (e) {
+            e.preventDefault();
             var id = $(this).attr('data-id');
 
             $('#delete-details1').show();
-            $('.delete-confirm-ok').click(function () {
+            $('.delete-confirm-ok').off('click').on('click', function (e2) {
+                e2.preventDefault();
 
                 var url = 'deleteFinalInvoice.php';
                 var form = $('<form action="' + url + '" method="post" >' +
@@ -1049,7 +1048,8 @@
                 $('body').append(form);
                 form.submit();
             });
-            $('.delete-cancel').click(function () {
+            $('.delete-cancel').off('click').on('click', function (e2) {
+                e2.preventDefault();
                 $('#delete-details1').hide();
             });
         });

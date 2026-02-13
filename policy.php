@@ -632,143 +632,491 @@
                 clip-path: none;
             }
         }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: radial-gradient(1000px 400px at 10% -10%, rgba(124,58,237,0.35), transparent 55%),
+                        radial-gradient(900px 420px at 95% 0%, rgba(6,182,212,0.22), transparent 55%),
+                        linear-gradient(180deg, #060810, #0b1020);
+            color: #e8eefc;
+        }
+
+        .policy-wrap { padding: 110px 0 70px; }
+        .policy-hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 28px 16px 0;
+            background: transparent !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            overflow: visible !important;
+            text-align: left !important;
+        }
+        .policy-hero::before, .policy-hero::after { content: none !important; }
+        .policy-hero-inner {
+            background: linear-gradient(135deg, rgba(124,58,237,0.22), rgba(6,182,212,0.10));
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: 28px 22px;
+            box-shadow: 0 22px 60px rgba(0,0,0,0.45);
+            position: relative;
+            overflow: hidden;
+        }
+        .policy-hero-inner::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: radial-gradient(600px 240px at 15% 20%, rgba(255,255,255,0.12), transparent 55%),
+                        radial-gradient(520px 220px at 85% 40%, rgba(255,255,255,0.10), transparent 60%);
+            pointer-events: none;
+        }
+        .policy-title {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            font-size: clamp(28px, 3vw, 44px);
+            margin: 0 0 10px;
+            position: relative;
+            color: rgba(255,255,255,0.96);
+            background: none !important;
+            -webkit-text-fill-color: rgba(255,255,255,0.96) !important;
+            text-shadow: none !important;
+        }
+        .policy-subtitle {
+            color: rgba(232,238,252,0.74);
+            max-width: 900px;
+            margin: 0;
+            font-size: 15px;
+            position: relative;
+        }
+
+        .policy-grid {
+            max-width: 1200px;
+            margin: 22px auto 0;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .policy-nav {
+            position: sticky;
+            top: 92px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+            backdrop-filter: blur(10px);
+        }
+        .policy-nav h3 {
+            font-size: 13px;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            margin: 0 0 10px;
+            color: rgba(232,238,252,0.78);
+        }
+        .policy-nav a {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: rgba(232,238,252,0.86);
+            border: 1px solid transparent;
+            transition: 160ms ease;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .policy-nav a:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.10);
+            color: rgba(255,255,255,0.96);
+        }
+        .policy-nav a.active {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.16);
+            color: rgba(255,255,255,0.98);
+        }
+        .policy-nav a.active .dot {
+            box-shadow: 0 0 0 4px rgba(6,182,212,0.16);
+        }
+        .policy-nav .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            box-shadow: 0 0 0 4px rgba(124,58,237,0.16);
+            flex: 0 0 auto;
+        }
+
+        .policy-main {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 22px 60px rgba(0,0,0,0.45);
+            backdrop-filter: blur(10px);
+        }
+
+        .policy-lead {
+            background: linear-gradient(135deg, rgba(124,58,237,0.18), rgba(6,182,212,0.10));
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 16px;
+            padding: 14px 14px;
+            margin: 0 0 14px;
+            color: rgba(232,238,252,0.88);
+            font-weight: 600;
+        }
+
+        details.policy-item {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            scroll-margin-top: 120px;
+        }
+        details.policy-item[open] {
+            background: rgba(255,255,255,0.075);
+            border-color: rgba(255,255,255,0.16);
+        }
+
+        summary.policy-head {
+            list-style: none;
+            cursor: pointer;
+            padding: 14px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            user-select: none;
+        }
+        summary.policy-head::-webkit-details-marker { display: none; }
+
+        .policy-head-left { display: flex; align-items: center; gap: 12px; }
+        .policy-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(124,58,237,0.55), rgba(6,182,212,0.35));
+            border: 1px solid rgba(255,255,255,0.16);
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+        }
+        .policy-badge span {
+            font-weight: 800;
+            font-size: 14px;
+            color: rgba(255,255,255,0.92);
+        }
+        .policy-head h4 {
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            font-size: 16px;
+            color: rgba(255,255,255,0.94);
+        }
+        .policy-chevron {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(0,0,0,0.18);
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+        }
+        .policy-chevron svg {
+            width: 18px;
+            height: 18px;
+            fill: rgba(255,255,255,0.86);
+            transform: rotate(0deg);
+            transition: 180ms ease;
+        }
+        details[open] .policy-chevron svg { transform: rotate(180deg); }
+
+        .policy-body {
+            padding: 0 14px 14px;
+            color: rgba(232,238,252,0.80);
+            font-size: 15px;
+            line-height: 1.75;
+        }
+        .policy-body p { margin: 0 0 10px; }
+        .policy-body ul { margin: 0; padding-left: 18px; }
+        .policy-body li { margin: 6px 0; }
+
+        .policy-image {
+            margin-top: 14px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04);
+        }
+        .policy-image img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            filter: saturate(1.05) contrast(1.02);
+        }
+
+        @media (max-width: 992px) {
+            .policy-grid { grid-template-columns: 1fr; }
+            .policy-nav { position: relative; top: 0; }
+        }
     </style>
 </head>
 
-<body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
+<body id="home">
     <?php include './headerSource.php'; ?>
 
-    <!-- Hero Section -->
-    <section class="policy-hero">
-        <div class="container">
-            <h1>ORGANIZATION     POLICY</h1>
-            <p class="lead" style="max-width: 800px; margin: 0 auto; font-size: 1.2rem; opacity: 0.9;">
-                Our commitment to excellence, integrity, and continuous improvement in quality management systems
-            </p>
+    <main class="policy-wrap">
+        <div class="policy-hero">
+            <div class="policy-hero-inner">
+                <h1 class="policy-title">Organizational Policy</h1>
+                <p class="policy-subtitle">A structured statement of our commitments—ethical conduct, compliance to required standards, and continual improvement in our certification operations.</p>
+            </div>
         </div>
-    </section>
 
-    <!-- Main Content -->
-    <section class="policy-section">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                    <div class="policy-card">
-                        <h3>Our Commitment to Excellence</h3>
-                        <p>aitf global-MCL is dedicated to providing exceptional assessment services for QMS certification in strict compliance with ISO/IEC 17021 standards and accreditation board guidelines. We uphold the highest levels of professionalism and ethical conduct in all our operations.</p>
-                        
-                        <div class="policy-feature">
-                            <div class="feature-icon">
-                                <i class="fas fa-shield-alt"></i>
-                            </div>
-                            <div class="feature-content">
-                                <h4>Integrity & Impartiality</h4>
-                                <p>We maintain strict independence and impartiality in all our assessment activities, ensuring unbiased and objective evaluations for all clients.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="policy-feature">
-                            <div class="feature-icon">
-                                <i class="fas fa-balance-scale"></i>
-                            </div>
-                            <div class="feature-content">
-                                <h4>Regulatory Compliance</h4>
-                                <p>We adhere to all applicable legal requirements and industry regulations, ensuring our services meet the highest standards of compliance.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-lg-6">
-                    <div class="policy-image">
-                        <img src="aitf globalImages/policy-iso-01.jpg" alt="Quality Management System" class="img-fluid">
-                    </div>
-                </div>
-            </div>
-            
-            <div class="row mt-5">
-                <div class="col-lg-4 mb-4">
-                    <div class="policy-card">
-                        <h3>Conflict of Interest</h3>
-                        <p>We are committed to identifying, analyzing, and managing any potential conflicts of interest to ensure the integrity of our certification process and maintain stakeholder confidence.</p>
-                    </div>
-                </div>
-                
-                <div class="col-lg-4 mb-4">
-                    <div class="policy-card">
-                        <h3>Continuous Improvement</h3>
-                        <p>We continuously enhance our quality management systems and processes to deliver superior certification services and exceed customer expectations.</p>
-                    </div>
-                </div>
-                
-                <div class="col-lg-4 mb-4">
-                    <div class="policy-card">
-                        <h3>Professional Development</h3>
-                        <p>We invest in regular training and development for our auditors, technical experts, and management staff to ensure they remain at the forefront of industry standards and best practices.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Commitment Section -->
-    <section class="commitment-section">
-        <div class="container">
-            <div class="row text-center">
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <div class="commitment-item">
-                        <div class="commitment-icon">
-                            <i class="fas fa-handshake"></i>
-                        </div>
-                        <h4>Customer Focus</h4>
-                        <p>Delivering exceptional service that meets and exceeds client expectations through understanding and addressing their unique needs.</p>
-                    </div>
-                </div>
-                
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <div class="commitment-item">
-                        <div class="commitment-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <h4>Operational Excellence</h4>
-                        <p>Continuously improving our processes and systems to deliver efficient, effective, and value-adding certification services.</p>
-                    </div>
-                </div>
-                
-                <div class="col-md-4">
-                    <div class="commitment-item">
-                        <div class="commitment-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <h4>Stakeholder Trust</h4>
-                        <p>Building and maintaining trust through transparency, integrity, and consistent delivery of high-quality services.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <div class="policy-grid">
+            <aside class="policy-nav" aria-label="Policy navigation">
+                <h3>On This Page</h3>
+                <a href="#commitment"><span class="dot" aria-hidden="true"></span><span>Commitment Statement</span></a>
+                <a href="#integrity"><span class="dot" aria-hidden="true"></span><span>Integrity & Impartiality</span></a>
+                <a href="#compliance"><span class="dot" aria-hidden="true"></span><span>Standards & Compliance</span></a>
+                <a href="#conflict"><span class="dot" aria-hidden="true"></span><span>Conflict of Interest</span></a>
+                <a href="#improvement"><span class="dot" aria-hidden="true"></span><span>Continual Improvement</span></a>
+                <a href="#competence"><span class="dot" aria-hidden="true"></span><span>Competence & Training</span></a>
+                <a href="#trust"><span class="dot" aria-hidden="true"></span><span>Stakeholder Confidence</span></a>
+            </aside>
 
-    <?php include './footerSource.php'; ?>
-    
-    <!-- Bootstrap JS and dependencies -->
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+            <section class="policy-main">
+                <div class="policy-lead">
+                    Varkly Global provides QMS certification assessment services in alignment with ISO/IEC 17021 and relevant accreditation requirements, while ensuring professionalism and ethical practice across all activities.
+                </div>
+
+                <details id="commitment" class="policy-item" open>
+                    <summary class="policy-head">
+                        <div class="policy-head-left">
+                            <div class="policy-badge"><span>01</span></div>
+                            <h4>Commitment Statement</h4>
+                        </div>
+                        <div class="policy-chevron" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 16.5 4.5 9l1.4-1.4L12 13.7l6.1-6.1L19.5 9z"/></svg>
+                        </div>
+                    </summary>
+                    <div class="policy-body">
+                        <p>We deliver assessment and certification services that are consistent, dependable, and useful to clients. Decisions are made against defined criteria and supported by evidence, with transparency and accountability maintained throughout.</p>
+                        <ul>
+                            <li>Provide outcomes that are repeatable and based on objective audit evidence.</li>
+                            <li>Protect confidentiality and manage information responsibly.</li>
+                            <li>Communicate clearly with clients and relevant interested parties.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="integrity" class="policy-item">
+                    <summary class="policy-head">
+                        <div class="policy-head-left">
+                            <div class="policy-badge"><span>02</span></div>
+                            <h4>Integrity & Impartiality</h4>
+                        </div>
+                        <div class="policy-chevron" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 16.5 4.5 9l1.4-1.4L12 13.7l6.1-6.1L19.5 9z"/></svg>
+                        </div>
+                    </summary>
+                    <div class="policy-body">
+                        <p>We preserve independence in assessment activities to ensure impartial and objective outcomes. Certification decisions are not influenced by external pressure, commercial considerations, or personal preference.</p>
+                        <ul>
+                            <li>Operate without bias, discrimination, or undue influence.</li>
+                            <li>Define responsibilities to support neutral decision-making.</li>
+                            <li>Identify and control risks that may affect impartiality.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="compliance" class="policy-item">
+                    <summary class="policy-head">
+                        <div class="policy-head-left">
+                            <div class="policy-badge"><span>03</span></div>
+                            <h4>Standards & Compliance</h4>
+                        </div>
+                        <div class="policy-chevron" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 16.5 4.5 9l1.4-1.4L12 13.7l6.1-6.1L19.5 9z"/></svg>
+                        </div>
+                    </summary>
+                    <div class="policy-body">
+                        <p>Our management system and operations follow ISO/IEC 17021 requirements and the applicable guidelines of accreditation bodies. We also comply with relevant legal and regulatory obligations.</p>
+                        <ul>
+                            <li>Maintain controlled processes and records to ensure consistency.</li>
+                            <li>Use defined methods, criteria, and review mechanisms for decisions.</li>
+                            <li>Monitor compliance needs and update practices when required.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="conflict" class="policy-item">
+                    <summary class="policy-head">
+                        <div class="policy-head-left">
+                            <div class="policy-badge"><span>04</span></div>
+                            <h4>Conflict of Interest</h4>
+                        </div>
+                        <div class="policy-chevron" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 16.5 4.5 9l1.4-1.4L12 13.7l6.1-6.1L19.5 9z"/></svg>
+                        </div>
+                    </summary>
+                    <div class="policy-body">
+                        <p>We identify, assess, and manage any situation that could create—or appear to create—a conflict of interest. This protects the credibility of our certification activities and builds confidence among stakeholders.</p>
+                        <ul>
+                            <li>Review conflicts before confirming auditor and team assignments.</li>
+                            <li>Apply controls to prevent influence over audit outcomes.</li>
+                            <li>Document actions to maintain traceability and oversight.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="improvement" class="policy-item">
+                    <summary class="policy-head">
+                        <div class="policy-head-left">
+                            <div class="policy-badge"><span>05</span></div>
+                            <h4>Continual Improvement</h4>
+                        </div>
+                        <div class="policy-chevron" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 16.5 4.5 9l1.4-1.4L12 13.7l6.1-6.1L19.5 9z"/></svg>
+                        </div>
+                    </summary>
+                    <div class="policy-body">
+                        <p>We improve our management system and operational processes through planned review and enhancement. Audit results, feedback, performance metrics, and corrective actions are used to raise effectiveness and service quality.</p>
+                        <ul>
+                            <li>Use feedback and performance insights as improvement inputs.</li>
+                            <li>Implement corrective actions and verify effectiveness.</li>
+                            <li>Strengthen processes to deliver better consistency and value.</li>
+                        </ul>
+                        <div class="policy-image">
+                            <img src="aitf globalImages/policy-iso-01.jpg" alt="Quality Management System">
+                        </div>
+                    </div>
+                </details>
+
+                <details id="competence" class="policy-item">
+                    <summary class="policy-head">
+                        <div class="policy-head-left">
+                            <div class="policy-badge"><span>06</span></div>
+                            <h4>Competence & Training</h4>
+                        </div>
+                        <div class="policy-chevron" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 16.5 4.5 9l1.4-1.4L12 13.7l6.1-6.1L19.5 9z"/></svg>
+                        </div>
+                    </summary>
+                    <div class="policy-body">
+                        <p>We maintain competence through planned training and development of auditors, technical experts, and management staff so that knowledge remains current with standards, methods, and industry practices.</p>
+                        <ul>
+                            <li>Define role-based competence requirements.</li>
+                            <li>Provide training and evaluate outcomes periodically.</li>
+                            <li>Monitor performance to maintain consistency in delivery.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="trust" class="policy-item">
+                    <summary class="policy-head">
+                        <div class="policy-head-left">
+                            <div class="policy-badge"><span>07</span></div>
+                            <h4>Stakeholder Confidence</h4>
+                        </div>
+                        <div class="policy-chevron" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 16.5 4.5 9l1.4-1.4L12 13.7l6.1-6.1L19.5 9z"/></svg>
+                        </div>
+                    </summary>
+                    <div class="policy-body">
+                        <p>We strengthen trust through transparency, integrity, and consistent delivery. Our focus is to support client needs while safeguarding the reliability of certification for the wider community.</p>
+                        <ul>
+                            <li>Address client needs within agreed and applicable requirements.</li>
+                            <li>Maintain efficient operations and timely service.</li>
+                            <li>Ensure confidence through responsible and ethical conduct.</li>
+                        </ul>
+                    </div>
+                </details>
+            </section>
+        </div>
+    </main>
+
     <script>
-        // Add smooth scrolling to all links
-        $("a").on('click', function(event) {
-            if (this.hash !== "") {
-                event.preventDefault();
-                var hash = this.hash;
-                $('html, body').animate({
-                    scrollTop: $(hash).offset().top
-                }, 800, function(){
-                    window.location.hash = hash;
-                });
+        (function () {
+            var navLinks = Array.prototype.slice.call(document.querySelectorAll('.policy-nav a[href^="#"]'));
+            var detailBlocks = Array.prototype.slice.call(document.querySelectorAll('details.policy-item'));
+
+            function getHeaderOffset() {
+                var header = document.querySelector('.top-header');
+                var h = header && header.offsetHeight ? header.offsetHeight : 90;
+                return h + 16;
             }
-        });
+
+            function setActive(hash) {
+                for (var i = 0; i < navLinks.length; i++) {
+                    var a = navLinks[i];
+                    var isActive = a.getAttribute('href') === hash;
+                    if (isActive) a.classList.add('active');
+                    else a.classList.remove('active');
+                }
+            }
+
+            function openDetailsIfNeeded(el) {
+                if (!el) return;
+                if (el.tagName && el.tagName.toLowerCase() === 'details') {
+                    for (var i = 0; i < detailBlocks.length; i++) {
+                        if (detailBlocks[i] !== el) detailBlocks[i].removeAttribute('open');
+                    }
+                    el.setAttribute('open', 'open');
+                }
+            }
+
+            function scrollToTarget(id, updateHash) {
+                if (!id) return;
+                var target = document.getElementById(id);
+                if (!target) return;
+
+                openDetailsIfNeeded(target);
+
+                var y = target.getBoundingClientRect().top + window.pageYOffset - getHeaderOffset();
+                window.scrollTo({ top: y, behavior: 'smooth' });
+
+                var hash = '#' + id;
+                setActive(hash);
+                if (updateHash) {
+                    history.replaceState(null, '', hash);
+                }
+            }
+
+            for (var i = 0; i < navLinks.length; i++) {
+                (function (a) {
+                    a.addEventListener('click', function (e) {
+                        var href = a.getAttribute('href') || '';
+                        if (!href || href.charAt(0) !== '#') return;
+                        e.preventDefault();
+                        scrollToTarget(href.slice(1), true);
+                    });
+                })(navLinks[i]);
+            }
+
+            if (location.hash && location.hash.length > 1) {
+                setTimeout(function () {
+                    scrollToTarget(location.hash.slice(1), false);
+                }, 0);
+            } else if (navLinks[0]) {
+                setActive(navLinks[0].getAttribute('href'));
+            }
+        })();
     </script>
+
+    <?php include './footer.php'; ?>
 </body>
 </html>
-
-

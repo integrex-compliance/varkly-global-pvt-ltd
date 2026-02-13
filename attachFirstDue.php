@@ -40,13 +40,14 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        // Logo
-        $image_file = K_PATH_IMAGES . 'logo_example.jpg';
-        $this->Image($image_file, 10, 10, 15, '', 'JPG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
+        if (@file_exists($logoFile)) {
+            $this->Image($logoFile, 10, 10, 15, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        }
         // Set font
         $this->SetFont('helvetica', 'B', 20);
         // Title
-        $this->Cell(0, 15, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 15, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
       
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -74,10 +75,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('Varkly Global');
 $pdf->SetTitle('First Sureillance Audit Due');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global');
+$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -121,7 +122,7 @@ $pdf->SetFont('dejavusans', '', 10);
 $pdf->AddPage();
 
 //html content Start Here
-$html = '<pre>Ref: AITF-MCl/QMS/SELF/002                                         Date: 01-01-2016</pre>
+$html = '<pre>Ref: Varkly Global/QMS/SELF/002                                         Date: 01-01-2016</pre>
     <p style="text-align: justify;text-justify: inter-word;"><font size="9">
     <span>TO: </span>
     <br><br>
@@ -144,17 +145,17 @@ $html = '<pre>Ref: AITF-MCl/QMS/SELF/002                                        
          <br>During last assessment of Quality Management System it is observed that number of employee, including contract
          workers of your organization</span>
    <br><span>2)You are required to intimate to us in case of any organization covered or change in the manpower,address,scope
-   (reduction or extension sought),or any major changes in the organization since from last audit conducted by AITF-MCL.
+   (reduction or extension sought),or any major changes in the organization since from last audit conducted by Varkly Global.
    With submission of Information updating form F 7.31</span> 
    <br><span>3)<u>We have earlier sent to you the following documents: </u><br>
-             - Copy of the contract signed by you and AITF-MCL unanimously.<br>
+             - Copy of the contract signed by you and Varkly Global unanimously.<br>
              - Report of Last audit along with the nonconformity reports (NCRs), if any, and other encolsures mentioned there in.<br>
              - Guidelines on the use of longos.<br>
              Please inform us in case you have not received any of the above documents.</span>
     <br><span>Please ensure that the above documents are retained by you for future reference.</span> 
     <br><span>4)You are required to continue to maintain the quality management system as per ISO 9001:2006 standard requirements including documentation,records keeping,effective conduct 
     of Internal audits and management reviews as scheduled, monitoring of quality objectives and demonstration of continual improvement,etc.</span>
-   <br><span>5)Please ensure that the logos,If used,are asper the guildelines issued by AITF-MCL</span>
+   <br><span>5)Please ensure that the logos,If used,are asper the guildelines issued by Varkly Global</span>
    <br><span>6)Your first Surveillance audit falls due on 13-01-2015
          <br>- Kindly let us know  the convenient dates for the audits within 30 days from the due date so 
             can plan the audit accordingly.
@@ -169,7 +170,7 @@ $html = '<pre>Ref: AITF-MCl/QMS/SELF/002                                        
     <br><span>  Sign</span>
     <br>
     <br>Your faithfully,(certification manager)
-    <br>AITF Management Certification Ltd.
+    <br>Varkly Global
     
 </font></p>';
 
@@ -189,4 +190,3 @@ $pdf->Output('firstDue.pdf', 'D');
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-

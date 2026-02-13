@@ -23,7 +23,7 @@ class MYPDF extends TCPDF {
     //Page header
     public function Header() {
         $headerTop = 6;
-        $watermarkFile = K_PATH_IMAGES . 'aitfWatermark.jpg';
+        $watermarkFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
         if (@file_exists($watermarkFile)) {
             $margins = $this->getMargins();
             $pageW = $this->getPageWidth();
@@ -44,7 +44,7 @@ class MYPDF extends TCPDF {
             $x = $margins['left'] + (($usableW - $targetW) / 2);
             $y = $margins['top'] + (($usableH - $targetH) / 2);
             $this->SetAlpha(0.10);
-            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'JPG', '', '', false, 300, '', false, false, 0, false, false, false);
+            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'PNG', '', '', false, 300, '', false, false, 0, false, false, false);
             $this->SetAlpha(1);
         }
 

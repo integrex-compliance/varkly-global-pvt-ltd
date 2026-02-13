@@ -115,7 +115,7 @@ class MYPDF extends TCPDF {
     //Page header
     public function Header() {
         $headerTop = 6;
-        $watermarkFile = K_PATH_IMAGES . 'aitfWatermark.jpg';
+        $watermarkFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
         if (@file_exists($watermarkFile)) {
             $margins = $this->getMargins();
             $pageW = $this->getPageWidth();
@@ -136,7 +136,7 @@ class MYPDF extends TCPDF {
             $x = $margins['left'] + (($usableW - $targetW) / 2);
             $y = $margins['top'] + (($usableH - $targetH) / 2);
             $this->SetAlpha(0.10);
-            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'JPG', '', '', false, 300, '', false, false, 0, false, false, false);
+            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'PNG', '', '', false, 300, '', false, false, 0, false, false, false);
             $this->SetAlpha(1);
         }
 
@@ -145,9 +145,6 @@ class MYPDF extends TCPDF {
         $logoY = $headerTop;
         if (@file_exists($logoFile)) {
             $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        } else {
-            $image_file = K_PATH_IMAGES . 'aitf.jpg';
-            $this->Image($image_file, $logoX, $logoY, 22, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         }
         $this->SetFont('helvetica', 'B', 20);
         $this->SetXY(0, $headerTop + 1);

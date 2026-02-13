@@ -92,11 +92,6 @@ if (isset($_POST['control_id'])) {
         $other = '<img src="./images/uncheckedCheckbox.png"  width="10" height="10">';
     }
     foreach ($formatiDetails as $value) {
-        $question = str_replace(
-            ['AITF-MCL', "AITF's", 'AITF’s', 'AITF'],
-            ['Varkly Global', "Varkly Global's", "Varkly Global's", 'Varkly Global'],
-            $value['control_question']
-        );
 
         if ($value['control_title'] == "CONSULTANCY") {
 
@@ -105,7 +100,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $question . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
 </font></p>
 </td> 
 
@@ -134,7 +129,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $question . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
 </font></p>
 </td> 
 
@@ -163,7 +158,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $question . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
 </font></p>
 </td> 
 
@@ -192,7 +187,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $question . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
 </font></p>
 </td> 
 
@@ -233,7 +228,7 @@ class MYPDF extends TCPDF {
 
     public function Header() {
         $headerTop = 6;
-        $watermarkFile = K_PATH_IMAGES . 'aitfWatermark.jpg';
+        $watermarkFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
         if (@file_exists($watermarkFile)) {
             $margins = $this->getMargins();
             $pageW = $this->getPageWidth();
@@ -254,7 +249,7 @@ class MYPDF extends TCPDF {
             $x = $margins['left'] + (($usableW - $targetW) / 2);
             $y = $margins['top'] + (($usableH - $targetH) / 2);
             $this->SetAlpha(0.10);
-            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'JPG', '', '', false, 300, '', false, false, 0, false, false, false);
+            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'PNG', '', '', false, 300, '', false, false, 0, false, false, false);
             $this->SetAlpha(1);
         }
 
@@ -263,9 +258,6 @@ class MYPDF extends TCPDF {
         $logoY = $headerTop;
         if (@file_exists($logoFile)) {
             $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        } else {
-            $image_file = K_PATH_IMAGES . 'aitf.jpg';
-            $this->Image($image_file, $logoX, $logoY, 22, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         }
 
         $this->SetFont('helvetica', 'B', 20);

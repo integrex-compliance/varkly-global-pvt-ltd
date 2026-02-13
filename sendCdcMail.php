@@ -143,18 +143,18 @@ try {
         exit;
     }
 
-    $adminEmail = 'certification@aitf global.co.in'; // admin/office mailbox
+    $adminEmail = 'varklyglobal@gmail.com';
 
-    // SMTP config: use certification@aitf global.co.in (same as application form)
+    
     $mailConfig = [
         'host'       => 'smtpout.secureserver.net',
         'port'       => 587,
         'secure'     => 'tls',
         'smtp_auth'  => true,
-        'username'   => 'certification@aitf global.co.in',
-        'password'   => 'foroffice@aitf global1122',
-        'from_email' => 'certification@aitf global.co.in',
-        'from_name'  => 'aitf global Certification Team'
+        'username'   => 'varklyglobal@gmail.com',
+        'password'   => 'CHANGE_ME',
+        'from_email' => 'varklyglobal@gmail.com',
+        'from_name'  => 'Varkly Global Certification Team'
     ];
 
     $configureSmtp = function (PHPMailer $mailer, array $cfg) {
@@ -196,12 +196,12 @@ try {
         }
         $clientMailer->Subject = 'Certificate Issued - ' . $customer['customer_name'];
         $clientMailer->Body    = '<p>Dear ' . htmlspecialchars($customer['customer_name']) . ',</p>'
-            . '<p>Greetings from aitf global Management Certification Limited.</p>'
+            . '<p>Greetings from Varkly Global.</p>'
             . '<p>We are pleased to inform you that your ISO ' . htmlspecialchars($standardDisplay) . ' certificate has been successfully issued.</p>'
             . '<p>Please find the certificate attached for your reference. The certificate is valid as per the defined scope and validity dates mentioned therein.</p>'
             . '<p>Thank you for your cooperation.</p>'
-            . '<p>Warm regards,<br><strong>aitf global Certification Team</strong><br>aitf global Management Certification Limited<br>Devi Indrayani, Wing B-26,<br>Near IT Park, Talawade,<br>Pune – 411062, Maharashtra, India</p>'
-            . '<p>Website: <a href="http://www.aitf global.co.in">www.aitf global.co.in</a><br>Phone: +91 94220 11836 / +91 94220 11837</p>';
+            . '<p>Warm regards,<br><strong>Varkly Global Certification Team</strong><br>Varkly Global<br>Office No. F, Stilt Floor, Building C-3,<br>Suryoday Complex, Kalbhornagar, Akurdi,<br>Tahsil-Haveli, Dist-Pune-411019, Maharashtra, India</p>'
+            . '<p>Website: <a href="https://www.varklyglobal.com">www.varklyglobal.com</a><br>Phone: 8624942427<br>Email: varklyglobal@gmail.com</p>';
         foreach ($attachments as $att) {
             $clientMailer->addAttachment($att['path'], $att['name']);
         }

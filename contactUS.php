@@ -19,10 +19,10 @@ $mailConfig = [
     'port' => 587,
     'secure' => 'tls',
     'smtp_auth' => true,
-    'username' => 'certification@aitf.co.in',
+    'username' => 'varklyglobal@gmail.com',
     'password' => 'foroffice@aitf1122',
-    'from_email' => 'certification@aitf.co.in',
-    'from_name' => 'AITF Website'
+    'from_email' => 'varklyglobal@gmail.com',
+    'from_name' => 'Varkly Global'
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mail->Sender = $fromEmail;
         $mail->addCustomHeader('Return-Path', $fromEmail);
         $mail->addReplyTo($formData['email'], $formData['name']);
-        $mail->addAddress('certification@aitf.co.in', 'AITF Certification');
+        $mail->addAddress('varklyglobal@gmail.com', 'Varkly Global');
         $mail->Subject = 'New Contact Enquiry from Website';
         $servicesText = implode(', ', $formData['services']);
         $mobileClean = preg_replace('/\D+/', '', $formData['mobile']);
@@ -131,27 +131,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Send thank-you to sender
             $confirm = new PHPMailer;
             $applySmtpConfig($confirm, $successfulAttempt ?: $attempts[0]);
-            $confirm->setFrom($fromEmail, 'AITF Team');
+            $confirm->setFrom($fromEmail, 'Varkly Global');
             $confirm->Sender = $fromEmail;
             $confirm->addCustomHeader('Return-Path', $fromEmail);
             $confirm->addAddress($formData['email'], $formData['name']);
-            $confirm->Subject = 'Thank you for contacting AITF';
+            $confirm->Subject = 'Thank you for contacting Varkly Global';
             $confirmBody = "
                 <p>Dear {$formData['name']},</p>
-                <p>Thank you for contacting AITF.</p>
+                <p>Thank you for contacting Varkly Global++.</p>
                 <p>We acknowledge receipt of your enquiry and appreciate your interest in our assessment and certification services. Our team is currently reviewing the details shared by you and will contact you shortly with the relevant information or next steps.</p>
                 <p>If you have any additional details to provide or require urgent assistance, please feel free to reply to this email.</p>
-                <p>Thank you for considering AITF as your assessment and certification partner.</p>
+                <p>Thank you for considering Varkly Global as your assessment and certification partner.</p>
                 <p>Warm regards,<br>
-                AITF Team<br>
+                Varkly Global Team<br>
                 Client Support Desk<br>
-                AITF – Assessment &amp; Institute for Technical Forum<br>
-                Email: <a href=\"mailto:support@aitf.co.in\">certification@aitf.co.in</a><br>
-                Website: <a href=\"http://www.aitf.co.in\" target=\"_blank\" rel=\"noopener\">www.aitf.co.in</a></p>
+                Varkly Global<br>
+                Email: <a href=\"mailto:varklyglobal@gmail.com\">varklyglobal@gmail.com</a><br>
+                Website: <a href=\"https://www.varklyglobal.com\" target=\"_blank\" rel=\"noopener\">www.varklyglobal.com</a></p>
             ";
             $confirm->isHTML(true);
             $confirm->Body = $confirmBody;
-            $confirm->AltBody = "Dear {$formData['name']},\n\nThank you for contacting AITF.\n\nWe acknowledge receipt of your enquiry and appreciate your interest in our assessment and certification services. Our team is currently reviewing the details shared by you and will contact you shortly with the relevant information or next steps.\n\nIf you have any additional details to provide or require urgent assistance, please feel free to reply to this email.\n\nThank you for considering AITF as your assessment and certification partner.\n\nWarm regards,\nAITF Team\nClient Support Desk\nAITF - Assessment & Institute for Technical Forum\nEmail: support@aitf.co.in\nWebsite: www.aitf.co.in";
+            $confirm->AltBody = "Dear {$formData['name']},\n\nThank you for contacting Varkly Global.\n\nWe acknowledge receipt of your enquiry and appreciate your interest in our assessment and certification services. Our team is currently reviewing the details shared by you and will contact you shortly with the relevant information or next steps.\n\nIf you have any additional details to provide or require urgent assistance, please feel free to reply to this email.\n\nWarm regards,\nVarkly Global Team\nClient Support Desk\nEmail: varklyglobal@gmail.com\nWebsite: www.varklyglobal.com";
             $confirmOk = $confirm->send();
 
             $successMsg = $confirmOk
@@ -1328,9 +1328,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <h3>Chat to our team </h3>
             <p>Speak to our friendly team about your certification needs and requirements.</p>
-            <a href="tel:+919881691012" class="contact-link">
+            <a href="tel:8624942427" class="contact-link phone-link" data-phone="8624942427" data-wa="https://wa.me/918624942427">
                 <i class="fas fa-phone"></i>
-                +91 9881691012
+                8624942427
             </a>
         </div>
 
@@ -1340,9 +1340,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <h3>Chat for certification enquiry</h3>
             <p>Get help from our support team for any technical assistance or queries.</p>
-            <a href="mailto:certification@aitf.co.in" class="contact-link">
+            <a href="mailto:varklyglobal@gmail.com" class="contact-link">
                 <i class="fas fa-envelope"></i>
-                certification@aitf.co.in
+                varklyglobal@gmail.com
             </a>
         </div>
 
@@ -1364,9 +1364,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <h3>Call Us</h3>
             <p>Mon-Fri from 9am to 6pm. We're available to help you with your queries.</p>
-            <a href="tel:+919881691012" class="contact-link">
+            <a href="tel:8624942427" class="contact-link phone-link" data-phone="8624942427" data-wa="https://wa.me/918624942427">
                 <i class="fas fa-phone"></i>
-                +91 9881691012
+                8624942427
             </a>
         </div>
     </div>
@@ -1399,7 +1399,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="form-group">
                     <label class="form-label" for="mobile">Phone Number *</label>
-                    <input type="tel" id="mobile" name="mobile" class="form-input" value="<?php echo htmlspecialchars($formData['mobile'], ENT_QUOTES, 'UTF-8'); ?>" placeholder="+91 9881691012" required>
+                    <input type="tel" id="mobile" name="mobile" class="form-input" value="<?php echo htmlspecialchars($formData['mobile'], ENT_QUOTES, 'UTF-8'); ?>" placeholder="8624942427" required>
                 </div>
 
                 <div class="form-group">
@@ -1434,10 +1434,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="content-section">
             <div class="section-header">
                 <h2>Find Our Office</h2>
-                <p>Visit us at our headquarters in Pune, Maharashtra</p>
+                <p>Visit us at our office in Office No. F, Stilt Floor, Building C-3, Suryoday Complex, Kalbhornagar, Akurdi, Maharashtra ,Pune, 411019</p>
             </div>
             <div class="map-container">
-                <iframe src="https://www.google.com/maps?q=Devi+Indrayani+Wing+B+26,+Gat+No.+382+3+4/1,+Near+IT+Park,+Talwade,+Pune+411062&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.9456789012!2d73.7567890!3d18.6456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMThDMzQ0LjU2NiE4M-C4JzM!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
 
@@ -1553,6 +1553,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php include './footer.php'; ?>
 
     <script>
+        const isMobileDevice = () => /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+        document.querySelectorAll('.phone-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const phone = (link.getAttribute('data-phone') || '').trim();
+                const wa = (link.getAttribute('data-wa') || '').trim();
+                if (!phone && !wa) return;
+                e.preventDefault();
+                if (isMobileDevice() && phone) {
+                    window.location.href = `tel:${phone}`;
+                    return;
+                }
+                if (wa) {
+                    window.open(wa, '_blank', 'noopener');
+                    return;
+                }
+                window.location.href = `tel:${phone}`;
+            });
+        });
+
         // FAQ Accordion
         document.querySelectorAll('.faq-question').forEach(question => {
             question.addEventListener('click', () => {

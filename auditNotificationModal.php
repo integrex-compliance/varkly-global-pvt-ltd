@@ -74,7 +74,7 @@ foreach ($auditors as $name) {
                     <div class="formAuditNotificationDiv">
                         <div class="row " style="padding-top: 10px">
                             <div class="col-sm-12 form-group float-label-control"><label>Subject:</label>
-                                <input type="text" class="auditSubject" id="auditSubject" name="auditSubject" placeholder="Subject:" value=" Intimation for acceptance to the below specified audit, auditor assignment and declaration for impartiality and confidentiality by AITF audit team member/s." required>
+                                <input type="text" class="auditSubject" id="auditSubject" name="auditSubject" placeholder="Subject:" value=" Intimation for acceptance to the below specified audit, auditor assignment and declaration for impartiality and confidentiality by Varkly Global audit team member/s." required>
                             </div>
                         </div>
                         <div class="row ">
@@ -196,7 +196,7 @@ foreach ($auditors as $name) {
                     </div>
                     <div class="row" style="">
                         <div class="col-xs-12  text-center btn  qms_complete_btn formNotification">
-                            <span><i class="fa  ">Declaration for impartiality and confidential by Aitf-MCL team audit team member/s:</i></span>
+                            <span><i class="fa  ">Declaration for impartiality and confidential by Varkly Global team audit team member/s:</i></span>
                         </div>
                     </div>
                     <div class="formNotificationDiv" style="display: none;">
@@ -287,8 +287,8 @@ foreach ($auditors as $name) {
                                 <input type="text" class="appointedby" id="appointedby" name="appointedby" placeholder="Appointed By:" required>
                             </div>
                         <div class="col-sm-6 form-group float-label-control">
-                                <label>AITF-MCL Designation:</label> 
-                                <input type="text" class="mcldesignation" id="mcldesignation" name="mcldesignation" placeholder="AITF-MCL Designation:" required>
+                                <label>Varkly Global Designation:</label> 
+                                <input type="text" class="mcldesignation" id="mcldesignation" name="mcldesignation" placeholder="Varkly Global Designation:" required>
                             </div>
                         <div class="row">
                             <div class="col-sm-12 ">

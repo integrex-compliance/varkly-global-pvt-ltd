@@ -42,10 +42,10 @@ include 'utility.php';
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        gap: 12px;
+        gap: 10px;
         background: linear-gradient(90deg, #0f1f3a, #10284f);
         border-radius: 12px;
-        padding: 6px 10px;
+        padding: 8px 12px;
         box-shadow: 0 8px 18px rgba(0,0,0,0.35);
         position: relative;
         z-index: 1001;
@@ -63,14 +63,15 @@ include 'utility.php';
     }
 
     .topbar-center { flex: 1; justify-content: center; }
-    .topbar-left { flex-shrink: 0; margin-right: 10px; }
+    .topbar-left { flex-shrink: 0; }
     .topbar-right { flex-shrink: 0; gap: 8px; margin-left: auto; }
 
     .topbar-btn {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 8px 12px;
+        height: 40px;
+        padding: 0 12px;
         border-radius: 10px;
         font-weight: 600;
         color: #e2e8f0;
@@ -78,14 +79,16 @@ include 'utility.php';
         transition: all 0.2s ease;
         border: 1px solid rgba(255,255,255,0.08);
         box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+        box-sizing: border-box;
     }
 
-    .topbar-btn i { font-size: 12px; }
-    .topbar-btn .glyphicon { font-size: 12px; }
+    .topbar-btn i { font-size: 12px; line-height: 1; }
+    .topbar-btn .glyphicon { font-size: 12px; line-height: 1; }
 
     .add-client-icon-btn {
-        width: 44px;
-        padding: 10px 0;
+        width: 40px;
+        min-width: 40px;
+        padding: 0;
         justify-content: center;
         gap: 0;
     }
@@ -107,21 +110,37 @@ include 'utility.php';
     .logout-btn { background: linear-gradient(135deg, #3a0f24, #b83280); }
     .logout-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(184,50,128,0.35); }
 
+    .sent-mini-btn {
+        padding: 0 10px;
+        border-radius: 10px;
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .sent-mini-btn i { font-size: 12px; }
+
+    .clients-nav-btn { background: linear-gradient(135deg, #12345a, #1d6ad8); }
+    .clients-nav-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(29,106,216,0.35); }
+
     .search-wrapper {
         width: 400px;
         max-width: 100%;
         position: relative;
+        display: flex;
+        align-items: center;
     }
     .search-wrapper input.searchcustomer {
         width: 100%;
-        padding: 12px 18px;
+        height: 40px;
+        padding: 0 16px;
         background: rgba(255,255,255,0.06);
         border: 1px solid rgba(255,255,255,0.12);
         border-radius: 28px;
         color: #e2e8f0;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
         transition: all 0.2s ease;
+        box-sizing: border-box;
     }
     .search-wrapper input.searchcustomer::placeholder { color: #9fb3c8; }
     .search-wrapper input.searchcustomer:focus {
@@ -784,9 +803,9 @@ function getFlatDate($inputStr) {
             <?php if (!(Utitlity::checkClient() || Utitlity::checkExternalUser())) { ?>
             <div class="topbar-center">
                 <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
-                <a href="sentintimation.php" class="topbar-btn intimation-btn" style="margin-right: 10px;">
-                    <i class="fa fa-envelope"></i>
-                    <span>Intimation Sent</span>
+                <a href="homePage.php" class="topbar-btn clients-nav-btn">
+                    <i class="fa fa-building"></i>
+                    <span>Clients</span>
                 </a>
                 <?php } ?>
                 
@@ -805,7 +824,7 @@ function getFlatDate($inputStr) {
                 <?php } ?>
                 
                 <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
-                <a href="intimationLetter.php" class="topbar-btn due-btn" style="margin-left: 10px;">
+                <a href="intimationLetter.php" class="topbar-btn due-btn">
                     <i class="fa fa-clock-o"></i>
                     <span>Intimation Due</span>
                 </a>
@@ -815,6 +834,10 @@ function getFlatDate($inputStr) {
 
             <div class="topbar-right">
                 <?php if (Utitlity::checkForUserMainAdmin() || Utitlity::checkForUserAdmin() || Utitlity::checkForOfficeStaff() || Utitlity::checkForStaff()) { ?>
+                <a href="sentintimation.php" class="topbar-btn sent-mini-btn" title="Intimation Sent">
+                    <i class="fa fa-envelope"></i>
+                    <span>Intimation Sent</span>
+                </a>
                 <a href="invoicePage.php" class="topbar-btn invoice-btn">
                     <i class="fa fa-file-invoice"></i>
                     <span>Invoice</span>

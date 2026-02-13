@@ -841,7 +841,7 @@ $csgttax = $taxationDetails["rate"];
                 <button type="button" class="close" data-dismiss="modal">
                     <span aria-hidden="true">x</span><span class="sr-only">Close</span>
                 </button>
-                <h4 class="modal-title" id="myModalLabel">aitf global MCL</h4>
+                <h4 class="modal-title" id="myModalLabel">Varkly Global</h4>
             </div>
             <form action="addConsultingFirm.php" method="post" enctype="multipart/form-data">
                 <div class="modal-body">
@@ -2821,6 +2821,5 @@ $csgttax = $taxationDetails["rate"];
 
     });
 </script>
-
 
 

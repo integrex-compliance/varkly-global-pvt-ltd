@@ -1243,9 +1243,9 @@
                 <div class="hero-cta">
                   
                     
-                        <a href="#contactUS.php" class="btn-hero btn-hero-secondary">
+                        <!-- <a href="#contactUS.php" class="btn-hero btn-hero-secondary">
                             <i class="fas fa-envelope"></i> Contact Us
-                        </a>
+                        </a> -->
                         <a href="application.php" class="btn-hero" style="background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%); color: #ffffff; border: none; box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 14px 30px;">
                             <i class="fas fa-file-alt" style="margin-right: 8px;"></i> Apply Now
                         </a>

@@ -59,13 +59,14 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        // Logo
-        $image_file = K_PATH_IMAGES . 'logo_example.jpg';
-        $this->Image($image_file, 10, 10, 15, '', 'JPG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
+        if (@file_exists($logoFile)) {
+            $this->Image($logoFile, 10, 10, 15, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        }
         // Set font
         $this->SetFont('helvetica', '', 20);
         // Title
-        $this->Cell(0, 15, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 15, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->SetFont('helvetica', 'B', 12);
         $this->Ln(7);
@@ -89,10 +90,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 //// set document information
 //$pdf->SetCreator(PDF_CREATOR);
-//$pdf->SetAuthor('AITF');
+//$pdf->SetAuthor('Varkly Global');
 //$pdf->SetTitle('CERTIFICATION SERVICE AGREEMENT (FESS STRUCTURE)');
-//$pdf->SetSubject('AITF');
-//$pdf->SetKeywords('AITF, PDF, example, test, guide');
+//$pdf->SetSubject('Varkly Global');
+//$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
 
@@ -219,7 +220,7 @@ $html = '<table border="1"  cellpadding="4" cellspacing="0" >
         <br>
         <b>Client acceptance -Authorise sign with duly stamped</b>
         </td>
-        <td colspan="3.5" >AITF MANAGEMENT CERTIFICATION LIMITED
+        <td colspan="3.5" >Varkly Global
         <br>
         <br>
         <br>
@@ -227,8 +228,8 @@ $html = '<table border="1"  cellpadding="4" cellspacing="0" >
         </td>
 </tr> 
 <tr>        
-        <td colspan="6" align="center" ><b>Registered office Address</b>:-Devi Indrayani Project, Wing.-B 26, Near IT Park, Talawade,
-        <br>Pune-412 119.(PH) 020- 65116677, E mail : aitfmktg@gmail.com , Web – www.aitf.co.in </td>         
+        <td colspan="6" align="center" ><b>Registered office Address</b>:-Office No. F, Stilt Floor, Building C-3, Suryoday Complex, Kalbhornagar, Akurdi, Tahsil-Haveli, Dist-Pune-411019, Maharashtra, India
+        <br>(PH) 8624942427, Mail : varklyglobal@gmail.com , Web – www.varklyglobal.com </td>         
 </tr>
 <tr>        
         <td colspan="7" align="center" >*Subject to Pune Jurisdiction only.

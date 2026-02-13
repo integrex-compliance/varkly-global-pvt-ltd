@@ -346,7 +346,7 @@
                     <ul class="mobile-nav-list">
                         <li><a class="mobile-nav-item" href="index.php"><span>Home</span></a></li>
                         <li><a class="mobile-nav-item" href="aboutISO.php"><span>ISO</span></a></li>
-                        <li><a class="mobile-nav-item" href="Document.php"><span>Document</span></a></li>
+                        <li><a class="mobile-nav-item" href="Document.php"><span>Download</span></a></li>
                         <li><a class="mobile-nav-item" href="training.php"><span>Training</span></a></li>
                         <li><a class="mobile-nav-item" href="aboutus.php"><span>About Us</span></a></li>
                         <li><a class="mobile-nav-item" href="contactUS.php"><span>Contact Us</span></a></li>
@@ -361,6 +361,7 @@
 
     <!-- Documents Header -->
     <header class="documents-header">
+        
         <div class="container">
             <h1>Important Documents</h1>
             <p>Access application forms, assessment procedures, and reference material related to audits and assessments. This section is updated as documents are released.</p>
@@ -373,43 +374,64 @@
             <div class="documents-grid">
                 <div class="document-card">
                     <i class="fas fa-file-alt"></i>
-                    <h3>Application Forms</h3>
-                    <p>Forms to initiate an assessment or audit engagement and confirm scope details.</p>
+                    <h3>NC REPORT & CLOSURE</h3>
+                    <p>Non-conformance report and closure procedures for audit findings.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
                 <div class="document-card">
-                    <i class="fas fa-book"></i>
-                    <h3>Guidelines</h3>
-                    <p>Audit program overview, assessment procedure, and reporting structure.</p>
+                    <i class="fas fa-file-alt"></i>
+                    <h3>INFORMATION UPDATE FORM</h3>
+                    <p>Form for updating client information and certification details.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
                 <div class="document-card">
-                    <i class="fas fa-file-pdf"></i>
-                    <h3>Brochures</h3>
-                    <p>Overview of our assessment and audit services, scope, and engagement boundaries.</p>
+                    <i class="fas fa-file-alt"></i>
+                    <h3>CIRCULARS</h3>
+                    <p>Official circulars and notifications from Varkly Global.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
                 <div class="document-card">
-                    <i class="fas fa-clipboard-list"></i>
-                    <h3>Checklists</h3>
-                    <p>Evidence and document list typically reviewed during audits and assessments.</p>
+                    <i class="fas fa-file-alt"></i>
+                    <h3>LOGO USAGE GUIDELINE</h3>
+                    <p>Guidelines for proper usage of Varkly Global certification logo.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
                 <div class="document-card">
-                    <i class="fas fa-file-contract"></i>
-                    <h3>Policies</h3>
-                    <p>Varkly Global policies, impartiality commitments, and terms of service.</p>
+                    <i class="fas fa-file-alt"></i>
+                    <h3>TRANSITION GUIDELINE</h3>
+                    <p>Transition guidelines for certification standards and procedures.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
                 <div class="document-card">
-                    <i class="fas fa-question-circle"></i>
-                    <h3>FAQs</h3>
-                    <p>Frequently asked questions about audits, assessments, and reporting.</p>
+                    <i class="fas fa-file-alt"></i>
+                    <h3>APPLICATION FORM</h3>
+                    <p>Application form for certification and audit services.</p>
+                    <span class="coming-soon">Coming Soon</span>
+                </div>
+                
+                <div class="document-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>CERTIFICATION GUIDELINE</h3>
+                    <p>Comprehensive guidelines for certification processes and requirements.</p>
+                    <span class="coming-soon">Coming Soon</span>
+                </div>
+                
+                <div class="document-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>AUDITOR GUIDELINE</h3>
+                    <p>Guidelines and procedures for auditors and assessment personnel.</p>
+                    <span class="coming-soon">Coming Soon</span>
+                </div>
+                
+                <div class="document-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Our Policy</h3>
+                    <p>Varkly Global corporate policies and procedures.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
             </div>

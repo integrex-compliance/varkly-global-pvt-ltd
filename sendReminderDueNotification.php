@@ -22,14 +22,15 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        // Logo
-        $image_file = K_PATH_IMAGES . 'aitf global.jpg';
-        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
+        if (@file_exists($logoFile)) {
+            $this->Image($logoFile, 17, 5, 40, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        }
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'aitf global MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
@@ -59,10 +60,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('aitf global');
+$pdf->SetAuthor('Varkly Global');
 $pdf->SetTitle('Reminder/Intimation');
-$pdf->SetSubject('aitf global');
-$pdf->SetKeywords('aitf global, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global');
+$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -156,7 +157,7 @@ $html = '<span style="text-align:justify;">'
     <br>
     <br><br><br><br><br><span>Thanks & regards,</span>
     <br><br><br><br>(STO)
-    <br>(aitf global Management Certification Ltd.)
+    <br>(Varkly Global)
     
 </font></p></span>';
 $contactEmail = explode(',',$customer['email_id']);
@@ -172,7 +173,7 @@ $pdf->Output(__DIR__ . '/notification/'.$otp.'reminder.pdf', 'F');
 $body = '<html><body><p>Dear Sir / Mam,</p>'
         . '<p>Your Reminder due notification has been sent, please find an attachment.</p>'
         . '<p>Thanks,</p>'
-        . '<p>aitf global-MCL</p>'
+        . '<p>Varkly Global</p>'
         . '<body></html>';
 
 require 'PHPMailer/PHPMailerAutoload.php';
@@ -183,14 +184,14 @@ $email->Host='smtp.gmail.com';
 $email->Port=587;
 $email->SMTPAuth=true;
 $email->SMTPSecure='tls';
-$email->Username='aitf globalintimation@gmail.com';
+$email->Username='varklyglobal@gmail.com';
 $email->Password='intimation@123';
-$email->setFrom('aitf globalintimation@gmail.com');
-$email->addReplyTo('aitf globalintimation@gmail.com');
+$email->setFrom('varklyglobal@gmail.com');
+$email->addReplyTo('varklyglobal@gmail.com');
 $email->Subject = '2nd reminder for '.$servicedesc.' - '.$customer['customer_name'];
 $email->Body = $body;
 $email->isHTML(true);
-$email->addCC('aitf globalmcl@gmail.com');
+$email->addCC('varklyglobal@gmail.com');
 foreach($contactEmail as $e)
 {
     if($e != NULL)

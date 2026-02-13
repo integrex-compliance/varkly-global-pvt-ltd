@@ -46,7 +46,7 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <p class="mb-0 text-dark">This form needs to be filled before the next periodical/surveillance audit for changes made in your organization since the last certification by AITF.</p>
+                                    <p class="mb-0 text-dark">This form needs to be filled before the next periodical/surveillance audit for changes made in your organization since the last certification by Varkly Global.</p>
                                 </div>
                             </div>
                             

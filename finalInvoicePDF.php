@@ -215,25 +215,26 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
-        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
+        if (@file_exists($logoFile)) {
+            $this->Image($logoFile, 12, 3, 0, 22, 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        }
         // Set font
-        $this->SetFont('helvetica', 'B', 17.5);
-        // Title
-        $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->SetTextColor(0, 0, 0);
+        $this->SetFont('helvetica', 'B', 18);
+        $this->SetXY(0, 10);
+        $this->Cell(0, 10, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+
+//        $this->SetFont('times', 'B', 12);
+//        $this->Ln(7);
+//        $this->SetXY(60, 15);
+//        $this->SetTextColor(128, 184, 224);
+//        $this->Cell(0, 15, '(NABCB ACCREDITED CERTIFICATION REGISTRAR FOR QMS)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->SetFont('times', 'B', 12);
-        $this->Ln(7);
-        $this->SetXY(60, 15);
-        $this->SetTextColor(128, 184, 224);
-        $this->Cell(0, 15, '(NABCB ACCREDITED CERTIFICATION REGISTRAR FOR QMS)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
-
-        $this->SetFont('times', 'B', 12);
-        $this->Ln(7);
-        $this->SetXY(60, 20);
+        $this->SetXY(0, 20);
         $this->SetTextColor(128, 128, 128);
-        $this->Cell(0, 15, '(TAX INVOICE)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 8, '(TAX INVOICE)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 //
 //        $this->Line(5, 5, $this->getPageWidth() - 5, 5);
 //
@@ -263,10 +264,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('Varkly Global');
 $pdf->SetTitle('Final Invoice');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global');
+$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -307,7 +308,7 @@ $pdf->AddPage();
 // create some HTML content
 //$html = '<table><tr><td width="10%" style="text-align:right"><img src="" alt="logo" height="50" width="50"></td><td width="90%" style="text-align:center; color:blue; font-size:1.6em; vertical-align: middle;"><br><span style="font-size:0.6em"></span> </td></tr>
 //        <tr><td></td></tr></table>
-//        <h2  style="text-align:center"><i>AITF MANAGEMENT CERTIFICATION LIMITED</i></h2>
+//        <h2  style="text-align:center"><i>Varkly Global</i></h2>
 //        <h2  style="text-align:center">(NABCB Accredited Certification Registrar for QMS)</h2>
 //        <h2  style="text-align:center">PROFORMA INVOICE</h2>';
 // output the HTML content
@@ -356,24 +357,25 @@ $html = '
     <tr><td colspan="3"><b>
     NOTE-</b>
     <ul style= "list-style-type:none; ">
-    <li>* Please issue cheque in favor of AITF Management Certification Limited. Cash Payment is not acceptable</li>
+    <li>* Please issue cheque in favor of Varkly Global. Cash Payment is not acceptable</li>
     <li>* <b>GSTIN No.: 27AAJCA6651K1ZB,</b></li>
     <li>* PAN Number : ' . $firmInfo['pan_no'] . '</li>
     <li>* Bank details: ' . $firmInfo['firm_bank'] . ' Address - ' . $firmInfo['bank_address'] . '</li>
     <li>* Current Account No.- ' . $firmInfo['bank_ac_no'] . ',IFSC Code - ' . $firmInfo['bank_ifsc_code'] . ', MICR No.- ' . $firmInfo['bank_micr_no'] . '</li>
     <li>* For late payment interest will be charged at a rate of 10 % per month.</li>
-    <li>* Signature not required if invoice is computer generated and send by AITF registered A/c mail ID i.e. "aitfacct@gmail.com".</li>
+    <li>* Signature not required if invoice is computer generated and send by registered A/c mail ID i.e. "varklyglobal@gmail.com".</li>
     </ul>
     </td></tr>
     </table>
     <table border="1" cellspacing="1" cellpadding="4"> 
     <tr><td style="text-align:left;border-top:0.1px solid white"><b>Registered office Address -</b><br/>
-    ' . $firmInfo['firm_address'] . '<br/>
-    (PH) ' . $firmInfo['firm_contact'] . '<br/>
-    E mail : ' . $firmInfo['firm_email'] . ' <br/> 
-    Web – www.aitf.co.in <br/> 
+    Office No. F, Stilt Floor, Building C-3, Suryoday Complex, Kalbhornagar, Akurdi,<br/>
+    Tahsil-Haveli, Dist-Pune-411019, Maharashtra, India<br/>
+    (PH) 8624942427<br/>
+    Mail : varklyglobal@gmail.com <br/> 
+    Web – www.varklyglobal.com <br/> 
     </td>
-    <td style="text-align:right;border-bottom:0.1px solid white"><b>AITF MANAGEMENT CERTIFICATION LIMITED.</b><br/>
+    <td style="text-align:right;border-bottom:0.1px solid white"><b>Varkly Global</b><br/>
     ' . ($signaturePath !== '' ? '<img src="' . $signaturePath . '" alt="logo" height="50" width="90"><br/>' : '') . '
     Administrator
     </td>

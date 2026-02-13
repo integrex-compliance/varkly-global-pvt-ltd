@@ -16,7 +16,9 @@
             <ul>
                 <li><a href="aboutISO.php">Quality Audits</a></li>
                 <li><a href="aboutISO.php">Certification Assessments</a></li>
-                <li><a href="soft-skills-training.php">Training & Workshops</a></li>
+                <li><a href="aboutISO.php">ISO Certification</a></li>
+                
+                
                
             </ul>
         </div>
@@ -25,7 +27,7 @@
             <ul>
                 <li><a href="index.php">Home</a></li>
                 <li><a href="aboutus.php">About Us</a></li>
-                <li><a href="aboutISO.php">ISO Standards</a></li>
+                <li><a href="policy.php">Policy</a></li>
                 <li><a href="loginSelection.php">Client Portal</a></li>
             </ul>
             <a href="application.php" class="footer-apply-btn" style="display: inline-block; margin-top: 20px; background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%); color: #ffffff; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 14px; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3); transition: all 0.3s ease; border: none; text-align: center;">
@@ -41,9 +43,9 @@
         <div class="footer-column">
             <h3 class="column-title">Contact Info</h3>
             <div class="contact-info">
-                <p><strong>Email:</strong> info@varkly.com</p>
-                <p><strong>Phone:</strong> +91 1234567890</p>
-                <p><strong>Address:</strong> Pune, Maharashtra, India</p>
+                <p><strong>Email:</strong> varklyglobal@gmail.com</p>
+                <p><strong>Phone:</strong> 8624942427</p>
+                <p><strong>Address:</strong> Office No. F, Stilt Floor, Building C-3, Suryoday Complex, Kalbhornagar, Akurdi, Tahsil-Haveli, Dist-Pune-411019, Maharashtra, India</p>
             </div>
             <div class="social-links">
                 <a href="#" class="social-link">LinkedIn</a>

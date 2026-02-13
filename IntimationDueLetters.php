@@ -43,14 +43,15 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        // Logo
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
-        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
+        if (@file_exists($logoFile)) {
+            $this->Image($logoFile, 17, 5, 40, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        }
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -124,10 +125,9 @@ if ($lettertype == "Suspension Reminder") {
         . '<p>We request you to review the attached document carefully and confirm your availability at the earliest to avoid any lapse in certification.</p>'
         . '<p>If you have already initiated communication regarding this matter, please consider this email as a reminder.</p>'
         . '<p>For any clarification or coordination, feel free to reply to this email.</p>'
-        . '<p>Warm regards,<br><strong>AITF Team</strong><br>Assessment Department<br>AITF</p>'
-        . '<p>📧 <a href="mailto:certification@aitf.co.in">certification@aitf.co.in</a><br>'
-        . '📧 <a href="mailto:aitfmcl@gmail.com">aitfmcl@gmail.com</a><br>'
-        . '🌐 <a href="http://www.aitf.in">www.aitf.in</a></p>';
+        . '<p>Warm regards,<br><strong>Varkly Global Team</strong><br>Assessment Department<br>Varkly Global</p>'
+        . '<p>📧 <a href="mailto:varklyglobal@gmail.com">varklyglobal@gmail.com</a><br>'
+        . '🌐 <a href="https://www.varklyglobal.com">www.varklyglobal.com</a></p>';
 	
 	//build require parameters
 	$reg_date = date("d.m.Y", strtotime($customer['certification_stage_date']));
@@ -282,10 +282,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('Varkly Global');
 $pdf->SetTitle($pdfTitle);
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global');
+$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -340,7 +340,7 @@ else if($PageAction == "SendMail"){
         $mailBody = '<html><body><p>Dear Sir / Maam,</p>'
             . $mailBodyPart
             . '<p>Thanks,</p>'
-            . '<br>AITF-MCL'
+            . '<br>Varkly Global'
             . '<body></html>';
     }
 	$subject = $servicedesc .' - '. $customer['customer_name'];
@@ -372,9 +372,9 @@ else if($PageAction == "SendMail"){
 		)
 	);
 
-	$mail->setFrom('certification@aitf.co.in', 'AITF Intimation');
-	$mail->addReplyTo('certification@aitf.co.in', 'AITF Intimation');
-	$mail->addCustomHeader('Return-Path', 'certification@aitf.co.in');
+	$mail->setFrom('varklyglobal@gmail.com', 'Varkly Global Intimation');
+	$mail->addReplyTo('varklyglobal@gmail.com', 'Varkly Global Intimation');
+	$mail->addCustomHeader('Return-Path', 'varklyglobal@gmail.com');
 	$mail->Timeout = 8; // shorter timeout
 	$mail->SMTPKeepAlive = false;
 
@@ -396,9 +396,9 @@ else if($PageAction == "SendMail"){
 		)
 	);
 
-	$clientMail->setFrom('certification@aitf.co.in', 'AITF Intimation');
-	$clientMail->addReplyTo('certification@aitf.co.in', 'AITF Intimation');
-	$clientMail->addCustomHeader('Return-Path', 'certification@aitf.co.in');
+	$clientMail->setFrom('varklyglobal@gmail.com', 'Varkly Global Intimation');
+	$clientMail->addReplyTo('varklyglobal@gmail.com', 'Varkly Global Intimation');
+	$clientMail->addCustomHeader('Return-Path', 'varklyglobal@gmail.com');
 	$clientMail->Timeout = 8; // shorter timeout
 	$clientMail->SMTPKeepAlive = false;
 
@@ -435,12 +435,12 @@ else if($PageAction == "SendMail"){
 			)
 		);
 
-		$officeMail->setFrom('certification@aitf.co.in', 'AITF Intimation');
-		$officeMail->addReplyTo('certification@aitf.co.in', 'AITF Intimation');
-		$officeMail->addCustomHeader('Return-Path', 'certification@aitf.co.in');
+		$officeMail->setFrom('varklyglobal@gmail.com', 'Varkly Global Intimation');
+		$officeMail->addReplyTo('varklyglobal@gmail.com', 'Varkly Global Intimation');
+		$officeMail->addCustomHeader('Return-Path', 'varklyglobal@gmail.com');
 		$officeMail->Timeout = 8;
 		$officeMail->SMTPKeepAlive = false;
-		$officeMail->addAddress('certification@aitf.co.in');
+		$officeMail->addAddress('varklyglobal@gmail.com');
 		$officeMail->isHTML(true);
 		$officeMail->Subject = 'Letter Sent Confirmation';
 		$officeMail->Body = '<html><body>Following letter has sent to ' . htmlspecialchars($customer['customer_name'], ENT_QUOTES, 'UTF-8') . '</body></html>';

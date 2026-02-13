@@ -161,7 +161,7 @@ foreach ($auditors as $name) {
                     </div>
                     <div class="row" style="">
                         <div class="col-xs-12  text-center btn   qms_complete_btn formCdc">
-                            <span><i class="fa ">AITF - MCL Capability Assessment</i></span>
+                            <span><i class="fa ">Varkly Global Capability Assessment</i></span>
                         </div>
                     </div>
                     <div class="CdC">

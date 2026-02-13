@@ -47,9 +47,9 @@ if (file_exists($pdfFilename)) {
 
         function buildInfoReviewHtml(array $data)
         {
-            $html = '<h2 style="text-align:center;">AITF MANAGEMENT CERTIFICATION LIMITED</h2>';
+            $html = '<h2 style="text-align:center;">Varkly Global</h2>';
             $html .= '<h3 style="text-align:center;">REVIEW OF INFORMATION UPDATION</h3>';
-            $html .= '<p style="text-align:center;">The Review of Information Updation Form before the next audit for the changes submitted by the organisation since the last certification by AITF.</p>';
+            $html .= '<p style="text-align:center;">The Review of Information Updation Form before the next audit for the changes submitted by the organisation since the last certification by Varkly Global.</p>';
             $html .= '<table cellpadding="6" cellspacing="0" border="1" width="100%">';
             $html .= '<tr><td width="50%"><strong>Service ID</strong></td><td width="50%">' . infoReviewFormatText($data['service_id'] ?? '') . '</td></tr>';
             $html .= '<tr><td><strong>Customer ID</strong></td><td>' . infoReviewFormatText($data['customer_id'] ?? '') . '</td></tr>';
@@ -89,7 +89,7 @@ if (file_exists($pdfFilename)) {
         // Generate PDF
         $pdf = new TCPDF('P', 'mm', 'A4', true, 'UTF-8', false);
         $pdf->SetCreator(PDF_CREATOR);
-        $pdf->SetAuthor('AITF');
+        $pdf->SetAuthor('Varkly Global');
         $pdf->SetTitle('Review of Information Updation');
         $pdf->setPrintHeader(false);
         $pdf->setPrintFooter(false);

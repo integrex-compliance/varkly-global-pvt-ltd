@@ -67,7 +67,7 @@ src="js/form-fancy-control.js"></script>
                             <div class="col-sm-12 form-group float-label-control">
                                 <label>Subject</label>
                                 <input type="text" class="auditiiSubject" id="auditiiSubject" name="auditiiSubject" placeholder="Subject" value="  Intimation for acceptance to the below specified audit, auditor assignment and declaration for
-                                       impartiality and confidentiality by AITF audit team member/s." required="">
+                                       impartiality and confidentiality by Varkly Global audit team member/s." required="">
                             </div>
                         </div>
                         <div class="row ">
@@ -189,7 +189,7 @@ src="js/form-fancy-control.js"></script>
                     </div>
                     <div class="row" style="">
                         <div class="col-xs-12  text-center btn  qms_complete_btn formNotification">
-                            <span><i class="fa  ">Declaration for impartiality and confidential by Aitf-MCL team audit team member/s:</i></span>
+                            <span><i class="fa  ">Declaration for impartiality and confidential by Varkly Global team audit team member/s:</i></span>
                         </div>
                     </div>
                     <div class="formNotificationDiv" style="display: none;">
@@ -288,8 +288,8 @@ src="js/form-fancy-control.js"></script>
                                 <input type="text" class="appointedby" id="appointedby" name="appointedby" placeholder="Appointed By:" required>
                             </div>
                         <div class="col-sm-6 form-group float-label-control">
-                                <label>AITF-MCL Designation:</label> 
-                                <input type="text" class="mcldesignation" id="mcldesignation" name="mcldesignation" placeholder="AITF-MCL Designation:" required>
+                                <label>Varkly Global Designation:</label> 
+                                <input type="text" class="mcldesignation" id="mcldesignation" name="mcldesignation" placeholder="Varkly Global Designation:" required>
                             </div>
                         <div class="row">
                             <div class="col-sm-12 ">
@@ -526,7 +526,7 @@ if (($('.auditiiDates').val() != "") &&
                     $('.tllastyc').val(data[0]['auditor_check_comm']);
                     if (data[0]['auditor_check_last_two'] == "YES")
                     {
-                        $('.tllasty').prop('checked', true);
+                        $('.tllasty1').prop('checked', true);
 
                     } else if (data[0]['auditor_check_last_two'] == "NO")
                     {

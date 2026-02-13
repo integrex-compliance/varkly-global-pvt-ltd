@@ -1361,7 +1361,7 @@
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'aboutISO.php' ? 'active' : ''; ?>" href="aboutISO.php">ISO</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'certificationProcess.php' ? 'active' : ''; ?>" href="certificationProcess.php">Certification Process</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'complaintsAppeals.php' ? 'active' : ''; ?>" href="complaintsAppeals.php">Complaints & Appeals</a></div>
-                    <div><a class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) === 'document.php' || basename($_SERVER['PHP_SELF']) === 'Document.php') ? 'active' : ''; ?>" href="document.php">Document</a></div>
+                    <div><a class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) === 'document.php' || basename($_SERVER['PHP_SELF']) === 'Document.php') ? 'active' : ''; ?>" href="document.php">Download</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'aboutus.php' ? 'active' : ''; ?>" href="aboutus.php">About Us</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'contactUS.php' ? 'active' : ''; ?>" href="contactUS.php">Contact Us</a></div>
                     <div><a class="nav-link login-btn" href="loginSelection.php">Login</a></div>
@@ -1391,7 +1391,7 @@
                         </li>
                         <li>
                             <a class="mobile-nav-item" href="Document.php">
-                                <span>Document</span>
+                                <span>Download</span>
                             </a>
                         </li>
                         <li>

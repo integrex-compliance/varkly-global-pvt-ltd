@@ -27,16 +27,15 @@ class ApplicationFormPDF extends TCPDF
 {
     public function Header()
     {
-        // Logo (same as other AITF PDFs)
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
-        if (@file_exists($image_file)) {
-            $this->Image($image_file, 17, 5, 43, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
+        if (@file_exists($logoFile)) {
+            $this->Image($logoFile, 17, 5, 43, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         }
 
         // Main title
         $this->SetFont('helvetica', 'B', 17.5);
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         // Sub-title for this form
         $this->SetXY(60, 18);
@@ -58,7 +57,7 @@ class ApplicationFormPDF extends TCPDF
 
 $pdf = new ApplicationFormPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('Varkly Global');
 $pdf->SetTitle('Audit Application Form');
 $pdf->SetSubject('Audit Application Form');
 

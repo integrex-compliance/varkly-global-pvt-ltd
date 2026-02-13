@@ -28,7 +28,9 @@
 <link href="css/jquery.flexdatalist.css?v=<?php echo $flexDatalistCssV; ?>" rel="stylesheet" type="text/css">
 <!-- <script type="text/javascript" src="https://cdn.datatables.net/1.10.12/js/jquery.dataTables.min.js"></script> -->
 <script type="text/javascript" src="js/jquery.dataTables.min.js"></script>
+<?php if (file_exists(__DIR__ . '/js/dataTables.bootstrap.min.js')) { ?>
 <script type="text/javascript" src="js/dataTables.bootstrap.min.js"></script>
+<?php } ?>
 <script src="js/form-fancy-control.js"></script>
 <script src="js/jquery.flexdatalist.js"></script>
 <script src="js/app.js"></script>

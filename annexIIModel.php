@@ -411,7 +411,7 @@ $auditors1 = $statement->fetchAll(PDO::FETCH_COLUMN);
                         <br>
                         <div class="row" style="" align="center">
                             <div class="col-xs-12 form-group float-label-control">
-                                <input class="remark" type="checkbox" name="remark" value="YES" checked> All the audit process of audit and audit report has been verified, The information and evidences provided in the audit report are sufficient for recommendation made by auditor and acceptable to AITF. 
+                                <input class="remark" type="checkbox" name="remark" value="YES" checked> All the audit process of audit and audit report has been verified, The information and evidences provided in the audit report are sufficient for recommendation made by auditor and acceptable to Varkly Global . 
                             </div>
                         </div>
                         <div class="row" style="" align="center">
@@ -538,7 +538,7 @@ $auditors1 = $statement->fetchAll(PDO::FETCH_COLUMN);
                         <div class="editstageII"></div>
                         <div class="row" style="" align="center">
                             <div class="col-xs-12 form-group float-label-control">
-                                <input class="eremark" type="checkbox" name="eremark" value="YES" checked> All the audit process of audit and audit report has been verified, The information and evidences provided in the audit report are sufficient for recommendation made by auditor and acceptable to AITF. 
+                                <input class="eremark" type="checkbox" name="eremark" value="YES" checked> All the audit process of audit and audit report has been verified, The information and evidences provided in the audit report are sufficient for recommendation made by auditor and acceptable to Varkly Global . 
                             </div>
                         </div>
                         <div class="row" style="" align="center">

@@ -151,8 +151,8 @@
     <div class="one_full">
     
     	<h1>
-    		For information/Verification of client certification status certified by AITF-MCL, Kindly send mail to <br>
-    		<a href="https://mail.google.com/mail/?view=cm&fs=1&to=aitfindia@gmail.com" target="_blank" class="hover-amber" style="color: #4a90e2; text-decoration: none;">aitfindia@gmail.com</a> with client name & certificate number.
+    		For information/Verification of client certification status certified by Varkly Global, Kindly send mail to <br>
+    		<a href="mailto:varklyglobal@gmail.com" target="_blank" class="hover-amber" style="color: #4a90e2; text-decoration: none;">varklyglobal@gmail.com</a> with client name & certificate number.
     	
     </div>
 
@@ -168,12 +168,12 @@
     	<div class="down_arrow"></div>
         
         <div class="one_third">
-        	<div class="footer_logo">AITF<i></i></div>
+        	<div class="footer_logo">Varkly Global<i></i></div>
             <ul class="address-liste">
-            	<li class="icon1">Devi Indrayani Wing B 26, Gat No. 382+3+4/1, Near IT Park,Talawade, Pune - 411 062.,<br /> Maharashtra, India</li>
-                <li class="icon2">+020-65116677</li>
-                <li class="icon3">+020-65116677</li>
-                <li class="icon4"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=aitfmcl@gmail.com" target="_blank" style="color: #4a90e2; text-decoration: none;">aitfmcl@gmail.com</a></li>
+            	<li class="icon1">Office No. F, Stilt Floor, Building C-3, Suryoday Complex, Kalbhornagar, Akurdi, Tahsil-Haveli, Dist-Pune-411019, Maharashtra, India</li>
+                <li class="icon2">8624942427</li>
+                <li class="icon3">8624942427</li>
+                <li class="icon4"><a href="mailto:varklyglobal@gmail.com" target="_blank" style="color: #4a90e2; text-decoration: none;">varklyglobal@gmail.com</a></li>
             </ul>
         </div><!-- end section -->
         

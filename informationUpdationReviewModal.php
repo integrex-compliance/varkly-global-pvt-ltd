@@ -116,9 +116,9 @@
                     <div class="info-review-section">
                         <div class="row">
                             <div class="col-sm-12 text-center info-review-title">
-                                <h4>AITF MANAGEMENT CERTIFICATION LIMITED</h4>
+                                <h4>Varkly Global</h4>
                                 <h5>REVIEW OF INFORMATION UPDATION</h5>
-                                <p>The Review of Information Updation Form before the next audit for the changes submitted by the organisation since the last certification by AITF.</p>
+                                <p>The Review of Information Updation Form before the next audit for the changes submitted by the organisation since the last certification by Varkly Global.</p>
                             </div>
                         </div>
                         <div class="row info-review-field">
