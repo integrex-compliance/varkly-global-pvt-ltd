@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <?php include './headSource.php'; ?>
@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Varkly Global | Assessments and Audits</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS for responsive utilities -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -197,7 +199,7 @@
             position: relative;
             width: 100%;
             min-height: 100vh;
-            padding-top: calc(var(--header-offset, 90px) + 18px);
+            padding-top: 100px; /* Added padding to move content below navbar */
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -945,23 +947,53 @@
                 margin-top: 25px;
             }
         }
-
-        @media (max-width: 768px) {
-            .hero-fullscreen {
-                padding-top: calc(var(--header-offset, 70px) + 14px) !important;
-                padding-bottom: 24px !important;
-                min-height: auto !important;
+        
+        /* Responsive Navbar */
+        @media (max-width: 991px) {
+            .navbar-brand {
+                padding: 5px 10px !important;
             }
-            .hero-visual { display: none !important; }
-        }
-
-        @media (max-width: 480px) {
-            .hero-fullscreen {
-                padding-top: calc(var(--header-offset, 60px) + 12px) !important;
-                padding-bottom: 20px !important;
-                min-height: auto !important;
+            .navbar-brand img {
+                height: 70px !important;
+                width: 200px !important;
+                max-height: 70px !important;
+                max-width: 200px !important;
+                min-width: 200px !important;
+                min-height: 70px !important;
             }
-            .hero-visual { display: none !important; }
+            .navbar {
+                height: 80px !important;
+                min-height: 80px !important;
+                max-height: 80px !important;
+            }
+            .top-header {
+                height: 80px !important;
+            }
+            .navbar-toggler {
+                padding: 0.5rem 0.75rem;
+                font-size: 1.25rem;
+                line-height: 1;
+                background-color: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 0.25rem;
+            }
+            .navbar-collapse {
+                background: #1a1a1a;
+                padding: 20px;
+                margin-top: 10px;
+                border-radius: 8px;
+            }
+            .nav-primary {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-link {
+                padding: 10px 15px !important;
+                border-radius: 6px;
+            }
+            .nav-link:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
         }
 
         @media (max-width: 991px) {
@@ -1185,23 +1217,18 @@
             }
         }
         
+        /* Navbar Glass Effect */
+        .navbar {
+            background: rgba(0, 0, 0, 0.75) !important;
+            backdrop-filter: blur(15px) !important;
+            -webkit-backdrop-filter: blur(15px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+            padding: 10px 0 !important;
+        }
     </style>
 </head>
 <body>
     <?php include './headerSource.php'; ?>
-
-    <script>
-        (function () {
-            function setHeaderOffset() {
-                var header = document.querySelector('.top-header');
-                var h = header && header.offsetHeight ? header.offsetHeight : 90;
-                document.documentElement.style.setProperty('--header-offset', h + 'px');
-            }
-            setHeaderOffset();
-            window.addEventListener('load', setHeaderOffset);
-            window.addEventListener('resize', setHeaderOffset);
-        })();
-    </script>
 
     <!-- Modern Hero Section -->
     <section class="hero-fullscreen">
