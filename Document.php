@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Documents - Varkly Global</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #000000;
@@ -74,11 +77,11 @@
         }
 
         .documents-header h1 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 3rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 4vw, 3rem);
             color: var(--gray-900);
             margin: 0 0 1.5rem;
-            font-weight: 700;
+            font-weight: 900;
             line-height: 1.2;
             position: relative;
             display: inline-block;

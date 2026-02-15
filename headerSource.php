@@ -121,13 +121,27 @@
         overflow: visible !important;
         scrollbar-width: none;
         gap: 4px;
-        background: #000000;
+        background: linear-gradient(135deg, rgba(17, 24, 39, 0.92) 0%, rgba(2, 6, 23, 0.92) 55%, rgba(15, 23, 42, 0.92) 100%);
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
+        position: relative;
     }
+
+    .nav-primary::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: radial-gradient(420px 70px at 12% 10%, rgba(59, 130, 246, 0.20), transparent 60%),
+                    radial-gradient(420px 70px at 88% 10%, rgba(168, 85, 247, 0.20), transparent 60%);
+        pointer-events: none;
+        opacity: 0.85;
+    }
+
+    .nav-primary > div { position: relative; z-index: 1; }
 
     .nav-primary::-webkit-scrollbar {
         display: none;

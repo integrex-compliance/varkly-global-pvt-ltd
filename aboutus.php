@@ -9,25 +9,25 @@ include './headSource.php';
     <title>About Us - Varkley Global</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #000000;
-            --secondary: #1a1a1a;
-            --dark: #0a0a0a;
-            --light: #f5f5f5;
-            --gray-100: #1a1a1a;
-            --gray-200: #2a2a2a;
-            --gray-300: #3a3a3a;
-            --gray-700: #888888;
-            --gray-800: #666666;
-            --gray-900: #444444;
-            --success: #4CAF50;
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
-            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4), 0 4px 6px rgba(0, 0, 0, 0.3);
+            --bg: #ffffff;
+            --surface: #f6f7fb;
+            --card: #ffffff;
+            --border: #e5e7eb;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0f172a;
+
+            --primary: var(--accent);
+            --secondary: var(--bg);
+            --dark: var(--text);
+            --light: var(--bg);
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+            --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
             --rounded: 8px;
             --rounded-lg: 12px;
         }
@@ -39,9 +39,9 @@ include './headSource.php';
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: #000000;
-            color: #f5f5f5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
             overflow-x: hidden;
             min-height: 100vh;
             line-height: 1.7;
@@ -58,12 +58,13 @@ include './headSource.php';
         .hero {
             padding: 8rem 0;
             text-align: center;
-            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
-            color: #f5f5f5;
+            background: var(--surface);
+            color: var(--text);
             padding: 100px 0;
             text-align: center;
-            border-top: 1px solid #2a2a2a;
-            border-bottom: 1px solid #2a2a2a;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            position: relative;
         }
 
         .hero::before {
@@ -78,33 +79,37 @@ include './headSource.php';
         }
 
         .hero h1 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 700;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 800;
             margin-bottom: 1.5rem;
-            color: #f5f5f5;
+            color: var(--text);
             position: relative;
             line-height: 1.2;
+            letter-spacing: -0.02em;
         }
 
         .hero p {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             max-width: 700px;
             margin: 0 auto 2rem;
             opacity: 0.9;
             font-weight: 300;
+            color: var(--muted);
         }
 
         .services {
             padding: 6rem 0;
-            background: #0a0a0a;
+            background: var(--bg);
         }
 
         .services h2 {
             text-align: center;
-            font-size: 3rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 4vw, 3rem);
             margin-bottom: 50px;
-            color: #f5f5f5;
+            color: var(--text);
+            font-weight: 900;
         }
 
         .service-grid {
@@ -115,13 +120,13 @@ include './headSource.php';
         }
 
         .service-card {
-            background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
-            border: 2px solid #2a2a2a;
+            background: var(--card);
+            border: 1px solid var(--border);
             padding: 2.5rem 2rem;
             border-radius: 20px;
             text-align: center;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
             position: relative;
             overflow: hidden;
         }
@@ -143,16 +148,16 @@ include './headSource.php';
 
         .service-card:hover {
             transform: translateY(-12px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-            border-color: #2a2a2a;
-            background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
+            border-color: rgba(15, 23, 42, 0.18);
+            background: var(--card);
         }
 
         .service-card i {
             font-size: 3rem;
             margin-bottom: 1.5rem;
-            color: #f5f5f5;
-            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: var(--accent);
+            background: rgba(15, 23, 42, 0.08);
             width: 90px;
             height: 90px;
             display: inline-flex;
@@ -160,24 +165,24 @@ include './headSource.php';
             justify-content: center;
             border-radius: 20px;
             margin-bottom: 1.5rem;
-            border: 2px solid #2a2a2a;
+            border: 1px solid var(--border);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             z-index: 2;
         }
 
         .service-card h3 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 1.6rem;
             margin-bottom: 1rem;
-            color: #f5f5f5;
+            color: var(--text);
             font-weight: 700;
             position: relative;
             z-index: 2;
         }
 
         .service-card p {
-            color: #495057;
+            color: var(--muted);
             line-height: 1.8;
             font-size: 1.05rem;
             position: relative;
@@ -186,45 +191,47 @@ include './headSource.php';
 
         .about-section {
             padding: 6rem 0;
-            background: #0a0a0a;
+            background: var(--bg);
         }
 
         .about-section h2 {
             text-align: center;
-            font-size: 3rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 4vw, 3rem);
             margin-bottom: 50px;
-            color: #f5f5f5;
+            color: var(--text);
             text-transform: uppercase;
             letter-spacing: 2px;
+            font-weight: 900;
         }
 
         .about-content {
             max-width: 900px;
             margin: 0 auto;
             padding: 0 1rem;
-            background: #0f0f0f;
+            background: var(--surface);
             padding: 3rem;
             border-radius: var(--rounded);
             box-shadow: var(--shadow);
             margin-top: -5rem;
             position: relative;
             z-index: 2;
-            border: 1px solid #2a2a2a;
+            border: 1px solid var(--border);
         }
 
         .about-content h2 {
-            font-family: 'Poppins', sans-serif;
-            color: #f5f5f5;
-            font-size: 2.5rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--text);
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
             margin-bottom: 2rem;
-            font-weight: 700;
+            font-weight: 900;
             line-height: 1.2;
             text-align: center;
         }
 
         .about-content h3 {
-            font-family: 'Poppins', sans-serif;
-            color: #f5f5f5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text);
             font-size: 1.75rem;
             margin: 3rem 0 1.5rem;
             font-weight: 600;
@@ -245,7 +252,7 @@ include './headSource.php';
         }
 
         .about-content p {
-            color: #495057;
+            color: var(--muted);
         }
 
         .values {
@@ -256,13 +263,13 @@ include './headSource.php';
         }
 
         .value-item {
-            background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
-            border: 2px solid #2a2a2a;
+            background: var(--card);
+            border: 1px solid var(--border);
             padding: 2.5rem 2rem;
             border-radius: 20px;
             text-align: center;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
             position: relative;
             overflow: hidden;
         }
@@ -284,16 +291,16 @@ include './headSource.php';
 
         .value-item:hover {
             transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-            border-color: #2a2a2a;
-            background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
+            border-color: rgba(15, 23, 42, 0.18);
+            background: var(--card);
         }
 
         .value-item i {
             font-size: 2.5rem;
             margin-bottom: 1.5rem;
-            color: #f5f5f5;
-            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: var(--accent);
+            background: rgba(15, 23, 42, 0.08);
             width: 85px;
             height: 85px;
             display: inline-flex;
@@ -301,31 +308,31 @@ include './headSource.php';
             justify-content: center;
             border-radius: 20px;
             margin-bottom: 1.5rem;
-            border: 2px solid #2a2a2a;
+            border: 1px solid var(--border);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             z-index: 2;
         }
 
         .value-item:hover i {
-            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
-            color: #f5f5f5;
-            border-color: #2a2a2a;
+            background: rgba(15, 23, 42, 0.10);
+            color: var(--accent);
+            border-color: rgba(15, 23, 42, 0.18);
             transform: rotateY(180deg) scale(1.1);
         }
 
         .value-item h4 {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 1.4rem;
             margin-bottom: 1rem;
-            color: #f5f5f5;
+            color: var(--text);
             font-weight: 700;
             position: relative;
             z-index: 2;
         }
 
         .value-item p {
-            color: #495057;
+            color: var(--muted);
             font-size: 1rem;
             line-height: 1.7;
             position: relative;
@@ -335,13 +342,13 @@ include './headSource.php';
         .cta {
             text-align: center;
             padding: 5rem 0;
-            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
-            color: #f5f5f5;
+            background: var(--surface);
+            color: var(--text);
             padding: 4rem 0;
             position: relative;
             overflow: hidden;
-            border-top: 1px solid #2a2a2a;
-            border-bottom: 1px solid #2a2a2a;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
         }
 
         .cta::before {
@@ -356,19 +363,20 @@ include './headSource.php';
         }
 
         .cta h2 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 2.5rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
             margin-bottom: 1.25rem;
-            color: #f5f5f5;
+            color: var(--text);
             position: relative;
             line-height: 1.2;
+            font-weight: 900;
         }
 
         .cta p {
-            font-size: 1.25rem;
+            font-size: 1.1rem;
             margin: 0 auto 2.5rem;
             max-width: 700px;
-            color: #495057;
+            color: var(--muted);
             font-weight: 300;
             position: relative;
         }
@@ -378,29 +386,29 @@ include './headSource.php';
             align-items: center;
             justify-content: center;
             padding: 0.875rem 2.5rem;
-            background: #f5f5f5;
-            color: #000000;
-            border: 2px solid #f5f5f5;
+            background: var(--accent);
+            color: var(--bg);
+            border: 2px solid var(--accent);
             text-decoration: none;
             border-radius: 50px;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-weight: 600;
-            font-size: 1.1rem;
+            font-size: 16px;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         .btn:hover {
-            background: transparent;
-            color: #f5f5f5;
-            border-color: #f5f5f5;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            background: #111827;
+            border-color: #111827;
+            color: var(--bg);
+            transform: translateY(-1px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
         }
 
         .btn:active {
@@ -500,18 +508,18 @@ include './headSource.php';
 </head>
 <style>
 :root {
-    --primary-color: #000000;
-    --secondary-color: #0a0a0a;
-    --accent-color: #ffffff;
-    --accent-hover: #f0f0f0;
-    --success-color: #ffffff;
-    --warning-color: #ffffff;
-    --text-light: #f5f5f5;
-    --text-muted: #c0c0c0;
-    --text-secondary: #e0e0e0;
-    --bg-gradient: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
-    --hero-gradient: linear-gradient(135deg, #000000 0%, #0a0a0a 40%, #000000 80%, #000000 100%);
-    --card-bg: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(10, 10, 10, 0.95));
+    --primary-color: #0f172a;
+    --secondary-color: #475569;
+    --accent-color: #0f172a;
+    --accent-hover: #111827;
+    --success-color: #0f172a;
+    --warning-color: #0f172a;
+    --text-light: #0f172a;
+    --text-muted: #475569;
+    --text-secondary: #0f172a;
+    --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f6f7fb 100%);
+    --hero-gradient: linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.86) 50%, rgba(255,255,255,0.90) 100%);
+    --card-bg: #ffffff;
     --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
@@ -522,11 +530,11 @@ include './headSource.php';
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     line-height: 1.6;
     color: var(--text-secondary);
     overflow-x: hidden;
-    background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+    background: #ffffff;
 }
 
 /* Simple Static Background */
@@ -536,7 +544,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+    background: #ffffff;
     z-index: -2;
 }
 

@@ -43,14 +43,14 @@
         <div class="footer-column">
             <h3 class="column-title">Contact Info</h3>
             <div class="contact-info">
-                <p><strong>Email:</strong> varklyglobal@gmail.com</p>
-                <p><strong>Phone:</strong> 8624942427</p>
-                <p><strong>Address:</strong> Office No. F, Stilt Floor, Building C-3, Suryoday Complex, Kalbhornagar, Akurdi, Tahsil-Haveli, Dist-Pune-411019, Maharashtra, India</p>
+                <p><strong>Email:</strong> <span class="contact-value"><a class="contact-link" href="mailto:varklyglobal@gmail.com">varklyglobal@gmail.com</a></span></p>
+                <p><strong>Phone:</strong> <span class="contact-value"><a class="contact-link" href="tel:8624942427">8624942427</a></span></p>
+                <p><strong>Address:</strong> <span class="contact-value">Office No. F, Stilt Floor,<br>Building C-3, Suryoday Complex,<br>Kalbhornagar, Akurdi, Tahsil-Haveli,<br>Dist-Pune-411019, Maharashtra, India</span></p>
             </div>
             <div class="social-links">
-                <a href="#" class="social-link">LinkedIn</a>
-                <a href="#" class="social-link">Twitter</a>
-                <a href="#" class="social-link">Instagram</a>
+                <a href="#" class="social-link" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="#" class="social-link" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="#" class="social-link" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
             </div>
         </div>
     </div>
@@ -177,7 +177,7 @@
         transition: all 0.3s ease;
     }
     
-    .contact-info {
+    .footer-section .contact-info {
         background: rgba(255, 255, 255, 0.03);
         padding: 25px;
         border-radius: 12px;
@@ -185,30 +185,47 @@
         margin-bottom: 25px;
     }
     
-    .contact-info p {
+    .footer-section .contact-info p {
         margin-bottom: 15px;
         color: #b0b0b0;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
+        gap: 10px;
         font-size: 14px;
     }
     
-    .contact-info strong {
+    .footer-section .contact-info strong {
         color: #ffffff;
         font-weight: 600;
-        margin-right: 8px;
-        min-width: 60px;
+        min-width: 72px;
+    }
+
+    .footer-section .contact-value {
+        flex: 1;
+        line-height: 1.6;
+        word-break: break-word;
+    }
+
+    .footer-section .contact-link {
+        color: #b0b0b0;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .footer-section .contact-link:hover {
+        color: #3b82f6;
     }
     
-    .social-links {
+    .footer-section .social-links {
         display: flex;
         gap: 12px;
-        margin-top: 25px;
+        flex-wrap: wrap;
+        margin-top: 16px;
     }
     
-    .social-link {
-        width: 45px;
-        height: 45px;
+    .footer-section .social-link {
+        width: 44px;
+        height: 44px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -222,7 +239,7 @@
         font-weight: 500;
     }
     
-    .social-link:hover {
+    .footer-section .social-link:hover {
         color: #ffffff;
         background: #3b82f6;
         border-color: #3b82f6;

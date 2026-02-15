@@ -545,9 +545,17 @@ $csgttax = $taxationDetails["rate"];
                             <a  class="addServiceAmtRow pull-right" id='addServiceAmtRow' style="cursor: pointer;"><i style="margin-top: 9px; color: white;" class="glyphicon glyphicon-plus-sign" title="Add new Service"></i></a>
                         </div>
                     </div>
+                    <div class="row" style="margin-top: 10px;">
+                        <div class="col-sm-12 form-group">
+                            <label style="font-weight: 600;">
+                                <input type="checkbox" class="toggleQtyRate" name="showQtyRate" value="1">
+                                Include Quantity &amp; Rate
+                            </label>
+                        </div>
+                    </div>
                     <div class='serviceAmtTd'>
-                        <div class="row invoiceService" style="padding-top: 10px;">
-                            <div class="col-sm-8 form-group float-label-control">
+                        <div class="row invoiceService invoiceServiceRow" style="padding-top: 10px;">
+                            <div class="col-sm-8 form-group float-label-control invoiceServiceCol">
                                 <div class="input-group dropdown">
                                     <label for="">Service</label>
                                     <input type="text" class="form-control invoiceService dropdown-toggle" name="invoiceService[]" value="" placeholder="Service">
@@ -559,7 +567,15 @@ $csgttax = $taxationDetails["rate"];
                                     <span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span>
                                 </div>
                             </div>
-                            <div class="col-sm-4 form-group float-label-control" style="padding-top: 10px;">
+                            <div class="col-sm-2 form-group float-label-control invoiceQtyCol" style="padding-top: 10px; display: none;">
+                                <label for="">Qty</label> 
+                                <input type="number" step="0.01" min="0" name="invoiceServiceQty[]" class="form-control invoiceServiceQty" placeholder="Qty">
+                            </div>
+                            <div class="col-sm-2 form-group float-label-control invoiceRateCol" style="padding-top: 10px; display: none;">
+                                <label for="">Rate</label> 
+                                <input type="number" step="0.01" min="0" name="invoiceServiceRate[]" class="form-control invoiceServiceRate" placeholder="Rate">
+                            </div>
+                            <div class="col-sm-4 form-group float-label-control invoiceAmountCol" style="padding-top: 10px;">
                                 <label for="">Amount</label> 
                                 <input type="number" name="invoiceServiceAmt[]" class="form-control form-group invoiceServiceAmt" id="invoiceService" placeholder="Amount">
                             </div>
@@ -1675,6 +1691,51 @@ $csgttax = $taxationDetails["rate"];
             }
         });
 
+        function applyQtyRateLayout(enabled) {
+            $('.invoiceServiceRow').each(function () {
+                var $row = $(this);
+                var hasRemove = $row.find('.removeServiceAmtCol').length > 0;
+                var $serviceCol = $row.find('.invoiceServiceCol');
+                var $amountCol = $row.find('.invoiceAmountCol');
+
+                if (enabled) {
+                    $row.find('.invoiceQtyCol, .invoiceRateCol').show();
+                    $serviceCol.removeClass('col-sm-8').addClass('col-sm-5');
+                    if (hasRemove) {
+                        $amountCol.removeClass('col-sm-3').addClass('col-sm-2');
+                    } else {
+                        $amountCol.removeClass('col-sm-4').addClass('col-sm-3');
+                    }
+                    $row.find('.invoiceServiceAmt').prop('readonly', true);
+                } else {
+                    $row.find('.invoiceQtyCol, .invoiceRateCol').hide();
+                    $serviceCol.removeClass('col-sm-5').addClass('col-sm-8');
+                    if (hasRemove) {
+                        $amountCol.removeClass('col-sm-2').addClass('col-sm-3');
+                    } else {
+                        $amountCol.removeClass('col-sm-3').addClass('col-sm-4');
+                    }
+                    $row.find('.invoiceServiceAmt').prop('readonly', false);
+                }
+            });
+        }
+
+        $(document).on('change', '.toggleQtyRate', function () {
+            applyQtyRateLayout($(this).is(':checked'));
+        });
+
+        $(document).on('input', '.invoiceServiceQty, .invoiceServiceRate', function () {
+            var $row = $(this).closest('.invoiceServiceRow');
+            var qty = parseFloat($row.find('.invoiceServiceQty').val());
+            var rate = parseFloat($row.find('.invoiceServiceRate').val());
+            if (isNaN(qty) || isNaN(rate)) {
+                $row.find('.invoiceServiceAmt').val('');
+            } else {
+                $row.find('.invoiceServiceAmt').val((qty * rate).toFixed(2));
+            }
+            $row.find('.invoiceServiceAmt').trigger('change');
+        });
+
         function myFunction() {
             var texts = document.getElementsById("invoiceService");
             var sum = 0;
@@ -2709,20 +2770,31 @@ $csgttax = $taxationDetails["rate"];
             }
 
             $('.serviceAmtTd').append('<div class="row removeServiceAmtRow">\n\
-                                        <div class="col-sm-8 form-group float-label-control">\n\
+                                        <div class="row invoiceServiceRow" style="padding-top: 10px;">\n\
+                                        <div class="col-sm-8 form-group float-label-control invoiceServiceCol">\n\
                                         <div class="input-group dropdown">\n\
                                         <label for="">Service</label>\n\
                                         <input type="text" class="form-control invoiceService dropdown-toggle" name="invoiceService[]" value="" placeholder="Service">\n\
                                         <ul class="dropdown-menu"><?php foreach ($globalservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
-                                        <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control" style = "padding-top:10px;" > \n\
+                                        <div class="col-sm-2 form-group float-label-control invoiceQtyCol" style="padding-top: 10px; display: none;">\n\
+                                        <label for="">Qty</label>\n\
+                                        <input type="number" step="0.01" min="0" name="invoiceServiceQty[]" class="form-control invoiceServiceQty" placeholder="Qty"></input>\n\
+                                        </div>\n\
+                                        <div class="col-sm-2 form-group float-label-control invoiceRateCol" style="padding-top: 10px; display: none;">\n\
+                                        <label for="">Rate</label>\n\
+                                        <input type="number" step="0.01" min="0" name="invoiceServiceRate[]" class="form-control invoiceServiceRate" placeholder="Rate"></input>\n\
+                                        </div>\n\
+                                        <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control invoiceAmountCol" style = "padding-top:10px;" > \n\
                                         <label for = "" > Amount </label>\n\
                                         <input type= "number" name= "invoiceServiceAmt[]" class ="form-control form-group invoiceServiceAmt" id = "invoiceService" placeholder = "Amount" > </input>\n\
                                         </div>\n\
                                         <div class = "col-sm-1 removeServiceAmtCol form-group float-label-control" style = "padding-top:10px;" >\n\
                                         <a  class="removeServiceAmt pull-right" id="removeServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a>\n\
                                         </div>\n\
+                                        </div>\n\
                                         </div>');
             $('.serviceAmtTd').fadeIn("slow");
+            applyQtyRateLayout($('.toggleQtyRate').is(':checked'));
 //            $(".invoiceGenerate").removeAttr('disabled');
         });
 
@@ -2821,5 +2893,3 @@ $csgttax = $taxationDetails["rate"];
 
     });
 </script>
-
-

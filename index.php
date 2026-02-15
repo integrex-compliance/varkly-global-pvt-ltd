@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <?php include './headSource.php'; ?>
@@ -12,17 +12,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Base Styles */
+        /* Base Styles */     
+      
         :root {
-            --bg: #000000;
-            --surface: #0a0a0a;
-            --card: #111111;
-            --border: #1a1a1a;
-            --text: #ffffff;
-            --muted: #888888;
-            --accent: #ffffff;
-            --gray-light: #f5f5f5;
-            --gray-medium: #666666;
+            --bg: #ffffff;
+            --surface: #f6f7fb;
+            --card: #ffffff;
+            --border: #e5e7eb;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0f172a;
+            --gray-light: #f1f5f9;
+            --gray-medium: #64748b;
         }
         * { box-sizing: border-box; }
         body {
@@ -39,13 +40,13 @@
         .dropdown-container,
         .dropdown-column,
         .dropdown-item {
-            background: #0f0f0f !important;
-            color: #ffffff !important;
-            border-color: #1f1f1f !important;
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #e5e7eb !important;
         }
         .dropdown-item:hover {
-            background: #111111 !important;
-            color: #f5f5f5 !important;
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
         }
         /* FAQ Section */
         .faq-section {
@@ -83,7 +84,7 @@
         }
         
         .faq-question:hover {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(15, 23, 42, 0.04);
         }
         
         .faq-icon {
@@ -186,7 +187,7 @@
         }
         
         .highlight {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.08);
             padding: 2px 4px;
             border-radius: 4px;
             font-weight: 700;
@@ -225,7 +226,7 @@
             position: absolute;
             top: 0;
             left: 0;
-            filter: blur(3px) brightness(0.15);
+            filter: blur(2px) brightness(1.05) saturate(1.05);
         }
         
         .hero-overlay {
@@ -235,9 +236,9 @@
             width: 100%;
             height: 100%;
             background: linear-gradient(90deg, 
-                rgba(0,0,0,0.80) 0%, 
-                rgba(0,0,0,0.70) 50%,
-                rgba(0,0,0,0.75) 100%);
+                rgba(255,255,255,0.92) 0%, 
+                rgba(255,255,255,0.86) 50%,
+                rgba(255,255,255,0.90) 100%);
             z-index: 2;
         }
         
@@ -258,7 +259,7 @@
         
         .hero-text-content {
             text-align: left;
-            color: white;
+            color: var(--text);
         }
         
         .hero-title {
@@ -268,10 +269,10 @@
             line-height: 1.25;
             letter-spacing: -0.02em;
             margin: 0 0 24px;
-            color: #ffffff !important;
+            color: var(--text) !important;
             background: none !important;
             -webkit-background-clip: unset !important;
-            -webkit-text-fill-color: #ffffff !important;
+            -webkit-text-fill-color: var(--text) !important;
             background-clip: unset !important;
             max-width: 600px;
         }
@@ -281,7 +282,7 @@
             font-size: clamp(1.1rem, 1.8vw, 1.3rem);
             font-weight: 400;
             margin: 0 0 36px;
-            color: #D0D0D0;
+            color: var(--muted);
             line-height: 1.7;
             max-width: 480px;
             opacity: 0.9;
@@ -310,25 +311,25 @@
         }
         
         .btn-hero-primary {
-            background: #ffffff;
-            color: #000000;
-            border: 2px solid #ffffff;
+            background: var(--accent);
+            color: #ffffff;
+            border: 2px solid var(--accent);
         }
         
         .btn-hero-primary:hover {
-            background: #f8f8f8;
+            background: #111827;
             transform: translateY(-1px);
         }
         
         .btn-hero-secondary {
             background: transparent;
-            color: #ffffff;
-            border: 2px solid rgba(255,255,255,0.25);
+            color: var(--text);
+            border: 2px solid rgba(15, 23, 42, 0.22);
         }
         
         .btn-hero-secondary:hover {
-            background: rgba(255,255,255,0.08);
-            border-color: rgba(255,255,255,0.4);
+            background: rgba(15, 23, 42, 0.06);
+            border-color: rgba(15, 23, 42, 0.32);
             transform: translateY(-1px);
         }
         
@@ -342,12 +343,12 @@
         .iso-graphic {
             width: 100%;
             max-width: 380px;
-            background: rgba(255,255,255,0.08);
+            background: rgba(15, 23, 42, 0.04);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-radius: 16px;
-            border: 1px solid rgba(255,255,255,0.12);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            box-shadow: 0 10px 34px rgba(15, 23, 42, 0.12);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -377,7 +378,7 @@
         
         .iso-benefit-text {
             font-size: 0.95rem;
-            color: #ffffff;
+            color: var(--text);
             line-height: 1.4;
             font-weight: 500;
             margin: 0;
@@ -467,8 +468,8 @@
             margin-bottom: 12px;
             border-radius: 8px;
             overflow: hidden;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(15, 23, 42, 0.03);
+            border: 1px solid rgba(15, 23, 42, 0.10);
             width: 100%;
             box-sizing: border-box;
         }
@@ -492,7 +493,7 @@
         }
         
         .iso-dropdown-header:hover {
-            background: rgba(255,255,255,0.05);
+            background: rgba(15, 23, 42, 0.04);
         }
         
         .iso-dropdown-header .iso-benefit-icon {
@@ -506,7 +507,7 @@
         
         .dropdown-arrow {
             font-size: 0.8rem;
-            color: #D0D0D0;
+            color: var(--muted);
             transition: transform 0.3s ease;
             margin-left: 8px;
         }
@@ -530,7 +531,7 @@
         }
         
         .iso-dropdown-content p {
-            color: #D0D0D0;
+            color: var(--muted);
             font-size: 0.85rem;
             line-height: 1.5;
             margin: 0;
@@ -603,7 +604,7 @@
         
         .feature-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(255,255,255,0.1);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
         }
         
         .feature-icon {
@@ -657,7 +658,7 @@
         }
         .btn-primary:hover {
             background: var(--gray-light);
-            color: var(--bg);
+            color: var(--text);
         }
         .btn-secondary:hover {
             background: var(--surface);
@@ -763,20 +764,20 @@
             border-radius: 16px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 2px solid rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(15, 23, 42, 0.12);
         }
         
         .quality-audit-card:hover {
             transform: translateY(-8px);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            border-color: rgba(255, 255, 255, 0.25);
+            border-color: rgba(15, 23, 42, 0.18);
         }
         
         .quality-audit-image {
             height: 220px;
             overflow: hidden;
             position: relative;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.10);
         }
         
         .quality-audit-image::before {
@@ -797,7 +798,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+            background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 100%);
             z-index: 2;
         }
         
@@ -816,7 +817,7 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            background: linear-gradient(180deg, var(--surface) 0%, rgba(17,17,17,0.95) 100%);
+            background: linear-gradient(180deg, var(--card) 0%, var(--surface) 100%);
             position: relative;
         }
         
@@ -834,12 +835,12 @@
             margin-bottom: 15px;
             font-size: 1.4rem;
             font-weight: 700;
-            color: #ffffff;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            color: var(--text);
+            text-shadow: none;
         }
         
         .quality-audit-card .feature-description {
-            color: #cccccc;
+            color: var(--muted);
             line-height: 1.7;
             margin: 0;
             font-size: 0.95rem;
@@ -1217,14 +1218,7 @@
             }
         }
         
-        /* Navbar Glass Effect */
-        .navbar {
-            background: rgba(0, 0, 0, 0.75) !important;
-            backdrop-filter: blur(15px) !important;
-            -webkit-backdrop-filter: blur(15px) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-            padding: 10px 0 !important;
-        }
+ 
     </style>
 </head>
 <body>
@@ -1371,29 +1365,32 @@
         <div style="text-align: center; margin-top: 50px;">
             <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; margin-bottom: 20px; color: var(--text);">Assessment Auditing Process</h3>
             <p style="color: var(--muted); max-width: 700px; margin: 0 auto 30px; line-height: 1.7;">
-                Our audit process is evidence-based and structured. We plan the audit, review documented information, conduct interviews and observations, and issue a report with findings and nonconformities. We do not make changes to client systems; the organization addresses findings.
+                Our assessment process is clear and structured. We confirm scope, review documents, evaluate implementation on-site, and share a final report with findings for the defined scope.
             </p>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
                 <div style="text-align: center;">
                     <div style="font-size: 2.5rem; margin-bottom: 10px;">📊</div>
                     <h4 style="color: var(--text); margin-bottom: 10px;">Readiness Assessment</h4>
-                    <p style="color: var(--muted); font-size: 14px;">Optional review of scope, evidence availability, and readiness</p>
+                    <p style="color: var(--muted); font-size: 14px;">Optional pre-assessment to confirm scope, sites/processes, audit schedule, and availability of key records before the audit.</p>
                 </div>
                 <div style="text-align: center;">
                     <div style="font-size: 2.5rem; margin-bottom: 10px;">🔍</div>
                     <h4 style="color: var(--text); margin-bottom: 10px;">Documentation Review</h4>
-                    <p style="color: var(--muted); font-size: 14px;">Thorough documentation assessment</p>
+                    <p style="color: var(--muted); font-size: 14px;">Review of policies, procedures, manuals, and key records to check alignment with ISO requirements and plan the on-site audit.</p>
                 </div>
                 <div style="text-align: center;">
                     <div style="font-size: 2.5rem; margin-bottom: 10px;">🏭</div>
                     <h4 style="color: var(--text); margin-bottom: 10px;">On-Site Audit</h4>
-                    <p style="color: var(--muted); font-size: 14px;">On-site evaluation and objective evidence sampling</p>
+                    <p style="color: var(--muted); font-size: 14px;">On-site evaluation through interviews, observations, and record sampling to verify implementation across the defined scope.</p>
                 </div>
                 <div style="text-align: center;">
                     <div style="font-size: 2.5rem; margin-bottom: 10px;">📋</div>
                     <h4 style="color: var(--text); margin-bottom: 10px;">Audit Conclusion</h4>
-                    <p style="color: var(--muted); font-size: 14px;">Reporting of findings and audit conclusion for the defined scope</p>
+                    <p style="color: var(--muted); font-size: 14px;">Closing meeting, summary of findings, and a structured report with next steps and corrective action timelines (if applicable).</p>
                 </div>
+            </div>
+            <div style="max-width: 820px; margin: 30px auto 0; color: var(--muted); font-size: 14px; line-height: 1.8;">
+                Deliverables include an audit plan, clear findings/nonconformity statements (if any), and a formal assessment report. The exact stages may vary based on scope, number of sites, and selected standard(s).
             </div>
         </div>
     </section>
@@ -1531,6 +1528,77 @@
     </section>
 
     <?php include './footer.php'; ?>
+
+    <style>
+        .footer-section {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .footer-section::before {
+            background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.18), transparent);
+        }
+
+        .footer-column h3 {
+            color: #0f172a;
+        }
+
+        .footer-column h3::after {
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+        }
+
+        .footer-column p,
+        .footer-column ul li a {
+            color: #475569;
+        }
+
+        .footer-column ul li::before {
+            color: #2563eb;
+        }
+
+        .footer-section .contact-info {
+            background: rgba(15, 23, 42, 0.03);
+            border-color: rgba(15, 23, 42, 0.10);
+        }
+
+        .footer-section .contact-info strong {
+            color: #0f172a;
+        }
+
+        .footer-section .contact-link {
+            color: #475569;
+        }
+
+        .footer-section .contact-link:hover {
+            color: #2563eb;
+        }
+
+        .footer-section .social-link {
+            background: rgba(15, 23, 42, 0.04);
+            border-color: rgba(15, 23, 42, 0.10);
+            color: #475569;
+        }
+
+        .footer-section .social-link:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.24);
+        }
+
+        .footer-bottom {
+            border-top-color: rgba(15, 23, 42, 0.10);
+        }
+
+        .footer-bottom p,
+        .footer-bottom-links a {
+            color: #64748b;
+        }
+
+        .footer-bottom-links a:hover {
+            color: #2563eb;
+        }
+    </style>
 
     <!-- Bootstrap JS for responsive navbar toggler -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

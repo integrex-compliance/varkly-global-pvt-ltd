@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
     <?php include './headSource.php'; ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* Wikipedia-style Documentation Layout with Horizontal Cards */
         * {
@@ -11,7 +14,7 @@
         }
         
         body {
-            font-family: Georgia, 'Times New Roman', serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background: #ffffff;
             color: #000000;
             line-height: 1.7;
@@ -163,8 +166,8 @@
         
         /* Typography */
         h1, h2, h3, h4, h5, h6 {
-            font-family: Georgia, 'Times New Roman', serif;
-            font-weight: normal;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 700;
             color: #000000;
             line-height: 1.3;
         }
@@ -175,6 +178,9 @@
             margin: 30px 0 20px 0;
             padding-bottom: 10px;
             border-bottom: 1px solid #a2a9b1;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 900;
+            letter-spacing: -0.02em;
         }
         
         h2 {
@@ -182,6 +188,9 @@
             margin: 2em 0 1em 0;
             padding-bottom: 5px;
             border-bottom: 1px solid #a2a9b1;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 900;
+            letter-spacing: -0.02em;
         }
         
         h3 {

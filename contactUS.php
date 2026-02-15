@@ -19,9 +19,9 @@ $mailConfig = [
     'port' => 587,
     'secure' => 'tls',
     'smtp_auth' => true,
-    'username' => 'varklyglobal@gmail.com',
-    'password' => 'foroffice@aitf1122',
-    'from_email' => 'varklyglobal@gmail.com',
+    'username' => getenv('VARKLY_SMTP_USERNAME') ?: '',
+    'password' => getenv('VARKLY_SMTP_PASSWORD') ?: '',
+    'from_email' => getenv('VARKLY_FROM_EMAIL') ?: 'varklyglobal@gmail.com',
     'from_name' => 'Varkly Global'
 ];
 
@@ -168,18 +168,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
     <?php include './headSource.php'; ?>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Contact Us - Varkly Global</title>
     <style>
         :root {
-            --bg: #000000;
-            --surface: #0a0a0a;
-            --card: #111111;
-            --border: #1a1a1a;
-            --text: #ffffff;
-            --muted: #888888;
-            --accent: #ffffff;
+            --bg: #ffffff;
+            --surface: #f6f7fb;
+            --card: #ffffff;
+            --border: #e5e7eb;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0f172a;
         }
 
         * {
@@ -189,11 +191,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background: var(--bg);
             min-height: 100vh;
             color: var(--text);
             overflow-x: hidden;
+            line-height: 1.6;
         }
 
         /* Hero Section */
@@ -213,7 +216,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%230f172a" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
             background-size: cover;
         }
 
@@ -225,11 +228,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .hero-content h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 700;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 800;
             color: var(--text);
             margin-bottom: 20px;
+            letter-spacing: -0.02em;
         }
 
         .hero-content p {
@@ -253,18 +257,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .contact-card {
-            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
+            background: var(--card);
             border-radius: 24px;
             padding: 45px 35px;
             text-align: center;
             box-shadow:
-                0 25px 50px rgba(0,0,0,0.15),
-                0 0 0 1px rgba(255,255,255,0.1),
-                inset 0 1px 0 rgba(255,255,255,0.1);
+                0 25px 50px rgba(15, 23, 42, 0.10),
+                0 0 0 1px rgba(15, 23, 42, 0.06);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid rgba(255,255,255,0.08);
+            border: 1px solid var(--border);
             position: relative;
             overflow: hidden;
         }
@@ -287,9 +288,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .contact-card:hover {
             transform: translateY(-12px) scale(1.02);
             box-shadow:
-                0 35px 70px rgba(0,0,0,0.25),
-                0 0 0 1px rgba(59, 130, 246, 0.3),
-                inset 0 1px 0 rgba(255,255,255,0.15);
+                0 35px 70px rgba(15, 23, 42, 0.12),
+                0 0 0 1px rgba(59, 130, 246, 0.18);
             border-color: rgba(59, 130, 246, 0.4);
         }
 
@@ -320,7 +320,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .contact-card h3 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 1.5rem;
             font-weight: 600;
             color: var(--text);
@@ -355,7 +355,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             border-radius: 20px;
             padding: 60px;
             margin-bottom: 40px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
             border: 1px solid var(--border);
         }
 
@@ -365,9 +365,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .section-header h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 700;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
             color: var(--text);
             margin-bottom: 15px;
         }
@@ -418,7 +418,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             outline: none;
             border-color: var(--accent);
             background: var(--card);
-            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.10);
         }
 
         .form-textarea {
@@ -465,7 +465,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         /* Submit Button */
         .submit-btn {
             background: var(--accent);
-            color: var(--bg);
+            color: #ffffff;
             border: none;
             padding: 18px 40px;
             border-radius: 50px;
@@ -473,13 +473,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
             margin-top: 20px;
         }
 
         .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+            background: #111827;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
         }
 
         /* Map Section */
@@ -487,7 +488,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             border-radius: 20px;
             overflow: hidden;
             height: 500px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
             border: 1px solid var(--border);
         }
 
@@ -1339,7 +1340,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <i class="fas fa-headset"></i>
             </div>
             <h3>Chat for certification enquiry</h3>
-            <p>Get help from our support team for any technical assistance or queries.</p>
+            <p>Get help from our team for any technical assistance or queries.</p>
             <a href="mailto:varklyglobal@gmail.com" class="contact-link">
                 <i class="fas fa-envelope"></i>
                 varklyglobal@gmail.com
@@ -1351,8 +1352,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <i class="fas fa-map-marker-alt"></i>
             </div>
             <h3>Visit Us</h3>
-            <p>Visit our office for in-person consultation and meet our expert team.</p>
-            <a href="https://maps.app.goo.gl/4iXYZXQyoWEsnAcs5" target="_blank" class="contact-link">
+            <p>Visit our office for in-person inquiries and connect with our expert team.</p>
+            <a href="https://maps.app.goo.gl/EwBQAkPbCeZXxzp79?g_st=aw" target="_blank" class="contact-link">
                 <i class="fas fa-directions"></i>
                 Get Directions
             </a>
@@ -1408,7 +1409,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div class="form-group full-width">
-                    <label class="form-label">Services Interested In *</label>
+                    <label class="form-label"> Services Interested In *</label>
                     <div class="services-grid">
                         <?php foreach ($serviceOptions as $service): ?>
                             <div class="service-item">
@@ -1420,7 +1421,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div class="form-group full-width">
-                    <label class="form-label" for="about">Tell us about your requirements *</label>
+                    <label class="form-label" for="about">Tell us about yourself *</label>
                     <textarea id="about" name="about" class="form-textarea" required><?php echo htmlspecialchars($formData['about'], ENT_QUOTES, 'UTF-8'); ?></textarea>
                 </div>
 

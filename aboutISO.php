@@ -2,26 +2,36 @@
 <html lang="en">
 <head>
     <?php include './headSource.php'; ?>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #000000;
-            --secondary: #ffffff;
-            --accent: #ffffff;
-            --gray-50: #fafafa;
-            --gray-100: #f5f5f5;
-            --gray-200: #e5e5e5;
-            --gray-300: #d4d4d4;
-            --gray-400: #a3a3a3;
-            --gray-500: #737373;
-            --gray-600: #525252;
-            --gray-700: #404040;
-            --gray-800: #262626;
-            --gray-900: #171717;
-            --border: #e5e5e5;
-            --text-primary: #000000;
-            --text-secondary: #525252;
-            --text-muted: #737373;
+            --bg: #ffffff;
+            --surface: #f6f7fb;
+            --card: #ffffff;
+            --border: #e5e7eb;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0f172a;
+            --gray-light: #f1f5f9;
+            --gray-medium: #64748b;
+
+            --primary: var(--accent);
+            --secondary: var(--bg);
+            --gray-50: var(--bg);
+            --gray-100: var(--surface);
+            --gray-200: #e5e7eb;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1f2937;
+            --gray-900: #0f172a;
+            --text-primary: var(--text);
+            --text-secondary: var(--muted);
+            --text-muted: var(--gray-medium);
         }
         
         * {
@@ -31,9 +41,9 @@
         }
         
         body {
-            background: var(--gray-50);
-            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text-primary);
+            background: var(--bg);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text);
             line-height: 1.6;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
@@ -42,7 +52,8 @@
         
         /* Typography */
         h1, h2, h3, h4, h5, h6 {
-            font-weight: 600;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 700;
             line-height: 1.2;
             letter-spacing: -0.025em;
         }
@@ -60,11 +71,12 @@
         
         /* Hero Section */
         .hero {
-            background: var(--primary);
-            color: var(--secondary);
+            background: var(--surface);
+            color: var(--text);
             padding: 8rem 0;
             position: relative;
             overflow: hidden;
+            border-bottom: 1px solid var(--border);
         }
         
         .hero::before {
@@ -74,7 +86,12 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--gray-900) 100%);
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.92) 0%,
+                rgba(255, 255, 255, 0.86) 50%,
+                rgba(255, 255, 255, 0.90) 100%
+            );
             z-index: 0;
         }
         
@@ -85,15 +102,18 @@
         }
         
         .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 700;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.25;
             margin-bottom: 1.5rem;
-            letter-spacing: -0.05em;
+            letter-spacing: -0.02em;
+            color: var(--text);
         }
         
         .hero .subtitle {
             font-size: 1.25rem;
-            color: var(--gray-300);
+            color: var(--muted);
             max-width: 600px;
             margin: 0 auto 3rem;
             font-weight: 400;
@@ -104,7 +124,7 @@
             background: var(--secondary);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 3rem;
+            padding: 2.25rem;
             margin-bottom: 2rem;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
@@ -129,8 +149,8 @@
         }
         
         .card:hover {
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
+            transform: translateY(-3px);
         }
         
         .card-header {
@@ -165,7 +185,7 @@
         
         .card-body p {
             margin-bottom: 1.5rem;
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
         
         /* Grid Layout */
@@ -188,8 +208,8 @@
         }
         
         .feature-box:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
             border-color: var(--gray-300);
         }
 
@@ -198,25 +218,26 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #f8f9fa;
+            background: var(--surface);
             padding: 1.5rem;
             border-radius: 8px;
             margin-bottom: 2rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
         }
 
         .nav-link {
             color: var(--primary);
             text-decoration: none;
             font-weight: 600;
-            font-size: 1.1rem;
+            font-size: 1rem;
             padding: 0.5rem 1rem;
             border-radius: 4px;
             transition: all 0.3s ease;
         }
 
         .nav-link:hover {
-            background: rgba(0, 0, 0, 0.05);
+            background: rgba(15, 23, 42, 0.04);
             color: var(--primary);
         }
 
@@ -230,12 +251,93 @@
             scroll-margin-top: 100px;
             padding-top: 20px;
         }
+
+        .sub-navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+            margin: 1.5rem 0 2rem;
+        }
+
+        .sub-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.45rem 0.8rem;
+            border-radius: 999px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            background: rgba(15, 23, 42, 0.04);
+        }
+
+        .sub-link:hover {
+            background: rgba(15, 23, 42, 0.08);
+            border-color: rgba(15, 23, 42, 0.10);
+        }
+
+        .accordion {
+            margin: 1.5rem 0 0;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg);
+            overflow: hidden;
+            margin: 0 0 1rem;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .accordion-item summary {
+            cursor: pointer;
+            padding: 1rem 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            outline: none;
+            list-style: none;
+        }
+
+        .accordion-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .accordion-item summary::after {
+            content: '▾';
+            float: right;
+            color: var(--gray-600);
+            transition: transform 0.2s ease;
+        }
+
+        .accordion-item[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            padding: 0 1.25rem 1.25rem;
+            color: var(--text-secondary);
+        }
+
+        .callout {
+            background: var(--gray-100);
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            margin: 1rem 0;
+        }
         
         .feature-icon {
             width: 64px;
             height: 64px;
-            background: var(--primary);
-            color: var(--secondary);
+            background: rgba(15, 23, 42, 0.08);
+            color: var(--accent);
             border-radius: 16px;
             display: flex;
             align-items: center;
@@ -247,6 +349,36 @@
         
         .feature-box:hover .feature-icon {
             transform: scale(1.1) rotate(5deg);
+        }
+
+        .hero .feature-box {
+            background: var(--card) !important;
+            border: 1px solid var(--border) !important;
+        }
+
+        .hero .feature-icon {
+            background: rgba(15, 23, 42, 0.08) !important;
+            color: var(--accent) !important;
+        }
+
+        .hero .feature-box h3,
+        .hero .feature-box p {
+            color: var(--text) !important;
+        }
+
+        a.btn.btn-primary,
+        .btn.btn-primary {
+            background: var(--accent) !important;
+            color: var(--bg) !important;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18) !important;
+        }
+
+        a.btn.btn-primary:hover,
+        .btn.btn-primary:hover {
+            background: #111827 !important;
+            border-color: #111827 !important;
+            transform: translateY(-1px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16) !important;
         }
         
         .feature-box h3 {
@@ -349,23 +481,25 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: var(--secondary);
-            color: var(--primary);
-            padding: 1rem 2rem;
-            border-radius: 8px;
+            background: var(--accent);
+            color: var(--bg);
+            padding: 16px 32px;
+            border-radius: 10px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 16px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             transition: all 0.3s ease;
-            border: 2px solid var(--secondary);
+            border: 2px solid var(--accent);
             cursor: pointer;
         }
         
         .btn:hover {
-            background: transparent;
-            color: var(--secondary);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(255, 255, 255, 0.2);
+            background: #111827;
+            border-color: #111827;
+            color: var(--bg);
+            transform: translateY(-1px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
         }
         
         /* Section Headers */
@@ -375,16 +509,18 @@
         }
         
         .section-header h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
             margin-bottom: 1rem;
             color: var(--text-primary);
             letter-spacing: -0.025em;
         }
         
         .section-header p {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
+            font-size: 1rem;
+            color: var(--muted);
+            line-height: 1.7;
             max-width: 600px;
             margin: 0 auto;
         }
@@ -500,6 +636,8 @@
                 <a href="#iso14001" class="nav-link">ISO 14001</a>
                 <span class="divider">/</span>
                 <a href="#iso45001" class="nav-link">ISO 45001</a>
+                <span class="divider">/</span>
+                <a href="#expected-outcomes" class="nav-link">Expected Outcomes</a>
             </div>
         </div>
     </section>
@@ -590,6 +728,108 @@
                         </ul>
                         <p>This standard is applicable to organizations of all sizes and industries that aim to provide safe and healthy workplaces.</p>
                         <div style="clear: both;"></div>
+                    </div>
+
+                    <div id="expected-outcomes" class="iso-section" style="margin-top: 4rem; clear: both;">
+                        <h3 style="color: var(--text-primary); font-size: 1.6rem; font-weight: 600; margin: 2.5rem 0 1.5rem;">Expected Outcomes</h3>
+                        <p>The International Accreditation Forum (IAF) and the International Organization for Standardization (ISO) describe what organizations should achieve after certification. The objective is to keep everyone in the certification process aligned and to increase the value of certification.</p>
+                        <div class="callout">
+                            <strong>Important:</strong> ISO 9001 is used in both private and government sectors to build trust in products and services, improve business relationships, and support buying decisions.
+                        </div>
+
+                        <div class="sub-navigation">
+                            <a href="#expected-iso9001" class="sub-link">ISO 9001</a>
+                            <a href="#expected-iso14001" class="sub-link">ISO 14001</a>
+                            <a href="#expected-iso45001" class="sub-link">ISO 45001</a>
+                        </div>
+
+                        <div id="expected-iso9001" class="iso-section">
+                            <h4 style="color: var(--text-primary); font-size: 1.25rem; font-weight: 700; margin: 0 0 0.75rem;">Achieving Quality with ISO 9001 Certification</h4>
+                            <p style="margin-bottom: 0.75rem;"><strong>Expected Results of ISO 9001 Certification</strong></p>
+
+                            <div class="accordion">
+                                <details class="accordion-item" open>
+                                    <summary>Customer Perspective</summary>
+                                    <div class="accordion-body">
+                                        <p>An organization with ISO 9001 certification:</p>
+                                        <ul style="margin: 0.75rem 0 0 1.25rem;">
+                                            <li>Provides products or services that meet customer, legal, and regulatory requirements</li>
+                                            <li>Tries to improve customer satisfaction continuously</li>
+                                        </ul>
+                                    </div>
+                                </details>
+
+                                <details class="accordion-item">
+                                    <summary>ISO 9001 Outcomes (Key Points)</summary>
+                                    <div class="accordion-body">
+                                        <ul style="margin: 0.75rem 0 0 1.25rem;">
+                                            <li>Products = Services also in ISO 9001</li>
+                                            <li>Customer requirements can be clearly written (contracts, specifications)</li>
+                                            <li>Customer requirements can also be understood (marketing claims, industry standards)</li>
+                                            <li>Scope may include delivery and after-delivery services</li>
+                                        </ul>
+                                    </div>
+                                </details>
+
+                                <details class="accordion-item">
+                                    <summary>What Organizations Are Expected to Do</summary>
+                                    <div class="accordion-body">
+                                        <h5 style="margin: 0.75rem 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--text-primary);">Quality Management System (QMS)</h5>
+                                        <p>Create and maintain a system that fits the organization’s work and services.</p>
+
+                                        <h5 style="margin: 0.75rem 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--text-primary);">Customer Focus</h5>
+                                        <p>Understand customer needs and follow all legal and regulatory rules.</p>
+
+                                        <h5 style="margin: 0.75rem 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--text-primary);">Product/Service Details</h5>
+                                        <p>Clearly define what the product or service should be like.</p>
+
+                                        <h5 style="margin: 0.75rem 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--text-primary);">Process Management</h5>
+                                        <p>Manage all processes properly to ensure good results and customer satisfaction.</p>
+
+                                        <h5 style="margin: 0.75rem 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--text-primary);">Resources</h5>
+                                        <p>Provide enough resources (people, tools, systems) to run processes smoothly.</p>
+
+                                        <h5 style="margin: 0.75rem 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--text-primary);">Quality Control</h5>
+                                        <p>Check and control product/service quality regularly.</p>
+
+                                        <h5 style="margin: 0.75rem 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--text-primary);">Continuous Improvement</h5>
+                                        <ul style="margin: 0.5rem 0 0 1.25rem;">
+                                            <li>Fixing problems (even after delivery)</li>
+                                            <li>Finding root causes and preventing repeat issues</li>
+                                            <li>Handling customer complaints properly</li>
+                                        </ul>
+
+                                        <h5 style="margin: 0.75rem 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--text-primary);">Internal Review</h5>
+                                        <p>Do internal audits and management reviews regularly.</p>
+
+                                        <h5 style="margin: 0.75rem 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--text-primary);">Performance Monitoring</h5>
+                                        <p>Track and improve system performance continuously.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+
+                        <div id="expected-iso14001" class="iso-section" style="margin-top: 2.5rem;">
+                            <h4 style="color: var(--text-primary); font-size: 1.25rem; font-weight: 700; margin: 0 0 0.75rem;">Expected Results of ISO 14001 Certification</h4>
+                            <ul style="margin: 0.75rem 0 0 1.25rem;">
+                                <li>Better environmental performance through planned controls and objectives</li>
+                                <li>Improved compliance with applicable environmental legal and other requirements</li>
+                                <li>Reduced waste and more efficient use of resources</li>
+                                <li>Lower environmental risks and improved preparedness for incidents</li>
+                                <li>Increased stakeholder confidence through consistent environmental management</li>
+                            </ul>
+                        </div>
+
+                        <div id="expected-iso45001" class="iso-section" style="margin-top: 2.5rem;">
+                            <h4 style="color: var(--text-primary); font-size: 1.25rem; font-weight: 700; margin: 0 0 0.75rem;">Expected Results of ISO 45001 Certification</h4>
+                            <ul style="margin: 0.75rem 0 0 1.25rem;">
+                                <li>Reduced workplace incidents by identifying and controlling OH&amp;S risks</li>
+                                <li>Improved legal and regulatory compliance for occupational health and safety</li>
+                                <li>Stronger safety culture through worker participation and leadership commitment</li>
+                                <li>Better preparedness for emergencies and operational disruptions</li>
+                                <li>Continuous improvement in OH&amp;S performance and worker wellbeing</li>
+                            </ul>
+                        </div>
                     </div>
                     
                     <p style="background: var(--gray-100); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--primary); margin: 2rem 0;">
