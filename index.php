@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <?php include './headSource.php'; ?>
@@ -260,6 +260,31 @@
         .hero-text-content {
             text-align: left;
             color: var(--text);
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.04);
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            color: var(--text);
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 0.02em;
+            margin: 0 0 14px;
+            width: fit-content;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .hero-tagline {
+            margin: 0 0 22px;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: -0.01em;
         }
         
         .hero-title {
@@ -584,6 +609,51 @@
             text-align: center;
             margin-bottom: 50px;
             color: var(--text);
+        }
+
+        .section-lead {
+            max-width: 920px;
+            margin: -28px auto 38px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 1.1rem;
+            line-height: 1.75;
+        }
+
+        .info-points {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .info-point {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 18px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-point:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
+        }
+
+        .info-point-title {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .info-point-text {
+            margin: 0;
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.65;
         }
         
         .features-grid {
@@ -1232,6 +1302,8 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <div class="hero-text-content">
+                <div class="hero-eyebrow">Welcome to Varkly Global</div>
+                <p class="hero-tagline">Driven by Accuracy. Defined by Trust.</p>
                 <h1 class="hero-title">Independent ISO Assessments and Structured Audits</h1>
                 <p class="hero-subtitle">We conduct audits against ISO requirements (ISO 9001, ISO 45001, ISO 14001). We evaluate systems, processes, and documented information and issue assessment reports with findings.</p>
                 <div class="hero-cta">
@@ -1299,6 +1371,25 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="information">
+        <h2 class="section-title">Information</h2>
+        <p class="section-lead">Varkly Global provides independent, evidence-based ISO assessments and structured audits to help organizations demonstrate conformity, identify gaps, and strengthen management system performance.</p>
+        <div class="info-points">
+            <div class="info-point">
+                <span class="info-point-title">Evidence-Based Audits</span>
+                <p class="info-point-text">Audit conclusions are supported through objective evidence, sampling, and clear documentation.</p>
+            </div>
+            <div class="info-point">
+                <span class="info-point-title">Clear Findings</span>
+                <p class="info-point-text">Reports summarize conformity status, nonconformities, and opportunities for improvement.</p>
+            </div>
+            <div class="info-point">
+                <span class="info-point-title">Relevant ISO Scope</span>
+                <p class="info-point-text">Audits are planned against defined scope, criteria, and applicable standard requirements.</p>
             </div>
         </div>
     </section>
@@ -1528,77 +1619,6 @@
     </section>
 
     <?php include './footer.php'; ?>
-
-    <style>
-        .footer-section {
-            background: #ffffff;
-            color: #0f172a;
-        }
-
-        .footer-section::before {
-            background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.18), transparent);
-        }
-
-        .footer-column h3 {
-            color: #0f172a;
-        }
-
-        .footer-column h3::after {
-            background: linear-gradient(90deg, #2563eb, #60a5fa);
-        }
-
-        .footer-column p,
-        .footer-column ul li a {
-            color: #475569;
-        }
-
-        .footer-column ul li::before {
-            color: #2563eb;
-        }
-
-        .footer-section .contact-info {
-            background: rgba(15, 23, 42, 0.03);
-            border-color: rgba(15, 23, 42, 0.10);
-        }
-
-        .footer-section .contact-info strong {
-            color: #0f172a;
-        }
-
-        .footer-section .contact-link {
-            color: #475569;
-        }
-
-        .footer-section .contact-link:hover {
-            color: #2563eb;
-        }
-
-        .footer-section .social-link {
-            background: rgba(15, 23, 42, 0.04);
-            border-color: rgba(15, 23, 42, 0.10);
-            color: #475569;
-        }
-
-        .footer-section .social-link:hover {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #ffffff;
-            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.24);
-        }
-
-        .footer-bottom {
-            border-top-color: rgba(15, 23, 42, 0.10);
-        }
-
-        .footer-bottom p,
-        .footer-bottom-links a {
-            color: #64748b;
-        }
-
-        .footer-bottom-links a:hover {
-            color: #2563eb;
-        }
-    </style>
 
     <!-- Bootstrap JS for responsive navbar toggler -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

@@ -19,6 +19,7 @@
             color: #000000;
             line-height: 1.7;
             font-size: 16px;
+            padding-top: 110px;
         }
         
         /* Container */
@@ -381,31 +382,57 @@
             border: 1px solid #a2a9b1;
             padding: 15px 20px;
             margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
         }
         
         .toc-title {
             font-weight: bold;
-            margin-bottom: 10px;
             font-size: 1.1em;
+            color: #2c3e50;
+            white-space: nowrap;
         }
         
         .toc-list {
             list-style: none;
             padding: 0;
             margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
         
         .toc-item {
-            margin: 5px 0;
+            margin: 0;
+            flex: 0 0 auto;
         }
         
         .toc-item a {
             color: #0645ad;
             text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid #e1e5e9;
+            background: #ffffff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: all 0.2s ease;
         }
         
         .toc-item a:hover {
-            text-decoration: underline;
+            text-decoration: none;
+            transform: translateY(-1px);
+            border-color: #3498db;
+            box-shadow: 0 10px 24px rgba(52, 152, 219, 0.16);
         }
         
         /* Content Sections */
@@ -473,6 +500,10 @@
         
         /* Responsive */
         @media (max-width: 768px) {
+            body {
+                padding-top: 90px;
+            }
+
             .documentation-container {
                 padding: 15px 20px;
             }
@@ -487,6 +518,22 @@
             
             h3 {
                 font-size: 1.3rem;
+            }
+
+            .toc {
+                padding: 14px 14px;
+                gap: 12px;
+            }
+
+            .toc-item a {
+                padding: 9px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 80px;
             }
         }
         

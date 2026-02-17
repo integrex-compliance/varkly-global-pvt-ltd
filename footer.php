@@ -45,7 +45,7 @@
             <div class="contact-info">
                 <p><strong>Email:</strong> <span class="contact-value"><a class="contact-link" href="mailto:varklyglobal@gmail.com">varklyglobal@gmail.com</a></span></p>
                 <p><strong>Phone:</strong> <span class="contact-value"><a class="contact-link" href="tel:8624942427">8624942427</a></span></p>
-                <p><strong>Address:</strong> <span class="contact-value">Office No. F, Stilt Floor,<br>Building C-3, Suryoday Complex,<br>Kalbhornagar, Akurdi, Tahsil-Haveli,<br>Dist-Pune-411019, Maharashtra, India</span></p>
+                <p><strong>Address:</strong> <span class="contact-value address-value">Office No. F, Stilt Floor<br>Building C-3, Suryoday Complex<br>Kalbhornagar, Akurdi, Haveli<br>Pune 411019, Maharashtra, India</span></p>
             </div>
             <div class="social-links">
                 <a href="#" class="social-link" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
@@ -203,17 +203,25 @@
     .footer-section .contact-value {
         flex: 1;
         line-height: 1.6;
-        word-break: break-word;
+        overflow-wrap: break-word;
+        word-break: normal;
     }
 
     .footer-section .contact-link {
         color: #b0b0b0;
         text-decoration: none;
         transition: color 0.3s ease;
+        overflow-wrap: break-word;
+        word-break: normal;
+        max-width: 100%;
     }
 
     .footer-section .contact-link:hover {
         color: #3b82f6;
+    }
+
+    .footer-section .address-value {
+        display: block;
     }
     
     .footer-section .social-links {

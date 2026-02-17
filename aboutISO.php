@@ -356,6 +356,11 @@
             border: 1px solid var(--border) !important;
         }
 
+        .hero-highlight {
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
         .hero .feature-icon {
             background: rgba(15, 23, 42, 0.08) !important;
             color: var(--accent) !important;
@@ -615,12 +620,12 @@
                 <h1>ISO Certification Excellence</h1>
                 <p class="subtitle">Empowering businesses with internationally recognized standards for sustainable growth and operational excellence</p>
                 
-                <div class="feature-box" style="max-width: 400px; margin: 0 auto; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);">
-                    <div class="feature-icon" style="background: rgba(255,255,255,0.2); color: white;">
+                <div class="feature-box hero-highlight">
+                    <div class="feature-icon">
                         <i class="fas fa-globe"></i>
                     </div>
-                    <h3 style="color: white; font-size: 1.3rem;">Global Standards</h3>
-                    <p style="color: rgba(255,255,255,0.8);">Internationally recognized frameworks developed through expert consensus</p>
+                    <h3>Global Standards</h3>
+                    <p>Internationally recognized frameworks developed through expert consensus</p>
                 </div>
             </div>
         </div>
