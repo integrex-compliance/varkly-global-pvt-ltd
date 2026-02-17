@@ -187,9 +187,9 @@
         align-items: center;
         justify-content: flex-start;
         margin-right: auto !important;
-        margin-left: -60px !important;
+        margin-left: 10px !important;
         transition: transform 0.3s ease;
-        width: 260px;
+        width: auto;
         flex-shrink: 0;
         position: relative;
         z-index: 10;
@@ -210,12 +210,12 @@
     }
     
     .navbar-brand img {
-        height: 120px !important;
-        width: 300px !important;
-        max-height: 120px !important;
+        height: 105px !important;
+        width: auto !important;
+        max-height: 105px !important;
         max-width: 300px !important;
-        min-width: 300px !important;
-        min-height: 120px !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
         object-fit: contain !important;
         filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
     }
