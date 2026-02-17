@@ -2327,7 +2327,7 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <?php
-                                            $saiJsonFilePath = 'uploads/reviews/data_' . $saiService['sai_id'] . '_' . $_GET['customerid'] . '.json';
+                                            $saiJsonFilePath = __DIR__ . '/vgdocs/reviews/data_' . $saiService['sai_id'] . '_' . $_GET['customerid'] . '.json';
                                             if ((isset($saiService['info_update_review']) && !empty($saiService['info_update_review'])) || file_exists($saiJsonFilePath)) {
                                                 $infoReviewClass = 'serviceContentCompleted';
                                             } else if (isset($saiService['info_update_form']) && !empty($saiService['info_update_form'])) {
@@ -3157,7 +3157,7 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <?php
-                                            $saiiJsonFilePath = 'uploads/reviews/data_' . $saiiService['saii_id'] . '_' . $_GET['customerid'] . '.json';
+                                            $saiiJsonFilePath = __DIR__ . '/vgdocs/reviews/data_' . $saiiService['saii_id'] . '_' . $_GET['customerid'] . '.json';
                                             if ((isset($saiiService['info_update_review']) && !empty($saiiService['info_update_review'])) || file_exists($saiiJsonFilePath)) {
                                                 $saiiInfoReviewClass = 'serviceContentCompleted';
                                             } else if (isset($saiiService['update_info_saii']) && !empty($saiiService['update_info_saii'])) {

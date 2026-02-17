@@ -11,7 +11,7 @@ if (empty($serviceId) || empty($customerId)) {
 }
 
 // Check if PDF already exists
-$uploadDir = __DIR__ . '/uploads/reviews/';
+$uploadDir = __DIR__ . '/vgdocs/reviews/';
 $pdfFilename = $uploadDir . 'info_review_' . $serviceId . '_' . $customerId . '.pdf';
 $jsonFilename = $uploadDir . 'data_' . $serviceId . '_' . $customerId . '.json';
 

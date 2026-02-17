@@ -196,7 +196,7 @@ if (isset($db)) {
                     $ext = $ext ? strtolower($ext) : 'png';
                     $allowedExt = ['jpg', 'jpeg', 'png', 'gif'];
                     if (in_array($ext, $allowedExt, true)) {
-                        $uploadDir = __DIR__ . '/uploads/signatures';
+                        $uploadDir = __DIR__ . '/vgdocs/signatures';
                         if (!is_dir($uploadDir)) {
                             @mkdir($uploadDir, 0755, true);
                         }
@@ -204,7 +204,7 @@ if (isset($db)) {
                             $basename = 'sign_' . time() . '_' . mt_rand(1000, 9999) . '.' . $ext;
                             $targetPath = $uploadDir . '/' . $basename;
                             if (@move_uploaded_file($tmpName, $targetPath)) {
-                                $sign_image_path = 'uploads/signatures/' . $basename;
+                                $sign_image_path = 'vgdocs/signatures/' . $basename;
                             }
                         }
                     }

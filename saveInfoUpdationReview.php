@@ -130,10 +130,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
         
         // Save to JSON file for now (temporary solution)
-        $uploadDir = __DIR__ . '/uploads/reviews/';
+        $uploadDir = __DIR__ . '/vgdocs/reviews/';
         $filename = $uploadDir . 'data_' . $serviceId . '_' . $customerId . '.json';
         $pdfFilename = $uploadDir . 'info_review_' . $serviceId . '_' . $customerId . '.pdf';
-        $relativePdfPath = 'uploads/reviews/info_review_' . $serviceId . '_' . $customerId . '.pdf';
+        $relativePdfPath = 'vgdocs/reviews/info_review_' . $serviceId . '_' . $customerId . '.pdf';
         
         // Ensure directory exists with proper permissions
         if (!file_exists($uploadDir)) {

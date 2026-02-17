@@ -1,7 +1,6 @@
-﻿# Directories to ignore
-uploads/
+# Directories to ignore
+vgdocs/
 tinymce/
-PHPMailer/
 
 # Files to ignore
 .project

@@ -12,7 +12,7 @@ date_default_timezone_set('Asia/Kolkata');
 class FileUploadsCR {
     
     static function uploadFileApplicationForm($file, $cid, $crid) {
-        $uploaddir = 'uploads/serviceCR/applicationForm/'.$cid.'/'.$crid.'/';
+        $uploaddir = 'vgdocs/serviceCR/applicationForm/'.$cid.'/'.$crid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -27,7 +27,7 @@ class FileUploadsCR {
     }
     
     static function uploadFileCertificationAgreement($file, $cid, $crid) {
-        $uploaddir = 'uploads/serviceCR/certificationAgreement/'.$cid.'/'.$crid.'/';
+        $uploaddir = 'vgdocs/serviceCR/certificationAgreement/'.$cid.'/'.$crid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {

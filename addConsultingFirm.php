@@ -12,7 +12,7 @@ require_once('tcpdf_include.php');
 date_default_timezone_set('Asia/Kolkata');
 
 function uploadFirmLogo($file) {
-    $uploaddir = 'uploads/firmLogo/';
+    $uploaddir = 'vgdocs/firmLogo/';
 
     $uploadfile = $uploaddir . basename($_FILES['firmLogo']['name']);
     if (!file_exists($uploaddir)) {
@@ -27,7 +27,7 @@ function uploadFirmLogo($file) {
 }
 
 function uploadInvoiceSign($file) {
-    $uploaddir = 'uploads/invoiceSign/';
+    $uploaddir = 'vgdocs/invoiceSign/';
 
     $uploadfile = $uploaddir . basename($_FILES['invoiceSign']['name']);
     if (!file_exists($uploaddir)) {

@@ -184,7 +184,7 @@ $.fn.ajaxSubmit = function(options) {
 	return this;
 
 
-	// private function for handling file uploads (hat tip to YAHOO!)
+	// private function for handling file transfers (hat tip to YAHOO!)
 	function fileUpload(a) {
 		var form = $form[0], el, i, s, g, id, $io, io, xhr, sub, n, timedOut, timeoutHandle;
         var useProp = !!$.fn.prop;
