@@ -397,7 +397,7 @@ $igstNum = is_numeric($igst) ? (float) $igst : 0.0;
 
 $taxSummaryTable = '';
 if ($taxTypeVal === 'CGST & SGST') {
-    $taxSummaryTable = '<table border="1" cellspacing="0" cellpadding="4">
+    $taxSummaryTable = '<table border="1" cellspacing="0" cellpadding="4" width="100%" style="table-layout:fixed;">
         <tr>
             <th width="18%">HSN/SAC</th>
             <th width="18%" align="right">Taxable Value</th>
@@ -408,17 +408,17 @@ if ($taxTypeVal === 'CGST & SGST') {
             <th width="16%" align="right">Total Tax</th>
         </tr>
         <tr>
-            <td>998311</td>
-            <td align="right">' . formatIndianMoney($netPrice) . '</td>
-            <td align="right">9%</td>
-            <td align="right">' . formatIndianMoney($cgstNum) . '</td>
-            <td align="right">9%</td>
-            <td align="right">' . formatIndianMoney($sgstNum) . '</td>
-            <td align="right">' . formatIndianMoney($cgstNum + $sgstNum) . '</td>
+            <td width="18%">998311</td>
+            <td width="18%" align="right">' . formatIndianMoney($netPrice) . '</td>
+            <td width="10%" align="right">9%</td>
+            <td width="14%" align="right">' . formatIndianMoney($cgstNum) . '</td>
+            <td width="10%" align="right">9%</td>
+            <td width="14%" align="right">' . formatIndianMoney($sgstNum) . '</td>
+            <td width="16%" align="right">' . formatIndianMoney($cgstNum + $sgstNum) . '</td>
         </tr>
     </table>';
 } else {
-    $taxSummaryTable = '<table border="1" cellspacing="0" cellpadding="4">
+    $taxSummaryTable = '<table border="1" cellspacing="0" cellpadding="4" width="100%" style="table-layout:fixed;">
         <tr>
             <th width="25%">HSN/SAC</th>
             <th width="25%" align="right">Taxable Value</th>
@@ -427,27 +427,27 @@ if ($taxTypeVal === 'CGST & SGST') {
             <th width="15%" align="right">Total Tax</th>
         </tr>
         <tr>
-            <td>998311</td>
-            <td align="right">' . formatIndianMoney($netPrice) . '</td>
-            <td align="right">18%</td>
-            <td align="right">' . formatIndianMoney($igstNum) . '</td>
-            <td align="right">' . formatIndianMoney($igstNum) . '</td>
+            <td width="25%">998311</td>
+            <td width="25%" align="right">' . formatIndianMoney($netPrice) . '</td>
+            <td width="15%" align="right">18%</td>
+            <td width="20%" align="right">' . formatIndianMoney($igstNum) . '</td>
+            <td width="15%" align="right">' . formatIndianMoney($igstNum) . '</td>
         </tr>
     </table>';
 }
 
 $summaryTop = 'border-top:1px solid #000;';
 $totalsRows = '<tr>'
-    . '<td width="5%" style="' . $summaryTop . ' border-right:1px solid #000;" align="center"></td>'
-    . '<td width="' . ($taxIsCgstSgst ? '27' : '32') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" align="left"><b>Summary</b></td>'
-    . '<td width="8%" style="' . $summaryTop . ' border-right:1px solid #000;" align="center"></td>'
-    . '<td width="14%" style="' . $summaryTop . ' border-right:1px solid #000;" align="right"></td>'
-    . '<td width="12%" style="' . $summaryTop . ' border-right:1px solid #000;" align="right">' . formatIndianMoney($netPrice) . '</td>'
-    . '<td width="' . ($taxIsCgstSgst ? '11' : '11') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" align="right">' . formatIndianMoney($taxIsCgstSgst ? $cgstNum : $igstNum) . '</td>'
+    . '<td width="5%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="center"></td>'
+    . '<td width="' . ($taxIsCgstSgst ? '27' : '32') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="left"><b>Summary</b></td>'
+    . '<td width="8%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="center"></td>'
+    . '<td width="14%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right"></td>'
+    . '<td width="12%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right">' . formatIndianMoney($netPrice) . '</td>'
+    . '<td width="' . ($taxIsCgstSgst ? '11' : '11') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right">' . formatIndianMoney($taxIsCgstSgst ? $cgstNum : $igstNum) . '</td>'
     . ($taxIsCgstSgst
-        ? '<td width="11%" style="' . $summaryTop . ' border-right:1px solid #000;" align="right">' . formatIndianMoney($sgstNum) . '</td>'
+        ? '<td width="11%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right">' . formatIndianMoney($sgstNum) . '</td>'
         : '')
-    . '<td width="' . ($taxIsCgstSgst ? '12' : '18') . '%" style="' . $summaryTop . '" align="right"><b>' . formatIndianMoney($total_amt) . '</b></td>'
+    . '<td width="' . ($taxIsCgstSgst ? '12' : '18') . '%" style="' . $summaryTop . '" valign="middle" align="right"><b>' . formatIndianMoney($total_amt) . '</b></td>'
     . '</tr>';
 
 
@@ -464,7 +464,7 @@ $html = '<br><br>
     <tr><td colspan="2"><b>SAC code : </b> 998311</td></tr>
     </table>
     <br/>
-    <table border="1" cellspacing="0" cellpadding="4">
+    <table border="1" cellspacing="0" cellpadding="4" width="100%" style="table-layout:fixed;">
         <tr>
             <th width="5%" style="border-right:1px solid #000; border-bottom:1px solid #000;">S.<br/>N.</th>
             <th width="' . ($taxIsCgstSgst ? '27' : '32') . '%" style="border-right:1px solid #000; border-bottom:1px solid #000;">Particulars</th>

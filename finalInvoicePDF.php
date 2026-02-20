@@ -482,7 +482,7 @@ $igstNum = is_numeric($igst) ? (float) $igst : 0.0;
 
 $taxSummaryTable = '';
 if ($taxTypeVal === 'CGST & SGST') {
-    $taxSummaryTable = '<table border="1" cellspacing="0" cellpadding="4" style="font-family:helvetica; font-size:9.5px; line-height:13px;">
+    $taxSummaryTable = '<table border="1" cellspacing="0" cellpadding="4" width="100%" style="font-family:helvetica; font-size:9.5px; line-height:13px; table-layout:fixed;">
         <tr>
             <th width="18%">HSN/SAC</th>
             <th width="18%" align="right">Taxable Value</th>
@@ -493,17 +493,17 @@ if ($taxTypeVal === 'CGST & SGST') {
             <th width="16%" align="right">Total Tax</th>
         </tr>
         <tr>
-            <td>998311</td>
-            <td align="right">' . formatIndianMoney($netPrice) . '</td>
-            <td align="right">9%</td>
-            <td align="right">' . formatIndianMoney($cgstNum) . '</td>
-            <td align="right">9%</td>
-            <td align="right">' . formatIndianMoney($sgstNum) . '</td>
-            <td align="right">' . formatIndianMoney($cgstNum + $sgstNum) . '</td>
+            <td width="18%">998311</td>
+            <td width="18%" align="right">' . formatIndianMoney($netPrice) . '</td>
+            <td width="10%" align="right">9%</td>
+            <td width="14%" align="right">' . formatIndianMoney($cgstNum) . '</td>
+            <td width="10%" align="right">9%</td>
+            <td width="14%" align="right">' . formatIndianMoney($sgstNum) . '</td>
+            <td width="16%" align="right">' . formatIndianMoney($cgstNum + $sgstNum) . '</td>
         </tr>
     </table>';
 } else {
-    $taxSummaryTable = '<table border="1" cellspacing="0" cellpadding="4" style="font-family:helvetica; font-size:9.5px; line-height:13px;">
+    $taxSummaryTable = '<table border="1" cellspacing="0" cellpadding="4" width="100%" style="font-family:helvetica; font-size:9.5px; line-height:13px; table-layout:fixed;">
         <tr>
             <th width="25%">HSN/SAC</th>
             <th width="25%" align="right">Taxable Value</th>
@@ -512,27 +512,27 @@ if ($taxTypeVal === 'CGST & SGST') {
             <th width="15%" align="right">Total Tax</th>
         </tr>
         <tr>
-            <td>998311</td>
-            <td align="right">' . formatIndianMoney($netPrice) . '</td>
-            <td align="right">18%</td>
-            <td align="right">' . formatIndianMoney($igstNum) . '</td>
-            <td align="right">' . formatIndianMoney($igstNum) . '</td>
+            <td width="25%">998311</td>
+            <td width="25%" align="right">' . formatIndianMoney($netPrice) . '</td>
+            <td width="15%" align="right">18%</td>
+            <td width="20%" align="right">' . formatIndianMoney($igstNum) . '</td>
+            <td width="15%" align="right">' . formatIndianMoney($igstNum) . '</td>
         </tr>
     </table>';
 }
 
 $summaryTop = 'border-top:1px solid #000;';
 $totalsRows = '<tr>'
-    . '<td width="5%" style="' . $summaryTop . ' border-right:1px solid #000;" align="center"></td>'
-    . '<td width="' . ($taxIsCgstSgst ? '15' : '18') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" align="left"><b>Summary</b></td>'
-    . '<td width="12%" style="' . $summaryTop . ' border-right:1px solid #000;" align="center"></td>'
-    . '<td width="' . ($taxIsCgstSgst ? '15' : '16') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" align="right"></td>'
-    . '<td width="' . ($taxIsCgstSgst ? '15' : '16') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" align="right"><nobr>' . formatIndianMoney($netPrice) . '</nobr></td>'
-    . '<td width="' . ($taxIsCgstSgst ? '12' : '14') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" align="right"><nobr>' . formatIndianMoney($taxIsCgstSgst ? $cgstNum : $igstNum) . '</nobr></td>'
+    . '<td width="5%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="center"></td>'
+    . '<td width="' . ($taxIsCgstSgst ? '15' : '18') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="left"><b>Summary</b></td>'
+    . '<td width="12%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="center"></td>'
+    . '<td width="' . ($taxIsCgstSgst ? '15' : '16') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right"></td>'
+    . '<td width="' . ($taxIsCgstSgst ? '15' : '16') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right"><nobr>' . formatIndianMoney($netPrice) . '</nobr></td>'
+    . '<td width="' . ($taxIsCgstSgst ? '12' : '14') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right"><nobr>' . formatIndianMoney($taxIsCgstSgst ? $cgstNum : $igstNum) . '</nobr></td>'
     . ($taxIsCgstSgst
-        ? '<td width="12%" style="' . $summaryTop . ' border-right:1px solid #000;" align="right"><nobr>' . formatIndianMoney($sgstNum) . '</nobr></td>'
+        ? '<td width="12%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right"><nobr>' . formatIndianMoney($sgstNum) . '</nobr></td>'
         : '')
-    . '<td width="' . ($taxIsCgstSgst ? '14' : '19') . '%" style="' . $summaryTop . '" align="right"><b><nobr>' . formatIndianMoney($total_amt) . '</nobr></b></td>'
+    . '<td width="' . ($taxIsCgstSgst ? '14' : '19') . '%" style="' . $summaryTop . '" valign="middle" align="right"><b><nobr>' . formatIndianMoney($total_amt) . '</nobr></b></td>'
     . '</tr>';
 
 $html = '
@@ -550,7 +550,7 @@ $html = '
     <tr><td colspan="2"><b>SAC code : </b> 998311</td></tr>
     </table>
     <br/>
-    <table cellspacing="0" cellpadding="6" style="border:1px solid #000;">
+    <table cellspacing="0" cellpadding="6" width="100%" style="border:1px solid #000; table-layout:fixed;">
         <tr>
             <th width="5%" style="border-right:1px solid #000; border-bottom:1px solid #000;">S.N.</th>
             <th width="' . ($taxIsCgstSgst ? '15' : '18') . '%" style="border-right:1px solid #000; border-bottom:1px solid #000;">Service</th>
