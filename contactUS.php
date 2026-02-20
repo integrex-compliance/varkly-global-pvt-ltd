@@ -22,7 +22,7 @@ $mailConfig = [
     'username' => getenv('VARKLY_SMTP_USERNAME') ?: '',
     'password' => getenv('VARKLY_SMTP_PASSWORD') ?: '',
     'from_email' => getenv('VARKLY_FROM_EMAIL') ?: 'varklyglobal@gmail.com',
-    'from_name' => 'Varkly Global'
+    'from_name' => 'Varkly Global Private Limited'
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mail->Sender = $fromEmail;
         $mail->addCustomHeader('Return-Path', $fromEmail);
         $mail->addReplyTo($formData['email'], $formData['name']);
-        $mail->addAddress('varklyglobal@gmail.com', 'Varkly Global');
+        $mail->addAddress('varklyglobal@gmail.com', 'Varkly Global Private Limited');
         $mail->Subject = 'New Contact Enquiry from Website';
         $servicesText = implode(', ', $formData['services']);
         $mobileClean = preg_replace('/\D+/', '', $formData['mobile']);
@@ -131,27 +131,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Send thank-you to sender
             $confirm = new PHPMailer;
             $applySmtpConfig($confirm, $successfulAttempt ?: $attempts[0]);
-            $confirm->setFrom($fromEmail, 'Varkly Global');
+            $confirm->setFrom($fromEmail, 'Varkly Global Private Limited');
             $confirm->Sender = $fromEmail;
             $confirm->addCustomHeader('Return-Path', $fromEmail);
             $confirm->addAddress($formData['email'], $formData['name']);
-            $confirm->Subject = 'Thank you for contacting Varkly Global';
+            $confirm->Subject = 'Thank you for contacting Varkly Global Private Limited';
             $confirmBody = "
                 <p>Dear {$formData['name']},</p>
-                <p>Thank you for contacting Varkly Global++.</p>
+                <p>Thank you for contacting Varkly Global Private Limited.</p>
                 <p>We acknowledge receipt of your enquiry and appreciate your interest in our assessment and certification services. Our team is currently reviewing the details shared by you and will contact you shortly with the relevant information or next steps.</p>
                 <p>If you have any additional details to provide or require urgent assistance, please feel free to reply to this email.</p>
-                <p>Thank you for considering Varkly Global as your assessment and certification partner.</p>
+                <p>Thank you for considering Varkly Global Private Limited as your assessment and certification partner.</p>
                 <p>Warm regards,<br>
-                Varkly Global Team<br>
+                Varkly Global Private Limited Team<br>
                 Client Support Desk<br>
-                Varkly Global<br>
+                Varkly Global Private Limited<br>
                 Email: <a href=\"mailto:varklyglobal@gmail.com\">varklyglobal@gmail.com</a><br>
                 Website: <a href=\"https://www.varklyglobal.com\" target=\"_blank\" rel=\"noopener\">www.varklyglobal.com</a></p>
             ";
             $confirm->isHTML(true);
             $confirm->Body = $confirmBody;
-            $confirm->AltBody = "Dear {$formData['name']},\n\nThank you for contacting Varkly Global.\n\nWe acknowledge receipt of your enquiry and appreciate your interest in our assessment and certification services. Our team is currently reviewing the details shared by you and will contact you shortly with the relevant information or next steps.\n\nIf you have any additional details to provide or require urgent assistance, please feel free to reply to this email.\n\nWarm regards,\nVarkly Global Team\nClient Support Desk\nEmail: varklyglobal@gmail.com\nWebsite: www.varklyglobal.com";
+            $confirm->AltBody = "Dear {$formData['name']},\n\nThank you for contacting Varkly Global Private Limited.\n\nWe acknowledge receipt of your enquiry and appreciate your interest in our assessment and certification services. Our team is currently reviewing the details shared by you and will contact you shortly with the relevant information or next steps.\n\nIf you have any additional details to provide or require urgent assistance, please feel free to reply to this email.\n\nWarm regards,\nVarkly Global Private Limited Team\nClient Support Desk\nEmail: varklyglobal@gmail.com\nWebsite: www.varklyglobal.com";
             $confirmOk = $confirm->send();
 
             $successMsg = $confirmOk
@@ -172,7 +172,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Contact Us - Varkly Global</title>
+    <title>Contact Us - Varkly Global Private Limited</title>
     <style>
         :root {
             --bg: #ffffff;

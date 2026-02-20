@@ -133,12 +133,15 @@ class MYPDF extends TCPDF {
         }
 
         $this->SetFont('helvetica', 'B', 20);
-        $this->SetXY(0, $headerTop + 1);
-        $this->Cell(0, 9, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetXY(20, $headerTop + 1);
+        $this->SetTextColor(16, 14, 63);
+        $this->Cell($this->getPageWidth() - 40, 9, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
         $this->SetFont('helvetica', 'B', 13);
-        $this->SetXY(0, $headerTop + 10);
-        $this->Cell(0, 9, 'Review of feedback', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetXY(20, $headerTop + 10);
+        $this->SetTextColor(33, 184, 184);
+        $this->Cell($this->getPageWidth() - 40, 9, 'Review of feedback', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetTextColor(0, 0, 0);
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -176,10 +179,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('Varkly Global Private Limited');
 $pdf->SetTitle('Review of client feedback');
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global Private Limited');
+$pdf->SetKeywords('Varkly Global Private Limited, PDF, client feedback');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);

@@ -447,17 +447,20 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
 <html lang="en">
 <head>
     <?php include './headSource.php'; ?>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #6c63ff;
-            --secondary: #4a90e2;
-            --accent: #ff6b6b;
-            --dark: #1a1a2e;
-            --light: #f8f9fa;
-            --glass: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --text: #2d3436;
+            --app-bg: #f7f7fb;
+            --app-surface: #ffffff;
+            --app-text: #0f172a;
+            --app-muted: rgba(15, 23, 42, 0.72);
+            --app-border: rgba(15, 23, 42, 0.10);
+            --app-shadow: 0 18px 52px rgba(15, 23, 42, 0.12);
+            --app-shadow-sm: 0 10px 30px rgba(15, 23, 42, 0.10);
+            --app-accent: #f97316;
+            --app-accent-2: #06b6d4;
+            --app-success: #16a34a;
+            --app-danger: #dc2626;
         }
         
         * {
@@ -467,107 +470,252 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         }
         
         body {
-            background: #f5f7fb;
-            font-family: 'Poppins', sans-serif;
-            color: #1f2933;
+            background: radial-gradient(1200px 520px at 10% 14%, rgba(249, 115, 22, 0.12), transparent 60%),
+                        radial-gradient(1080px 560px at 92% 8%, rgba(6, 182, 212, 0.12), transparent 58%),
+                        var(--app-bg);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            color: var(--app-text);
             min-height: 100vh;
             overflow-x: hidden;
+            padding-top: 100px;
         }
-        
-        /* Header Styling */
-        .heading_main h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            background: linear-gradient(45deg, #2196F3, #00BCD4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-            letter-spacing: 2px;
+
+        .app-shell {
             position: relative;
-            display: inline-block;
-            padding-bottom: 15px;
         }
-        
-        .heading_main h2:after {
+
+        .app-hero {
+            padding: 128px 0 56px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-hero::before {
             content: '';
             position: absolute;
-            width: 60%;
-            height: 4px;
-            background: linear-gradient(90deg, #2196F3, #00BCD4);
-            bottom: 0;
-            left: 20%;
-            border-radius: 2px;
+            inset: -2px;
+            background:
+                radial-gradient(820px 380px at 20% 28%, rgba(249, 115, 22, 0.24), transparent 62%),
+                radial-gradient(780px 380px at 84% 30%, rgba(6, 182, 212, 0.20), transparent 62%),
+                linear-gradient(135deg, #0b1226 0%, #0a1222 40%, #07111f 100%);
+            opacity: 1;
+            z-index: 0;
         }
-        
-        .form-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 16px;
-            padding: 32px;
-            margin: 16px 0 24px;
-            max-width: 100%;
-            width: 100%;
-            transition: none;
+
+        .app-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+            background-size: 18px 18px;
+            opacity: 0.16;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .app-hero .container {
             position: relative;
-            overflow: visible;
-            box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08);
+            z-index: 1;
         }
-        
-        /* 3D Button with Hover Effect */
-        .download-btn,
-        .submit-btn {
-            transition: none;
-            box-shadow: none;
+
+        .app-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.86);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin-bottom: 16px;
+            backdrop-filter: blur(8px);
         }
-        
-        .download-btn:hover,
-        .download-btn:active,
-        .submit-btn:hover,
-        .submit-btn:active {
-            transform: none;
-            box-shadow: none;
-            letter-spacing: 1px;
+
+        .app-hero-badge span {
+            display: inline-flex;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--app-accent), var(--app-accent-2));
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.14);
         }
-        
-        .download-btn::before,
-        .download-btn:hover::before {
-            opacity: 0;
+
+        .app-hero-title {
+            margin: 0;
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            color: #ffffff;
+            line-height: 1.05;
         }
-        
-        .download-btn i {
-            margin-right: 10px;
-            transition: none;
-        }
-        
-        /* Force full-width layout for this form */
-        .section > .container {
-            max-width: 100% !important;
-            width: 100% !important;
-            padding-left: 16px !important;
-            padding-right: 16px !important;
-        }
-        
-        .container .col-lg-10,
-        .container .col-md-10,
-        .container .col-sm-12 {
-            flex: 0 0 100%;
-            max-width: 100%;
-        }
-        
-        /* Form Styling */
-        .form-group {
-            margin-bottom: 25px;
-            position: relative;
-        }
-        
-        .form-group label {
+
+        .app-hero-title-em {
             display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: 500;
+            margin-top: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.80);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
         }
-        
-        /* Remove spinner buttons on number inputs */
+
+        .app-hero-divider {
+            width: 72px;
+            height: 4px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--app-accent), var(--app-accent-2));
+            margin: 18px auto 0;
+            box-shadow: 0 12px 34px rgba(249, 115, 22, 0.22);
+        }
+
+        .app-hero-desc {
+            margin: 22px auto 0;
+            max-width: 860px;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 1.05rem;
+            line-height: 1.85;
+        }
+
+        .app-hero-desc strong {
+            color: rgba(255, 255, 255, 0.96);
+            font-weight: 800;
+        }
+
+        .app-form-section {
+            padding: 34px 0 40px;
+        }
+
+        .form-card {
+            background: var(--app-surface);
+            border: 1px solid var(--app-border);
+            border-radius: 18px;
+            padding: 28px;
+            margin: 0 0 24px;
+            box-shadow: var(--app-shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--app-accent), var(--app-accent-2));
+        }
+
+        .form-card h4 {
+            font-weight: 800;
+            color: var(--app-text);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        .form-control {
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            border-radius: 12px;
+            padding: 12px 14px;
+            transition: box-shadow 120ms ease, border-color 120ms ease;
+        }
+
+        .form-control:focus {
+            border-color: rgba(249, 115, 22, 0.55);
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.16);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--app-accent), var(--app-accent-2));
+            color: #ffffff;
+            border: 0;
+            border-radius: 999px;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 14px 34px;
+            box-shadow: 0 16px 42px rgba(249, 115, 22, 0.20);
+            max-width: 260px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 22px 56px rgba(249, 115, 22, 0.24);
+        }
+
+        .alert.alert-success {
+            border: 1px solid rgba(22, 163, 74, 0.20);
+            background: rgba(22, 163, 74, 0.10);
+            color: rgba(6, 95, 70, 1);
+        }
+
+        .alert.alert-danger {
+            border: 1px solid rgba(220, 38, 38, 0.22);
+            background: rgba(220, 38, 38, 0.08);
+            color: rgba(127, 29, 29, 1);
+        }
+        .app-shell .container {
+            max-width: 1120px;
+        }
+
+        #online-application-form .row {
+            row-gap: 10px;
+        }
+
+        #online-application-form .form-group {
+            margin-bottom: 18px;
+        }
+
+        #online-application-form .form-group > label {
+            display: block !important;
+            float: none !important;
+            width: auto !important;
+            margin: 0 0 8px 0 !important;
+            color: var(--app-muted);
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.35;
+        }
+
+        #online-application-form .form-group .form-control,
+        #online-application-form .form-group textarea.form-control,
+        #online-application-form .form-group select.form-control {
+            width: 100% !important;
+            max-width: none !important;
+            display: block !important;
+        }
+
+        #online-application-form textarea.form-control {
+            min-height: 104px;
+        }
+
+        #online-application-form .form-group > div > label {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 8px;
+            margin: 0 16px 8px 0 !important;
+            color: rgba(15, 23, 42, 0.86);
+            font-weight: 650;
+            font-size: 0.92rem;
+        }
+
+        #online-application-form .form-group > div > label input[type="radio"],
+        #online-application-form .form-group > div > label input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .required-label {
+            color: var(--app-danger);
+            font-weight: 800;
+            margin-left: 4px;
+        }
+
         input[type="number"]::-webkit-outer-spin-button,
         input[type="number"]::-webkit-inner-spin-button {
             -webkit-appearance: none;
@@ -576,51 +724,44 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         input[type="number"] {
             -moz-appearance: textfield;
         }
-        
-        /* Signature upload block */
+
         .signature-upload {
             display: flex;
             flex-direction: column;
             gap: 12px;
-            background: #f8fafc;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.02);
+            border: 1px solid var(--app-border);
+            border-radius: 14px;
             padding: 16px;
         }
-        
-        .signature-upload-input {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+
+        .signature-upload-input small {
+            color: var(--app-muted);
         }
-        
+
         .signature-upload-input input[type="file"] {
             width: 100%;
-            border: 1px dashed #cbd5e1;
+            border: 1px dashed rgba(15, 23, 42, 0.22);
             padding: 10px;
-            border-radius: 10px;
+            border-radius: 12px;
             background: #fff;
         }
-        
-        .signature-upload-input small {
-            color: #6b7280;
-        }
-        
+
         .signature-preview {
             min-height: 130px;
             max-width: 320px;
-            border: 1px dashed #cbd5e1;
-            border-radius: 10px;
+            border: 1px dashed rgba(15, 23, 42, 0.22);
+            border-radius: 12px;
             background: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 10px;
-            color: #94a3b8;
-            font-size: 0.9rem;
+            color: rgba(15, 23, 42, 0.45);
+            font-size: 0.92rem;
             margin-top: 4px;
         }
-        
+
         #sign-image-preview img {
             max-height: 160px;
             max-width: 260px;
@@ -628,52 +769,16 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
             height: auto;
             object-fit: contain;
         }
-        
-        .submit-btn {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: #ffffff;
-            border: none;
-            padding: 14px 38px;
-            border-radius: 999px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            cursor: pointer;
-            transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
-            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
-            width: 100%;
-            max-width: 240px;
-            display: block;
-            margin: 20px auto 0;
-        }
-        
-        .submit-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 28px rgba(29, 78, 216, 0.4);
-        }
-        
-        .submit-btn:active:not(:disabled) {
-            transform: translateY(0);
-            box-shadow: 0 8px 18px rgba(29, 78, 216, 0.35);
-        }
-        
-        .submit-btn:disabled,
-        .submit-btn.disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-        
+
         .required-warning {
             text-align: center;
-            color: #d97706;
-            font-weight: 700;
+            color: rgba(217, 119, 6, 1);
+            font-weight: 800;
             font-size: 0.95rem;
             margin-top: 8px;
             display: none;
         }
 
-        /* Submit overlay */
         .submit-overlay {
             position: fixed;
             inset: 0;
@@ -701,232 +806,88 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
         .loader-ring {
             width: 56px;
             height: 56px;
-            border: 4px solid rgba(255,255,255,0.16);
-            border-top-color: #2563eb;
+            border: 4px solid rgba(255, 255, 255, 0.16);
+            border-top-color: var(--app-accent);
             border-radius: 50%;
             animation: spin 1s linear infinite;
-            box-shadow: 0 0 0 1px rgba(255,255,255,0.05);
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
         }
 
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
 
-        .required-label {
-            color: #c53030;
-            font-weight: 700;
-            margin-left: 4px;
-        }
-        
-        #add-standard-row {
-            margin-left: 12px;
-            padding: 6px 12px;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: all 0.3s ease;
-        }
-        
-        .form-control:focus {
-            border-color: #2196F3;
-            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
-            outline: none;
-        }
-        
-        /* Submit Button */
-        .submit-btn {
-            background: linear-gradient(45deg, #4CAF50, #8BC34A);
-            color: white;
-            border: none;
-            padding: 14px 35px;
-            border-radius: 50px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
-            width: 100%;
-            max-width: 200px;
-            display: block;
-            margin: 20px auto 0;
-        }
-        
-        .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 7px 20px rgba(76, 175, 80, 0.4);
-        }
-        
-        /* PDF Viewer Styling */
         .pdf-container {
-            background: white;
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            margin: 30px 0;
+            background: var(--app-surface);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--app-shadow-sm);
+            border: 1px solid var(--app-border);
+            margin: 24px 0;
             overflow: hidden;
         }
-        
+
         .pdf-container embed {
             width: 100%;
             height: 700px;
             border: none;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.10);
         }
-        
-        /* Animated Section Headers */
-        .section-header {
-            text-align: center;
-            margin: 50px 0;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .section-header h2 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            background: linear-gradient(45deg, #fff, #e0e0e0);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            position: relative;
-            display: inline-block;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .section-header h2::after {
-            content: '';
-            position: absolute;
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 2px;
-            box-shadow: 0 0 15px var(--primary);
-        }
-        
-        .section-header p {
-            color: rgba(255,255,255,0.8);
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto;
-            line-height: 1.8;
-        }
-        
-        .section-header h3:after {
-            content: '';
-            position: absolute;
-            width: 50px;
-            height: 3px;
-            background: linear-gradient(90deg, #2196F3, #00BCD4);
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 2px;
-        }
-        
-        .section-header p {
-            color: #666;
-            font-size: 1.1rem;
-            margin-top: 15px;
-        }
-        
-        .animate-up,
-        .animate-float,
-        .animate-pulse {
-            opacity: 1;
-            animation: none;
-        }
-        
-        /* Decorative Elements */
-        .decorative-shape,
-        .shape-1,
-        .shape-2 {
-            display: none;
-        }
-        
-        /* Responsive Design */
+
         @media (max-width: 768px) {
-            .heading_main h2 {
-                font-size: 2.2rem;
+            .app-hero {
+                padding: 118px 0 44px;
             }
-            
+
             .pdf-container embed {
-                height: 500px;
+                height: 520px;
             }
-            
+
             .form-card {
-                padding: 20px 15px;
-            }
-            
-            /* Header responsive adjustments */
-            .section[style*="background: linear-gradient"] h1 {
-                font-size: 2.5rem !important;
-            }
-            
-            .section[style*="background: linear-gradient"] p {
-                font-size: 1rem !important;
-            }
-            
-            .section[style*="background: linear-gradient"] {
-                padding: 140px 0 40px !important;
+                padding: 20px 16px;
             }
         }
-        
+
         @media (max-width: 576px) {
-            .section[style*="background: linear-gradient"] h1 {
-                font-size: 2rem !important;
-            }
-            
-            .section[style*="background: linear-gradient"] {
-                padding: 120px 0 40px !important;
+            .app-hero {
+                padding: 110px 0 40px;
             }
         }
     </style>
 </head>
 
     <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
-    <head>
         <?php include './headerSource.php'; ?>
-    </head>
     
-    <!-- Online Form Header -->
-    <div class="section" style="padding: 180px 0 60px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); position: relative;">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div style="text-align: center;">
-                        <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 20px; line-height: 1.6;">
-                            Please fill out the form below to submit your application for certification.
-                        </p>
-                        <h1 style="color: #fff; font-size: 3.5rem; font-weight: 800; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 2px; position: relative; display: inline-block;">
-                            APPLICATION FORM
-                            <span style="display: block; width: 80px; height: 4px; background: linear-gradient(90deg, #2196F3, #00BCD4); margin: 15px auto 0; border-radius: 2px;"></span>
-                        </h1>
-                        <p style="color: rgba(255,255,255,0.8); font-size: 1.2rem; max-width: 700px; margin: 25px auto 0; line-height: 1.8;">
-                            Begin your journey to ISO Certification with our streamlined application process.<br>
-                            Fill the form below and take the first step towards excellence.
-                        </p>
+    <div class="app-shell">
+        <section class="section app-hero">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div style="text-align: center;">
+                            <div class="app-hero-badge"><span aria-hidden="true"></span> Varkly Global • Online Application</div>
+                            <h1 class="app-hero-title">
+                                Application Form
+                            
+                            </h1>
+                            <div class="app-hero-divider" aria-hidden="true"></div>
+                            <p class="app-hero-desc">
+                                Please fill out the form below to submit your application for certification.
+                                <br>
+                                <strong>Tip:</strong> Keep your organization details ready for a smooth submission.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    <div class="section" id="online-application-form" style="padding: 40px 0;">
+        </section>
+
+        <section class="section app-form-section" id="online-application-form">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
-                    <div class="form-card" style="background: rgba(255, 255, 255, 0.98); color: #1f2933;">
+                    <div class="form-card">
                         <?php if (!empty($success_message)) { ?>
                             <div class="alert alert-success" style="border-radius: 8px; padding: 12px 16px; margin-bottom: 20px;">
                                 <?php echo htmlspecialchars($success_message, ENT_QUOTES, 'UTF-8'); ?>
@@ -1442,6 +1403,7 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                 </div>
             </div>
         </div>
+        </section>
     </div>
     <style>
         /* Ensure body and html take full width */
@@ -1543,7 +1505,7 @@ If you are completing the application offline, please download our Audit Applica
                                         <i class="fa fa-envelope" style="font-size: 1.5rem; color: white;"></i>
                                     </div>
                                     <h5 style="color: #1a1a2e; font-weight: 600; margin-bottom: 10px;">Email Support</h5>
-                                    <p style="color: #4a5568; font-size: 0.95rem; margin-bottom: 0;">Send your completed forms to: <a href="mailto:aitfindia@gmail.com" style="color: #2563eb; text-decoration: none; font-weight: 500;">aitfindia@gmail.com</a></p>
+                                    <p style="color: #4a5568; font-size: 0.95rem; margin-bottom: 0;">Send your completed forms to: <a href="mailto:aitfindia@gmail.com" style="color: #2563eb; text-decoration: none; font-weight: 500;">varklyglobal@gmail.com</a></p>
                                 </div></a>
                                 
                               
@@ -1561,7 +1523,7 @@ If you are completing the application offline, please download our Audit Applica
     </div>
     <div class="submit-overlay" id="submitOverlay" aria-live="polite" aria-busy="true">
         <div class="loader-ring" aria-hidden="true"></div>
-        <div>Submitting your application to AITF...</div>
+        <div>.</div>
     </div>
 
     <script>

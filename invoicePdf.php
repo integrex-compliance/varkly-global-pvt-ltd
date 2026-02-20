@@ -363,15 +363,15 @@ class MYPDF extends TCPDF {
         if (@file_exists($logoFile)) {
             $this->Image($logoFile, 12, 3, 0, 22, 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         }
-        $this->SetTextColor(0, 0, 128);
+        $this->SetTextColor(16, 14, 63);
         $this->SetFont('times', 'B', 22);
-        $this->SetXY(0, 5);
-        $this->Cell(0, 10, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->SetXY(20, 5);
+        $this->Cell($this->getPageWidth() - 40, 10, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->SetFont('times', 'B', 14);
-        $this->SetTextColor(128, 184, 224);
-        $this->SetXY(0, 14);
-        $this->Cell(0, 8, 'ISO Certification Registered', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->SetTextColor(33, 184, 184);
+        $this->SetXY(20, 14);
+        $this->Cell($this->getPageWidth() - 40, 8, 'ISO Certification Registered', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
 //        $this->SetFont('times', 'B', 12);
 //        $this->Ln(7);
@@ -381,7 +381,7 @@ class MYPDF extends TCPDF {
 
         $this->SetFont('times', 'B', 12);
         $this->SetXY(0, 21);
-        $this->SetTextColor(128, 128, 128);
+        $this->SetTextColor(16, 14, 63);
         $this->Cell(0, 8, '(PROFORMA)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
     }
@@ -407,10 +407,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('Varkly Global Private Limited');
 $pdf->SetTitle('Proforma Invoice');
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global Private Limited');
+$pdf->SetKeywords('Varkly Global Private Limited, PDF, proforma invoice');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);

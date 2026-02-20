@@ -104,29 +104,29 @@ if (isset($_POST['control2_id'])) {
     foreach ($formatiiDetails as $value) {
         $question = str_replace(
             ['AITF-MCL', "AITF's", 'AITF’s', 'AITF'],
-            ['Varkly Global', "Varkly Global's", "Varkly Global's", 'Varkly Global'],
+            ['Varkly Global Private Limited', "Varkly Global Private Limited's", "Varkly Global Private Limited's", 'Varkly Global Private Limited'],
             $value['control2_question']
         );
 
-        if ($question == "Was there any evidence or information to indicate that Varkly Global has offered or provided consultancy services to the client?") {
+        if ($question == "Was there any evidence or information to indicate that Varkly Global Private Limited has offered or provided consultancy services to the client?") {
             $comments1 = $value['comments2'];
             $risks1 = $value['risks2'];
             $risk_degree1 = $value['risk_degree2'];
             $controls1 = $value['controls2'];
         }
-        if ($question == "Did Varkly Global offer any services other than certification services to the client?") {
+        if ($question == "Did Varkly Global Private Limited offer any services other than certification services to the client?") {
             $comments2 = $value['comments2'];
             $risks2 = $value['risks2'];
             $risk_degree2 = $value['risk_degree2'];
             $controls2 = $value['controls2'];
         }
-        if ($question == "Has the auditor signed Varkly Global's policy statement on Confidentiality & Conflict of Interest?") {
+        if ($question == "Has the auditor signed Varkly Global Private Limited's policy statement on Confidentiality & Conflict of Interest?") {
             $comments3 = $value['comments2'];
             $risks3 = $value['risks2'];
             $risk_degree3 = $value['risk_degree2'];
             $controls3 = $value['controls2'];
         }
-        if ($question == "Has the auditor signed Varkly Global's Confidentiality & Impartiality Undertaking F 11.03") {
+        if ($question == "Has the auditor signed Varkly Global Private Limited's Confidentiality & Impartiality Undertaking F 11.03") {
             $comments4 = $value['comments2'];
             $risks4 = $value['risks2'];
             $risk_degree4 = $value['risk_degree2'];
@@ -201,15 +201,18 @@ class MYPDF extends TCPDF {
         }
 
         $this->SetFont('helvetica', 'B', 20);
-        $this->SetXY(0, $headerTop + 1);
-        $this->Cell(0, 9, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetXY(20, $headerTop + 1);
+        $this->SetTextColor(16, 14, 63);
+        $this->Cell($this->getPageWidth() - 40, 9, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
         $this->SetFont('helvetica', 'B', 11);
-        $this->SetXY(0, $headerTop + 10);
-        $this->Cell(0, 8, 'CONTROL FORMAT-2 (F 12.02) Annex 2', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetXY(20, $headerTop + 10);
+        $this->SetTextColor(33, 184, 184);
+        $this->Cell($this->getPageWidth() - 40, 8, 'CONTROL FORMAT-2 (F 12.02) Annex 2', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
-        $this->SetXY(0, $headerTop + 18);
-        $this->Cell(0, 8, 'CONFLICT OF INTERESTS& IMPARTIALITY', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetXY(20, $headerTop + 18);
+        $this->Cell($this->getPageWidth() - 40, 8, 'CONFLICT OF INTERESTS& IMPARTIALITY', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetTextColor(0, 0, 0);
 
         //page border
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
@@ -249,10 +252,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('Varkly Global Private Limited');
 $pdf->SetTitle('Control Format 2');
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global Private Limited');
+$pdf->SetKeywords('Varkly Global Private Limited, PDF');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -293,7 +296,7 @@ $pdf->AddPage();
 $html = '<br><p style="text-align: justify;text-justify: inter-word;"><font size="8"> <table border="1"  cellpadding="4" cellspacing="0" width="100%" >
    
 <tr bgcolor="#dcd8c4">
-   <td align="center"><font size="10" style="text-align:justify;">In compliance with the requirements of ISO 17021, Varkly Global is 
+   <td align="center"><font size="10" style="text-align:justify;">In compliance with the requirements of ISO 17021, Varkly Global Private Limited is 
    performing a review of its management system to address the issue of Conflict of Interest (COI) and analyze any existing or 
    potential risk to impartiality of its activities related to certification.  "Control Points” are established and exercised, for 
    each client, and analysis is done and the results are recorded.
@@ -364,7 +367,7 @@ $html = '<br><p style="text-align: justify;text-justify: inter-word;"><font size
 <tr>
 <td width="7%" align="center"><br><br>1</td> 
 <td width="30%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">Was there any evidence or information to indicate that Varkly Global has offered or provided consultancy services to the client?
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">Was there any evidence or information to indicate that Varkly Global Private Limited has offered or provided consultancy services to the client?
 </font></p>
 </td> 
 <td width="15.75%" >
@@ -388,7 +391,7 @@ $html = '<br><p style="text-align: justify;text-justify: inter-word;"><font size
 <tr>
 <td width="7%" align="center"><br><br>2</td> 
 <td width="30%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">Did Varkly Global offer any services other than certification services to the client?
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">Did Varkly Global Private Limited offer any services other than certification services to the client?
 </font></p>
 </td> 
 <td width="15.75%" >
@@ -412,7 +415,7 @@ $html = '<br><p style="text-align: justify;text-justify: inter-word;"><font size
 <tr>
 <td width="7%" align="center"><br><br>3</td> 
 <td width="30%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">Has the auditor signed Varkly Global’s policy statement on Confidentiality & Conflict of Interest? 
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">Has the auditor signed Varkly Global Private Limited’s policy statement on Confidentiality & Conflict of Interest? 
 </font></p>
 </td> 
 <td width="15.75%" >
@@ -431,7 +434,7 @@ $html = '<br><p style="text-align: justify;text-justify: inter-word;"><font size
 <tr>
 <td width="7%" align="center"><br><br>4</td> 
 <td width="30%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">Has the auditor signed Varkly Global’s Confidentiality & Impartiality Undertaking                  
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">Has the auditor signed Varkly Global Private Limited’s Confidentiality & Impartiality Undertaking
 F 11.03
 services to the client?
 </font></p>

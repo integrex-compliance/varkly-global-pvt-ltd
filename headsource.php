@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="css/responsive.css" />
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/custom.css" />
+    <link rel="stylesheet" href="css/varkly-query-popup.css" />
 
 
 
@@ -43,3 +44,4 @@
     <script src="js/isotope.min.js" defer></script>
     <script src="js/images-loded.min.js" defer></script>
     <script src="js/custom.js" defer></script>
+    <script src="js/varkly-query-popup.js" defer></script>

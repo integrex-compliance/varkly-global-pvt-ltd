@@ -1683,7 +1683,7 @@
             <div class="hero-text-content">
                 <div class="hero-eyebrow">
                     <i class="fas fa-star" style="color: #FF6B00; margin-right: 8px;"></i>
-                    Welcome to Varkly Global
+                    Welcome to Varkly Global Private Limited
                     <i class="fas fa-star" style="color: #FF6B00; margin-left: 8px;"></i>
                 </div>
                 <p class="hero-tagline">Driven by Accuracy. Defined by Trust.</p>

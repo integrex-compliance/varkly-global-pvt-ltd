@@ -659,12 +659,15 @@ class MYPDF extends TCPDF {
             $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         }
         $this->SetFont('helvetica', 'B', 20);
-        $this->SetXY(0, $headerTop + 1);
-        $this->Cell(0, 9, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetXY(20, $headerTop + 1);
+        $this->SetTextColor(16, 14, 63);
+        $this->Cell($this->getPageWidth() - 40, 9, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
         $this->SetFont('helvetica', 'B', 13);
-        $this->SetXY(0, $headerTop + 10);
-        $this->Cell(0, 9, 'CONTRACT REVIEW', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetXY(20, $headerTop + 10);
+        $this->SetTextColor(33, 184, 184);
+        $this->Cell($this->getPageWidth() - 40, 9, 'CONTRACT REVIEW', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetTextColor(0, 0, 0);
 
         //page Bordar
 
@@ -704,10 +707,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('Varkly Global Private Limited');
 $pdf->SetTitle('Contract Review');
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global Private Limited');
+$pdf->SetKeywords('Varkly Global Private Limited, PDF, contract review');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);

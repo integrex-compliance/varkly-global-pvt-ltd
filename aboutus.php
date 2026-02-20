@@ -6,7 +6,7 @@ include './headSource.php';
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - Varkley Global</title>
+    <title>About Us - Varkly Global Private Limited</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1209,7 +1209,7 @@ body {
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <h1>About Varkly Global</h1>
+            <h1>About Varkly Global Private Limited</h1>
             <p>Professional auditing and assessment services for ISO certifications</p>
         </div>
     </section>
@@ -1218,8 +1218,8 @@ body {
     <section class="about-section">
         <div class="container">
             <div class="about-content">
-                <h2>Varkly Global</h2>
-                <p>Varkly Global operates as an certification body committed to supporting organizations through effective management system certification. We provide end-to-end certification services that help organizations demonstrate compliance, improve operational performance, and support sustainable growth.</p>
+                <h2>Varkly Global Private Limited</h2>
+                <p>Varkly Global Private Limited operates as an certification body committed to supporting organizations through effective management system certification. We provide end-to-end certification services that help organizations demonstrate compliance, improve operational performance, and support sustainable growth.</p>
                 <p>Leveraging worldwide reach with localized knowledge, we connect international benchmarks with practical business execution, transforming certification into a powerful catalyst for genuine organizational evolution.</p>
                 
                 <h3>Our Aspiration</h3>
@@ -1252,7 +1252,7 @@ body {
                 <p>Our certification framework is engineered to be revolutionary, cooperative, and outcome-driven:</p>
                 
                 <h3>Our Framework</h3>
-                <p>At Varkly Global, we implement a methodical and encouraging certification approach:</p>
+                <p>At Varkly Global Private Limited, we implement a methodical and encouraging certification approach:</p>
                 
                 <div class="values">
                     <div class="value-item">
@@ -1288,7 +1288,7 @@ body {
                 
                 <p>We collaborate with your enterprise to convert accreditation into a strategic leverage point that fuels enduring expansion and operational distinction.</p>
                 
-                <h3>The Varkly Global Distinction</h3>
+                <h3>The Varkly Global Private Limited Distinction</h3>
                 <ul style="list-style-type: none; margin: 20px 0; padding: 0;">
                     <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
                         <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
@@ -1313,7 +1313,7 @@ body {
                 </ul>
                 
                 <p style="font-size: 1.2rem; font-style: italic; margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.05); border-left: 4px solid #4CAF50;">
-                    Within Varkly Global, we transcend mere system validation – we reinvent enterprises, cultivate enduring superiority, and generate perpetual worth that accelerates your organization toward an illuminated tomorrow.
+                    Within Varkly Global Private Limited, we transcend mere system validation – we reinvent enterprises, cultivate enduring superiority, and generate perpetual worth that accelerates your organization toward an illuminated tomorrow.
                 </p>
             </div>
         </div>
@@ -1333,13 +1333,13 @@ body {
                 <div class="service-card">
                     <i class="fas fa-certificate"></i>
                     <h3>Who We Are</h3>
-                    <p>Varkley Global is committed to providing assessments through qualified auditors to improve business performance.</p>
+                    <p>Varkly Global Private Limited is committed to providing assessments through qualified auditors to improve business performance.</p>
                 </div>
                 
                 <div class="service-card">
                     <i class="fas fa-shield-alt"></i>
                     <h3>NABCB Accredited</h3>
-                    <p>NABCB assesses the competence and impartiality of Varkley based on international standards, ensuring reliable certification services.</p>
+                    <p>NABCB assesses the competence and impartiality of Varkly Global Private Limited based on international standards, ensuring reliable certification services.</p>
                 </div>
                 
                             </div>
@@ -1349,11 +1349,11 @@ body {
     <!-- About Section -->
     <section class="about-section">
         <div class="container">
-            <h2>About Varkley</h2>
+            <h2>About Varkly Global Private Limited</h2>
             
             <div class="about-content">
                 <h3>Our Methodology</h3>
-                <p>We at Varkley Management Certification Ltd. are committed to providing assessments through qualified auditors to improve the business performance of our customers with value-added audits of clients' processes/systems.</p>
+                <p>We at Varkly Global Private Limited are committed to providing assessments through qualified auditors to improve the business performance of our customers with value-added audits of clients' processes/systems.</p>
                 <p>The National Accreditation Board for Certification Bodies (NABCB) is a key entity in India's quality infrastructure, serving as a constituent board of the Quality Council of India (QCI).</p>
             </div>
             
@@ -1372,7 +1372,7 @@ body {
                 <div class="value-item">
                     <i class="fas fa-shield-alt"></i>
                     <h4>Independency</h4>
-                    <p>Varkley is fully responsible and does not outsource decisions related to certification, ensuring complete independence.</p>
+                    <p>Varkly Global Private Limited is fully responsible and does not outsource decisions related to certification, ensuring complete independence.</p>
                 </div>
                 
                 <div class="value-item">
@@ -1388,7 +1388,7 @@ body {
     <section class="cta">
         <div class="container">
             <h2>Ready to Get Certified?</h2>
-            <p>Join thousands of organizations that trust Varkley for their certification needs</p>
+            <p>Join thousands of organizations that trust Varkly Global Private Limited for their certification needs</p>
             <a href="contactUS.php" class="btn">Get Started Today</a>
         </div>
     </section>
