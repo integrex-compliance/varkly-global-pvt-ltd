@@ -403,25 +403,58 @@
         .navbar-toggler {
             display: block !important;
             position: relative !important;
-            width: 40px !important;
-            height: 40px !important;
-            background: transparent !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            border-radius: 8px !important;
+            width: 44px !important;
+            height: 44px !important;
+            background: rgba(15, 23, 42, 0.55) !important;
+            border: 1px solid rgba(148, 163, 184, 0.45) !important;
+            border-radius: 14px !important;
             cursor: pointer !important;
-            padding: 8px !important;
+            padding: 0 !important;
             margin-left: auto !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-direction: column !important;
+            gap: 6px !important;
+            box-shadow: 0 14px 35px rgba(2, 6, 23, 0.6) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            transition: transform 0.18s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
         }
 
         /* Hamburger menu bars */
         .mobile-toggle-bar {
             display: block !important;
-            width: 20px !important;
-            height: 2px !important;
+            width: 22px !important;
+            height: 2.5px !important;
             background: #ffffff !important;
-            margin: 4px 0 !important;
-            transition: all 0.3s ease !important;
+            margin: 0 !important;
+            transition: transform 0.22s ease, opacity 0.18s ease, background 0.25s ease !important;
             border-radius: 2px !important;
+            transform-origin: center !important;
+        }
+
+        body.mobile-nav-open .navbar-toggler {
+            background: rgba(2, 6, 23, 0.72) !important;
+            border-color: rgba(96, 165, 250, 0.65) !important;
+            box-shadow: 0 18px 45px rgba(2, 6, 23, 0.7) !important;
+        }
+
+        body.mobile-nav-open .navbar-toggler .mobile-toggle-bar:nth-child(1) {
+            transform: translateY(8.5px) rotate(45deg) !important;
+        }
+
+        body.mobile-nav-open .navbar-toggler .mobile-toggle-bar:nth-child(2) {
+            opacity: 0 !important;
+            transform: scaleX(0.5) !important;
+        }
+
+        body.mobile-nav-open .navbar-toggler .mobile-toggle-bar:nth-child(3) {
+            transform: translateY(-8.5px) rotate(-45deg) !important;
+        }
+
+        .navbar-toggler:active {
+            transform: scale(0.96) !important;
         }
 
         /* Ensure desktop navigation is hidden */
@@ -1225,42 +1258,61 @@
             left: 0 !important;
             width: 100% !important;
             height: 100% !important;
-            background: rgba(0, 0, 0, 0.5) !important;
+            background: rgba(2, 6, 23, 0.55) !important;
             z-index: 1000 !important;
-            align-items: flex-start !important;
+            align-items: stretch !important;
             justify-content: flex-end !important;
+            backdrop-filter: blur(14px) !important;
+            -webkit-backdrop-filter: blur(14px) !important;
+            padding-top: env(safe-area-inset-top, 0px) !important;
+            padding-bottom: env(safe-area-inset-bottom, 0px) !important;
         }
         
         .mobile-nav-drawer {
-            width: 100vw !important;
-            height: 100vh !important;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
-            box-shadow: none !important;
-            transform: translateX(0) !important;
-            transition: transform 0.3s ease !important;
+            width: min(380px, 88vw) !important;
+            height: 100% !important;
+            background: linear-gradient(180deg, #0b1220 0%, #0f172a 55%, #111827 100%) !important;
+            box-shadow: -18px 0 55px rgba(2, 6, 23, 0.65) !important;
+            border-left: 1px solid rgba(148, 163, 184, 0.18) !important;
+            border-radius: 18px 0 0 18px !important;
+            transform: translateX(110%) !important;
+            transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+            will-change: transform !important;
             position: relative !important;
             display: flex !important;
             flex-direction: column !important;
         }
+
+        .mobile-nav-overlay.is-open .mobile-nav-drawer {
+            transform: translateX(0) !important;
+        }
         
         .mobile-nav-panel-header {
-            background: rgba(59, 130, 246, 0.1) !important;
-            border-bottom: 2px solid rgba(59, 130, 246, 0.3) !important;
-            padding: 20px !important;
+            background: rgba(2, 6, 23, 0.35) !important;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
+            padding: 18px 18px 14px !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 2 !important;
+            backdrop-filter: blur(14px) !important;
+            -webkit-backdrop-filter: blur(14px) !important;
         }
         
         .mobile-nav-title {
             font-family: 'Poppins', sans-serif !important;
-            font-size: 24px !important;
+            font-size: 18px !important;
             font-weight: 700 !important;
             color: #ffffff !important;
             text-transform: uppercase !important;
-            letter-spacing: 2px !important;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+            letter-spacing: 1.2px !important;
+            text-shadow: 0 10px 30px rgba(2, 6, 23, 0.7) !important;
         }
         
         .mobile-nav-list {
-            padding: 20px !important;
+            padding: 14px 14px 22px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 10px !important;
         }
         
         .mobile-nav-item {
@@ -1269,15 +1321,29 @@
             font-weight: 600 !important;
             color: #e2e8f0 !important;
             text-decoration: none !important;
-            display: block !important;
-            padding: 18px 24px !important;
-            margin-bottom: 12px !important;
+            display: flex !important;
+            align-items: center !important;
+            padding: 16px 18px !important;
+            min-height: 54px !important;
+            margin-bottom: 0 !important;
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)) !important;
             border: 1px solid rgba(255, 255, 255, 0.1) !important;
-            border-radius: 12px !important;
+            border-radius: 16px !important;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
             position: relative !important;
             overflow: hidden !important;
+            -webkit-tap-highlight-color: transparent !important;
+        }
+
+        .mobile-nav-item::after {
+            content: '' !important;
+            margin-left: auto !important;
+            width: 9px !important;
+            height: 9px !important;
+            border-right: 2px solid rgba(226, 232, 240, 0.55) !important;
+            border-bottom: 2px solid rgba(226, 232, 240, 0.55) !important;
+            transform: rotate(-45deg) !important;
+            flex: 0 0 auto !important;
         }
         
         .mobile-nav-item::before {
@@ -1295,7 +1361,7 @@
             background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.08)) !important;
             border-color: rgba(59, 130, 246, 0.4) !important;
             color: #ffffff !important;
-            transform: translateX(8px) !important;
+            transform: translateY(-1px) scale(1.01) !important;
             box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2) !important;
         }
         
@@ -1316,7 +1382,7 @@
         .mobile-login-btn:hover {
             background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
             box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4) !important;
-            transform: translateX(8px) scale(1.02) !important;
+            transform: translateY(-1px) scale(1.02) !important;
         }
         
         .mobile-nav-panels {
@@ -1334,9 +1400,9 @@
             position: absolute !important;
             top: 15px !important;
             right: 15px !important;
-            background: rgba(239, 68, 68, 0.9) !important;
+            background: rgba(2, 6, 23, 0.55) !important;
             color: #ffffff !important;
-            border: 2px solid rgba(239, 68, 68, 0.5) !important;
+            border: 1px solid rgba(148, 163, 184, 0.55) !important;
             width: 40px !important;
             height: 40px !important;
             border-radius: 50% !important;
@@ -1348,12 +1414,27 @@
             align-items: center !important;
             justify-content: center !important;
             cursor: pointer !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
         }
         
         .mobile-nav-close:hover {
-            background: rgba(239, 68, 68, 1) !important;
-            transform: rotate(90deg) scale(1.1) !important;
-            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4) !important;
+            background: rgba(2, 6, 23, 0.72) !important;
+            transform: rotate(90deg) scale(1.06) !important;
+            box-shadow: 0 18px 45px rgba(2, 6, 23, 0.65) !important;
+        }
+
+        .mobile-nav-item:active {
+            transform: scale(0.99) !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mobile-nav-drawer,
+            .mobile-nav-item,
+            .navbar-toggler,
+            .mobile-toggle-bar {
+                transition: none !important;
+            }
         }
     </style>
 
@@ -1594,6 +1675,7 @@
         var $panelsContainer = $overlay.find('.mobile-nav-panels');
         var isNavOpen = false;
         var firstToggle = true; // ensure first click always opens menu
+        var closeTimerId = null;
         var panelIndex = {
             'root': 0,
             'certification': 1,
@@ -1608,10 +1690,17 @@
 
         function openMobileNav() {
             // Clear any inline hiding from initial force close
+            if (closeTimerId) {
+                clearTimeout(closeTimerId);
+                closeTimerId = null;
+            }
             $overlay.css({
                 'visibility': 'visible',
                 'display': 'flex'
             });
+            if ($overlay[0]) {
+                $overlay[0].offsetHeight;
+            }
             $overlay.addClass('is-open');
             $('body').addClass('mobile-nav-open').css('overflow', 'hidden');
             setPanel('root');
@@ -1620,14 +1709,22 @@
 
         function closeMobileNav() {
             $overlay.removeClass('is-open');
-            $overlay.css({
-                'visibility': 'hidden',
-                'display': 'none'
-            });
+            isNavOpen = false;
+            if (closeTimerId) {
+                clearTimeout(closeTimerId);
+            }
+            closeTimerId = setTimeout(function () {
+                if (!isNavOpen) {
+                    $overlay.css({
+                        'visibility': 'hidden',
+                        'display': 'none'
+                    });
+                }
+                closeTimerId = null;
+            }, 340);
             $('body').removeClass('mobile-nav-open').css('overflow', '');
             // Always reset panels back to the root menu when closing
             setPanel('root');
-            isNavOpen = false;
         }
 
         // Force a clean initial state on first load / back navigation

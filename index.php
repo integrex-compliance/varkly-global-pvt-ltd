@@ -1,10 +1,10 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <?php include './headSource.php'; ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Varkly Global | Assessments and Audits</title>
+    <title>Varkly Global Private Limited | Assessments and Audits</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Bootstrap CSS for responsive utilities -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -1761,7 +1761,7 @@
 
     <section class="content-section" id="information">
         <h2 class="section-title">Information</h2>
-        <p class="section-lead">Varkly Global provides independent, evidence-based ISO assessments and structured audits to help organizations demonstrate conformity, identify gaps, and strengthen management system performance.</p>
+        <p class="section-lead">Varkly Global Private Limited provides independent, evidence-based ISO assessments and structured audits to help organizations demonstrate conformity, identify gaps, and strengthen management system performance.</p>
         <div class="info-points">
             <div class="info-point">
                 <span class="info-point-title">Evidence-Based Audits</span>
@@ -1780,7 +1780,7 @@
 
     <!-- Features Section -->
     <section class="content-section">
-        <h2 class="section-title">Why Organizations Select Varkly Global</h2>
+        <h2 class="section-title">Why Organizations Select Varkly Global Private Limited</h2>
         <div class="features-grid">
             <div class="feature-card quality-audit-card">
                 <div class="quality-audit-image">
@@ -1946,7 +1946,7 @@
                     <i class="fas fa-plus faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    No. Varkly Global performs independent assessments and audits only. We do not design, develop, or maintain client management systems.
+                    No. Varkly Global Private Limited performs independent assessments and audits only. We do not design, develop, or maintain client management systems.
                 </div>
             </div>
 

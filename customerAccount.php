@@ -5807,6 +5807,7 @@
         function updateISOOpenState() {
             var sections = document.querySelectorAll('.iso-cert-section');
             var anyOpen = false;
+            var isMulti = sections.length > 1;
             
             for (var i = 0; i < sections.length; i++) {
                 var details = sections[i].querySelector('.iso-details');
@@ -5817,6 +5818,7 @@
             
             if (document.body) {
                 document.body.classList.toggle('iso-any-open', anyOpen);
+                document.body.classList.toggle('iso-multi', isMulti);
             }
         }
 

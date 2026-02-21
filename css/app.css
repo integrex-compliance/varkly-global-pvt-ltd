@@ -1006,9 +1006,15 @@ Fix to show in full screen demo
             padding-right: 0px;
             margin-right: 0px;
             /*font-size: 1.7em;*/
-            color: #fff;
+            color: #053c6d;
             width: 100%;
             /*height: 2em;*/
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            background: linear-gradient(90deg, #21b8b8 0%, #100e3f 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         
         .service_title {
@@ -1344,15 +1350,47 @@ Fix to show in full screen demo
             border: 1px solid #d5dfe9;
             border-top: 0;
             padding: 10px 0 6px;
+            margin-bottom: 0;
+        }
+
+        .iso-details .lookslike-label {
+            box-shadow: none !important;
+            border: 1px solid #d9e2ec !important;
+            background-color: #f3f6fb !important;
+        }
+
+        .iso-details .lookslike-label:focus {
+            outline: none !important;
+            box-shadow: none !important;
         }
 
         .iso-section-separator {
-            margin: 8px 0;
-            border-bottom: 3px double #999;
+            margin: 0 0 12px;
+            border-bottom: 1px solid #d5dfe9;
         }
 
         body.iso-any-open .payment-system-section {
-            margin-top: 20px;
+            margin-top: -140px;
+        }
+
+        body.iso-multi.iso-any-open .payment-system-section {
+            margin-top: 0px;
+        }
+
+        .iso-header .qms_customer_name {
+            height: auto;
+            min-height: 2em;
+            line-height: 1.2;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .iso-header .qms_customer_name.service_title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
         
         .table-striped>tbody>tr:nth-child(odd)>td,
