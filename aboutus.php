@@ -1,5 +1,5 @@
 <?php
-include './headSource.php';
+include './headsource.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">

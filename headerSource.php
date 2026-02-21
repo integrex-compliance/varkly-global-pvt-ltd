@@ -115,9 +115,10 @@
         margin-left: auto !important;
         margin-right: 60px !important;
         white-space: nowrap;
-        padding: 8px 0px 8px 9px !important;
+        padding: 10px 0px 10px 8px !important;
         width: auto;
-        height: 100% !important;
+        min-height: 52px !important;
+        height: auto !important;
         overflow: visible !important;
         scrollbar-width: none;
         gap: 4px;
@@ -128,6 +129,7 @@
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
         position: relative;
+        align-self: center;
     }
 
     .nav-primary::before {
@@ -162,13 +164,13 @@
     }
 
     .nav-primary .nav-link {
-        padding: 0.46rem 0.8rem !important;
-        font-size: 0.83rem !important;
+        padding: 0.34rem 0.65rem !important;
+        font-size: 0.78rem !important;
         white-space: nowrap;
         border-radius: 999px;
         font-weight: 600;
-        letter-spacing: 0.02em;
-        line-height: 1.3 !important;
+        letter-spacing: 0.015em;
+        line-height: 1.2 !important;
         text-transform: capitalize !important;
         color: var(--nav-text) !important;
         background: transparent !important;
@@ -210,9 +212,9 @@
     }
     
     .navbar-brand img {
-        height: 105px !important;
+        height: 78px !important;
         width: auto !important;
-        max-height: 105px !important;
+        max-height: 78px !important;
         max-width: 300px !important;
         min-width: 0 !important;
         min-height: 0 !important;
@@ -331,7 +333,7 @@
     }
 
     .header-nav .nav-link.login-btn {
-        padding: 12px 24px !important;
+        padding: 9px 16px !important;
         background: linear-gradient(135deg, 
             #4f46e5 0%, 
             #7c3aed 25%, 
@@ -346,7 +348,7 @@
         box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3) !important;
         border-radius: 999px !important;
         font-weight: 700 !important;
-        font-size: 15px !important;
+        font-size: 13px !important;
         text-transform: none !important;
         letter-spacing: 0.5px !important;
         transition: all 0.3s ease !important;
@@ -361,7 +363,7 @@
         box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
     }
 
@@ -369,7 +371,7 @@
         content: "\f023";
         font-family: "Font Awesome 5 Free";
         font-weight: 900;
-        font-size: 14px;
+        font-size: 12px;
         opacity: 0.9;
         transform: translateY(1px);
     }
@@ -1455,6 +1457,7 @@
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'index.php' ? 'active' : ''; ?>" href="index.php">Home</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'aboutISO.php' ? 'active' : ''; ?>" href="aboutISO.php">ISO</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'certificationProcess.php' ? 'active' : ''; ?>" href="certificationProcess.php">Certification Process</a></div>
+                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'validation.php' ? 'active' : ''; ?>" href="validation.php">Certification Validation</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'complaintsAppeals.php' ? 'active' : ''; ?>" href="complaintsAppeals.php">Complaints & Appeals</a></div>
                     <div><a class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) === 'document.php' || basename($_SERVER['PHP_SELF']) === 'Document.php') ? 'active' : ''; ?>" href="document.php">Download</a></div>
                     <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'policy.php' ? 'active' : ''; ?>" href="policy.php">Policy</a></div>
@@ -1496,11 +1499,6 @@
                             </a>
                         </li>
                         <li>
-                            <a class="mobile-nav-item" href="training.php">
-                                <span>Training</span>
-                            </a>
-                        </li>
-                        <li>
                             <a class="mobile-nav-item" href="aboutus.php">
                                 <span>About Us</span>
                             </a>
@@ -1513,6 +1511,11 @@
                         <li>
                             <a class="mobile-nav-item" href="certificationProcess.php">
                                 <span>Certification Process</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="mobile-nav-item" href="validation.php">
+                                <span>Certification Validation</span>
                             </a>
                         </li>
                         <li>

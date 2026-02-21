@@ -15,14 +15,14 @@
     const appBaseUrl = getAppBaseUrl();
 
     const config = {
-        delayMs: 5000,
+        delayMs: 10000,
         cooldownMs: 24 * 60 * 60 * 1000,
         storageKey: 'varkly_query_popup_dismissed_at_v1',
         endpoint: new URL('contactUSPopupSubmit.php', appBaseUrl).toString()
     };
 
     const applyConfig = {
-        delayMs: 3000,
+        delayMs: 10000,
         target: new URL('application.php', appBaseUrl).toString()
     };
 

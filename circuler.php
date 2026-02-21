@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <?php include './headSource.php'; ?>
+    <?php include './headsource.php'; ?>
     <style>
         .document-card {
             background: #fff;

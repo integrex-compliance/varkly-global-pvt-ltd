@@ -4,7 +4,7 @@ session_start();
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <?php include './headSource.php'; ?>
+        <?php include './headsource.php'; ?>
         <title>varkly- Login</title>
         <!-- Font Awesome for icons -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
