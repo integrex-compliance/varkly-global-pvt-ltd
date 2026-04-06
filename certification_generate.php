@@ -12,6 +12,51 @@ require_once('tcpdf_include.php');
 include_once './dbConnect.php';
 date_default_timezone_set('Asia/Kolkata');
 
+function normalizeAllotmentNoPrefix($allotmentNo) {
+    if (!is_string($allotmentNo)) {
+        return $allotmentNo;
+    }
+    return preg_replace('/^(AITF)\//i', 'VGPL/', $allotmentNo);
+}
+
+    function extractAllotmentBaseCount($allotmentNo) {
+    if (!is_string($allotmentNo)) {
+        return null;
+    }
+    if (preg_match('~\/(\d+)\s*(?:Rc-\d+)?$~i', trim($allotmentNo), $m)) {
+        return (int)$m[1];
+    }
+    return null;
+}
+
+function getNextAvailableVgplBaseCount(PDO $db, $year, $month) {
+    $sql = "SELECT aggrement_no FROM certification_aggrement
+            WHERE aggrement_no LIKE 'VGPL/%'
+              AND aggrement_no NOT LIKE '% Rc-%'
+              AND YEAR(aggrement_date) = :year
+              AND MONTH(aggrement_date) = :month";
+    $stmt = $db->prepare($sql);
+    $stmt->bindParam(':year', $year);
+    $stmt->bindParam(':month', $month);
+    $stmt->execute();
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $used = array();
+    foreach ($rows as $r) {
+        $n = extractAllotmentBaseCount($r['aggrement_no'] ?? '');
+        if ($n !== null && $n > 0) {
+            $used[$n] = true;
+        }
+    }
+
+    for ($i = 1; $i <= 30; $i++) {
+        if (!isset($used[$i])) {
+            return $i;
+        }
+    }
+    return null;
+}
+
 if (isset($_POST["certificateid"]) && !empty($_POST["certificateid"])) {
     try {
         // Check if all required POST variables are set
@@ -25,18 +70,25 @@ if (isset($_POST["certificateid"]) && !empty($_POST["certificateid"])) {
         $day = $orderdate[0];
         $month = $orderdate[1];
         $year = $orderdate[2];
+
+        $allotmentNoToStore = normalizeAllotmentNoPrefix($_POST['allotmentNo']);
+        $parsedCount = extractAllotmentBaseCount($allotmentNoToStore);
+        if ($parsedCount !== null && ($parsedCount < 1 || $parsedCount > 30)) {
+            header("Location: customerAccount.php?customerid=" . $_POST['csId']);
+            exit;
+        }
         
         $sql = "UPDATE `certification_aggrement` SET `aggrement_date`= :date ,`aggrement_no`= :no  WHERE `id` = :id ";
         $statement = $db->prepare($sql);
         $statement->bindParam(":id", $_POST["certificateid"]);
         $statement->bindParam(":date", date("Y-m-d", strtotime($_POST["newRegistrationDate"])));
-        $statement->bindParam(":no", $_POST['allotmentNo']);
+        $statement->bindParam(":no", $allotmentNoToStore);
         $statement->execute();
 
         // Update unique_id in customer_info table
         $updateUniqueId = "UPDATE customer_info SET unique_id = :allotment_agreement WHERE id = :id";
         $statement = $db->prepare($updateUniqueId);
-        $statement->bindParam(':allotment_agreement', $_POST['allotmentNo']);
+        $statement->bindParam(':allotment_agreement', $allotmentNoToStore);
         $statement->bindParam(':id', $_POST['csId']);
         $statement->execute();
 
@@ -44,7 +96,8 @@ if (isset($_POST["certificateid"]) && !empty($_POST["certificateid"])) {
         $statement = $db->prepare($updateCount);
         $statement->bindParam(":year", $year);
         $statement->bindParam(":month", $month);
-        $statement->bindParam(":count", $_POST["newCount"]);
+        $countToStore = ($parsedCount !== null) ? $parsedCount : $_POST["newCount"];
+        $statement->bindParam(":count", $countToStore);
         $statement->bindParam(":customer", $_POST['csId']);
         $statement->bindParam(":date", date("Y-m-d", strtotime($_POST["newRegistrationDate"])));
         $statement->execute();
@@ -97,36 +150,20 @@ if (isset($_POST["certificateid"]) && !empty($_POST["certificateid"])) {
         $shouldAllocateBaseAllotment = (!$isRCService && !($isCRService && $hasPreviousServices));
         
         // Always store the allotment as provided (including Rc-X suffix when generated for RC/CR)
-        $allotmentToStore = $_POST["allotmentNo"];
+        $allotmentToStore = normalizeAllotmentNoPrefix($_POST["allotmentNo"]);
         $allocatedCount = null;
 
         if (!$row["id"] && $shouldAllocateBaseAllotment) {
-            $maxUsed = "SELECT MAX(ac.client_count) as max_count
-                        FROM allotment_count ac
-                        WHERE ac.year = :year AND ac.month = :month
-                          AND EXISTS (
-                            SELECT 1 FROM certification_aggrement ca
-                            WHERE ca.customer_id = ac.client_id
-                              AND YEAR(ca.aggrement_date) = :year2
-                              AND MONTH(ca.aggrement_date) = :month2
-                          )";
-            $statement = $db->prepare($maxUsed);
-            $statement->bindParam(":year", $year);
-            $statement->bindParam(":month", $month);
-            $statement->bindParam(":year2", $year);
             $monthInt = (int)$month;
-            $statement->bindParam(":month2", $monthInt);
-            $statement->execute();
-            $maxRow = $statement->fetch(PDO::FETCH_ASSOC);
-
-            $allocatedCount = 1;
-            if (!empty($maxRow) && $maxRow['max_count'] !== null) {
-                $allocatedCount = ((int)$maxRow['max_count']) + 1;
+            $allocatedCount = getNextAvailableVgplBaseCount($db, $year, $monthInt);
+            if ($allocatedCount === null) {
+                header("Location: customerAccount.php?customerid=" . $_POST['csId']);
+                exit;
             }
 
             $monthName = date('F', mktime(0, 0, 0, (int)$month, 1));
             $yy = substr($year, -2);
-            $allotmentToStore = 'AITF/' . $monthName . '-' . $yy . '/' . $allocatedCount;
+            $allotmentToStore = 'VGPL/' . $monthName . '-' . $yy . '/' . $allocatedCount;
         }
 
         $sqlcertagrment = "INSERT INTO `certification_aggrement`(`service`, `customer_id`, `aggrement_date`, `aggrement_no`) VALUES (:svc, :customer, :date, :altno)";

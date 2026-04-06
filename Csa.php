@@ -112,7 +112,7 @@ $statement->bindParam(":id", $_POST['certification']);
 $statement->execute();
 $certnoinfo = $statement->fetch();
 
-$alotno = $certnoinfo["aggrement_no"];
+$alotno = preg_replace('/^(AITF)\//i', 'VGPL/', $certnoinfo["aggrement_no"]);
 $regDate = date("d.m.Y", strtotime($certnoinfo["aggrement_date"]));
 
 $certificationRow = "";

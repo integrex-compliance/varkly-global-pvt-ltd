@@ -1822,7 +1822,7 @@
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon">🏅</div>
-                <h3 class="feature-title">ISO 90001 Quality Management</h3>
+                <h3 class="feature-title">ISO 9001 Quality Management</h3>
                 <p class="feature-description">We evaluate the quality management system within scope, including processes and documented information, and report conformity status and nonconformities.</p>
             </div>
             <div class="feature-card">

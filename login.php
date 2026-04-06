@@ -170,37 +170,33 @@ if (isset($_POST['useremail']) && !empty($_POST['useremail']) && isset($_POST['p
     }
 } else if (isset($_POST["clientemail"]) && !empty($_POST["clientemail"]) && isset($_POST["clientcid"]) && !empty($_POST["clientcid"])) {
     try {
-        $input = preg_replace("/[^a-zA-Z]+/", "", $_POST["clientemail"]);
-        $input = strtoupper($input);
-        // Single fetch instead of count + fetch
-        $customer = "SELECT * FROM `customer_info` WHERE unique_id = :clientpassword LIMIT 1";
+        $postedEmail = trim($_POST['clientemail']);
+        $postedUniqueId = preg_replace('/\s+/', '', trim($_POST['clientcid']));
+
+        $customer = "SELECT *
+                     FROM `customer_info`
+                     WHERE REPLACE(unique_id, ' ', '') = :uniqueid
+                       AND LOWER(email_id) = LOWER(:email)
+                     LIMIT 1";
         $statement = $db->prepare($customer);
-        $statement->bindParam(':clientpassword', $_POST['clientcid']);
+        $statement->bindParam(':uniqueid', $postedUniqueId);
+        $statement->bindParam(':email', $postedEmail);
         $statement->execute();
         $customerinfo = $statement->fetch();
-//        echo $customerinfo['customer_name'];
-        if ($customerinfo) {
-            $input1 = preg_replace("/[^a-zA-Z]+/", "", $customerinfo['customer_name']);
-            $input1 = strtoupper($input1);
 
-            if (strpos($input1, $input) !== false) {
-                $_SESSION['username'] = $customerinfo['customer_name'];
-                $_SESSION['id'] = $customerinfo['id'];
-                $_SESSION['role'] = "client";
-                $_SESSION['uniqueid'] = $customerinfo['unique_id'];
-                header("Location: clientportal.php");
-                exit;
-            } else {
-                // Invalid client login: show generic error banner without query params
-                $_SESSION['login_error'] = true;
-                header("Location: loginSelection.php");
-                exit;
-            }
-        } else {
-            $_SESSION['login_error'] = true;
-            header("Location: loginSelection.php");
+        if ($customerinfo && isset($customerinfo['id'])) {
+            $_SESSION['username'] = $customerinfo['customer_name'];
+            $_SESSION['id'] = $customerinfo['id'];
+            $_SESSION['role'] = "client";
+            $_SESSION['uniqueid'] = $customerinfo['unique_id'];
+            unset($_SESSION['login_error']);
+            header("Location: clientportal.php");
             exit;
         }
+
+        $_SESSION['login_error'] = true;
+        header("Location: loginSelection.php");
+        exit;
     } catch (Exception $ex) {
         // Log error instead of echoing to prevent AJAX parse errors
         error_log('Client Login Exception: ' . $ex->getMessage());

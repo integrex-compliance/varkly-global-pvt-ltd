@@ -629,7 +629,7 @@ session_start();
                             </div>
                             <div class="alert-content">
                                 <h4>Login Failed</h4>
-                                <p>Invalid email or password. Please try again.</p>
+                                <p>Invalid email or password/agreement no. Please try again.</p>
                             </div>
                         </div>
                         <?php unset($_SESSION['login_error']); ?>
@@ -683,11 +683,11 @@ session_start();
                     </div>
                     
                     <div class="form-group">
-                        <label for="clientcid">Password</label>
+                        <label for="clientcid">Agreement No.</label>
                         <div class="input-with-icon">
                             <i class="fas fa-lock"></i>
                             <div style="position: relative;">
-                                <input type="password" class="form-control" id="clientcid" name="clientcid" placeholder="Enter your password" autocomplete="off" required style="padding-right: 40px;">
+                                <input type="password" class="form-control" id="clientcid" name="clientcid" placeholder="Enter your agreement no." autocomplete="off" required style="padding-right: 40px;">
                                 <button type="button" class="password-toggle" id="toggleClientPassword" style="position: absolute; right: 1px; top: 1px; bottom: 1px; width: 38px; background: none; border: none; color: #6c757d; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 0 6px 6px 0;">
                                     <i class="far fa-eye"></i>
                                 </button>

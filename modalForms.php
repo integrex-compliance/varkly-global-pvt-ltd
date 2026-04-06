@@ -2574,6 +2574,12 @@ $csgttax = $taxationDetails["rate"];
                 },
                 success: function (data) {
                     console.log('✅ getClientInfo.php response:', data);
+                    if (data && typeof data === 'object' && data.error) {
+                        alert(data.message || 'Allotment number generate nahi ho paya');
+                        $('.allotmentNo').val('');
+                        $(".newCount").val('');
+                        return;
+                    }
                     if (data && data !== "no data" && !isNaN(data)) {
                         var date = idval;
                         var dateArray = date.split(".");

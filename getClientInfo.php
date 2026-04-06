@@ -21,6 +21,44 @@ function outputJSON($data) {
     echo json_encode($data);
     exit;
 }
+
+function extractAllotmentBaseCount($allotmentNo) {
+    if (!is_string($allotmentNo)) {
+        return null;
+    }
+    if (preg_match('~\/(\d+)\s*(?:Rc-\d+)?$~i', trim($allotmentNo), $m)) {
+        return (int)$m[1];
+    }
+    return null;
+}
+
+function getNextAvailableVgplBaseCount(PDO $db, $year, $month) {
+    $sql = "SELECT aggrement_no FROM certification_aggrement
+            WHERE aggrement_no LIKE 'VGPL/%'
+              AND aggrement_no NOT LIKE '% Rc-%'
+              AND YEAR(aggrement_date) = :year
+              AND MONTH(aggrement_date) = :month";
+    $stmt = $db->prepare($sql);
+    $stmt->bindParam(':year', $year);
+    $stmt->bindParam(':month', $month);
+    $stmt->execute();
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $used = array();
+    foreach ($rows as $r) {
+        $n = extractAllotmentBaseCount($r['aggrement_no'] ?? '');
+        if ($n !== null && $n > 0) {
+            $used[$n] = true;
+        }
+    }
+
+    for ($i = 1; $i <= 30; $i++) {
+        if (!isset($used[$i])) {
+            return $i;
+        }
+    }
+    return null;
+}
 if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
     try {
         // Get customer details
@@ -1479,29 +1517,11 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $month = $orderdate[1];
         $year = $orderdate[2];
 
-        $maxUsed = "SELECT MAX(ac.client_count) as max_count
-                    FROM allotment_count ac
-                    WHERE ac.year = :year AND ac.month = :month
-                      AND EXISTS (
-                        SELECT 1 FROM certification_aggrement ca
-                        WHERE ca.customer_id = ac.client_id
-                          AND YEAR(ca.aggrement_date) = :year2
-                          AND MONTH(ca.aggrement_date) = :month2
-                      )";
-        $statement = $db->prepare($maxUsed);
-        $statement->bindParam(":year", $year);
-        $statement->bindParam(":month", $month);
-        $statement->bindParam(":year2", $year);
         $monthInt = (int)$month;
-        $statement->bindParam(":month2", $monthInt);
-        $statement->execute();
-        $maxRow = $statement->fetch(PDO::FETCH_ASSOC);
-
-        $counter = 1;
-        if (!empty($maxRow) && $maxRow['max_count'] !== null) {
-            $counter = ((int)$maxRow['max_count']) + 1;
+        $counter = getNextAvailableVgplBaseCount($db, $year, $monthInt);
+        if ($counter === null) {
+            outputJSON(array('error' => true, 'message' => 'Allotment limit reached for this month'));
         }
-
         outputJSON($counter);
 //        echo json_encode($counter);
     } catch (Exception $ex) {

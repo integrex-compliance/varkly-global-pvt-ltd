@@ -597,7 +597,7 @@
                                     <span style="color: black" title="Unique Id">Unique Id</span>
                                 </div>
                                 <div class="col-xs-9">
-                                    <span style="color: gray"><?php echo $clientInfo['unique_id'] ?></span>
+                                    <span style="color: gray"><?php echo preg_replace('/^(AITF)\//i', 'VGPL/', $clientInfo['unique_id']); ?></span>
                                 </div>
                             </div>
                             <div class="row" style="padding: 5px; padding-left: 20px">

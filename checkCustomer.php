@@ -271,7 +271,7 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
         $baseResult = $statement->fetch();
         
         if ($baseResult && !empty($baseResult['aggrement_no'])) {
-            $baseAllotment = $baseResult['aggrement_no'];
+            $baseAllotment = preg_replace('/^(AITF)\//i', 'VGPL/', $baseResult['aggrement_no']);
             
             // ROBUST RC COUNT: Find the highest existing RC suffix in saved certification agreements
             $existingRcSql = "SELECT aggrement_no FROM certification_aggrement 
