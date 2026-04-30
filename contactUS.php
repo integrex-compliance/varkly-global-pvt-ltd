@@ -1,4 +1,24 @@
 <?php
+$recaptchaHelperPath = __DIR__ . '/include/recaptcha_helper.php';
+if (file_exists($recaptchaHelperPath)) {
+    require_once $recaptchaHelperPath;
+}
+$recaptchaConfig = function_exists('aitf_get_recaptcha_config') ? aitf_get_recaptcha_config() : [
+    'site_key' => '6LesEtlsAAAAANCPXY9V5jFkOKv7Gd4YN6WLkYVt',
+    'secret_key' => '6LesEtlsAAAAAAPU-8twZxcEkP__TLKHnJUcLZ6_X',
+    'version' => 'v2_checkbox',
+    'action' => 'submit',
+    'minimum_score' => 0.5,
+    'theme' => 'light',
+    'enabled' => true
+];
+$recaptchaReady = function_exists('aitf_is_recaptcha_ready') ? aitf_is_recaptcha_ready() : false;
+$recaptchaBypass = function_exists('aitf_should_bypass_recaptcha') ? aitf_should_bypass_recaptcha() : false;
+$recaptchaFrontendEnabled = $recaptchaReady && !$recaptchaBypass;
+$recaptchaVersion = (string)($recaptchaConfig['version'] ?? 'v2_checkbox');
+$recaptchaSiteKey = (string)($recaptchaConfig['site_key'] ?? '');
+$recaptchaTheme = (string)($recaptchaConfig['theme'] ?? 'light');
+$recaptchaAction = (string)($recaptchaConfig['action'] ?? 'submit');
 $successMsg = '';
 $errorMsg = '';
 $formData = [
@@ -50,63 +70,73 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!preg_match('/^[0-9]{10,15}$/', preg_replace('/\D/', '', $formData['mobile']))) {
         $errorMsg = 'Please enter a valid mobile number (10-15 digits).';
     } else {
-        require __DIR__ . '/PHPMailer/PHPMailerAutoload.php';
-
-        $fromEmail = $mailConfig['from_email'] ?: 'no-reply@localhost';
-
-        // GoDaddy shared hosting relay: localhost:25, no auth, no SSL
-        $attempts = [
-            ['host' => 'localhost', 'port' => 25, 'secure' => '', 'autotls' => false, 'auth' => false],
-            ['host' => 'relay-hosting.secureserver.net', 'port' => 25, 'secure' => '', 'autotls' => false, 'auth' => false],
-        ];
-
-        $applySmtpConfig = function(PHPMailer $mailer, array $cfg) use ($mailConfig) {
-            $mailer->isSMTP();
-            $mailer->SMTPDebug = 0; // keep logs clean on production
-            $mailer->Debugoutput = 'error_log';
-            $mailer->Host = $cfg['host'];
-            $mailer->Hostname = $cfg['host'];
-            $mailer->Port = $cfg['port'];
-            $mailer->SMTPAuth = $cfg['auth'];
-            $mailer->SMTPSecure = $cfg['secure'] ?: false;
-            $mailer->SMTPAutoTLS = $cfg['autotls'];
-            if ($cfg['auth']) {
-                $mailer->Username = $mailConfig['username'];
-                $mailer->Password = $mailConfig['password'];
+        if ($recaptchaFrontendEnabled) {
+            $token = isset($_POST['g-recaptcha-response']) ? $_POST['g-recaptcha-response'] : '';
+            $remoteIp = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '';
+            $verify = function_exists('aitf_verify_recaptcha') ? aitf_verify_recaptcha($token, $remoteIp) : ['success' => false];
+            if (empty($verify['success'])) {
+                $errorMsg = 'Captcha verification failed. Please try again.';
             }
-            $mailer->CharSet = 'UTF-8';
-            $mailer->Timeout = 8;
-            $mailer->SMTPKeepAlive = false;
-            $mailer->SMTPOptions = [
-                'ssl' => [
-                    'verify_peer' => false,
-                    'verify_peer_name' => false,
-                    'allow_self_signed' => true
-                ]
-            ];
-        };
+        }
 
-        $mail = new PHPMailer;
-        $mail->setFrom($fromEmail, $mailConfig['from_name']);
-        $mail->Sender = $fromEmail;
-        $mail->addCustomHeader('Return-Path', $fromEmail);
-        $mail->addReplyTo($formData['email'], $formData['name']);
-        $mail->addAddress('varklyglobal@gmail.com', 'Varkly Global Private Limited');
-        $mail->Subject = 'New Contact Enquiry from Website';
-        $servicesText = implode(', ', $formData['services']);
-        $mobileClean = preg_replace('/\D+/', '', $formData['mobile']);
-        $body = "
-            <h3>New enquiry received from website contact form</h3>
-            <p><strong>Name:</strong> {$formData['name']}<br>
-            <strong>Email:</strong> {$formData['email']}<br>
-            <strong>Mobile:</strong> {$mobileClean}<br>
-            <strong>Company:</strong> {$formData['company']}<br>
-            <strong>Services Interested:</strong> {$servicesText}</p>
-            <p><strong>About the client / requirement:</strong><br>" . nl2br(htmlspecialchars($formData['about'], ENT_QUOTES, 'UTF-8')) . "</p>
-        ";
-        $mail->isHTML(true);
-        $mail->Body = $body;
-        $mail->AltBody = "Name: {$formData['name']}\nEmail: {$formData['email']}\nMobile: {$mobileClean}\nCompany: {$formData['company']}\nServices: {$servicesText}\nAbout:\n{$formData['about']}";
+        if ($errorMsg === '') {
+            require __DIR__ . '/PHPMailer/PHPMailerAutoload.php';
+
+            $fromEmail = $mailConfig['from_email'] ?: 'no-reply@localhost';
+
+            // GoDaddy shared hosting relay: localhost:25, no auth, no SSL
+            $attempts = [
+                ['host' => 'localhost', 'port' => 25, 'secure' => '', 'autotls' => false, 'auth' => false],
+                ['host' => 'relay-hosting.secureserver.net', 'port' => 25, 'secure' => '', 'autotls' => false, 'auth' => false],
+            ];
+
+            $applySmtpConfig = function(PHPMailer $mailer, array $cfg) use ($mailConfig) {
+                $mailer->isSMTP();
+                $mailer->SMTPDebug = 0; // keep logs clean on production
+                $mailer->Debugoutput = 'error_log';
+                $mailer->Host = $cfg['host'];
+                $mailer->Hostname = $cfg['host'];
+                $mailer->Port = $cfg['port'];
+                $mailer->SMTPAuth = $cfg['auth'];
+                $mailer->SMTPSecure = $cfg['secure'] ?: false;
+                $mailer->SMTPAutoTLS = $cfg['autotls'];
+                if ($cfg['auth']) {
+                    $mailer->Username = $mailConfig['username'];
+                    $mailer->Password = $mailConfig['password'];
+                }
+                $mailer->CharSet = 'UTF-8';
+                $mailer->Timeout = 8;
+                $mailer->SMTPKeepAlive = false;
+                $mailer->SMTPOptions = [
+                    'ssl' => [
+                        'verify_peer' => false,
+                        'verify_peer_name' => false,
+                        'allow_self_signed' => true
+                    ]
+                ];
+            };
+
+            $mail = new PHPMailer;
+            $mail->setFrom($fromEmail, $mailConfig['from_name']);
+            $mail->Sender = $fromEmail;
+            $mail->addCustomHeader('Return-Path', $fromEmail);
+            $mail->addReplyTo($formData['email'], $formData['name']);
+            $mail->addAddress('varklyglobal@gmail.com', 'Varkly Global Private Limited');
+            $mail->Subject = 'New Contact Enquiry from Website';
+            $servicesText = implode(', ', $formData['services']);
+            $mobileClean = preg_replace('/\D+/', '', $formData['mobile']);
+            $body = "
+                <h3>New enquiry received from website contact form</h3>
+                <p><strong>Name:</strong> {$formData['name']}<br>
+                <strong>Email:</strong> {$formData['email']}<br>
+                <strong>Mobile:</strong> {$mobileClean}<br>
+                <strong>Company:</strong> {$formData['company']}<br>
+                <strong>Services Interested:</strong> {$servicesText}</p>
+                <p><strong>About the client / requirement:</strong><br>" . nl2br(htmlspecialchars($formData['about'], ENT_QUOTES, 'UTF-8')) . "</p>
+            ";
+            $mail->isHTML(true);
+            $mail->Body = $body;
+            $mail->AltBody = "Name: {$formData['name']}\nEmail: {$formData['email']}\nMobile: {$mobileClean}\nCompany: {$formData['company']}\nServices: {$servicesText}\nAbout:\n{$formData['about']}";
 
         $primaryOk = false;
         $primaryErrs = [];
@@ -161,6 +191,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $errorMsg = 'Mail error: ' . $mail->ErrorInfo;
         }
+        }
     }
 }
 ?>
@@ -172,6 +203,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <?php if ($recaptchaFrontendEnabled && $recaptchaVersion === 'v2_checkbox'): ?>
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <?php elseif ($recaptchaFrontendEnabled && $recaptchaVersion === 'v3'): ?>
+        <script src="https://www.google.com/recaptcha/api.js?render=<?php echo htmlspecialchars($recaptchaSiteKey, ENT_QUOTES, 'UTF-8'); ?>" async defer></script>
+    <?php endif; ?>
     <title>Contact Us - Varkly Global Private Limited</title>
     <style>
         :root {
@@ -477,10 +513,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             margin-top: 20px;
         }
 
-        .submit-btn:hover {
+        .submit-btn:hover:not(:disabled) {
             transform: translateY(-1px);
             background: #111827;
             box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
+        }
+
+        .submit-btn:disabled {
+            background: #cccccc;
+            color: #666666;
+            cursor: not-allowed;
+            opacity: 0.6;
+            transform: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn i {
+            margin-right: 8px;
+            font-size: 0.95em;
         }
 
         /* Map Section */
@@ -1139,10 +1189,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             box-shadow: 0 12px 30px rgba(255, 255, 255, 0.2);
         }
 
-        .submit-btn:hover {
+        .submit-btn:hover:not(:disabled) {
             transform: translateY(-2px);
             box-shadow: 0 16px 36px rgba(255, 255, 255, 0.3);
             filter: brightness(1.05);
+        }
+
+        .submit-btn:disabled {
+            background: #666666;
+            color: #999999;
+            cursor: not-allowed;
+            opacity: 0.5;
+            transform: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            filter: none;
+        }
+
+        .submit-btn i {
+            margin-right: 8px;
+            font-size: 0.95em;
+        }
         }
 
         .form-note {
@@ -1425,8 +1491,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <textarea id="about" name="about" class="form-textarea" required><?php echo htmlspecialchars($formData['about'], ENT_QUOTES, 'UTF-8'); ?></textarea>
                 </div>
 
+                <?php if ($recaptchaFrontendEnabled && $recaptchaVersion === 'v2_checkbox'): ?>
+                    <div class="form-group full-width" style="display:flex; justify-content:center;">
+                        <div class="g-recaptcha" data-sitekey="<?php echo htmlspecialchars($recaptchaSiteKey, ENT_QUOTES, 'UTF-8'); ?>" data-theme="<?php echo htmlspecialchars($recaptchaTheme, ENT_QUOTES, 'UTF-8'); ?>" data-callback="onRecaptchaSuccess" data-expired-callback="onRecaptchaExpired"></div>
+                    </div>
+                <?php elseif ($recaptchaFrontendEnabled && $recaptchaVersion === 'v3'): ?>
+                    <input type="hidden" name="g-recaptcha-response" id="contact-recaptcha-token" value="">
+                <?php endif; ?>
+
                 <div class="form-group full-width">
-                    <button type="submit" class="submit-btn">Send Message</button>
+                    <button type="submit" class="submit-btn" id="contactSubmitBtn" disabled>
+                        <i class="fas fa-lock"></i> Please verify captcha
+                    </button>
                 </div>
             </form>
         </div>
@@ -1554,6 +1630,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php include './footer.php'; ?>
 
     <script>
+        const AITF_RECAPTCHA_ENABLED = <?php echo $recaptchaFrontendEnabled ? 'true' : 'false'; ?>;
+        const AITF_RECAPTCHA_VERSION = <?php echo json_encode($recaptchaVersion); ?>;
+        const AITF_RECAPTCHA_SITE_KEY = <?php echo json_encode($recaptchaSiteKey); ?>;
+        const AITF_RECAPTCHA_ACTION = <?php echo json_encode($recaptchaAction); ?>;
+
+        // reCAPTCHA v2 callback to enable submit button
+        function onRecaptchaSuccess() {
+            const submitBtn = document.getElementById('contactSubmitBtn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+            }
+        }
+
+        // reCAPTCHA v2 expired callback to disable submit button
+        function onRecaptchaExpired() {
+            const submitBtn = document.getElementById('contactSubmitBtn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-lock"></i> Please verify captcha';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // For v2 checkbox, button is disabled by default and enabled via callback
+            if (AITF_RECAPTCHA_ENABLED && AITF_RECAPTCHA_VERSION === 'v2_checkbox') {
+                const form = document.querySelector('form.contact-form');
+                if (form) {
+                    form.addEventListener('submit', function (e) {
+                        const response = grecaptcha.getResponse();
+                        if (!response) {
+                            e.preventDefault();
+                            alert('Please complete the reCAPTCHA verification.');
+                            return false;
+                        }
+                    });
+                }
+            }
+
+            // For v3, handle token generation
+            if (AITF_RECAPTCHA_ENABLED && AITF_RECAPTCHA_VERSION === 'v3' && typeof grecaptcha !== 'undefined') {
+                const form = document.querySelector('form.contact-form');
+                const tokenInput = document.getElementById('contact-recaptcha-token');
+                if (form && tokenInput) {
+                    form.addEventListener('submit', function (e) {
+                        if (tokenInput.value) return;
+                        e.preventDefault();
+                        grecaptcha.execute(AITF_RECAPTCHA_SITE_KEY, { action: AITF_RECAPTCHA_ACTION }).then((token) => {
+                            tokenInput.value = token || '';
+                            form.submit();
+                        }).catch(() => {
+                            form.submit();
+                        });
+                    });
+                }
+            }
+        });
+
         const isMobileDevice = () => /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
         document.querySelectorAll('.phone-link').forEach(link => {
             link.addEventListener('click', (e) => {

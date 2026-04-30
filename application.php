@@ -5,6 +5,25 @@ $success_message = '';
 $error_message = '';
 $applications = [];
 
+$recaptchaHelperPath = __DIR__ . '/include/recaptcha_helper.php';
+if (file_exists($recaptchaHelperPath)) {
+    require_once $recaptchaHelperPath;
+}
+$recaptchaConfig = function_exists('aitf_get_recaptcha_config') ? aitf_get_recaptcha_config() : [
+    'enabled' => false,
+    'version' => 'v2_checkbox',
+    'site_key' => '',
+    'action' => 'submit',
+    'theme' => 'light'
+];
+$recaptchaReady = function_exists('aitf_is_recaptcha_ready') ? aitf_is_recaptcha_ready() : false;
+$recaptchaBypass = function_exists('aitf_should_bypass_recaptcha') ? aitf_should_bypass_recaptcha() : false;
+$recaptchaFrontendEnabled = $recaptchaReady && !$recaptchaBypass;
+$recaptchaVersion = (string)($recaptchaConfig['version'] ?? 'v2_checkbox');
+$recaptchaSiteKey = (string)($recaptchaConfig['site_key'] ?? '');
+$recaptchaTheme = (string)($recaptchaConfig['theme'] ?? 'light');
+$recaptchaAction = (string)($recaptchaConfig['action'] ?? 'submit');
+
 $mailConfig = [
     'host' => 'smtpout.secureserver.net',
     'port' => 587,
@@ -107,6 +126,16 @@ if (isset($db)) {
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $error_message = 'Please enter a valid email address.';
         } else {
+            if ($recaptchaFrontendEnabled) {
+                $token = isset($_POST['g-recaptcha-response']) ? $_POST['g-recaptcha-response'] : '';
+                $remoteIp = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '';
+                $verify = function_exists('aitf_verify_recaptcha') ? aitf_verify_recaptcha($token, $remoteIp) : ['success' => false];
+                if (empty($verify['success'])) {
+                    $error_message = 'Captcha verification failed. Please try again.';
+                }
+            }
+
+            if ($error_message === '') {
             $site_address = getOnlineAuditPostValue('site_address');
             $office_address = getOnlineAuditPostValue('office_address');
             $contact_designation = getOnlineAuditPostValue('contact_designation');
@@ -429,6 +458,7 @@ if (isset($db)) {
                     $error_message = 'There was a problem submitting your application. Please try again later.';
                 }
             }
+            }
         }
 
     try {
@@ -448,6 +478,11 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
 <head>
     <?php include './headsource.php'; ?>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+    <?php if ($recaptchaFrontendEnabled && $recaptchaVersion === 'v2_checkbox'): ?>
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <?php elseif ($recaptchaFrontendEnabled && $recaptchaVersion === 'v3'): ?>
+        <script src="https://www.google.com/recaptcha/api.js?render=<?php echo htmlspecialchars($recaptchaSiteKey, ENT_QUOTES, 'UTF-8'); ?>" async defer></script>
+    <?php endif; ?>
     <style>
         :root {
             --app-bg: #f7f7fb;
@@ -1395,6 +1430,13 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                 </div>
                                 <div class="col-md-12" id="submit-area">
                                     <div id="required-warning" class="required-warning">Important fields are missing.</div>
+                                    <?php if ($recaptchaFrontendEnabled && $recaptchaVersion === 'v2_checkbox'): ?>
+                                        <div style="display:flex; justify-content:center; margin: 12px 0;">
+                                            <div class="g-recaptcha" data-sitekey="<?php echo htmlspecialchars($recaptchaSiteKey, ENT_QUOTES, 'UTF-8'); ?>" data-theme="<?php echo htmlspecialchars($recaptchaTheme, ENT_QUOTES, 'UTF-8'); ?>"></div>
+                                        </div>
+                                    <?php elseif ($recaptchaFrontendEnabled && $recaptchaVersion === 'v3'): ?>
+                                        <input type="hidden" name="g-recaptcha-response" id="application-recaptcha-token" value="">
+                                    <?php endif; ?>
                                     <button type="submit" class="submit-btn">Submit Application</button>
                                 </div>
                             </div>
@@ -1528,6 +1570,11 @@ If you are completing the application offline, please download our Audit Applica
 
     <script>
         (function () {
+            var AITF_RECAPTCHA_ENABLED = <?php echo $recaptchaFrontendEnabled ? 'true' : 'false'; ?>;
+            var AITF_RECAPTCHA_VERSION = <?php echo json_encode($recaptchaVersion); ?>;
+            var AITF_RECAPTCHA_SITE_KEY = <?php echo json_encode($recaptchaSiteKey); ?>;
+            var AITF_RECAPTCHA_ACTION = <?php echo json_encode($recaptchaAction); ?>;
+
             var form = document.getElementById('online-application-form-main');
             if (!form) return;
 
@@ -1886,6 +1933,20 @@ If you are completing the application offline, please download our Audit Applica
             }
 
             form.addEventListener('submit', function (e) {
+                if (AITF_RECAPTCHA_ENABLED && AITF_RECAPTCHA_VERSION === 'v3' && typeof grecaptcha !== 'undefined') {
+                    var tokenInput = document.getElementById('application-recaptcha-token');
+                    if (tokenInput && !tokenInput.value) {
+                        e.preventDefault();
+                        grecaptcha.execute(AITF_RECAPTCHA_SITE_KEY, { action: AITF_RECAPTCHA_ACTION }).then(function (token) {
+                            tokenInput.value = token || '';
+                            form.submit();
+                        }).catch(function () {
+                            form.submit();
+                        });
+                        return false;
+                    }
+                }
+
                 if (declarationCheckbox && !declarationCheckbox.checked) {
                     alert('Please confirm the declaration before submitting the application.');
                     e.preventDefault();

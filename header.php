@@ -26,7 +26,7 @@ include 'schedule2servelance.php';
 include 'utility.php';
 ?>
 <head>
-    <title>Varkley</title>
+    <title>Varkly Global</title>
 </head>
 <style>
     /*@media print{@page {size: landscape}}*/

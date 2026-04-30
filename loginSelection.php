@@ -1,5 +1,22 @@
 <?php
 session_start();
+$recaptchaHelperPath = __DIR__ . '/include/recaptcha_helper.php';
+if (file_exists($recaptchaHelperPath)) {
+    require_once $recaptchaHelperPath;
+}
+$recaptchaFrontend = function_exists('aitf_get_recaptcha_frontend_config') ? aitf_get_recaptcha_frontend_config() : [
+    'enabled' => true,
+    'version' => 'v2_checkbox',
+    'site_key' => '6LesEtlsAAAAANCPXY9V5jFkOKv7Gd4YN6WLkYVt',
+    'action' => 'submit',
+    'theme' => 'light'
+];
+$recaptchaBypass = function_exists('aitf_should_bypass_recaptcha') ? aitf_should_bypass_recaptcha() : false;
+$recaptchaFrontendEnabled = !empty($recaptchaFrontend['enabled']) && !$recaptchaBypass && trim((string)$recaptchaFrontend['site_key']) !== '';
+$recaptchaVersion = (string)($recaptchaFrontend['version'] ?? 'v2_checkbox');
+$recaptchaSiteKey = (string)($recaptchaFrontend['site_key'] ?? '');
+$recaptchaTheme = (string)($recaptchaFrontend['theme'] ?? 'light');
+$recaptchaAction = (string)($recaptchaFrontend['action'] ?? 'submit');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -8,6 +25,11 @@ session_start();
         <title>varkly- Login</title>
         <!-- Font Awesome for icons -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <?php if ($recaptchaFrontendEnabled && $recaptchaVersion === 'v2_checkbox'): ?>
+            <script src="https://www.google.com/recaptcha/api.js?onload=aitfRecaptchaOnload&render=explicit" async defer></script>
+        <?php elseif ($recaptchaFrontendEnabled && $recaptchaVersion === 'v3'): ?>
+            <script src="https://www.google.com/recaptcha/api.js?render=<?php echo htmlspecialchars($recaptchaSiteKey, ENT_QUOTES, 'UTF-8'); ?>" async defer></script>
+        <?php endif; ?>
         <style>
             @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
             
@@ -353,11 +375,26 @@ session_start();
                 transition: all 0.2s ease;
             }
 
-            .btn-primary:hover {
+            .btn-primary:hover:not(:disabled) {
                 background: #333333;
                 border-color: #333333;
                 transform: translateY(-1px);
                 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            .btn-primary:disabled {
+                background: #cccccc;
+                border-color: #cccccc;
+                color: #666666;
+                cursor: not-allowed;
+                opacity: 0.6;
+                transform: none;
+                box-shadow: none;
+            }
+
+            .btn i {
+                margin-right: 8px;
+                font-size: 0.9em;
             }
 
             .btn-block {
@@ -668,8 +705,18 @@ session_start();
                             </div>
                         </div>
                     </div>
+
+                    <?php if ($recaptchaFrontendEnabled && $recaptchaVersion === 'v2_checkbox'): ?>
+                        <div class="form-group" style="display:flex; justify-content:center;">
+                            <div id="recaptcha-admin"></div>
+                        </div>
+                    <?php elseif ($recaptchaFrontendEnabled && $recaptchaVersion === 'v3'): ?>
+                        <input type="hidden" name="g-recaptcha-response" id="admin-recaptcha-token" value="">
+                    <?php endif; ?>
                     
-                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    <button type="submit" class="btn btn-primary btn-block" disabled>
+                        <i class="fas fa-lock"></i> Please verify captcha
+                    </button>
                 </form>
 
                 <!-- Client Login Form -->
@@ -694,8 +741,18 @@ session_start();
                             </div>
                         </div>
                     </div>
+
+                    <?php if ($recaptchaFrontendEnabled && $recaptchaVersion === 'v2_checkbox'): ?>
+                        <div class="form-group" style="display:flex; justify-content:center;">
+                            <div id="recaptcha-client"></div>
+                        </div>
+                    <?php elseif ($recaptchaFrontendEnabled && $recaptchaVersion === 'v3'): ?>
+                        <input type="hidden" name="g-recaptcha-response" id="client-recaptcha-token" value="">
+                    <?php endif; ?>
                     
-                    <button type="submit" name="login" class="btn btn-primary btn-block">Sign In</button>
+                    <button type="submit" name="login" class="btn btn-primary btn-block" disabled>
+                        <i class="fas fa-lock"></i> Please verify captcha
+                    </button>
                 </form>
 
                 <div class="form-footer">
@@ -708,6 +765,71 @@ session_start();
         </div>
 
         <script>
+            const AITF_RECAPTCHA_ENABLED = <?php echo $recaptchaFrontendEnabled ? 'true' : 'false'; ?>;
+            const AITF_RECAPTCHA_VERSION = <?php echo json_encode($recaptchaVersion); ?>;
+            const AITF_RECAPTCHA_SITE_KEY = <?php echo json_encode($recaptchaSiteKey); ?>;
+            const AITF_RECAPTCHA_THEME = <?php echo json_encode($recaptchaTheme); ?>;
+            const AITF_RECAPTCHA_ACTION = <?php echo json_encode($recaptchaAction); ?>;
+            let aitfRecaptchaAdminId = null;
+            let aitfRecaptchaClientId = null;
+
+            function aitfRecaptchaOnload() {
+                if (!AITF_RECAPTCHA_ENABLED || AITF_RECAPTCHA_VERSION !== 'v2_checkbox' || typeof grecaptcha === 'undefined') {
+                    return;
+                }
+                const adminEl = document.getElementById('recaptcha-admin');
+                const clientEl = document.getElementById('recaptcha-client');
+                if (adminEl) {
+                    aitfRecaptchaAdminId = grecaptcha.render(adminEl, {
+                        'sitekey': AITF_RECAPTCHA_SITE_KEY,
+                        'theme': AITF_RECAPTCHA_THEME,
+                        'callback': onAdminRecaptchaSuccess,
+                        'expired-callback': onAdminRecaptchaExpired
+                    });
+                }
+                if (clientEl) {
+                    aitfRecaptchaClientId = grecaptcha.render(clientEl, {
+                        'sitekey': AITF_RECAPTCHA_SITE_KEY,
+                        'theme': AITF_RECAPTCHA_THEME,
+                        'callback': onClientRecaptchaSuccess,
+                        'expired-callback': onClientRecaptchaExpired
+                    });
+                }
+            }
+
+            // Callback functions for reCAPTCHA v2
+            function onAdminRecaptchaSuccess() {
+                const submitBtn = document.querySelector('#admin-login-form button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+                }
+            }
+
+            function onAdminRecaptchaExpired() {
+                const submitBtn = document.querySelector('#admin-login-form button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-lock"></i> Please verify captcha';
+                }
+            }
+
+            function onClientRecaptchaSuccess() {
+                const submitBtn = document.querySelector('#client-login-form button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+                }
+            }
+
+            function onClientRecaptchaExpired() {
+                const submitBtn = document.querySelector('#client-login-form button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-lock"></i> Please verify captcha';
+                }
+            }
+
             document.addEventListener('DOMContentLoaded', function () {
                 // Tab switching functionality
                 const tabButtons = document.querySelectorAll('.tab-btn');
@@ -738,6 +860,15 @@ session_start();
                             form.style.display = 'none';
                         });
                         document.getElementById(`${tabName}-login-form`).style.display = 'block';
+
+                        if (AITF_RECAPTCHA_ENABLED && AITF_RECAPTCHA_VERSION === 'v2_checkbox' && typeof grecaptcha !== 'undefined') {
+                            if (tabName === 'admin' && aitfRecaptchaAdminId !== null) {
+                                grecaptcha.reset(aitfRecaptchaAdminId);
+                            }
+                            if (tabName === 'client' && aitfRecaptchaClientId !== null) {
+                                grecaptcha.reset(aitfRecaptchaClientId);
+                            }
+                        }
                     });
                 });
                 
@@ -769,6 +900,31 @@ session_start();
                 const forms = document.querySelectorAll('.login-form');
                 forms.forEach(form => {
                     form.addEventListener('submit', function(e) {
+                        if (AITF_RECAPTCHA_ENABLED) {
+                            if (AITF_RECAPTCHA_VERSION === 'v2_checkbox' && typeof grecaptcha !== 'undefined') {
+                                const isAdmin = this.id === 'admin-login-form';
+                                const wid = isAdmin ? aitfRecaptchaAdminId : aitfRecaptchaClientId;
+                                const token = wid !== null ? grecaptcha.getResponse(wid) : '';
+                                if (!token) {
+                                    e.preventDefault();
+                                    alert('Please complete the captcha.');
+                                    return;
+                                }
+                            }
+
+                            if (AITF_RECAPTCHA_VERSION === 'v3' && typeof grecaptcha !== 'undefined') {
+                                e.preventDefault();
+                                const isAdmin = this.id === 'admin-login-form';
+                                const tokenInput = document.getElementById(isAdmin ? 'admin-recaptcha-token' : 'client-recaptcha-token');
+                                grecaptcha.execute(AITF_RECAPTCHA_SITE_KEY, { action: AITF_RECAPTCHA_ACTION }).then((token) => {
+                                    if (tokenInput) tokenInput.value = token || '';
+                                    this.submit();
+                                }).catch(() => {
+                                    this.submit();
+                                });
+                                return;
+                            }
+                        }
                         // Let the form submit normally
                         // Just show loading state briefly
                         const submitBtn = this.querySelector('button[type="submit"]');

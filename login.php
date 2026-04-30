@@ -5,12 +5,34 @@ include_once 'dbConnect.php';
 date_default_timezone_set('Asia/Kolkata');
 include 'utility.php';
 
+$recaptchaHelperPath = __DIR__ . '/include/recaptcha_helper.php';
+if (file_exists($recaptchaHelperPath)) {
+    require_once $recaptchaHelperPath;
+}
+
 // Bail out early if DB connection failed so prepare() isn't called on null
 if (!isset($db) || !$db) {
     error_log('DB connection is not available; aborting login.');
     $_SESSION['login_error'] = true;
     header("Location: loginSelection.php");
     exit;
+}
+
+if (
+    strtoupper($_SERVER['REQUEST_METHOD']) === 'POST'
+    && function_exists('aitf_is_recaptcha_ready')
+    && aitf_is_recaptcha_ready()
+    && function_exists('aitf_should_bypass_recaptcha')
+    && !aitf_should_bypass_recaptcha()
+) {
+    $token = isset($_POST['g-recaptcha-response']) ? $_POST['g-recaptcha-response'] : '';
+    $remoteIp = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '';
+    $verify = function_exists('aitf_verify_recaptcha') ? aitf_verify_recaptcha($token, $remoteIp) : ['success' => false];
+    if (empty($verify['success'])) {
+        $_SESSION['login_error'] = true;
+        header("Location: loginSelection.php");
+        exit;
+    }
 }
 
 // Ensure at least one admin user exists in a fresh database
