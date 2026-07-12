@@ -38,7 +38,7 @@ if (
 // Ensure at least one admin user exists in a fresh database
 try {
     $checkUserCount = $db->query("SELECT COUNT(*) FROM user");
-    $totalUsers = (int)$checkUserCount->fetchColumn();
+    $totalUsers = (int) $checkUserCount->fetchColumn();
     if ($totalUsers === 0) {
         $seedPassword = password_hash('Admin@123', PASSWORD_DEFAULT);
         $seed = $db->prepare("INSERT INTO user (user_name, abbreviation, email_id, password, role) VALUES (:name, :abbr, :email, :pwd, :role)");
@@ -55,7 +55,7 @@ try {
         $checkAdmin = $db->prepare("SELECT * FROM user WHERE LOWER(email_id) = LOWER(:email) LIMIT 1");
         $checkAdmin->execute([':email' => 'admin@aitf.com']);
         $adminUser = $checkAdmin->fetch();
-        
+
         if (!$adminUser) {
             // Create admin user if not exists
             $seedPassword = password_hash('Admin@123', PASSWORD_DEFAULT);
@@ -76,10 +76,10 @@ try {
 
 
 if (isset($_POST['useremail']) && !empty($_POST['useremail']) && isset($_POST['password']) && !empty($_POST['password'])) {
-    
+
     // Debug: Log incoming data
     error_log('Login attempt - Email: ' . $_POST['useremail'] . ' Password length: ' . strlen($_POST['password']));
-    
+
     // Check database connection first
     if (!isset($db) || !$db) {
         error_log('Login failed: No database connection available');
@@ -87,7 +87,7 @@ if (isset($_POST['useremail']) && !empty($_POST['useremail']) && isset($_POST['p
         header("Location: loginSelection.php");
         exit;
     }
-    
+
     try {
         // Single query fetch instead of count + fetch
         // Case-insensitive email lookup to avoid mismatch on casing
@@ -140,10 +140,10 @@ if (isset($_POST['useremail']) && !empty($_POST['useremail']) && isset($_POST['p
             $_SESSION['role'] = $row['role'];
             $_SESSION['abbrevation'] = $row['abbreviation'];
             error_log('Login success for user_id ' . $row['user_id'] . ' email ' . $row['email_id'] . ' role ' . $row['role']);
-            
+
             // Clear any existing login errors
             unset($_SESSION['login_error']);
-            
+
             if (Utitlity::checkForUserAdmin()) {
                 header("Location: homePage.php");
                 exit;

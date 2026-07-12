@@ -485,865 +485,785 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
     <?php endif; ?>
     <style>
         :root {
-            --app-bg: #f7f7fb;
+            --app-bg: #f8fafc;
             --app-surface: #ffffff;
-            --app-text: #0f172a;
-            --app-muted: rgba(15, 23, 42, 0.72);
-            --app-border: rgba(15, 23, 42, 0.10);
-            --app-shadow: 0 18px 52px rgba(15, 23, 42, 0.12);
-            --app-shadow-sm: 0 10px 30px rgba(15, 23, 42, 0.10);
-            --app-accent: #f97316;
-            --app-accent-2: #06b6d4;
-            --app-success: #16a34a;
-            --app-danger: #dc2626;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+            --app-text: #1e293b;
+            --app-muted: #64748b;
+            --app-border: #e2e8f0;
+            --app-accent: #3b82f6;
+            --app-accent-soft: rgba(59, 130, 246, 0.1);
+            --app-success: #10b981;
+            --app-danger: #ef4444;
+            --app-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --app-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-lg: 1rem;
+            --radius-md: 0.75rem;
         }
         
         body {
-            background: radial-gradient(1200px 520px at 10% 14%, rgba(249, 115, 22, 0.12), transparent 60%),
-                        radial-gradient(1080px 560px at 92% 8%, rgba(6, 182, 212, 0.12), transparent 58%),
-                        var(--app-bg);
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: var(--app-bg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
             color: var(--app-text);
-            min-height: 100vh;
-            overflow-x: hidden;
-            padding-top: 100px;
-        }
-
-        .app-shell {
-            position: relative;
+            line-height: 1.6;
         }
 
         .app-hero {
-            padding: 128px 0 56px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 80px 0 120px;
+            color: white;
+            text-align: center;
             position: relative;
             overflow: hidden;
-        }
-
-        .app-hero::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            background:
-                radial-gradient(820px 380px at 20% 28%, rgba(249, 115, 22, 0.24), transparent 62%),
-                radial-gradient(780px 380px at 84% 30%, rgba(6, 182, 212, 0.20), transparent 62%),
-                linear-gradient(135deg, #0b1226 0%, #0a1222 40%, #07111f 100%);
-            opacity: 1;
-            z-index: 0;
         }
 
         .app-hero::after {
             content: '';
             position: absolute;
-            inset: 0;
-            background-image:
-                radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-            background-size: 18px 18px;
-            opacity: 0.16;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .app-hero .container {
-            position: relative;
-            z-index: 1;
-        }
-
-        .app-hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 14px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: rgba(255, 255, 255, 0.86);
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            margin-bottom: 16px;
-            backdrop-filter: blur(8px);
-        }
-
-        .app-hero-badge span {
-            display: inline-flex;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--app-accent), var(--app-accent-2));
-            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.14);
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--app-bg);
+            clip-path: ellipse(60% 100% at 50% 100%);
         }
 
         .app-hero-title {
-            margin: 0;
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-size: 2.5rem;
             font-weight: 800;
-            letter-spacing: 0.01em;
-            color: #ffffff;
-            line-height: 1.05;
-        }
-
-        .app-hero-title-em {
-            display: block;
-            margin-top: 10px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: clamp(0.95rem, 2vw, 1.15rem);
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.80);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-        }
-
-        .app-hero-divider {
-            width: 72px;
-            height: 4px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--app-accent), var(--app-accent-2));
-            margin: 18px auto 0;
-            box-shadow: 0 12px 34px rgba(249, 115, 22, 0.22);
+            margin-bottom: 1rem;
         }
 
         .app-hero-desc {
-            margin: 22px auto 0;
-            max-width: 860px;
-            color: rgba(255, 255, 255, 0.84);
-            font-size: 1.05rem;
-            line-height: 1.85;
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
         }
 
-        .app-hero-desc strong {
-            color: rgba(255, 255, 255, 0.96);
-            font-weight: 800;
-        }
-
-        .app-form-section {
-            padding: 34px 0 40px;
-        }
-
-        .form-card {
-            background: var(--app-surface);
-            border: 1px solid var(--app-border);
-            border-radius: 18px;
-            padding: 28px;
-            margin: 0 0 24px;
-            box-shadow: var(--app-shadow-sm);
+        /* Multi-step indicator */
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin: -60px auto 40px;
+            max-width: 800px;
             position: relative;
-            overflow: hidden;
+            z-index: 10;
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--app-shadow-lg);
         }
 
-        .form-card::before {
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--app-bg);
+            border: 2px solid var(--app-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--app-muted);
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .step.active .step-icon {
+            background: var(--app-accent);
+            border-color: var(--app-accent);
+            color: white;
+            box-shadow: 0 0 0 4px var(--app-accent-soft);
+        }
+
+        .step.completed .step-icon {
+            background: var(--app-success);
+            border-color: var(--app-success);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--app-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .step.active .step-label {
+            color: var(--app-accent);
+        }
+
+        .step:not(:last-child)::after {
             content: '';
             position: absolute;
-            left: 0;
-            top: 0;
-            height: 4px;
+            top: 20px;
+            left: 50%;
             width: 100%;
-            background: linear-gradient(90deg, var(--app-accent), var(--app-accent-2));
+            height: 2px;
+            background: var(--app-border);
+            z-index: 1;
         }
 
-        .form-card h4 {
+        .step.completed:not(:last-child)::after {
+            background: var(--app-success);
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--app-surface);
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            box-shadow: var(--app-shadow-lg);
+            margin-bottom: 40px;
+            border: 1px solid var(--app-border);
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-section-title {
+            font-size: 1.75rem;
             font-weight: 800;
             color: var(--app-text);
-            margin-bottom: 18px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--app-bg);
+        }
+
+        .form-section-title i {
+            color: var(--app-accent);
+            background: var(--app-accent-soft);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            color: var(--app-text);
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
 
         .form-control {
-            border: 1px solid rgba(15, 23, 42, 0.14);
-            border-radius: 12px;
-            padding: 12px 14px;
-            transition: box-shadow 120ms ease, border-color 120ms ease;
+            border: 1.5px solid var(--app-border);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+            background-color: #ffffff;
+            color: var(--app-text);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02) inset;
         }
 
         .form-control:focus {
-            border-color: rgba(249, 115, 22, 0.55);
-            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.16);
+            border-color: var(--app-accent);
+            box-shadow: 0 0 0 4px var(--app-accent-soft);
+            background-color: white;
+            outline: none;
         }
 
-        .submit-btn {
-            background: linear-gradient(135deg, var(--app-accent), var(--app-accent-2));
-            color: #ffffff;
-            border: 0;
-            border-radius: 999px;
-            font-weight: 900;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 14px 34px;
-            box-shadow: 0 16px 42px rgba(249, 115, 22, 0.20);
-            max-width: 260px;
-        }
-
-        .submit-btn:hover:not(:disabled) {
-            transform: translateY(-1px);
-            box-shadow: 0 22px 56px rgba(249, 115, 22, 0.24);
-        }
-
-        .alert.alert-success {
-            border: 1px solid rgba(22, 163, 74, 0.20);
-            background: rgba(22, 163, 74, 0.10);
-            color: rgba(6, 95, 70, 1);
-        }
-
-        .alert.alert-danger {
-            border: 1px solid rgba(220, 38, 38, 0.22);
-            background: rgba(220, 38, 38, 0.08);
-            color: rgba(127, 29, 29, 1);
-        }
-        .app-shell .container {
-            max-width: 1120px;
-        }
-
-        #online-application-form .row {
-            row-gap: 10px;
-        }
-
-        #online-application-form .form-group {
-            margin-bottom: 18px;
-        }
-
-        #online-application-form .form-group > label {
-            display: block !important;
-            float: none !important;
-            width: auto !important;
-            margin: 0 0 8px 0 !important;
-            color: var(--app-muted);
-            font-weight: 700;
-            font-size: 0.95rem;
-            line-height: 1.35;
-        }
-
-        #online-application-form .form-group .form-control,
-        #online-application-form .form-group textarea.form-control,
-        #online-application-form .form-group select.form-control {
-            width: 100% !important;
-            max-width: none !important;
-            display: block !important;
-        }
-
-        #online-application-form textarea.form-control {
-            min-height: 104px;
-        }
-
-        #online-application-form .form-group > div > label {
-            display: inline-flex !important;
-            align-items: center;
-            gap: 8px;
-            margin: 0 16px 8px 0 !important;
-            color: rgba(15, 23, 42, 0.86);
-            font-weight: 650;
-            font-size: 0.92rem;
-        }
-
-        #online-application-form .form-group > div > label input[type="radio"],
-        #online-application-form .form-group > div > label input[type="checkbox"] {
-            margin: 0;
+        .form-control::placeholder {
+            color: #cbd5e1;
         }
 
         .required-label {
             color: var(--app-danger);
-            font-weight: 800;
-            margin-left: 4px;
         }
 
-        input[type="number"]::-webkit-outer-spin-button,
-        input[type="number"]::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        input[type="number"] {
-            -moz-appearance: textfield;
-        }
-
-        .signature-upload {
+        /* Custom Radio/Checkbox */
+        .custom-control-group {
             display: flex;
-            flex-direction: column;
-            gap: 12px;
-            background: rgba(15, 23, 42, 0.02);
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .custom-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--app-text);
+        }
+
+        /* Buttons */
+        .form-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--app-border);
+        }
+
+        .btn-app {
+            padding: 12px 32px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+
+        .btn-next {
+            background: var(--app-accent);
+            color: white;
+        }
+
+        .btn-next:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-prev {
+            background: white;
+            color: var(--app-text);
             border: 1px solid var(--app-border);
-            border-radius: 14px;
-            padding: 16px;
         }
 
-        .signature-upload-input small {
-            color: var(--app-muted);
+        .btn-prev:hover {
+            background: var(--app-bg);
+            border-color: var(--app-muted);
         }
 
-        .signature-upload-input input[type="file"] {
+        .submit-btn {
+            background: var(--app-success);
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Tables */
+        .table-custom {
             width: 100%;
-            border: 1px dashed rgba(15, 23, 42, 0.22);
-            padding: 10px;
-            border-radius: 12px;
-            background: #fff;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 20px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--app-border);
+        }
+
+        .table-custom th {
+            background: #f8fafc;
+            padding: 12px;
+            font-weight: 700;
+            text-align: left;
+            border-bottom: 1px solid var(--app-border);
+        }
+
+        .table-custom td {
+            padding: 12px;
+            border-bottom: 1px solid var(--app-border);
+        }
+
+        .employee-structure-table input {
+            padding: 8px;
+            text-align: center;
+        }
+
+        .note-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .signature-box {
+            background: #f8fafc;
+            border: 2px dashed var(--app-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            text-align: center;
+            margin-top: 20px;
         }
 
         .signature-preview {
-            min-height: 130px;
-            max-width: 320px;
-            border: 1px dashed rgba(15, 23, 42, 0.22);
-            border-radius: 12px;
-            background: #ffffff;
+            max-width: 300px;
+            margin: 16px auto;
+            min-height: 100px;
+            background: white;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 10px;
-            color: rgba(15, 23, 42, 0.45);
-            font-size: 0.92rem;
-            margin-top: 4px;
-        }
-
-        #sign-image-preview img {
-            max-height: 160px;
-            max-width: 260px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-        }
-
-        .required-warning {
-            text-align: center;
-            color: rgba(217, 119, 6, 1);
-            font-weight: 800;
-            font-size: 0.95rem;
-            margin-top: 8px;
-            display: none;
-        }
-
-        .submit-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 20, 25, 0.72);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 16px;
-            color: #e7e9ea;
-            font-weight: 700;
-            letter-spacing: 0.2px;
-            z-index: 2000;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease;
-        }
-
-        .submit-overlay.show {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .loader-ring {
-            width: 56px;
-            height: 56px;
-            border: 4px solid rgba(255, 255, 255, 0.16);
-            border-top-color: var(--app-accent);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .pdf-container {
-            background: var(--app-surface);
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: var(--app-shadow-sm);
             border: 1px solid var(--app-border);
-            margin: 24px 0;
-            overflow: hidden;
-        }
-
-        .pdf-container embed {
-            width: 100%;
-            height: 700px;
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.10);
         }
 
         @media (max-width: 768px) {
-            .app-hero {
-                padding: 118px 0 44px;
+            .step-indicator {
+                padding: 10px;
+                margin-top: -30px;
             }
-
-            .pdf-container embed {
-                height: 520px;
+            .step-label {
+                display: none;
             }
-
             .form-card {
-                padding: 20px 16px;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .app-hero {
-                padding: 110px 0 40px;
+                padding: 20px;
             }
         }
     </style>
 </head>
 
-    <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
-        <?php include './headerSource.php'; ?>
-    
+<body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
+    <?php include './headerSource.php'; ?>
+
     <div class="app-shell">
-        <section class="section app-hero">
+        <section class="app-hero">
             <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-10">
-                        <div style="text-align: center;">
-                            <div class="app-hero-badge"><span aria-hidden="true"></span> Varkly Global • Online Application</div>
-                            <h1 class="app-hero-title">
-                                Application Form
-                            
-                            </h1>
-                            <div class="app-hero-divider" aria-hidden="true"></div>
-                            <p class="app-hero-desc">
-                                Please fill out the form below to submit your application for certification.
-                                <br>
-                                <strong>Tip:</strong> Keep your organization details ready for a smooth submission.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                <h1 class="app-hero-title">Certification Application</h1>
+                <p class="app-hero-desc">Take the first step towards global quality standards. Fill out the application form below.</p>
             </div>
         </section>
 
-        <section class="section app-form-section" id="online-application-form">
         <div class="container">
+            <div class="step-indicator">
+                <div class="step active" data-step="1">
+                    <div class="step-icon">1</div>
+                    <div class="step-label">Organization</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-icon">2</div>
+                    <div class="step-label">Details</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-icon">3</div>
+                    <div class="step-label">Structure</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-icon">4</div>
+                    <div class="step-label">Operations</div>
+                </div>
+                <div class="step" data-step="5">
+                    <div class="step-icon">5</div>
+                    <div class="step-label">Submit</div>
+                </div>
+            </div>
+
             <div class="row justify-content-center">
-                <div class="col-lg-10">
+                <div class="col-lg-12">
                     <div class="form-card">
                         <?php if (!empty($success_message)) { ?>
-                            <div class="alert alert-success" style="border-radius: 8px; padding: 12px 16px; margin-bottom: 20px;">
-                                <?php echo htmlspecialchars($success_message, ENT_QUOTES, 'UTF-8'); ?>
+                            <div class="alert alert-success">
+                                <i class="fa fa-check-circle"></i> <?php echo htmlspecialchars($success_message, ENT_QUOTES, 'UTF-8'); ?>
                             </div>
                         <?php } elseif (!empty($error_message)) { ?>
-                            <div class="alert alert-danger" style="border-radius: 8px; padding: 12px 16px; margin-bottom: 20px;">
-                                <?php echo htmlspecialchars($error_message, ENT_QUOTES, 'UTF-8'); ?>
+                            <div class="alert alert-danger">
+                                <i class="fa fa-exclamation-circle"></i> <?php echo htmlspecialchars($error_message, ENT_QUOTES, 'UTF-8'); ?>
                             </div>
                         <?php } ?>
-                        <form method="post" action="" enctype="multipart/form-data" id="online-application-form-main">
+
+                        <form method="post" action="" enctype="multipart/form-data" id="multi-step-form">
                             <input type="hidden" name="public_audit_application" value="1">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <h4 style="margin-bottom: 20px; font-weight: 700;">1. Data of Organisation Applying for Certification</h4>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Organization name <span class="required-label">*</span></label>
-                                        <input type="text" name="org_name" class="form-control" required value="<?php echo isset($_POST['org_name']) ? htmlspecialchars($_POST['org_name'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Contact person with designation <span class="required-label">*</span></label>
-                                        <input type="text" name="contact_person" class="form-control" required value="<?php echo isset($_POST['contact_person']) ? htmlspecialchars($_POST['contact_person'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Designation</label>
-                                        <input type="text" name="contact_designation" class="form-control" value="<?php echo isset($_POST['contact_designation']) ? htmlspecialchars($_POST['contact_designation'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Address of site to be audited <span class="required-label">*</span></label>
-                                        <textarea name="site_address" class="form-control" rows="2" required><?php echo isset($_POST['site_address']) ? htmlspecialchars($_POST['site_address'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Office address <span class="required-label">*</span></label>
-                                        <textarea name="office_address" class="form-control" rows="2" required><?php echo isset($_POST['office_address']) ? htmlspecialchars($_POST['office_address'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Telephone / Mobile <span class="required-label">*</span></label>
-                                        <input type="text" name="phone" class="form-control" required value="<?php echo isset($_POST['phone']) ? htmlspecialchars($_POST['phone'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>E-Mail Id <span class="required-label">*</span></label>
-                                        <input type="email" name="email" class="form-control" required value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Web-site <span class="required-label">*</span></label>
-                                        <input type="text" name="website" class="form-control" required value="<?php echo isset($_POST['website']) ? htmlspecialchars($_POST['website'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>GSTIN Number <span class="required-label">*</span></label>
-                                        <input type="text" name="gstin" class="form-control" required value="<?php echo isset($_POST['gstin']) ? htmlspecialchars($_POST['gstin'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">2. Company Structure</h4>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Legal status</label>
-                                        <select name="legal_status" class="form-control">
-                                            <option value="">Select</option>
-                                            <option value="Proprietary" <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Proprietary') ? 'selected' : ''; ?>>Proprietary</option>
-                                            <option value="Partnership" <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Partnership') ? 'selected' : ''; ?>>Partnership</option>
-                                            <option value="Pvt. Ltd." <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Pvt. Ltd.') ? 'selected' : ''; ?>>Pvt. Ltd.</option>
-                                            <option value="Limited" <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Limited') ? 'selected' : ''; ?>>Limited</option>
-                                            <option value="Trust" <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Trust') ? 'selected' : ''; ?>>Trust</option>
-                                            <option value="Other" <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Other') ? 'selected' : ''; ?>>Other</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Branch offices / group companies</label>
-                                        <div>
-                                            <label style="margin-right:15px;"><input type="radio" name="branch_offices" value="Yes" <?php echo (isset($_POST['branch_offices']) && $_POST['branch_offices'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
-                                            <label><input type="radio" name="branch_offices" value="No" <?php echo (isset($_POST['branch_offices']) && $_POST['branch_offices'] === 'No') ? 'checked' : ''; ?>> No</label>
+
+                            <!-- STEP 1: Organization -->
+                            <div class="form-step active" id="step-1">
+                                <h3 class="form-section-title"><i class="fa fa-building"></i> 1. Organization Information</h3>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label>Organization Name <span class="required-label">*</span></label>
+                                            <input type="text" name="org_name" class="form-control" required value="<?php echo isset($_POST['org_name']) ? htmlspecialchars($_POST['org_name'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="Enter company legal name">
                                         </div>
-                                        <textarea name="branch_details" class="form-control" rows="2" placeholder="If yes, please specify sites / branches."><?php echo isset($_POST['branch_details']) ? htmlspecialchars($_POST['branch_details'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
                                     </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>Any legal (statutory and regulatory) obligations applicable to your product / service?</label>
-                                        <div>
-                                            <label style="margin-right:15px;"><input type="radio" name="legal_obligations_applicable" value="Yes" <?php echo (isset($_POST['legal_obligations_applicable']) && $_POST['legal_obligations_applicable'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
-                                            <label><input type="radio" name="legal_obligations_applicable" value="No" <?php echo (isset($_POST['legal_obligations_applicable']) && $_POST['legal_obligations_applicable'] === 'No') ? 'checked' : ''; ?>> No</label>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>GSTIN Number <span class="required-label">*</span></label>
+                                            <input type="text" name="gstin" class="form-control" required value="<?php echo isset($_POST['gstin']) ? htmlspecialchars($_POST['gstin'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="15-digit GSTIN">
                                         </div>
-                                        <textarea name="legal_obligations" class="form-control" rows="2" placeholder="If yes, please specify."><?php echo isset($_POST['legal_obligations']) ? htmlspecialchars($_POST['legal_obligations'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Contact Person <span class="required-label">*</span></label>
+                                            <input type="text" name="contact_person" class="form-control" required value="<?php echo isset($_POST['contact_person']) ? htmlspecialchars($_POST['contact_person'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="Full Name">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Designation</label>
+                                            <input type="text" name="contact_designation" class="form-control" value="<?php echo isset($_POST['contact_designation']) ? htmlspecialchars($_POST['contact_designation'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="e.g. CEO, Manager">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Telephone / Mobile <span class="required-label">*</span></label>
+                                            <input type="text" name="phone" class="form-control" required value="<?php echo isset($_POST['phone']) ? htmlspecialchars($_POST['phone'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="+91 ...">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Email ID <span class="required-label">*</span></label>
+                                            <input type="email" name="email" class="form-control" required value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="contact@company.com">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Website</label>
+                                            <input type="text" name="website" class="form-control" value="<?php echo isset($_POST['website']) ? htmlspecialchars($_POST['website'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="www.company.com">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Legal Obligations?</label>
+                                            <div class="custom-control-group mt-2">
+                                                <label class="custom-control"><input type="radio" name="legal_obligations_applicable" value="Yes" <?php echo (isset($_POST['legal_obligations_applicable']) && $_POST['legal_obligations_applicable'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
+                                                <label class="custom-control"><input type="radio" name="legal_obligations_applicable" value="No" <?php echo (isset($_POST['legal_obligations_applicable']) && $_POST['legal_obligations_applicable'] === 'No') ? 'checked' : ''; ?>> No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label>Legal Obligations Details</label>
+                                            <textarea name="legal_obligations" class="form-control" rows="2" placeholder="If yes, please specify legal / statutory / regulatory obligations..."><?php echo isset($_POST['legal_obligations']) ? htmlspecialchars($_POST['legal_obligations'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Address of Site to be Audited <span class="required-label">*</span></label>
+                                            <textarea name="site_address" class="form-control" rows="3" required placeholder="Complete physical address of the site"><?php echo isset($_POST['site_address']) ? htmlspecialchars($_POST['site_address'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Office Address <span class="required-label">*</span></label>
+                                            <textarea name="office_address" class="form-control" rows="3" required placeholder="Registered office address"><?php echo isset($_POST['office_address']) ? htmlspecialchars($_POST['office_address'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">3. Certification Requirement</h4>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>Type of certification requested</label>
+                            </div>
+
+                            <!-- STEP 2: Company & Certification -->
+                            <div class="form-step" id="step-2">
+                                <h3 class="form-section-title"><i class="fa fa-info-circle"></i> 2. Company & Certification</h3>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Legal Status</label>
+                                            <select name="legal_status" class="form-control">
+                                                <option value="">Select Status</option>
+                                                <option value="Proprietary" <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Proprietary') ? 'selected' : ''; ?>>Proprietary</option>
+                                                <option value="Partnership" <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Partnership') ? 'selected' : ''; ?>>Partnership</option>
+                                                <option value="Pvt. Ltd." <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Pvt. Ltd.') ? 'selected' : ''; ?>>Pvt. Ltd.</option>
+                                                <option value="Limited" <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Limited') ? 'selected' : ''; ?>>Limited</option>
+                                                <option value="Trust" <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Trust') ? 'selected' : ''; ?>>Trust</option>
+                                                <option value="Other" <?php echo (isset($_POST['legal_status']) && $_POST['legal_status'] === 'Other') ? 'selected' : ''; ?>>Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Branch Offices / Group Companies?</label>
+                                            <div class="custom-control-group mt-2">
+                                                <label class="custom-control"><input type="radio" name="branch_offices" value="Yes" <?php echo (isset($_POST['branch_offices']) && $_POST['branch_offices'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
+                                                <label class="custom-control"><input type="radio" name="branch_offices" value="No" <?php echo (isset($_POST['branch_offices']) && $_POST['branch_offices'] === 'No') ? 'checked' : ''; ?>> No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Branch / Group Details</label>
+                                            <input type="text" name="branch_details" class="form-control" value="<?php echo isset($_POST['branch_details']) ? htmlspecialchars($_POST['branch_details'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="Specify sites / branches if any">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12 mt-4">
+                                        <label>Type of Certification Requested</label>
                                         <div class="row">
-                                            <div class="col-md-6">
-                                                <label><input type="checkbox" name="certification_type[]" value="First Certification" <?php echo (isset($_POST['certification_type']) && is_array($_POST['certification_type']) && in_array('First Certification', $_POST['certification_type'])) ? 'checked' : ''; ?>> First Certification</label>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label><input type="checkbox" name="certification_type[]" value="Recertification" <?php echo (isset($_POST['certification_type']) && is_array($_POST['certification_type']) && in_array('Recertification', $_POST['certification_type'])) ? 'checked' : ''; ?>> Recertification</label>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label><input type="checkbox" name="certification_type[]" value="Extension - Scope" <?php echo (isset($_POST['certification_type']) && is_array($_POST['certification_type']) && in_array('Extension - Scope', $_POST['certification_type'])) ? 'checked' : ''; ?>> Extension (Scope)</label>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label><input type="checkbox" name="certification_type[]" value="Extension - Site" <?php echo (isset($_POST['certification_type']) && is_array($_POST['certification_type']) && in_array('Extension - Site', $_POST['certification_type'])) ? 'checked' : ''; ?>> Extension (Site)</label>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label><input type="checkbox" name="certification_type[]" value="Transfer of Certificate (Change of CB)" <?php echo (isset($_POST['certification_type']) && is_array($_POST['certification_type']) && in_array('Transfer of Certificate (Change of CB)', $_POST['certification_type'])) ? 'checked' : ''; ?>> Transfer of Certificate (Change of CB)</label>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <input type="text" name="certification_type_other" class="form-control" placeholder="Other (please specify)" value="<?php echo isset($_POST['certification_type_other']) ? htmlspecialchars($_POST['certification_type_other'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-<?php
-    $isoOptions = ['ISO 9001', 'ISO 14001', 'ISO 45001', 'ISO 27001'];
-    $accrOptions = ['NABCB', 'SELF'];
-    $stdInput = isset($_POST['standard_applied']) && is_array($_POST['standard_applied']) ? $_POST['standard_applied'] : [''];
-    $accInput = isset($_POST['accreditation_requirement']) && is_array($_POST['accreditation_requirement']) ? $_POST['accreditation_requirement'] : [''];
-    $rowCount = max(count($stdInput), count($accInput), 1);
-?>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label style="display:flex; align-items:center; gap:8px;">
-                                            <span>Standards & Accreditation</span>
-                                            <button type="button" class="btn btn-sm btn-success" id="add-standard-row"><i class="fa fa-plus"></i> Add</button>
-                                        </label>
-                                        <div id="standard-rows">
-                                            <?php for ($i = 0; $i < $rowCount; $i++): 
-                                                $stdVal = isset($stdInput[$i]) ? $stdInput[$i] : '';
-                                                $accVal = isset($accInput[$i]) ? $accInput[$i] : '';
-                                            ?>
-                                            <div class="row align-items-end standard-row" style="margin-bottom:10px;">
+                                            <?php 
+                                            $types = ['First Certification', 'Recertification', 'Extension - Scope', 'Extension - Site', 'Transfer of Certificate (Change of CB)'];
+                                            foreach ($types as $type): ?>
                                                 <div class="col-md-6">
-                                                    <label>Standard applied for</label>
-                                                    <select name="standard_applied[]" class="form-control">
-                                                        <option value="">Select</option>
-                                                        <?php foreach ($isoOptions as $opt): 
-                                                            $sel = ($stdVal === $opt) ? 'selected' : '';
-                                                        ?>
-                                                            <option value="<?php echo htmlspecialchars($opt, ENT_QUOTES, 'UTF-8'); ?>" <?php echo $sel; ?>><?php echo htmlspecialchars($opt, ENT_QUOTES, 'UTF-8'); ?></option>
-                                                        <?php endforeach; ?>
-                                                    </select>
+                                                    <label class="custom-control">
+                                                        <input type="checkbox" name="certification_type[]" value="<?php echo $type; ?>" <?php echo (isset($_POST['certification_type']) && is_array($_POST['certification_type']) && in_array($type, $_POST['certification_type'])) ? 'checked' : ''; ?>>
+                                                        <?php echo $type; ?>
+                                                    </label>
                                                 </div>
-                                                <div class="col-md-6">
-                                                    <label>Accreditation requirement</label>
-                                                    <select name="accreditation_requirement[]" class="form-control">
-                                                        <option value="">Select</option>
-                                                        <?php foreach ($accrOptions as $opt): 
-                                                            $sel = ($accVal === $opt) ? 'selected' : '';
-                                                        ?>
-                                                            <option value="<?php echo htmlspecialchars($opt, ENT_QUOTES, 'UTF-8'); ?>" <?php echo $sel; ?>><?php echo htmlspecialchars($opt, ENT_QUOTES, 'UTF-8'); ?></option>
-                                                        <?php endforeach; ?>
-                                                    </select>
-                                                </div>
+                                            <?php endforeach; ?>
+                                            <div class="col-md-6">
+                                                <input type="text" name="certification_type_other" class="form-control mt-2" placeholder="Other (please specify)" value="<?php echo isset($_POST['certification_type_other']) ? htmlspecialchars($_POST['certification_type_other'], ENT_QUOTES, 'UTF-8') : ''; ?>">
                                             </div>
-                                            <?php endfor; ?>
-                                        </div>
-                                        <small style="color:#6b7280;">Use Add to include multiple ISO Standards.</small>
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>Please mention your requirement regarding Scope / Activity to be certified</label>
-                                        <textarea name="scope_requirement" class="form-control" rows="3"><?php echo isset($_POST['scope_requirement']) ? htmlspecialchars($_POST['scope_requirement'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">4. Multisite Information</h4>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Is your organisation having multisite?</label>
-                                        <div>
-                                            <label style="margin-right:15px;"><input type="radio" name="multisite" value="Yes" <?php echo (isset($_POST['multisite']) && $_POST['multisite'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
-                                            <label><input type="radio" name="multisite" value="No" <?php echo (isset($_POST['multisite']) && $_POST['multisite'] === 'No') ? 'checked' : ''; ?>> No</label>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>If yes, what functions are performed centrally?</label>
-                                        <textarea name="multisite_functions" class="form-control" rows="2" placeholder="e.g. Marketing, Purchasing, HR, Top Management, etc."><?php echo isset($_POST['multisite_functions']) ? htmlspecialchars($_POST['multisite_functions'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+
+                                    <div class="col-md-12 mt-4">
+                                        <div class="form-group">
+                                            <label style="display:flex; justify-content:space-between; align-items:center;">
+                                                Standards & Accreditation
+                                                <button type="button" class="btn btn-sm btn-app btn-next" id="add-standard-row" style="padding: 4px 12px; font-size: 0.8rem;"><i class="fa fa-plus"></i> Add Row</button>
+                                            </label>
+                                            <div id="standard-rows">
+                                                <?php
+                                                $isoOptions = ['ISO 9001', 'ISO 14001', 'ISO 45001', 'ISO 27001'];
+                                                $accrOptions = ['NABCB', 'SELF'];
+                                                $stdInput = isset($_POST['standard_applied']) && is_array($_POST['standard_applied']) ? $_POST['standard_applied'] : [''];
+                                                $accInput = isset($_POST['accreditation_requirement']) && is_array($_POST['accreditation_requirement']) ? $_POST['accreditation_requirement'] : [''];
+                                                $rowCount = max(count($stdInput), count($accInput), 1);
+                                                for ($i = 0; $i < $rowCount; $i++): 
+                                                    $stdVal = isset($stdInput[$i]) ? $stdInput[$i] : '';
+                                                    $accVal = isset($accInput[$i]) ? $accInput[$i] : '';
+                                                ?>
+                                                <div class="row standard-row mb-2">
+                                                    <div class="col-md-6">
+                                                        <select name="standard_applied[]" class="form-control">
+                                                            <option value="">Select Standard</option>
+                                                            <?php foreach ($isoOptions as $opt): ?>
+                                                                <option value="<?php echo $opt; ?>" <?php echo ($stdVal === $opt) ? 'selected' : ''; ?>><?php echo $opt; ?></option>
+                                                            <?php endforeach; ?>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <select name="accreditation_requirement[]" class="form-control">
+                                                            <option value="">Select Accreditation</option>
+                                                            <?php foreach ($accrOptions as $opt): ?>
+                                                                <option value="<?php echo $opt; ?>" <?php echo ($accVal === $opt) ? 'selected' : ''; ?>><?php echo $opt; ?></option>
+                                                            <?php endforeach; ?>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <?php endfor; ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label>Scope / Activity to be Certified</label>
+                                            <textarea name="scope_requirement" class="form-control" rows="3"><?php echo isset($_POST['scope_requirement']) ? htmlspecialchars($_POST['scope_requirement'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>List all sites to be covered (with address and key processes)</label>
-                                        <textarea name="multisite_sites" class="form-control" rows="3" placeholder="Site 1: Address, Processes / Operations&#10;Site 2: Address, Processes / Operations&#10;..."><?php echo isset($_POST['multisite_sites']) ? htmlspecialchars($_POST['multisite_sites'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                            </div>
+
+                            <!-- STEP 3: Site & Employees -->
+                            <div class="form-step" id="step-3">
+                                <h3 class="form-section-title"><i class="fa fa-users"></i> 3. Site & Employee Structure</h3>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Is your organisation multisite?</label>
+                                            <div class="custom-control-group mt-2">
+                                                <label class="custom-control"><input type="radio" name="multisite" value="Yes" <?php echo (isset($_POST['multisite']) && $_POST['multisite'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
+                                                <label class="custom-control"><input type="radio" name="multisite" value="No" <?php echo (isset($_POST['multisite']) && $_POST['multisite'] === 'No') ? 'checked' : ''; ?>> No</label>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">5. Employee Structure</h4>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="employee-structure-wrapper">
-                                        <p style="font-size: 0.9rem; color: #4b5563; margin-bottom: 8px;">
-                                            Please provide approximate number of employees by department and shift, similar to the official form.
-                                        </p>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Central Functions</label>
+                                            <input type="text" name="multisite_functions" class="form-control" value="<?php echo isset($_POST['multisite_functions']) ? htmlspecialchars($_POST['multisite_functions'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="e.g. HR, Marketing, Admin">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Sites to be Covered</label>
+                                            <input type="text" name="multisite_sites" class="form-control" value="<?php echo isset($_POST['multisite_sites']) ? htmlspecialchars($_POST['multisite_sites'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="Addresses / Key processes">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Onsite Installation?</label>
+                                            <div class="custom-control-group mt-2">
+                                                <label class="custom-control"><input type="radio" name="onsite_installation" value="Yes" <?php echo (isset($_POST['onsite_installation']) && $_POST['onsite_installation'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
+                                                <label class="custom-control"><input type="radio" name="onsite_installation" value="No" <?php echo (isset($_POST['onsite_installation']) && $_POST['onsite_installation'] === 'No') ? 'checked' : ''; ?>> No</label>
+                                            </div>
+                                            <textarea name="onsite_details" class="form-control mt-2" rows="1" placeholder="Specify if yes..."><?php echo isset($_POST['onsite_details']) ? htmlspecialchars($_POST['onsite_details'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Part-Time Personnel?</label>
+                                            <div class="custom-control-group mt-2">
+                                                <label class="custom-control"><input type="radio" name="part_time_personnel" value="Yes" <?php echo (isset($_POST['part_time_personnel']) && $_POST['part_time_personnel'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
+                                                <label class="custom-control"><input type="radio" name="part_time_personnel" value="No" <?php echo (isset($_POST['part_time_personnel']) && $_POST['part_time_personnel'] === 'No') ? 'checked' : ''; ?>> No</label>
+                                            </div>
+                                            <input type="text" name="part_time_count" class="form-control mt-2" placeholder="Count if any" value="<?php echo isset($_POST['part_time_count']) ? htmlspecialchars($_POST['part_time_count'], ENT_QUOTES, 'UTF-8') : ''; ?>">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Audit Exclusions?</label>
+                                            <div class="custom-control-group mt-2">
+                                                <label class="custom-control"><input type="radio" name="employees_excluded" value="Yes" <?php echo (isset($_POST['employees_excluded']) && $_POST['employees_excluded'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
+                                                <label class="custom-control"><input type="radio" name="employees_excluded" value="No" <?php echo (isset($_POST['employees_excluded']) && $_POST['employees_excluded'] === 'No') ? 'checked' : ''; ?>> No</label>
+                                            </div>
+                                            <textarea name="employees_excluded_details" class="form-control mt-2" rows="1" placeholder="Exclude details..."><?php echo isset($_POST['employees_excluded_details']) ? htmlspecialchars($_POST['employees_excluded_details'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12 mt-4">
+                                        <label>Employee Structure</label>
                                         <div class="table-responsive">
                                             <table class="table table-bordered employee-structure-table" id="employee-structure-table">
-                                                <thead>
+                                                <thead class="bg-light">
                                                     <tr>
-                                                        <th rowspan="2" style="vertical-align: middle; min-width: 180px;">Department</th>
-                                                        <th colspan="2" style="text-align: center;">General shift</th>
-                                                        <th colspan="2" style="text-align: center;">Shift I</th>
-                                                        <th colspan="2" style="text-align: center;">Shift II</th>
-                                                        <th colspan="2" style="text-align: center;">Shift III</th>
+                                                        <th rowspan="2" class="align-middle">Department</th>
+                                                        <th colspan="2" class="text-center">General</th>
+                                                        <th colspan="2" class="text-center">Shift I</th>
+                                                        <th colspan="2" class="text-center">Shift II</th>
                                                     </tr>
                                                     <tr>
-                                                        <th style="text-align: center;">Permanent</th>
-                                                        <th style="text-align: center;">Contract</th>
-                                                        <th style="text-align: center;">Per.</th>
-                                                        <th style="text-align: center;">Contract</th>
-                                                        <th style="text-align: center;">Per.</th>
-                                                        <th style="text-align: center;">Contract</th>
-                                                        <th style="text-align: center;">Per.</th>
-                                                        <th style="text-align: center;">Contract</th>
+                                                        <th>Per.</th><th>Con.</th>
+                                                        <th>Per.</th><th>Con.</th>
+                                                        <th>Per.</th><th>Con.</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    <tr data-dept-label="Top management / Administrative staff">
-                                                        <td>Top management, Administrative staff (Marketing, HR, Purchase, Design, etc.)</td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="General shift - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="General shift - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift I - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift I - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift II - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift II - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift III - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift III - Contract"></td>
+                                                    <?php 
+                                                    $depts = [
+                                                        "Top management / Admin",
+                                                        "Supervisory staff",
+                                                        "Operators",
+                                                        "Helpers",
+                                                        "Others"
+                                                    ];
+                                                    foreach($depts as $dept): ?>
+                                                    <tr data-dept-label="<?php echo $dept; ?>">
+                                                        <td><?php echo $dept; ?></td>
+                                                        <td><input type="number" class="form-control emp-input" data-label="Gen-P"></td>
+                                                        <td><input type="number" class="form-control emp-input" data-label="Gen-C"></td>
+                                                        <td><input type="number" class="form-control emp-input" data-label="S1-P"></td>
+                                                        <td><input type="number" class="form-control emp-input" data-label="S1-C"></td>
+                                                        <td><input type="number" class="form-control emp-input" data-label="S2-P"></td>
+                                                        <td><input type="number" class="form-control emp-input" data-label="S2-C"></td>
                                                     </tr>
-                                                    <tr data-dept-label="Management / Supervisory staff">
-                                                        <td>Management and Supervisory staff</td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="General shift - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="General shift - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift I - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift I - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift II - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift II - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift III - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift III - Contract"></td>
-                                                    </tr>
-                                                    <tr data-dept-label="Operators">
-                                                        <td>Operators</td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="General shift - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="General shift - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift I - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift I - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift II - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift II - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift III - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift III - Contract"></td>
-                                                    </tr>
-                                                    <tr data-dept-label="Helpers">
-                                                        <td>Helpers</td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="General shift - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="General shift - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift I - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift I - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift II - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift II - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift III - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift III - Contract"></td>
-                                                    </tr>
-                                                    <tr data-dept-label="Others (if any)">
-                                                        <td>Others (if any)</td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="General shift - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="General shift - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift I - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift I - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift II - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift II - Contract"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift III - Permanent"></td>
-                                                        <td><input type="number" min="0" class="form-control emp-input" data-label="Shift III - Contract"></td>
-                                                    </tr>
+                                                    <?php endforeach; ?>
                                                 </tbody>
                                             </table>
                                         </div>
-                                        <small style="font-size: 0.8rem; color: #6b7280;">You may provide approximate values. Detailed annexures can be attached separately if required.</small>
                                         <textarea name="employee_structure" id="employee_structure_field" style="display:none;"><?php echo isset($_POST['employee_structure']) ? htmlspecialchars($_POST['employee_structure'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Onsite installation work / operational yards / temporary sites?</label>
-                                        <div>
-                                            <label style="margin-right:15px;"><input type="radio" name="onsite_installation" value="Yes" <?php echo (isset($_POST['onsite_installation']) && $_POST['onsite_installation'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
-                                            <label><input type="radio" name="onsite_installation" value="No" <?php echo (isset($_POST['onsite_installation']) && $_POST['onsite_installation'] === 'No') ? 'checked' : ''; ?>> No</label>
-                                        </div>
-                                        <textarea name="onsite_details" class="form-control" rows="2" placeholder="If yes, please explain."><?php echo isset($_POST['onsite_details']) ? htmlspecialchars($_POST['onsite_details'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Any part time personnel?</label>
-                                        <div>
-                                            <label style="margin-right:15px;"><input type="radio" name="part_time_personnel" value="Yes" <?php echo (isset($_POST['part_time_personnel']) && $_POST['part_time_personnel'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
-                                            <label><input type="radio" name="part_time_personnel" value="No" <?php echo (isset($_POST['part_time_personnel']) && $_POST['part_time_personnel'] === 'No') ? 'checked' : ''; ?>> No</label>
-                                        </div>
-                                        <input type="text" name="part_time_count" class="form-control" placeholder="If yes, number of personnel" value="<?php echo isset($_POST['part_time_count']) ? htmlspecialchars($_POST['part_time_count'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>Are there any employees excluded from audit scope?</label>
-                                        <div>
-                                            <label style="margin-right:15px;"><input type="radio" name="employees_excluded" value="Yes" <?php echo (isset($_POST['employees_excluded']) && $_POST['employees_excluded'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
-                                            <label><input type="radio" name="employees_excluded" value="No" <?php echo (isset($_POST['employees_excluded']) && $_POST['employees_excluded'] === 'No') ? 'checked' : ''; ?>> No</label>
-                                        </div>
-                                        <textarea name="employees_excluded_details" class="form-control" rows="2" placeholder="If yes, please explain."><?php echo isset($_POST['employees_excluded_details']) ? htmlspecialchars($_POST['employees_excluded_details'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">6. Describe your organisation</h4>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Organisation type</label>
-                                        <div>
-                                            <label style="margin-right:15px;"><input type="radio" name="org_type" value="Manufacturer" <?php echo (isset($_POST['org_type']) && $_POST['org_type'] === 'Manufacturer') ? 'checked' : ''; ?>> Manufacturer</label>
-                                            <label><input type="radio" name="org_type" value="Service provider" <?php echo (isset($_POST['org_type']) && $_POST['org_type'] === 'Service provider') ? 'checked' : ''; ?>> Service provider</label>
+                            </div>
+
+                            <!-- STEP 4: Operations -->
+                            <div class="form-step" id="step-4">
+                                <h3 class="form-section-title"><i class="fa fa-cogs"></i> 4. Operations & Details</h3>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Organisation Type</label>
+                                            <div class="custom-control-group mt-2">
+                                                <label class="custom-control"><input type="radio" name="org_type" value="Manufacturer" <?php echo (isset($_POST['org_type']) && $_POST['org_type'] === 'Manufacturer') ? 'checked' : ''; ?>> Mfg.</label>
+                                                <label class="custom-control"><input type="radio" name="org_type" value="Service provider" <?php echo (isset($_POST['org_type']) && $_POST['org_type'] === 'Service provider') ? 'checked' : ''; ?>> Service</label>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Major customers</label>
-                                        <textarea name="major_customers" class="form-control" rows="2"><?php echo isset($_POST['major_customers']) ? htmlspecialchars($_POST['major_customers'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Main products</label>
-                                        <textarea name="main_products" class="form-control" rows="2"><?php echo isset($_POST['main_products']) ? htmlspecialchars($_POST['main_products'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Main raw materials used or processed</label>
-                                        <textarea name="raw_materials" class="form-control" rows="2"><?php echo isset($_POST['raw_materials']) ? htmlspecialchars($_POST['raw_materials'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>Operations involved in the service / manufacturing of your product</label>
-                                        <textarea name="operations" class="form-control" rows="3"><?php echo isset($_POST['operations']) ? htmlspecialchars($_POST['operations'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>Processes provided by external sources related to the product / service</label>
-                                        <textarea name="external_processes" class="form-control" rows="3"><?php echo isset($_POST['external_processes']) ? htmlspecialchars($_POST['external_processes'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>Who designs the products / services that you provide to your customers?</label>
-                                        <select name="design_responsibility" class="form-control">
-                                            <option value="">Select</option>
-                                            <option value="We manufacture as per customer designs" <?php echo (isset($_POST['design_responsibility']) && $_POST['design_responsibility'] === 'We manufacture as per customer designs') ? 'selected' : ''; ?>>We manufacture the product as per customers provided designs and specification.</option>
-                                            <option value="We design our own products" <?php echo (isset($_POST['design_responsibility']) && $_POST['design_responsibility'] === 'We design our own products') ? 'selected' : ''; ?>>We design our own products.</option>
-                                            <option value="Design at another site" <?php echo (isset($_POST['design_responsibility']) && $_POST['design_responsibility'] === 'Design at another site') ? 'selected' : ''; ?>>We design products at another site and produce at the site to be certified.</option>
-                                            <option value="Outsourced design" <?php echo (isset($_POST['design_responsibility']) && $_POST['design_responsibility'] === 'Outsourced design') ? 'selected' : ''; ?>>We outsource design activities to external providers / subcontractors.</option>
-                                            <option value="Distributor of other company products" <?php echo (isset($_POST['design_responsibility']) && $_POST['design_responsibility'] === 'Distributor of other company products') ? 'selected' : ''; ?>>We are a distributor of products that are designed and manufactured by another company.</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-12" style="margin-top: 15px;">
-                                    <h4 style="margin-bottom: 15px; font-weight: 700;">7. Other information</h4>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="other-certificates-wrapper">
-                                        <div class="form-group" style="margin-bottom: 10px;">
-                                            <label style="display:block; margin-bottom:6px;">Does the company have any other valid certificate(s)?</label>
-                                            <label style="margin-right:15px; font-weight: 500;"><input type="radio" name="other_certificates_flag" value="Yes"> Yes</label>
-                                            <label style="font-weight: 500;"><input type="radio" name="other_certificates_flag" value="No" checked> No</label>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Design Responsibility</label>
+                                            <select name="design_responsibility" class="form-control">
+                                                <option value="">Select Responsibility</option>
+                                                <option value="Customer designs" <?php echo (isset($_POST['design_responsibility']) && $_POST['design_responsibility'] === 'Customer designs') ? 'selected' : ''; ?>>Customer designs</option>
+                                                <option value="Own designs" <?php echo (isset($_POST['design_responsibility']) && $_POST['design_responsibility'] === 'Own designs') ? 'selected' : ''; ?>>Own designs</option>
+                                                <option value="Outsourced" <?php echo (isset($_POST['design_responsibility']) && $_POST['design_responsibility'] === 'Outsourced') ? 'selected' : ''; ?>>Outsourced</option>
+                                            </select>
                                         </div>
-                                        <div id="other-certificates-details" style="display:none; margin-top: 8px;">
-                                            <p style="font-size: 0.9rem; color: #4b5563; margin-bottom: 6px;">If yes, please list below:</p>
-                                            <div class="table-responsive">
-                                                <table class="table table-bordered other-cert-table" id="other-certificates-table">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Main Products</label>
+                                            <input type="text" name="main_products" class="form-control" value="<?php echo isset($_POST['main_products']) ? htmlspecialchars($_POST['main_products'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="Primary products">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Major Customers</label>
+                                            <input type="text" name="major_customers" class="form-control" value="<?php echo isset($_POST['major_customers']) ? htmlspecialchars($_POST['major_customers'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="Key clients">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Main Raw Materials</label>
+                                            <input type="text" name="raw_materials" class="form-control" value="<?php echo isset($_POST['raw_materials']) ? htmlspecialchars($_POST['raw_materials'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="Used materials">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Operations Involved</label>
+                                            <input type="text" name="operations" class="form-control" value="<?php echo isset($_POST['operations']) ? htmlspecialchars($_POST['operations'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="Process details">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Processes provided by external sources?</label>
+                                            <textarea name="external_processes" class="form-control" rows="2" placeholder="Outsourced or external sources..."><?php echo isset($_POST['external_processes']) ? htmlspecialchars($_POST['external_processes'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Consultancy services taken?</label>
+                                            <div class="custom-control-group mt-2">
+                                                <label class="custom-control"><input type="radio" name="consultancy_services_taken" value="Yes" <?php echo (isset($_POST['consultancy_services_taken']) && $_POST['consultancy_services_taken'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
+                                                <label class="custom-control"><input type="radio" name="consultancy_services_taken" value="No" <?php echo (isset($_POST['consultancy_services_taken']) && $_POST['consultancy_services_taken'] === 'No') ? 'checked' : ''; ?>> No</label>
+                                            </div>
+                                            <input type="text" name="consultancy_details" class="form-control mt-2" placeholder="By whom and period..." value="<?php echo isset($_POST['consultancy_details']) ? htmlspecialchars($_POST['consultancy_details'], ENT_QUOTES, 'UTF-8') : ''; ?>">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-12 mt-4">
+                                        <div class="form-group">
+                                            <label>Does the company have other valid certificates?</label>
+                                            <div class="custom-control-group">
+                                                <label class="custom-control"><input type="radio" name="other_certificates_flag" value="Yes"> Yes</label>
+                                                <label class="custom-control"><input type="radio" name="other_certificates_flag" value="No" checked> No</label>
+                                            </div>
+                                            <div id="other-certificates-details" style="display:none;" class="mt-3">
+                                                <table class="table table-bordered table-custom" id="other-certificates-table">
                                                     <thead>
                                                         <tr>
-                                                            <th style="width: 40px;">Sr.</th>
-                                                            <th>Certification body</th>
-                                                            <th>Accreditation</th>
-                                                            <th>Validity until</th>
-                                                            <th>Certificate(s) number</th>
+                                                            <th>Body</th><th>Accreditation</th><th>Validity</th><th>Cert No.</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td class="text-center">1.</td>
-                                                            <td><input type="text" class="form-control cert-body"></td>
-                                                            <td><input type="text" class="form-control cert-accred"></td>
-                                                            <td><input type="text" class="form-control cert-valid"></td>
-                                                            <td><input type="text" class="form-control cert-number"></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="text-center">2.</td>
                                                             <td><input type="text" class="form-control cert-body"></td>
                                                             <td><input type="text" class="form-control cert-accred"></td>
                                                             <td><input type="text" class="form-control cert-valid"></td>
@@ -1351,645 +1271,263 @@ if (isset($_GET['submitted']) && $_GET['submitted'] === '1') {
                                                         </tr>
                                                     </tbody>
                                                 </table>
+                                                <button type="button" class="btn btn-sm btn-app btn-prev" id="add-certificate-row"><i class="fa fa-plus"></i> Add Another</button>
                                             </div>
-                                            <button type="button" class="btn btn-default btn-sm add-row-btn" id="add-certificate-row"><i class="fa fa-plus"></i> Add another certificate</button>
+                                            <textarea name="other_certificates" id="other_certificates_field" style="display:none;"><?php echo isset($_POST['other_certificates']) ? htmlspecialchars($_POST['other_certificates'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
                                         </div>
-                                        <textarea name="other_certificates" id="other_certificates_field" style="display:none;"><?php echo isset($_POST['other_certificates']) ? htmlspecialchars($_POST['other_certificates'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Date of system implementation</label>
-                                        <input type="text" name="system_implementation_date" class="form-control" placeholder="dd-mm-yyyy" value="<?php echo isset($_POST['system_implementation_date']) ? htmlspecialchars($_POST['system_implementation_date'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
+                            </div>
+
+                            <!-- STEP 5: Submit -->
+                            <div class="form-step" id="step-5">
+                                <h3 class="form-section-title"><i class="fa fa-check-circle"></i> 5. Finalize & Submit</h3>
+                                <div class="note-box">
+                                    <p><strong>Important Note:</strong> Initial audit will be conducted in two stages. Stage 2 audit date(s) will be finalised on assessment of Stage 1 audit.</p>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Proposed month-year to conduct the audit</label>
-                                        <input type="text" name="proposed_audit_month" class="form-control" placeholder="MM-YYYY" value="<?php echo isset($_POST['proposed_audit_month']) ? htmlspecialchars($_POST['proposed_audit_month'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label>Have any management system consultancy services been taken?</label>
-                                        <div>
-                                            <label style="margin-right:15px;"><input type="radio" name="consultancy_services_taken" value="Yes" <?php echo (isset($_POST['consultancy_services_taken']) && $_POST['consultancy_services_taken'] === 'Yes') ? 'checked' : ''; ?>> Yes</label>
-                                            <label><input type="radio" name="consultancy_services_taken" value="No" <?php echo (isset($_POST['consultancy_services_taken']) && $_POST['consultancy_services_taken'] === 'No') ? 'checked' : ''; ?>> No</label>
+                                
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Proposed Audit Month-Year</label>
+                                            <input type="text" name="proposed_audit_month" class="form-control" placeholder="MM-YYYY" value="<?php echo isset($_POST['proposed_audit_month']) ? htmlspecialchars($_POST['proposed_audit_month'], ENT_QUOTES, 'UTF-8') : ''; ?>">
                                         </div>
-                                        <textarea name="consultancy_details" class="form-control" rows="2" placeholder="If yes, by whom and period of services."><?php echo isset($_POST['consultancy_details']) ? htmlspecialchars($_POST['consultancy_details'], ENT_QUOTES, 'UTF-8') : ''; ?></textarea>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>System Implementation Date</label>
+                                            <input type="text" name="system_implementation_date" class="form-control" placeholder="DD-MM-YYYY" value="<?php echo isset($_POST['system_implementation_date']) ? htmlspecialchars($_POST['system_implementation_date'], ENT_QUOTES, 'UTF-8') : ''; ?>">
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12" style="margin-top: 20px;">
+
+                                <div class="signature-box">
                                     <div class="row">
-                                        <div class="col-md-7">
-                                            <div class="note-box">
-                                                <p style="font-weight: 600; margin-bottom: 6px;">Note –</p>
-                                                <ul style="padding-left: 18px; margin: 0; font-size: 0.9rem; color: #4b5563;">
-                                                    <li style="margin-bottom: 4px;">Initial audit will be conducted in two stages. Stage 2 audit date(s) will be finalised on assessment of Stage 1 audit.</li>
-                                                    <li>If available, please attach process flow diagram, organisation brochure and any customer specific requirements.</li>
-                                                </ul>
+                                        <div class="col-md-4">
+                                            <div class="form-group text-left">
+                                                <label>Signatory Name <span class="required-label">*</span></label>
+                                                <input type="text" name="sign_name" class="form-control" required value="<?php echo isset($_POST['sign_name']) ? htmlspecialchars($_POST['sign_name'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="Full Name">
                                             </div>
                                         </div>
-                                        <div class="col-md-5">
-                                            <div class="signature-info-box">
-                                                <div class="form-group" style="margin-bottom: 10px;">
-                                                    <label>Name</label>
-                                                    <input type="text" name="sign_name" class="form-control" required value="<?php echo isset($_POST['sign_name']) ? htmlspecialchars($_POST['sign_name'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                                </div>
-                                                <div class="form-group" style="margin-bottom: 10px;">
-                                                    <label>Designation <span class="required-label">*</span></label>
-                                                    <input type="text" name="sign_designation" class="form-control" required value="<?php echo isset($_POST['sign_designation']) ? htmlspecialchars($_POST['sign_designation'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                                </div>
-                                                <div class="form-group" style="margin-bottom: 0;">
-                                                    <label>Date <span class="required-label">*</span></label>
-                                                    <input type="text" name="sign_date" class="form-control" placeholder="dd-mm-yyyy" required value="<?php echo isset($_POST['sign_date']) ? htmlspecialchars($_POST['sign_date'], ENT_QUOTES, 'UTF-8') : ''; ?>">
-                                                </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group text-left">
+                                                <label>Designation <span class="required-label">*</span></label>
+                                                <input type="text" name="sign_designation" class="form-control" required value="<?php echo isset($_POST['sign_designation']) ? htmlspecialchars($_POST['sign_designation'], ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="Official Title">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group text-left">
+                                                <label>Date <span class="required-label">*</span></label>
+                                                <input type="text" name="sign_date" class="form-control" required placeholder="DD-MM-YYYY" value="<?php echo isset($_POST['sign_date']) ? htmlspecialchars($_POST['sign_date'], ENT_QUOTES, 'UTF-8') : ''; ?>">
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="declaration-box">
-                                        <div class="form-group" style="margin-bottom: 10px;">
-                                            <label style="display:flex; align-items:flex-start; gap:8px; font-weight: 500;">
-                                                <input type="checkbox" name="declaration_confirmed" value="1" required style="margin-top: 4px;" <?php echo isset($_POST['declaration_confirmed']) ? 'checked' : ''; ?>>
-                                                <span style="font-size: 0.9rem; color: #111827;">I hereby declare that the information provided above is true, correct and complete and that we agree to abide by the applicable certification requirements of A.I.T.F. Management Certification Limited. <span class="required-label">*</span></span>
-                                            </label>
-                                        </div>
-                                        <div class="signature-upload">
-                                            <div class="signature-upload-input">
-                                                <label style="font-weight: 600; font-size: 0.9rem;">Sign with duly stamped (upload image) <span class="required-label">*</span></label>
-                                                <input type="file" name="sign_image" accept="image/*" class="form-control" id="sign-image-input" required>
-                                                <small style="font-size: 0.8rem; color: #6b7280;">Accepted formats: JPG, PNG. Max size approx. 2 MB.</small>
-                                            </div>
-                                            <div class="signature-preview" id="sign-image-preview">
-                                                <span style="font-size: 0.8rem; color: #9ca3af;">Signature preview will appear here.</span>
-                                            </div>
+
+                                    <div class="form-group mt-4">
+                                        <label class="custom-control" style="justify-content:center;">
+                                            <input type="checkbox" name="declaration_confirmed" value="1" required <?php echo isset($_POST['declaration_confirmed']) ? 'checked' : ''; ?>>
+                                            <span>I declare that all information provided is true and complete. <span class="required-label">*</span></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="mt-4">
+                                        <label>Upload Signature (Image with Stamp) <span class="required-label">*</span></label>
+                                        <input type="file" name="sign_image" accept="image/*" class="form-control mt-2" id="sign-image-input" required>
+                                        <div class="signature-preview" id="sign-image-preview">
+                                            <span class="text-muted">Preview</span>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12" id="submit-area">
-                                    <div id="required-warning" class="required-warning">Important fields are missing.</div>
-                                    <?php if ($recaptchaFrontendEnabled && $recaptchaVersion === 'v2_checkbox'): ?>
-                                        <div style="display:flex; justify-content:center; margin: 12px 0;">
-                                            <div class="g-recaptcha" data-sitekey="<?php echo htmlspecialchars($recaptchaSiteKey, ENT_QUOTES, 'UTF-8'); ?>" data-theme="<?php echo htmlspecialchars($recaptchaTheme, ENT_QUOTES, 'UTF-8'); ?>"></div>
-                                        </div>
-                                    <?php elseif ($recaptchaFrontendEnabled && $recaptchaVersion === 'v3'): ?>
-                                        <input type="hidden" name="g-recaptcha-response" id="application-recaptcha-token" value="">
-                                    <?php endif; ?>
-                                    <button type="submit" class="submit-btn">Submit Application</button>
-                                </div>
+
+                                <?php if ($recaptchaFrontendEnabled): ?>
+                                    <div class="mt-4 d-flex justify-content-center">
+                                        <?php if ($recaptchaVersion === 'v2_checkbox'): ?>
+                                            <div class="g-recaptcha" data-sitekey="<?php echo htmlspecialchars($recaptchaSiteKey); ?>"></div>
+                                        <?php else: ?>
+                                            <input type="hidden" name="g-recaptcha-response" id="application-recaptcha-token">
+                                        <?php endif; ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                            <div class="form-nav">
+                                <button type="button" class="btn-app btn-prev" id="prev-btn" style="visibility:hidden;"><i class="fa fa-arrow-left"></i> Previous</button>
+                                <button type="button" class="btn-app btn-next" id="next-btn">Next <i class="fa fa-arrow-right"></i></button>
+                                <button type="submit" class="btn-app submit-btn" id="submit-form-btn" style="display:none;">Submit Application <i class="fa fa-paper-plane"></i></button>
                             </div>
                         </form>
                     </div>
                 </div>
             </div>
         </div>
-        </section>
-    </div>
-    <style>
-        /* Ensure body and html take full width */
-        html, body {
-            width: 100%;
-            overflow-x: hidden;
-        }
-        
-        /* Make sure all sections are full width */
-        .section {
-            width: 100%;
-            float: left;
-        }
-        
-        /* Force footer to be full width and override any parent styles */
-        .footer-box {
-            width: 100vw !important;
-            max-width: 100vw !important;
-            margin: 0 !important;
-            padding: 60px 0 0 !important;
-            position: relative;
-            left: 50%;
-            right: 50%;
-            margin-left: -50vw !important;
-            margin-right: -50vw !important;
-        }
-        
-        /* Ensure full width sections */
-        .section {
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-        
-        .section > .container {
-            max-width: 100% !important;
-            width: 100% !important;
-            padding: 0 15px !important;
-            margin: 0 auto !important;
-        }
-        
-        /* Ensure footer container takes full width */
-        .footer-box .container {
-            max-width: 1200px !important;
-            margin: 0 auto !important;
-            padding: 0 15px !important;
-            width: 100% !important;
-        }
-        
-        @keyframes rotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-    </style>
-
-    <!-- Main Content Section - Full Width -->
-    <div class="section margin-top_50" style="padding: 60px 0; width: 100%;">
-        <div class="container" style="max-width: 100%; width: 100%; padding: 0 15px;">
-            <div class="row justify-content-center" style="margin: 0 auto; max-width: 1200px; width: 100%;">
-                <div class="col-12">
-                    <div class="form-card" style="background: #f8f9fa; border: 1px solid #e5e7eb; border-radius: 15px; padding: 40px; width: 100%;">
-                        <h3 class="text-center mb-4" style="color: #1a1a2e; font-size: 2rem; font-weight: 700;">ISO Certification Application</h3>
-                        <p class="text-center" style="color: #4a5568; font-size: 1.1rem; line-height: 1.8; max-width: 800px; margin: 0 auto 30px;">
-                           Our dedicated team is available to support you at every stage of the ISO certification process.
-If you are completing the application offline, please download our Audit Application Form. After filling it out, submit the form through our portal or email it to our support team for further assistance.
-                        </p>
-                        
-                        
-                        <div class="row mt-5">
-                            <div class="col-md-4 mb-4">
-                                <a href="contactUS.php" style="text-decoration: none; display: block; height: 100%;">
-                                    <div class="text-center p-4" style="background: #ffffff; border-radius: 12px; height: 100%; transition: all 0.3s ease; border: 1px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #6c63ff, #4a90e2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; transition: all 0.3s ease;">
-                                            <i class="fa fa-phone" style="font-size: 1.5rem; color: white;"></i>
-                                        </div>
-                                        <h5 style="color: #1a1a2e; font-weight: 600; margin-bottom: 10px;">Need Help?</h5>
-                                        <p style="color: #4a5568; font-size: 0.95rem; margin-bottom: 0;">Contact our support team for any questions about the application process.</p>
-                                    </div>
-                                </a>
-                            </div>
-                            
-                            <div class="col-md-4 mb-4">
-                                <div class="text-center p-4" style="background: #ffffff; border-radius: 12px; height: 100%; border: 1px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                                   <a href="contactUS.php" style="text-decoration: none;">    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #6c63ff, #4a90e2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
-                                        <i class="fa fa-clock-o" style="font-size: 1.5rem; color: white;"></i>
-                                    </div>
-                                    <h5 style="color: #1a1a2e; font-weight: 600; margin-bottom: 10px;">Processing Time</h5>
-                                    <p style="color: #4a5568; font-size: 0.95rem; margin-bottom: 0;">Applications are typically processed within 2-3 business days of submission.</p>
-                                </div></a>
-                                
-                             
-                            </div>
-                            
-                            <div class="col-md-4 mb-4">
-                                <div class="text-center p-4" style="background: #ffffff; border-radius: 12px; height: 100%; border: 1px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                                   <a href="contactUS.php" style="text-decoration: none;">   <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #6c63ff, #4a90e2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
-                                        <i class="fa fa-envelope" style="font-size: 1.5rem; color: white;"></i>
-                                    </div>
-                                    <h5 style="color: #1a1a2e; font-weight: 600; margin-bottom: 10px;">Email Support</h5>
-                                    <p style="color: #4a5568; font-size: 0.95rem; margin-bottom: 0;">Send your completed forms to: <a href="mailto:aitfindia@gmail.com" style="color: #2563eb; text-decoration: none; font-weight: 500;">varklyglobal@gmail.com</a></p>
-                                </div></a>
-                                
-                              
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Full Width Footer Wrapper -->
-    <div style="width: 100vw; margin-left: calc(50% - 50vw); overflow-x: hidden;">
-        <?php include './footerSource.php'; ?>
-    </div>
-    <div class="submit-overlay" id="submitOverlay" aria-live="polite" aria-busy="true">
-        <div class="loader-ring" aria-hidden="true"></div>
-        <div>.</div>
     </div>
 
     <script>
-        (function () {
-            var AITF_RECAPTCHA_ENABLED = <?php echo $recaptchaFrontendEnabled ? 'true' : 'false'; ?>;
-            var AITF_RECAPTCHA_VERSION = <?php echo json_encode($recaptchaVersion); ?>;
-            var AITF_RECAPTCHA_SITE_KEY = <?php echo json_encode($recaptchaSiteKey); ?>;
-            var AITF_RECAPTCHA_ACTION = <?php echo json_encode($recaptchaAction); ?>;
+        (function() {
+            var currentStep = 1;
+            var totalSteps = 5;
+            var form = document.getElementById('multi-step-form');
+            var steps = document.querySelectorAll('.form-step');
+            var indicators = document.querySelectorAll('.step');
+            var nextBtn = document.getElementById('next-btn');
+            var prevBtn = document.getElementById('prev-btn');
+            var submitBtn = document.getElementById('submit-form-btn');
+            var overlay = document.getElementById('submitOverlay');
 
-            var form = document.getElementById('online-application-form-main');
-            if (!form) return;
+            function updateStep(step) {
+                steps.forEach(s => s.classList.remove('active'));
+                indicators.forEach(i => {
+                    i.classList.remove('active');
+                    i.classList.remove('completed');
+                    var stepNum = parseInt(i.dataset.step);
+                    if (stepNum === step) i.classList.add('active');
+                    if (stepNum < step) i.classList.add('completed');
+                });
+                
+                document.getElementById('step-' + step).classList.add('active');
+                prevBtn.style.visibility = step === 1 ? 'hidden' : 'visible';
+                
+                if (step === totalSteps) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-flex';
+                } else {
+                    nextBtn.style.display = 'inline-flex';
+                    submitBtn.style.display = 'none';
+                }
+                
+                window.scrollTo({ top: 150, behavior: 'smooth' });
+            }
 
-            var declarationCheckbox = form.querySelector('input[name="declaration_confirmed"]');
-            var submitBtn = form.querySelector('.submit-btn');
-            var requiredWarning = document.getElementById('required-warning');
-            var requiredFields = form.querySelectorAll('[required]');
-            var submitArea = document.getElementById('submit-area');
-            var standardRows = document.getElementById('standard-rows');
-            var addStandardRowBtn = document.getElementById('add-standard-row');
+            nextBtn.addEventListener('click', function() {
+                var activeStep = document.getElementById('step-' + currentStep);
+                var requireds = activeStep.querySelectorAll('[required]');
+                var valid = true;
+                
+                requireds.forEach(input => {
+                    if (input.type === 'checkbox' || input.type === 'radio') {
+                        // For simplicity in multi-step, we just check if it's checked if it's the only one
+                        // or if it's part of a named group
+                    } else if (!input.value.trim()) {
+                        input.style.borderColor = 'var(--app-danger)';
+                        valid = false;
+                    } else {
+                        input.style.borderColor = 'var(--app-border)';
+                    }
+                });
+
+                if (valid && currentStep < totalSteps) {
+                    currentStep++;
+                    updateStep(currentStep);
+                } else if (!valid) {
+                    alert('Please fill all required fields marked with *');
+                }
+            });
+
+            prevBtn.addEventListener('click', function() {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateStep(currentStep);
+                }
+            });
+
+            // Handle other info toggle
+            var otherFlag = form.querySelectorAll('input[name="other_certificates_flag"]');
+            otherFlag.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    document.getElementById('other-certificates-details').style.display = this.value === 'Yes' ? 'block' : 'none';
+                });
+            });
+
+            // Dynamic Rows for Standards
+            document.getElementById('add-standard-row').addEventListener('click', function() {
+                var container = document.getElementById('standard-rows');
+                var rows = container.querySelectorAll('.standard-row');
+                var newRow = rows[0].cloneNode(true);
+                
+                // Add remove button if it doesn't exist in clone
+                if (!newRow.querySelector('.remove-row')) {
+                    var removeBtn = document.createElement('div');
+                    removeBtn.className = 'col-12 text-right mt-1';
+                    removeBtn.innerHTML = '<button type="button" class="btn btn-sm text-danger remove-row"><i class="fa fa-trash"></i> Remove</button>';
+                    newRow.appendChild(removeBtn);
+                }
+                
+                newRow.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+                container.appendChild(newRow);
+            });
+
+            document.getElementById('standard-rows').addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-row') || e.target.closest('.remove-row')) {
+                    var row = e.target.closest('.standard-row');
+                    if (document.querySelectorAll('.standard-row').length > 1) {
+                        row.remove();
+                    }
+                }
+            });
+
+            // Other Certificates Add Row
+            document.getElementById('add-certificate-row').addEventListener('click', function() {
+                var tbody = document.querySelector('#other-certificates-table tbody');
+                var row = tbody.querySelector('tr').cloneNode(true);
+                row.querySelectorAll('input').forEach(i => i.value = '');
+                tbody.appendChild(row);
+            });
+
+            // Signature Preview
+            var signInput = document.getElementById('sign-image-input');
+            if (signInput) {
+                signInput.addEventListener('change', function() {
+                    var file = this.files[0];
+                    if (file) {
+                        var reader = new FileReader();
+                        reader.onload = function(e) {
+                            document.getElementById('sign-image-preview').innerHTML = `<img src="${e.target.result}" style="max-width:100%; max-height:100%;">`;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            form.addEventListener('submit', function(e) {
+                // Populate hidden fields
+                document.getElementById('employee_structure_field').value = buildEmployeeStructureText();
+                document.getElementById('other_certificates_field').value = buildOtherCertificatesText();
+                
+                if (overlay) {
+                    overlay.classList.add('show');
+                }
+            });
 
             function buildEmployeeStructureText() {
                 var table = document.getElementById('employee-structure-table');
-                if (!table) return '';
                 var lines = [];
-                var rows = table.querySelectorAll('tbody tr');
-                for (var i = 0; i < rows.length; i++) {
-                    var row = rows[i];
-                    var dept = row.getAttribute('data-dept-label') || '';
-                    var inputs = row.querySelectorAll('input.emp-input');
+                table.querySelectorAll('tbody tr').forEach(row => {
+                    var dept = row.dataset.deptLabel;
                     var parts = [];
-                    for (var j = 0; j < inputs.length; j++) {
-                        var input = inputs[j];
-                        var val = (input.value || '').trim();
-                        if (!val) continue;
-                        var label = input.getAttribute('data-label') || '';
-                        parts.push(label + ': ' + val);
-                    }
-                    if (dept && parts.length) {
-                        lines.push(dept + ' - ' + parts.join('; '));
-                    }
-                }
+                    row.querySelectorAll('input.emp-input').forEach(input => {
+                        if (input.value) parts.push(input.dataset.label + ': ' + input.value);
+                    });
+                    if (parts.length) lines.push(dept + ' - ' + parts.join('; '));
+                });
                 return lines.join('\n');
             }
 
             function buildOtherCertificatesText() {
-                var flagYes = form.querySelector('input[name="other_certificates_flag"][value="Yes"]');
-                var flagNo = form.querySelector('input[name="other_certificates_flag"][value="No"]');
-                var hasCertificates = flagYes && flagYes.checked;
-                var lines = [];
-                if (hasCertificates) {
-                    lines.push('Has other valid certificates: Yes');
-                    var table = document.getElementById('other-certificates-table');
-                    if (table) {
-                        var rows = table.querySelectorAll('tbody tr');
-                        var index = 1;
-                        for (var i = 0; i < rows.length; i++) {
-                            var row = rows[i];
-                            var bodyInput = row.querySelector('.cert-body');
-                            var accredInput = row.querySelector('.cert-accred');
-                            var validInput = row.querySelector('.cert-valid');
-                            var numberInput = row.querySelector('.cert-number');
-                            var body = bodyInput && bodyInput.value ? bodyInput.value.trim() : '';
-                            var accred = accredInput && accredInput.value ? accredInput.value.trim() : '';
-                            var valid = validInput && validInput.value ? validInput.value.trim() : '';
-                            var number = numberInput && numberInput.value ? numberInput.value.trim() : '';
-                            if (!body && !accred && !valid && !number) {
-                                continue;
-                            }
-                            var line = index + '. Certification body: ' + body + '; Accreditation: ' + accred + '; Validity until: ' + valid + '; Certificate number: ' + number;
-                            lines.push(line);
-                            index++;
-                        }
+                var checkedFlag = form.querySelector('input[name="other_certificates_flag"]:checked');
+                var flag = checkedFlag ? checkedFlag.value : 'No';
+                if (flag === 'No') return 'Has other valid certificates: No';
+                var lines = ['Has other valid certificates: Yes'];
+                document.querySelectorAll('#other-certificates-table tbody tr').forEach((row, i) => {
+                    var body = row.querySelector('.cert-body').value;
+                    if (body) {
+                        lines.push(`${i+1}. Body: ${body}; Accred: ${row.querySelector('.cert-accred').value}; Valid: ${row.querySelector('.cert-valid').value}; No: ${row.querySelector('.cert-number').value}`);
                     }
-                } else if (flagNo && flagNo.checked) {
-                    lines.push('Has other valid certificates: No');
-                }
+                });
                 return lines.join('\n');
             }
-
-            function populateEmployeeStructureFromText() {
-                var empField = document.getElementById('employee_structure_field');
-                var table = document.getElementById('employee-structure-table');
-                if (!empField || !table) return;
-                var raw = (empField.value || '').trim();
-                if (!raw) return;
-                var lines = raw.split(/\r?\n/);
-                for (var i = 0; i < lines.length; i++) {
-                    var line = lines[i].trim();
-                    if (!line) continue;
-                    var parts = line.split(' - ');
-                    if (parts.length < 2) continue;
-                    var dept = parts[0].trim();
-                    var rest = parts[1].trim();
-                    var row = table.querySelector('tbody tr[data-dept-label="' + dept.replace(/"/g, '\\"') + '"]');
-                    if (!row) continue;
-                    var items = rest.split(';');
-                    for (var j = 0; j < items.length; j++) {
-                        var item = items[j].trim();
-                        if (!item) continue;
-                        var pair = item.split(':');
-                        if (pair.length < 2) continue;
-                        var label = pair[0].trim();
-                        var value = pair.slice(1).join(':').trim();
-                        if (!value) continue;
-                        var selector = 'input.emp-input[data-label="' + label.replace(/"/g, '\\"') + '"]';
-                        var input = row.querySelector(selector);
-                        if (input) {
-                            input.value = value;
-                        }
-                    }
-                }
-            }
-
-            function populateOtherCertificatesFromText() {
-                var otherField = document.getElementById('other_certificates_field');
-                var table = document.getElementById('other-certificates-table');
-                var addRowBtn = document.getElementById('add-certificate-row');
-                if (!otherField || !table) return;
-                var raw = (otherField.value || '').trim();
-                if (!raw) return;
-                var lines = raw.split(/\r?\n/);
-                var hasFlag = null;
-                var certs = [];
-                for (var i = 0; i < lines.length; i++) {
-                    var line = lines[i].trim();
-                    if (!line) continue;
-                    if (line.indexOf('Has other valid certificates:') === 0) {
-                        hasFlag = line.substring('Has other valid certificates:'.length).trim();
-                        continue;
-                    }
-                    var withoutIndex = line.replace(/^\d+\.\s*/, '');
-                    var parts = withoutIndex.split(';');
-                    var rowObj = { body: '', accred: '', valid: '', number: '' };
-                    for (var j = 0; j < parts.length; j++) {
-                        var part = parts[j].trim();
-                        if (!part) continue;
-                        var pair = part.split(':');
-                        if (pair.length < 2) continue;
-                        var label = pair[0].trim();
-                        var value = pair.slice(1).join(':').trim();
-                        switch (label) {
-                            case 'Certification body':
-                                rowObj.body = value;
-                                break;
-                            case 'Accreditation':
-                                rowObj.accred = value;
-                                break;
-                            case 'Validity until':
-                                rowObj.valid = value;
-                                break;
-                            case 'Certificate number':
-                            case 'Certificate(s) number':
-                                rowObj.number = value;
-                                break;
-                            default:
-                                break;
-                        }
-                    }
-                    if (rowObj.body || rowObj.accred || rowObj.valid || rowObj.number) {
-                        certs.push(rowObj);
-                    }
-                }
-
-                if (hasFlag) {
-                    var yesRadio = form.querySelector('input[name="other_certificates_flag"][value="Yes"]');
-                    var noRadio = form.querySelector('input[name="other_certificates_flag"][value="No"]');
-                    if (/^yes$/i.test(hasFlag) && yesRadio) {
-                        yesRadio.checked = true;
-                    } else if (noRadio) {
-                        noRadio.checked = true;
-                    }
-                }
-
-                toggleOtherCertificatesDetails();
-
-                if (!certs.length) return;
-                var tbody = table.querySelector('tbody');
-                if (!tbody) return;
-                var rows = tbody.querySelectorAll('tr');
-                while (rows.length < certs.length && addRowBtn) {
-                    addRowBtn.click();
-                    rows = tbody.querySelectorAll('tr');
-                }
-                rows = tbody.querySelectorAll('tr');
-                for (var k = 0; k < certs.length && k < rows.length; k++) {
-                    var rRow = rows[k];
-                    var c = certs[k];
-                    var bodyInput = rRow.querySelector('.cert-body');
-                    var accredInput = rRow.querySelector('.cert-accred');
-                    var validInput = rRow.querySelector('.cert-valid');
-                    var numberInput = rRow.querySelector('.cert-number');
-                    if (bodyInput) bodyInput.value = c.body || '';
-                    if (accredInput) accredInput.value = c.accred || '';
-                    if (validInput) validInput.value = c.valid || '';
-                    if (numberInput) numberInput.value = c.number || '';
-                }
-            }
-
-            function toggleOtherCertificatesDetails() {
-                var details = document.getElementById('other-certificates-details');
-                if (!details) return;
-                var yesRadio = form.querySelector('input[name="other_certificates_flag"][value="Yes"]');
-                details.style.display = (yesRadio && yesRadio.checked) ? 'block' : 'none';
-            }
-
-            var flagRadios = form.querySelectorAll('input[name="other_certificates_flag"]');
-            for (var r = 0; r < flagRadios.length; r++) {
-                flagRadios[r].addEventListener('change', toggleOtherCertificatesDetails);
-            }
-            toggleOtherCertificatesDetails();
-
-            // Populate tables from existing hidden text when form reloads (e.g. after validation error)
-            populateEmployeeStructureFromText();
-            populateOtherCertificatesFromText();
-
-            var addRowBtn = document.getElementById('add-certificate-row');
-            if (addRowBtn) {
-                addRowBtn.addEventListener('click', function () {
-                    var table = document.getElementById('other-certificates-table');
-                    if (!table) return;
-                    var tbody = table.querySelector('tbody');
-                    if (!tbody) return;
-                    var rows = tbody.querySelectorAll('tr');
-                    var lastRow = rows[rows.length - 1];
-                    var newRow = lastRow.cloneNode(true);
-                    var inputs = newRow.querySelectorAll('input');
-                    for (var i = 0; i < inputs.length; i++) {
-                        inputs[i].value = '';
-                    }
-                    var srCell = newRow.querySelector('td');
-                    if (srCell) {
-                        srCell.textContent = (rows.length + 1) + '.';
-                    }
-                    tbody.appendChild(newRow);
-                });
-            }
-
-            var signInput = document.getElementById('sign-image-input');
-            var signPreview = document.getElementById('sign-image-preview');
-            if (signInput && signPreview && window.FileReader) {
-                signInput.addEventListener('change', function () {
-                    var file = this.files && this.files[0];
-                    if (!file) {
-                        signPreview.innerHTML = '<span style="font-size: 0.8rem; color: #9ca3af;">Signature preview will appear here.</span>';
-                        return;
-                    }
-                    if (!/^image\//.test(file.type)) {
-                        alert('Please upload a valid image file for the signature.');
-                        this.value = '';
-                        signPreview.innerHTML = '<span style="font-size: 0.8rem; color: #9ca3af;">Signature preview will appear here.</span>';
-                        return;
-                    }
-                    var reader = new FileReader();
-                    reader.onload = function (e) {
-                        signPreview.innerHTML = '<img src="' + e.target.result + '" alt="Signature preview" style="max-width: 100%; max-height: 100%; display:block;">';
-                    };
-                    reader.readAsDataURL(file);
-                });
-            }
-
-            // Standards + Accreditation dynamic rows
-            var isoOptions = ['ISO 9001', 'ISO 14001', 'ISO 45001', 'ISO 27001'];
-            var accrOptions = ['NABCB', 'SELF'];
-
-            function createStandardRow(stdVal, accVal) {
-                var row = document.createElement('div');
-                row.className = 'row align-items-end standard-row';
-                row.style.marginBottom = '10px';
-                var stdOptionsHtml = '<option value=\"\">Select</option>' + isoOptions.map(function(opt){
-                    var sel = (opt === stdVal) ? ' selected' : '';
-                    return '<option value=\"'+opt+'\"'+sel+'>'+opt+'</option>';
-                }).join('');
-                var accOptionsHtml = '<option value=\"\">Select</option>' + accrOptions.map(function(opt){
-                    var sel = (opt === accVal) ? ' selected' : '';
-                    return '<option value=\"'+opt+'\"'+sel+'>'+opt+'</option>';
-                }).join('');
-                row.innerHTML = '' +
-                    '<div class=\"col-md-6\">' +
-                        '<label>Standard applied for</label>' +
-                        '<select name=\"standard_applied[]\" class=\"form-control\">'+ stdOptionsHtml +'</select>' +
-                    '</div>' +
-                    '<div class=\"col-md-4\">' +
-                        '<label>Accreditation requirement</label>' +
-                        '<select name=\"accreditation_requirement[]\" class=\"form-control\">'+ accOptionsHtml +'</select>' +
-                    '</div>' +
-                    '<div class=\"col-md-2\">' +
-                        '<button type=\"button\" class=\"btn btn-default remove-standard-row\" style=\"margin-top:22px; width:100%;\"><i class=\"fa fa-trash\"></i> Remove</button>' +
-                    '</div>';
-                return row;
-            }
-
-            if (addStandardRowBtn && standardRows) {
-                addStandardRowBtn.addEventListener('click', function(){
-                    standardRows.appendChild(createStandardRow('', ''));
-                });
-
-                standardRows.addEventListener('click', function(e){
-                    if (e.target && (e.target.classList.contains('remove-standard-row') || e.target.closest('.remove-standard-row'))) {
-                        var btn = e.target.classList.contains('remove-standard-row') ? e.target : e.target.closest('.remove-standard-row');
-                        var row = btn.closest('.standard-row');
-                        if (!row) return;
-                        var totalRows = standardRows.querySelectorAll('.standard-row').length;
-                        if (totalRows > 1) {
-                            row.remove();
-                        }
-                    }
-                });
-            }
-
-            function validateRequiredFields() {
-                var missing = false;
-                for (var i = 0; i < requiredFields.length; i++) {
-                    var f = requiredFields[i];
-                    if (f.type === 'radio' || f.type === 'checkbox') {
-                        var group = form.querySelectorAll('input[name="' + f.name + '"][required]');
-                        var anyChecked = false;
-                        for (var j = 0; j < group.length; j++) {
-                            if (group[j].checked) {
-                                anyChecked = true;
-                                break;
-                            }
-                        }
-                        if (!anyChecked) {
-                            missing = true;
-                            break;
-                        }
-                    } else {
-                        var val = (f.value || '').trim();
-                        if (!val) {
-                            missing = true;
-                            break;
-                        }
-                    }
-                }
-                if (submitBtn) {
-                    submitBtn.disabled = missing;
-                    submitBtn.dataset.missing = missing ? '1' : '0';
-                }
-                if (requiredWarning) {
-                    requiredWarning.style.display = 'none';
-                }
-            }
-
-            if (requiredFields && requiredFields.length) {
-                for (var k = 0; k < requiredFields.length; k++) {
-                    requiredFields[k].addEventListener('input', validateRequiredFields);
-                    requiredFields[k].addEventListener('change', validateRequiredFields);
-                }
-                validateRequiredFields();
-            }
-
-            function toggleWarning(show) {
-                if (!requiredWarning || !submitBtn) return;
-                var missing = submitBtn.dataset.missing === '1';
-                if (missing && show) {
-                    requiredWarning.style.display = 'block';
-                } else {
-                    requiredWarning.style.display = 'none';
-                }
-            }
-
-            if (submitBtn) {
-                submitBtn.addEventListener('mouseenter', function () { toggleWarning(true); });
-                submitBtn.addEventListener('mouseleave', function () { toggleWarning(false); });
-            }
-
-            form.addEventListener('submit', function (e) {
-                if (AITF_RECAPTCHA_ENABLED && AITF_RECAPTCHA_VERSION === 'v3' && typeof grecaptcha !== 'undefined') {
-                    var tokenInput = document.getElementById('application-recaptcha-token');
-                    if (tokenInput && !tokenInput.value) {
-                        e.preventDefault();
-                        grecaptcha.execute(AITF_RECAPTCHA_SITE_KEY, { action: AITF_RECAPTCHA_ACTION }).then(function (token) {
-                            tokenInput.value = token || '';
-                            form.submit();
-                        }).catch(function () {
-                            form.submit();
-                        });
-                        return false;
-                    }
-                }
-
-                if (declarationCheckbox && !declarationCheckbox.checked) {
-                    alert('Please confirm the declaration before submitting the application.');
-                    e.preventDefault();
-                    return false;
-                }
-
-                validateRequiredFields();
-                if (submitBtn && submitBtn.disabled) {
-                    e.preventDefault();
-                    alert('Please fill all required fields before submitting.');
-                    return false;
-                }
-
-                var empField = document.getElementById('employee_structure_field');
-                if (empField) {
-                    empField.value = buildEmployeeStructureText();
-                }
-
-                var otherField = document.getElementById('other_certificates_field');
-                if (otherField) {
-                    otherField.value = buildOtherCertificatesText();
-                }
-
-                var overlay = document.getElementById('submitOverlay');
-                if (overlay && submitBtn) {
-                    overlay.classList.add('show');
-                    submitBtn.dataset.originalText = submitBtn.textContent;
-                    submitBtn.textContent = 'Submitting...';
-                    submitBtn.disabled = true;
-                }
-            });
-
-            window.addEventListener('pageshow', function(){
-                var overlay = document.getElementById('submitOverlay');
-                if (overlay) overlay.classList.remove('show');
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    if (submitBtn.dataset.originalText) {
-                        submitBtn.textContent = submitBtn.dataset.originalText;
-                    }
-                }
-            });
         })();
     </script>
+
 </body>
 </html>
