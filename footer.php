@@ -45,7 +45,7 @@
             <div class="contact-info">
                 <p class="contact-row"><strong>Email:</strong> <span class="contact-value"><a class="contact-link" href="mailto:varklyglobal@gmail.com">varklyglobal@gmail.com</a></span></p>
                 <p class="contact-row"><strong>Phone:</strong> <span class="contact-value"><a class="contact-link" href="tel:8624942427">8624942427</a></span></p>
-                <p class="contact-row contact-address"><strong>Address:</strong> <span class="contact-value address-value">Office No. F, Stilt Floor<br>Building C-3, Suryoday Complex<br>Kalbhornagar, Akurdi, Haveli<br>Pune 411019, Maharashtra, India</span></p>
+                <p class="contact-row contact-address"><strong>Address:</strong> <span class="contact-value address-value">Office No.C3, Building – F, Stilt Floor<br>Suryoday Complex, Kalbhornagar, Chinchwad<br>Pune – 411019, Maharashtra, India</span></p>
             </div>
             <div class="social-links">
                 <a href="#" class="social-link" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
