@@ -152,7 +152,6 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        $headerTop = 6;
         $watermarkFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
         if (@file_exists($watermarkFile)) {
             $margins = $this->getMargins();
@@ -178,29 +177,31 @@ class MYPDF extends TCPDF {
             $this->SetAlpha(1);
         }
 
+        // Logo on the right side (as in reference letterhead)
         $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
-        $logoX = 17;
-        $logoY = $headerTop;
         if (@file_exists($logoFile)) {
-            $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 500, '', false, false, 0, false, false, false);
+            $this->Image($logoFile, 180.5, 2.5, 13.5, 13.5, 'PNG', '', 'T', false, 500, '', false, false, 0, false, false, false);
         }
-//        
-        // Set font
-        $this->SetFont('helvetica', 'B', 20);
-        $this->SetXY(20, $headerTop + 1);
-        $this->SetTextColor(16, 14, 63);
-        $this->Cell($this->getPageWidth() - 40, 9, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
-        $this->SetFont('helvetica', 'B', 13);
-        $this->SetXY(20, $headerTop + 10);
-        $this->SetTextColor(33, 184, 184);
-        $this->Cell($this->getPageWidth() - 40, 9, 'CERTIFICATION SERVICE AGREEMENT', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        // Company Name - Left aligned, uppercase, serif bold, slate-blue (#6B82A6)
+        $this->SetFont('times', 'B', 15);
+        $this->SetTextColor(107, 130, 166);
+        $this->SetXY(15, 3.5);
+        $this->Cell(155, 5.5, 'VARKLY GLOBAL PRIVATE LIMITED', 0, false, 'L', 0, '', 0, false, 'T', 'M');
+
+        // Address - 2 lines, Left aligned, gray/charcoal (#555555)
+        $this->SetFont('helvetica', '', 7.2);
+        $this->SetTextColor(85, 85, 85);
+        $this->SetXY(15, 9.2);
+        $this->Cell(155, 3.2, 'Registered Office: Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar,', 0, false, 'L', 0, '', 0, false, 'T', 'M');
+
+        $this->SetXY(15, 12.4);
+        $this->Cell(155, 3.2, 'Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, Maharashtra, India.', 0, false, 'L', 0, '', 0, false, 'T', 'M');
+
+        // Divider Line across page width (below both address and logo)
+        $this->SetLineStyle(array('width' => 0.5, 'color' => array(130, 130, 130)));
+        $this->Line(15, 16.8, 195, 16.8);
         $this->SetTextColor(0, 0, 0);
-
-        $this->SetFont('helvetica', 'B', 10);
-        $this->SetXY(20, $headerTop + 19);
-        $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
-        $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
 
 //        $this->Line(10, 10, $this->getPageWidth() - 10, 10);
 //        $this->Line($this->getPageWidth() - 5, 5, $this->getPageWidth() - 5, $this->getPageHeight() - 5);
@@ -216,7 +217,7 @@ class MYPDF extends TCPDF {
         // Set font
         $this->SetFont('helvetica', '', 10);
         // Page number
-        $this->Cell(0, 0, 'F 7.03. Rev. 06 dt.26.05.2019        Agreement No: ' . $clientID . ',   Dt. ' . date("d.m.Y", strtotime($header_content)) . ',             [P a g e ' . $this->getAliasNumPage() . ' of ' . $this->getAliasNbPages() . ']', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->Cell(0, 0, 'F 7.03. Rev. 00 dt.01.02.2025        Agreement No: ' . $clientID . ',   Dt. ' . date("d.m.Y", strtotime($header_content)) . ',             [P a g e ' . $this->getAliasNumPage() . ' of ' . $this->getAliasNbPages() . ']', 0, false, 'C', 0, '', 0, false, 'T', 'M');
     }
 
 }
@@ -242,7 +243,7 @@ $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
 $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
 
 // set margins
-$pdf->SetMargins(PDF_MARGIN_LEFT, 32, 5);
+$pdf->SetMargins(PDF_MARGIN_LEFT, 15, 5);
 $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
 $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
 
@@ -265,7 +266,7 @@ $pdf->SetFont('helvetica', '', 9.5);
 // add a page
 $pdf->AddPage();
 
-$html = '<br>
+$html = '<br><div style="text-align:center;"><font size="12" color="#21b8b8"><b>CERTIFICATION SERVICE AGREEMENT</b></font></div><br>
     <p  style="text-align: justify; text-justify: inter-word;"><font size="10"><b>To-</b> ' . $orgName . '
     <p><b>Address: </b>' . $address . '
     <br>
@@ -497,7 +498,7 @@ $pdf->lastPage();
 $pdf->AddPage();
 
 $html = '<br>
-<p style="text-align: justify; text-justify: inter-word;">
+<p style="text-align: justify; text-justify: inter-word;"><font size="9">
  
 <br>4.9.<u>Payment</u>
 <br>Client shall pay the agreement price and all other payments agreed herein to Varkly Global. Government tax and levies 
@@ -568,7 +569,7 @@ through negotiations between the parties, shall be subject to the courts of Pune
 <br>e.  If statements published by the holder of a certificate are found to be misleading or incorrect, they are to be retracted after written notification by Varkly Global.
 <br>f.	Client shall not use or permit to use of a certification document or any part thereof in a misleading manner.
 <br>g.	Upon suspension or withdrawal of its certification, client shall discontinues its use of all advertising matter that contains a reference to certification.
-</p>';
+</font></p>';
 
 // output the HTML content
 $pdf->writeHTML($html, true, false, true, false, '');
@@ -719,7 +720,7 @@ number of sites under controlled and administered centralisely with the same sco
 at any Site places the entire certification at the risk of being withdrawn.
 <br><br>7.8 Client shall inform Varkly Global without delay, of any serious incident or breach of regulation if observed or any such enquiry, investigation that necessitating the involvement of a competent regulatory authority. 
 In such case Varkly Global may conduct special audit on short intimation and after the assessment Varkly Global reserve its rights of potential suspension or withdrawal of the relevant certification like OHSMS, on the basis of audit observation.
-<br><br></p>
+</p>
 ';
 
 // output the HTML content
