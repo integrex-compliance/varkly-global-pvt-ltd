@@ -348,6 +348,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             z-index: 2;
         }
 
+        .contact-icon i {
+            font-size: 34px !important;
+            color: #ffffff !important;
+            line-height: 1 !important;
+            display: inline-block;
+        }
+
         .contact-card:hover .contact-icon {
             transform: scale(1.1) rotate(5deg);
             box-shadow:

@@ -1,1757 +1,1443 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <?php include './headsource.php'; ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Varkly Global Private Limited | Assessments and Audits</title>
+    <title>VARKLY GLOBAL PRIVATE LIMITED | Independent Conformity Assessment & Certification Body</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Bootstrap CSS for responsive utilities -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* Base Styles */     
-      
+        /* ==========================================================================
+           VARKLY GLOBAL - INDEPENDENT CONFORMITY ASSESSMENT BODY STYLES
+           ========================================================================== */
+        
         :root {
-            --bg: #ffffff;
-            --surface: #f6f7fb;
-            --card: #ffffff;
-            --border: #e5e7eb;
-            --text: #0f172a;
-            --muted: #475569;
-            --accent: #0f172a;
-            --gray-light: #f1f5f9;
-            --gray-medium: #64748b;
+            --primary: #0f172a;
+            --primary-dark: #020617;
+            --accent: #FF6B00;
+            --accent-hover: #e55e00;
+            --accent-glow: rgba(255, 107, 0, 0.18);
+            --surface: #f8fafc;
+            --surface-card: #ffffff;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --text-light: #64748b;
         }
-        * { box-sizing: border-box; }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            padding: 0 !important;
+            padding-top: 0 !important; /* Hero image starts from the very top */
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            line-height: 1.65;
             overflow-x: hidden;
-            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .dropdown-menu.training-dropdown,
-        .dropdown-menu,
-        .dropdown-container,
-        .dropdown-column,
-        .dropdown-item {
-            background: #ffffff !important;
-            color: #0f172a !important;
-            border-color: #e5e7eb !important;
-        }
-        .dropdown-item:hover {
-            background: #f1f5f9 !important;
-            color: #0f172a !important;
-        }
-        /* FAQ Section */
-        .faq-section {
-            padding: 80px 0;
-        }
-        
-        .faq-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .faq-item {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            margin-bottom: 20px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-        
-        .faq-item:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
-        }
-        
-        .faq-question {
-            padding: 25px 30px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 600;
-            color: var(--text);
-            transition: all 0.3s ease;
-        }
-        
-        .faq-question:hover {
-            background: rgba(15, 23, 42, 0.04);
-        }
-        
-        .faq-icon {
-            font-size: 1.2rem;
-            color: var(--accent);
-            transition: transform 0.3s ease;
-        }
-        
-        .faq-item.active .faq-icon {
-            transform: rotate(45deg);
-        }
-        
-        .faq-answer {
-            padding: 0 30px;
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            color: var(--muted);
-            line-height: 1.6;
-        }
-        
-        .faq-item.active .faq-answer {
-            padding: 0 30px 25px;
-            max-height: 500px;
+        a {
+            text-decoration: none;
+            color: inherit;
         }
 
-        /* FAQ Search */
-        .faq-search-container {
-            max-width: 600px;
-            margin: 0 auto 40px;
-        }
-        
-        .search-box {
-            position: relative;
-            display: flex;
-            align-items: center;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            padding: 15px 20px;
-            margin-bottom: 30px;
-        }
-        
-        .search-icon {
-            color: var(--muted);
-            margin-right: 15px;
-            font-size: 16px;
-        }
-        
-        .search-input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--text);
-            font-size: 16px;
-            padding: 5px 0;
-        }
-        
-        .search-input::placeholder {
-            color: var(--muted);
-        }
-        
-        .clear-btn {
-            background: var(--accent);
-            color: var(--bg);
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            margin-left: 10px;
-        }
-        
-        .clear-btn:hover {
-            background: var(--text);
-            color: var(--bg);
-            transform: translateY(-2px);
-        }
-        
-        .search-results {
-            margin-top: 20px;
-            padding: 15px;
-            background: var(--card);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            display: none;
-        }
-        
-        .search-results.active {
-            display: block;
-        }
-        
-        .no-results {
-            text-align: center;
-            color: var(--muted);
-            padding: 20px;
-            font-style: italic;
-        }
-        
-        .highlight {
-            background: rgba(15, 23, 42, 0.08);
-            padding: 2px 4px;
-            border-radius: 4px;
-            font-weight: 700;
-        }
-
-        a { color: inherit; text-decoration: none; }
-        
-        /* Modern Hero Section */
-        .hero-fullscreen {
-            position: relative;
+        /* Container Layout */
+        .page-container {
             width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-wrapper {
+            padding: 85px 0;
+            position: relative;
+        }
+
+        .section-wrapper.bg-alt {
+            background-color: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Section Headings */
+        .section-header-center {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 50px auto;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 3.8vw, 2.6rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.25;
+            margin: 0 0 12px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 0 0 16px 0;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        /* ==========================================================================
+           EXECUTIVE HERO SECTION (FULL-BLEED BEHIND NAVBAR)
+           ========================================================================== */
+        .hero-fullscreen-wrap {
+            position: relative;
             min-height: 100vh;
-            padding-top: 100px; /* Added padding to move content below navbar */
-            overflow: hidden;
             display: flex;
             align-items: center;
-            justify-content: center;
-            margin-top: 0;
+            overflow: hidden;
+            background-color: #070b16;
+            padding-top: 110px; /* Perfect clearance for floating navbar */
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
-        
-        /* Enhanced Hero Section Background */
-        .hero-background {
+
+        .hero-bg-media {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             z-index: 1;
-            overflow: hidden;
-        }
-        
-        .hero-background::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, 
-                rgba(255, 107, 0, 0.08) 0%, 
-                rgba(15, 23, 42, 0.05) 25%, 
-                rgba(255, 140, 0, 0.08) 50%,
-                rgba(15, 23, 42, 0.05) 75%,
-                rgba(255, 107, 0, 0.08) 100%);
-            animation: heroBackgroundShift 12s ease-in-out infinite alternate;
         }
 
-        @keyframes heroBackgroundShift {
-            from {
-                transform: translateX(0) translateY(0) scale(1);
-            }
-            to {
-                transform: translateX(-30px) translateY(-30px) scale(1.05);
-            }
+        .hero-bg-media img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center right !important;
+            display: block !important;
+            filter: brightness(0.92) contrast(1.05);
+            transform: scale(1.02);
+            transition: transform 14s ease;
         }
 
-        /* Floating particles effect */
-        .hero-background::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                radial-gradient(circle at 20% 30%, rgba(255, 107, 0, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(255, 140, 0, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 40% 80%, rgba(15, 23, 42, 0.05) 0%, transparent 50%);
-            animation: floatingParticles 15s ease-in-out infinite alternate;
+        .hero-fullscreen-wrap:hover .hero-bg-media img {
+            transform: scale(1.06);
         }
 
-        @keyframes floatingParticles {
-            from {
-                transform: translateX(0) translateY(0) rotate(0deg);
-            }
-            to {
-                transform: translateX(20px) translateY(-20px) rotate(5deg);
-            }
-        }
-        
-        .hero-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            position: absolute;
-            top: 0;
-            left: 0;
-            filter: blur(2px) brightness(1.05) saturate(1.05);
-        }
-        
-        .hero-overlay {
+        /* Directional Gradient Scrim: Crisp contrast on left, glowing auditors & screens on right */
+        .hero-bg-scrim {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, 
-                rgba(255,255,255,0.92) 0%, 
-                rgba(255,255,255,0.86) 50%,
-                rgba(255,255,255,0.90) 100%);
             z-index: 2;
-        }
-        
-        .hero-content {
-            position: relative;
-            z-index: 3;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            align-items: center;
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 20px;
-            min-height: calc(100vh - 90px);
-            box-sizing: border-box;
-        }
-        
-        .hero-text-content {
-            text-align: left;
-            color: var(--text);
+            background: 
+                /* Horizontal scrim: deep slate on left, fading smoothly towards the right */
+                linear-gradient(90deg, 
+                    rgba(7, 11, 22, 0.96) 0%, 
+                    rgba(7, 11, 22, 0.90) 38%, 
+                    rgba(7, 11, 22, 0.65) 58%, 
+                    rgba(7, 11, 22, 0.20) 78%, 
+                    rgba(7, 11, 22, 0.40) 100%
+                ),
+                /* Top & bottom vignettes */
+                linear-gradient(180deg, 
+                    rgba(7, 11, 22, 0.85) 0%, 
+                    rgba(7, 11, 22, 0.20) 25%, 
+                    rgba(7, 11, 22, 0.15) 75%, 
+                    rgba(7, 11, 22, 0.98) 100%
+                );
         }
 
-        .hero-eyebrow {
+        .hero-grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+
+        .hero-split-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Hero Left: Content */
+        .hero-main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            max-width: 680px;
+            color: #ffffff;
+        }
+
+        .hero-eyebrow-pill {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            padding: 16px 28px;
+            gap: 9px;
+            background: rgba(255, 107, 0, 0.14);
+            border: 1px solid rgba(255, 107, 0, 0.45);
+            padding: 6px 16px;
             border-radius: 50px;
-            background: linear-gradient(135deg, rgba(255, 107, 0, 0.20) 0%, rgba(255, 140, 0, 0.15) 100%);
-            border: 2px solid rgba(255, 107, 0, 0.30);
-            color: #FF6B00;
-            font-weight: 800;
-            font-size: 1.15rem;
-            letter-spacing: 0.03em;
-            margin: 0 0 24px;
-            width: fit-content;
-            box-shadow: 0 20px 40px rgba(255, 107, 0, 0.20);
-            animation: heroEyebrowPulse 3s ease-in-out infinite alternate, heroEyebrowFadeIn 1s ease-out;
-            position: relative;
-            overflow: hidden;
+            font-size: 0.82rem;
+            font-weight: 750;
+            color: #ff9d42;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
             backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
         }
 
-        .hero-eyebrow::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            animation: shimmer 4s ease-in-out infinite;
+        .hero-pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #FF6B00;
+            box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.7);
+            animation: pulseOrange 2s infinite;
         }
 
-        .hero-eyebrow::after {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(45deg, #FF6B00, #FF8C00, #FF6B00);
-            border-radius: 50px;
-            z-index: -1;
-            opacity: 0.6;
-            animation: borderGlow 3s ease-in-out infinite alternate;
-        }
-
-        @keyframes borderGlow {
-            from {
-                opacity: 0.4;
-                box-shadow: 0 0 20px rgba(255, 107, 0, 0.3);
+        @keyframes pulseOrange {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.7);
             }
-            to {
-                opacity: 0.8;
-                box-shadow: 0 0 30px rgba(255, 107, 0, 0.5);
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 8px rgba(255, 107, 0, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 107, 0, 0);
             }
         }
 
-        @keyframes heroEyebrowFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px) scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+        .hero-headline {
+            font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.6px;
+            margin: 0 0 14px 0;
+            color: #ffffff;
         }
 
-        @keyframes heroEyebrowPulse {
-            from {
-                transform: translateY(0);
-                box-shadow: 0 15px 35px rgba(255, 107, 0, 0.15);
-            }
-            to {
-                transform: translateY(-2px);
-                box-shadow: 0 20px 45px rgba(255, 107, 0, 0.25);
-            }
-        }
-
-        @keyframes shimmer {
-            to {
-                left: 100%;
-            }
+        .hero-headline .gradient-text {
+            background: linear-gradient(135deg, #FF6B00 0%, #FFA800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline;
         }
 
         .hero-tagline {
-            margin: 0 0 22px;
-            color: var(--muted);
-            font-weight: 700;
-            font-size: 1.35rem;
-            letter-spacing: -0.01em;
-        }
-        
-        .hero-title {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            font-size: clamp(3rem, 5vw, 4.5rem);
-            font-weight: 900;
-            line-height: 1.1;
-            letter-spacing: -0.04em;
-            margin: 0 0 32px;
-            color: var(--text) !important;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 30%, #334155 70%, #0f172a 100%);
-            -webkit-background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
-            background-clip: text !important;
-            max-width: 700px;
-            position: relative;
-            animation: heroTitleFadeIn 1.2s ease-out 0.3s both;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-        }
-
-        .hero-title::after {
-            content: '';
-            position: absolute;
-            bottom: -12px;
-            left: 0;
-            width: 120px;
-            height: 5px;
-            background: linear-gradient(90deg, #FF6B00 0%, #FF8C00 50%, #FF6B00 100%);
-            border-radius: 3px;
-            animation: titleUnderline 2s ease-out 0.8s both;
-            box-shadow: 0 2px 10px rgba(255, 107, 0, 0.3);
-        }
-
-        .hero-title::before {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(255, 107, 0, 0.3) 0%, transparent 100%);
-            animation: titleLineExtend 2s ease-out 1s both;
-        }
-
-        @keyframes titleUnderline {
-            from {
-                width: 0;
-                opacity: 0;
-                transform: scaleX(0);
-            }
-            to {
-                width: 120px;
-                opacity: 1;
-                transform: scaleX(1);
-            }
-        }
-
-        @keyframes titleLineExtend {
-            from {
-                width: 120px;
-                opacity: 0;
-            }
-            to {
-                width: 100%;
-                opacity: 1;
-            }
-        }
-        
-        .hero-subtitle {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            font-size: clamp(1.2rem, 2vw, 1.45rem);
-            font-weight: 400;
-            margin: 0 0 45px;
-            color: var(--muted);
-            line-height: 1.8;
-            max-width: 580px;
-            opacity: 0.95;
-            animation: heroSubtitleFadeIn 1.2s ease-out 0.6s both;
-            position: relative;
-            padding-left: 24px;
-            border-left: 4px solid rgba(255, 107, 0, 0.4);
-            background: linear-gradient(90deg, rgba(255, 107, 0, 0.05) 0%, transparent 100%);
-            padding-top: 8px;
-            padding-bottom: 8px;
-            border-radius: 0 8px 8px 0;
-        }
-        
-        .hero-cta {
-            display: inline-flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            align-items: center;
-            animation: heroCtaFadeIn 1.2s ease-out 0.9s both;
-            margin-top: 10px;
-        }
-        
-        .btn-hero {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 18px 38px;
-            border-radius: 12px;
-            font-size: 17px;
-            font-weight: 700;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            text-decoration: none;
-            border: 2px solid transparent;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
+            font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+            font-weight: 650;
+            color: #FF8C00;
+            margin-bottom: 18px;
+            letter-spacing: 0.3px;
         }
 
-        .btn-hero::before {
+        .hero-tagline::before {
             content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transition: all 0.6s;
+            width: 22px;
+            height: 3px;
+            background: #FF6B00;
+            border-radius: 2px;
         }
 
-        .btn-hero:hover::before {
-            left: 100%;
+        .hero-lead-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+            font-weight: 400;
         }
-        
-        .btn-hero-primary {
-            background: var(--accent);
-            color: #ffffff;
-            border: 2px solid var(--accent);
+
+        .hero-sublead-text {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #94a3b8;
+            margin-bottom: 26px;
         }
-        
-        .btn-hero-primary:hover {
-            background: #111827;
-            transform: translateY(-1px);
-        }
-        
-        .btn-hero-secondary {
-            background: transparent;
-            color: var(--text);
-            border: 2px solid rgba(15, 23, 42, 0.22);
-        }
-        
-        .btn-hero-secondary:hover {
-            background: rgba(15, 23, 42, 0.06);
-            border-color: rgba(15, 23, 42, 0.32);
-            transform: translateY(-1px);
-        }
-        
-        .hero-visual {
-            position: relative;
+
+        .hero-cta-group {
             display: flex;
-            justify-content: center;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .btn-hero-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%);
+            color: #ffffff !important;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            border: 2px solid #FF6B00;
+            box-shadow: 0 8px 24px rgba(255, 107, 0, 0.45);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(255, 107, 0, 0.65);
+            background: linear-gradient(135deg, #FF7A1A 0%, #FF991A 100%);
+        }
+
+        .btn-hero-primary .arrow-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-hero-primary:hover .arrow-icon {
+            transform: translateX(4px);
+        }
+
+        .btn-hero-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff !important;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .btn-hero-secondary:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        .hero-trust-chips {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+
+        .trust-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .trust-chip i {
+            color: #FF6B00;
+            font-size: 0.92rem;
+        }
+
+        /* Hero Right: Modern Floating Glass Badge */
+        .hero-visual-side {
+            display: flex;
+            justify-content: flex-end;
             align-items: center;
         }
-        
-        .iso-graphic {
-            width: 100%;
-            max-width: 420px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
+
+        .hero-glass-card {
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 20px;
-            border: 2px solid rgba(255, 107, 0, 0.15);
-            box-shadow: 0 25px 50px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            padding: 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            max-width: 360px;
+            width: 100%;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .hero-glass-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 25px rgba(255, 107, 0, 0.25);
+            border-color: rgba(255, 107, 0, 0.5);
+        }
+
+        .glass-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .glass-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.25), rgba(255, 140, 0, 0.45));
+            color: #FF8C00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 107, 0, 0.45);
+        }
+
+        .glass-card-title {
+            font-size: 1rem;
+            font-weight: 750;
+            color: #ffffff;
+            line-height: 1.25;
+            margin: 0;
+        }
+
+        .glass-card-sub {
+            font-size: 0.78rem;
+            color: #ff9d42;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .glass-card-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.12);
+            margin: 12px 0;
+        }
+
+        .glass-card-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .mini-pill {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #e2e8f0;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 50px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Buttons */
+        .btn-brand-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%);
+            color: #ffffff !important;
+            padding: 15px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            border: 2px solid #FF6B00;
+            box-shadow: 0 6px 22px rgba(255, 107, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .btn-brand-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.6);
+            background: linear-gradient(135deg, #FF7A1A 0%, #FF991A 100%);
+        }
+
+        .btn-brand-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff !important;
+            padding: 15px 34px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .btn-brand-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        .btn-brand-outline-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--text-dark) !important;
+            padding: 14px 34px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: 2px solid var(--border-hover);
+            transition: all 0.3s ease;
+        }
+
+        .btn-brand-outline-dark:hover {
+            background: var(--text-dark);
+            color: #ffffff !important;
+            border-color: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+        /* 2-Column Showcase Cards (About, Conformity Assessment, ISO 9001) */
+        .showcase-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: clamp(32px, 5vw, 56px);
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: center;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+            transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .showcase-card:hover {
+            box-shadow: 0 16px 45px rgba(15, 23, 42, 0.08);
+            border-color: rgba(255, 107, 0, 0.3);
+        }
+
+        .showcase-card.reverse {
+            grid-template-columns: 0.85fr 1.15fr;
+        }
+
+        .showcase-text h2 {
+            font-size: clamp(1.8rem, 3.2vw, 2.3rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 0 0 10px 0;
+        }
+
+        .showcase-text h3 {
+            font-size: 1.18rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 0 0 22px 0;
+        }
+
+        .showcase-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .showcase-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .showcase-media {
+            width: 100%;
+            height: 360px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .showcase-media img {
+            max-width: 100% !important;
+            max-height: 100% !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain !important;
+            border-radius: 12px;
+            transition: transform 0.4s ease;
+        }
+
+        .showcase-card:hover .showcase-media img {
+            transform: scale(1.04);
+        }
+
+        /* Service Cards Grid (ISO 9001, 14001, 45001) */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 45px;
+        }
+
+        .service-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 40px;
-            text-align: center;
+            transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
             position: relative;
-            overflow: hidden;
-            animation: heroVisualFadeIn 1.2s ease-out 1.2s both;
         }
 
-        .iso-graphic::before {
+        .service-box:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 45px rgba(255, 107, 0, 0.16);
+        }
+
+        .service-box-img {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+            background: #f1f5f9;
+        }
+
+        .service-box-img img {
+            width: 100% !important;
+            height: 100% !important;
+            max-height: 220px !important;
+            object-fit: cover !important;
+            display: block !important;
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .service-box:hover .service-box-img img {
+            transform: scale(1.08);
+        }
+
+        .service-box-content {
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .service-box-content h4 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 0 0 6px 0;
+        }
+
+        .service-box-content strong {
+            display: block;
+            color: var(--accent);
+            font-size: 0.96rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .service-box-content p {
+            font-size: 0.96rem;
+            line-height: 1.65;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Our Principles (5 Cards with illusimage) */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .principle-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+            transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+        }
+
+        .principle-box::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #FF6B00 0%, #FF8C00 50%, #FF6B00 100%);
-            animation: topBorderGlow 3s ease-in-out infinite alternate;
-        }
-
-        @keyframes heroVisualFadeIn {
-            from {
-                opacity: 0;
-                transform: translateX(50px) scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0) scale(1);
-            }
-        }
-
-        @keyframes topBorderGlow {
-            from {
-                box-shadow: 0 0 10px rgba(255, 107, 0, 0.5);
-            }
-            to {
-                box-shadow: 0 0 20px rgba(255, 107, 0, 0.8);
-            }
-        }
-        
-        .iso-benefit-item {
-            display: flex;
-            align-items: center;
             width: 100%;
-            margin-bottom: 20px;
-            text-align: left;
-        }
-        
-        .iso-benefit-item:last-child {
-            margin-bottom: 0;
-        }
-        
-        .iso-benefit-icon {
-            font-size: 1.8rem;
-            margin-right: 16px;
-            opacity: 0.9;
-            min-width: 35px;
-            transition: all 0.3s ease;
-        }
-
-        .iso-dropdown-item:hover .iso-benefit-icon {
-            transform: scale(1.1);
-            opacity: 1;
-        }
-        
-        .iso-benefit-text {
-            font-size: 1rem;
-            color: var(--text);
-            line-height: 1.4;
-            font-weight: 600;
-            margin: 0;
-            transition: color 0.3s ease;
-        }
-
-        .iso-dropdown-item:hover .iso-benefit-text {
-            color: #FF6B00;
-        }
-        
-        /* Dropdown Styles */
-        .iso-dropdown-container {
-            width: 100%;
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 0 15px;
-            box-sizing: border-box;
-        }
-        
-        @media (max-width: 768px) {
-            .iso-dropdown-container {
-                padding: 0 20px;
-                width: 100%;
-            }
-            
-            .iso-dropdown-item {
-                margin-bottom: 15px;
-                border-radius: 10px !important;
-                overflow: hidden;
-                width: 100%;
-            }
-            
-            .iso-dropdown-header {
-                padding: 18px 15px !important;
-                align-items: center;
-                width: 100%;
-            }
-            
-            .iso-benefit-icon {
-                font-size: 24px !important;
-                margin-right: 15px !important;
-                flex-shrink: 0;
-            }
-            
-            .iso-benefit-text {
-                font-size: 16px !important;
-                line-height: 1.4;
-                margin: 0 !important;
-                flex: 1;
-                text-align: left;
-            }
-            
-            .dropdown-arrow {
-                margin-left: 10px;
-                transition: transform 0.3s ease;
-                flex-shrink: 0;
-            }
-            
-            .iso-dropdown-content {
-                padding: 0 15px 15px 15px !important;
-                font-size: 15px;
-                line-height: 1.5;
-            }
-            
-            .iso-dropdown-content p {
-                margin: 0;
-                padding: 0;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .iso-dropdown-header {
-                padding: 15px !important;
-            }
-            
-            .iso-benefit-icon {
-                font-size: 20px !important;
-                margin-right: 12px !important;
-            }
-            
-            .iso-benefit-text {
-                font-size: 15px !important;
-            }
-            
-            .iso-dropdown-content {
-                padding: 0 15px 12px 15px !important;
-                font-size: 14px;
-            }
-        }
-        
-        .iso-dropdown-item {
-            margin-bottom: 16px;
-            border-radius: 12px;
-            overflow: hidden;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 250, 252, 0.6) 100%);
-            border: 1px solid rgba(255, 107, 0, 0.12);
-            width: 100%;
-            box-sizing: border-box;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .iso-dropdown-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 107, 0, 0.05), transparent);
-            transition: all 0.5s ease;
-        }
-
-        .iso-dropdown-item:hover::before {
-            left: 100%;
-        }
-
-        .iso-dropdown-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.1);
-            border-color: rgba(255, 107, 0, 0.25);
-        }
-        
-        .iso-dropdown-item:last-child {
-            margin-bottom: 0;
-        }
-        
-        .iso-dropdown-header {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            padding: 20px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-align: left;
-            margin: 0;
-            box-sizing: border-box;
-            position: relative;
-        }
-
-        .iso-dropdown-header::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 20px;
-            right: 20px;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(255, 107, 0, 0.1) 0%, transparent 100%);
+            height: 3px;
+            background: linear-gradient(90deg, #FF6B00, #FF8C00);
             opacity: 0;
             transition: opacity 0.3s ease;
         }
 
-        .iso-dropdown-header:hover::after {
+        .principle-box:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 107, 0, 0.45);
+            box-shadow: 0 16px 36px rgba(255, 107, 0, 0.14);
+        }
+
+        .principle-box:hover::before {
             opacity: 1;
         }
-        
-        .iso-dropdown-header:hover {
-            background: rgba(255, 107, 0, 0.04);
-        }
-        
-        .iso-dropdown-header .iso-benefit-icon {
-            margin-right: 12px;
-        }
-        
-        .iso-dropdown-header .iso-benefit-text {
-            flex: 1;
-            margin: 0;
-        }
-        
-        .dropdown-arrow {
-            font-size: 0.8rem;
-            color: var(--muted);
-            transition: transform 0.3s ease;
-            margin-left: 8px;
-        }
-        
-        .iso-dropdown-item.active .dropdown-arrow {
-            transform: rotate(180deg);
-        }
-        
-        .iso-dropdown-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease, padding 0.3s ease;
-            padding: 0 16px;
-            margin: 0;
-            box-sizing: border-box;
-        }
-        
-        .iso-dropdown-item.active .iso-dropdown-content {
-            max-height: 200px;
-            padding: 0 16px 16px 16px;
-        }
-        
-        .iso-dropdown-content p {
-            color: var(--muted);
-            font-size: 0.85rem;
-            line-height: 1.5;
-            margin: 0;
-        }
-        
-        @keyframes heroTitleFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        @keyframes heroSubtitleFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        @keyframes heroCtaFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* Content sections after hero */
-        .content-section {
-            padding: 80px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .section-title {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 900;
-            text-align: center;
-            margin-bottom: 50px;
-            color: var(--text);
-        }
 
-        .section-lead {
-            max-width: 920px;
-            margin: -28px auto 38px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 1.1rem;
-            line-height: 1.75;
-        }
-
-        .info-points {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-        }
-
-        .info-point {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 18px 18px;
-            text-align: left;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .info-point:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
-        }
-
-        .info-point-title {
-            display: block;
-            font-weight: 800;
-            margin-bottom: 6px;
-            color: var(--text);
-        }
-
-        .info-point-text {
-            margin: 0;
-            color: var(--muted);
-            font-size: 1rem;
-            line-height: 1.65;
-        }
-        
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-        
-        .feature-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 30px;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
-        }
-        
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
-            border-radius: 50%;
-            margin: 0 auto 20px;
+        .principle-box-media {
+            width: 100%;
+            height: 155px;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
-            color: black;
-        }
-        
-        .feature-title {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: var(--text);
-        }
-        
-        .feature-description {
-            color: var(--muted);
-            line-height: 1.6;
-        }
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            font-weight: 600;
-            font-size: 14px;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            background: var(--surface);
-            color: var(--text);
-        }
-        .btn-primary {
-            background: var(--accent);
-            color: var(--bg);
-            border-color: var(--accent);
-        }
-        .btn-secondary {
-            background: transparent;
-            border-color: var(--border);
-            color: var(--text);
-        }
-        .btn-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-        }
-        .btn-primary:hover {
-            background: var(--gray-light);
-            color: var(--text);
-        }
-        .btn-secondary:hover {
-            background: var(--surface);
-            border-color: var(--text);
-        }
-        .hero-media {
-            position: relative;
-            display: grid;
-            gap: 20px;
-        }
-        .media-card {
-            position: relative;
-            border-radius: 8px;
+            padding: 14px;
             overflow: hidden;
-            background: var(--surface);
-            border: 1px solid var(--border);
         }
-        .media-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            filter: grayscale(100%) contrast(1.1);
-            transition: filter 0.3s ease;
+
+        .principle-box-media img {
+            max-width: 100% !important;
+            max-height: 100% !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain !important;
+            display: block !important;
+            margin: 0 auto;
+            transition: transform 0.4s ease;
         }
-        .media-card:hover img {
-            filter: grayscale(0%);
+
+        .principle-box:hover .principle-box-media img {
+            transform: scale(1.08);
         }
-        .media-stack {
-            position: relative;
-            height: 480px;
-        }
-        .media-stack .main {
-            position: absolute;
-            inset: 0;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            background: var(--card);
-        }
-        .media-stack .float-1 {
-            position: absolute;
-            bottom: -20px;
-            left: -20px;
-            width: 40%;
-            aspect-ratio: 4/3;
-            border-radius: 4px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            z-index: 3;
-        }
-        .media-stack .float-2 {
-            position: absolute;
-            top: -20px;
-            right: -20px;
-            width: 42%;
-            aspect-ratio: 4/3;
-            border-radius: 4px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            z-index: 3;
-        }
-        .small-cards {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-top: 24px;
-        }
-        .info-card {
-            padding: 20px;
-            border-radius: 8px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            display: grid;
-            gap: 8px;
-        }
-        .info-card .title {
-            font-weight: 600;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text);
-        }
-        .info-card .meta {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.5;
-        }
-        .footer-note {
-            margin: 60px auto 40px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-        
-        /* Quality Audit Card Specific Styling */
-        .quality-audit-card {
+
+        .principle-box-body {
+            padding: 22px 18px;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .principle-box-body h4 {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 0 0 10px 0;
+        }
+
+        .principle-box-body p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Why Varkly Global (4 Feature Cards) */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .feature-item-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
             border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 2px solid rgba(15, 23, 42, 0.12);
-        }
-        
-        .quality-audit-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            border-color: rgba(15, 23, 42, 0.18);
-        }
-        
-        .quality-audit-image {
-            height: 220px;
-            overflow: hidden;
+            padding: 28px 22px;
+            text-align: left;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            transition: all 0.35s ease;
             position: relative;
-            border-bottom: 1px solid rgba(15, 23, 42, 0.10);
+            overflow: hidden;
         }
-        
-        .quality-audit-image::before {
+
+        .feature-item-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(255,107,0,0.1) 0%, rgba(0,0,0,0.2) 100%);
-            z-index: 1;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #FF6B00, #FF8C00);
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
-        
-        .quality-audit-image::after {
+
+        .feature-item-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 107, 0, 0.4);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+        }
+
+        .feature-item-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+
+        .feature-item-card h4 {
+            font-size: 1.15rem;
+            font-weight: 750;
+            color: var(--text-dark);
+            margin: 0 0 10px 0;
+        }
+
+        .feature-item-card p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Certification Process (5 Step Cards) */
+        .process-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .process-step-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px 20px;
+            text-align: left;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            transition: all 0.35s ease;
+            position: relative;
+        }
+
+        .process-step-box:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 14px 32px rgba(255, 107, 0, 0.12);
+        }
+
+        .step-num-pill {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--accent);
+            background: rgba(255, 107, 0, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .process-step-box h4 {
+            font-size: 1.15rem;
+            font-weight: 750;
+            color: var(--text-dark);
+            margin: 0 0 10px 0;
+        }
+
+        .process-step-box p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Certificate Verification (Highlight Box) */
+        .verification-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: clamp(36px, 6vw, 60px);
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.04);
+            transition: all 0.35s ease;
+        }
+
+        .verification-box:hover {
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+            border-color: rgba(255, 107, 0, 0.3);
+        }
+
+        .verification-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px auto;
+        }
+
+        /* Start Your Certification (CTA Dark Banner) */
+        .cta-dark-banner {
+            background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+            border-radius: 24px;
+            padding: clamp(40px, 6vw, 64px);
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+            max-width: 1080px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-dark-banner::before {
             content: '';
             position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta-dark-banner h2 {
+            font-size: clamp(2rem, 3.8vw, 2.6rem);
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+        }
+
+        .cta-dark-banner h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #FF8C00;
+            margin: 0 0 20px 0;
+        }
+
+        .cta-dark-banner p.lead-text {
+            font-size: 1.15rem;
+            color: #f1f5f9;
+            margin: 0 auto 10px auto;
+            max-width: 720px;
+        }
+
+        .cta-dark-banner p.sub-text {
+            font-size: 1rem;
+            color: #cbd5e1;
+            margin: 0 auto 32px auto;
+            max-width: 720px;
+        }
+
+        /* ==========================================================================
+           MODERN CLASSY LANDING & SCROLL ANIMATION SYSTEM
+           ========================================================================== */
+
+        /* Top Reading Scroll Progress Indicator */
+        .scroll-progress-indicator {
+            position: fixed;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 100%);
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #FF6B00 0%, #FF8C00 45%, #FFA800 80%, #FF6B00 100%);
+            z-index: 999999;
+            box-shadow: 0 0 14px rgba(255, 107, 0, 0.7);
+            transition: width 0.08s ease-out;
+            pointer-events: none;
+        }
+
+        /* Hero Ambient Glowing Orb */
+        .hero-ambient-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.16) 0%, rgba(255, 140, 0, 0.05) 50%, transparent 70%);
+            top: 15%;
+            left: 40%;
             z-index: 2;
+            filter: blur(60px);
+            pointer-events: none;
+            animation: ambientPulse 8s ease-in-out infinite alternate;
         }
-        
-        .quality-audit-image img {
-            transition: transform 0.5s ease;
+
+        @keyframes ambientPulse {
+            0% {
+                opacity: 0.35;
+                transform: scale(0.95) translate(0, 0);
+            }
+            100% {
+                opacity: 0.7;
+                transform: scale(1.15) translate(25px, -15px);
+            }
         }
-        
-        .quality-audit-card:hover .quality-audit-image img {
+
+        /* Hero Initial Landing Keyframes (Page Load) */
+        @keyframes heroFadeDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroFadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(32px);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes heroGlassIn {
+            0% {
+                opacity: 0;
+                transform: translateX(45px) scale(0.94);
+                filter: blur(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes heroFloatAmbient {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(0.4deg);
+            }
+        }
+
+        @keyframes heroBgZoom {
+            0% {
+                transform: scale(1.08);
+            }
+            100% {
+                transform: scale(1.02);
+            }
+        }
+
+        /* Applied Hero Landing Entrance */
+        .hero-bg-media img {
+            animation: heroBgZoom 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-eyebrow-pill {
+            animation: heroFadeDown 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+        }
+
+        .hero-headline {
+            animation: heroFadeUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+        }
+
+        .hero-tagline {
+            animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+        }
+
+        .hero-lead-text {
+            animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.50s both;
+        }
+
+        .hero-sublead-text {
+            animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.60s both;
+        }
+
+        .hero-cta-group {
+            animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+        }
+
+        .hero-trust-chips .trust-chip:nth-child(1) {
+            animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.84s both;
+        }
+        .hero-trust-chips .trust-chip:nth-child(2) {
+            animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.94s both;
+        }
+        .hero-trust-chips .trust-chip:nth-child(3) {
+            animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 1.04s both;
+        }
+
+        .hero-visual-side {
+            animation: heroGlassIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+        }
+
+        .hero-glass-card {
+            animation: heroFloatAmbient 6.5s ease-in-out 1.6s infinite alternate;
+        }
+
+        .hero-glass-card:hover {
+            animation-play-state: paused;
+        }
+
+        /* ==========================================================================
+           SCROLL REVEAL & STAGGER SYSTEM
+           ========================================================================== */
+        .reveal-fade {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-fade.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered Grid Items */
+        .reveal-stagger > * {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.35s ease,
+                        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-stagger.is-revealed > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.06s; }
+        .reveal-stagger.is-revealed > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.15s; }
+        .reveal-stagger.is-revealed > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.24s; }
+        .reveal-stagger.is-revealed > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.33s; }
+        .reveal-stagger.is-revealed > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.42s; }
+        .reveal-stagger.is-revealed > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.51s; }
+
+        /* Showcase Cards Split Reveal */
+        .showcase-card {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.4s ease,
+                        border-color 0.4s ease;
+        }
+
+        .showcase-card.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .showcase-card .showcase-text {
+            opacity: 0;
+            transform: translateX(-24px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s,
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+        }
+
+        .showcase-card.reverse .showcase-text {
+            transform: translateX(24px);
+        }
+
+        .showcase-card.is-revealed .showcase-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .showcase-card .showcase-media {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+            overflow: hidden;
+            border-radius: 18px;
+        }
+
+        .showcase-card.is-revealed .showcase-media {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .showcase-card .showcase-media img {
+            transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .showcase-card:hover .showcase-media img {
             transform: scale(1.05);
         }
-        
-        .quality-audit-content {
-            padding: 35px;
-            text-align: center;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            background: linear-gradient(180deg, var(--card) 0%, var(--surface) 100%);
-            position: relative;
+
+        /* Verification Box & CTA Banner Entrance */
+        .verification-box, .cta-dark-banner {
+            opacity: 0;
+            transform: scale(0.96) translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.4s ease,
+                        border-color 0.4s ease;
         }
-        
-        .quality-audit-content::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255,107,0,0.3), transparent);
+
+        .verification-box.is-revealed, .cta-dark-banner.is-revealed {
+            opacity: 1;
+            transform: scale(1) translateY(0);
         }
-        
-        .quality-audit-card .feature-title {
-            margin-bottom: 15px;
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--text);
-            text-shadow: none;
+
+        .verification-box:hover {
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+            border-color: rgba(255, 107, 0, 0.25);
         }
-        
-        .quality-audit-card .feature-description {
-            color: var(--muted);
-            line-height: 1.7;
-            margin: 0;
-            font-size: 0.95rem;
-        }
-        
-        /* Enhanced Mobile Responsive Design */
-        @media (max-width: 992px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 60px;
-                text-align: center;
-                padding: 120px 20px 60px;
-                min-height: auto;
-            }
-            .hero-text-content {
-                text-align: center;
-                margin: 0 auto;
-            }
-            .hero-subtitle {
-                max-width: 600px;
-                margin: 0 auto 40px;
-            }
-            .hero-cta {
-                justify-content: center;
-            }
-            .hero-visual {
-                display: block;
-                margin-top: 20px;
-            }
-            .hero-title { 
-                font-size: clamp(2.5rem, 6vw, 3.5rem); 
-                text-align: center;
-                margin: 0 auto 32px !important;
-                max-width: 100%;
-            }
-            .hero-title::after {
-                left: 50%;
-                transform: translateX(-50%);
-            }
-            .hero-title::before {
-                left: 0;
-            }
-            .hero-subtitle { 
-                font-size: clamp(1.1rem, 3vw, 1.3rem); 
-                text-align: center;
-                margin: 0 auto 40px !important;
-                max-width: 100%;
-                border-left: none;
-                border-top: 4px solid rgba(255, 107, 0, 0.4);
-                padding-left: 0;
-                padding-top: 20px;
-                background: linear-gradient(180deg, rgba(255, 107, 0, 0.05) 0%, transparent 100%);
-                border-radius: 8px 8px 0 0;
-            }
-            .hero-eyebrow {
-                margin: 0 auto 24px;
-                font-size: 1rem;
-                padding: 12px 24px;
-            }
-            .section-title {
-                font-size: clamp(2rem, 5vw, 2.8rem) !important;
-            }
-            .hero-fullscreen {
-                min-height: auto;
-                padding: 0;
-            }
-            .iso-graphic {
-                max-width: 100%;
-                padding: 30px;
-                margin: 0 auto;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .hero-fullscreen {
-                padding: 25px 0;
-                min-height: auto;
-            }
-            .hero-content {
-                padding: 0 20px;
-                max-width: 100%;
-            }
-            .hero-text-content {
-                text-align: center;
-                width: 100%;
-            }
-            .hero-title {
-                font-size: 1.8rem;
-                line-height: 1.1;
-                margin-bottom: 12px;
-                word-wrap: break-word;
-                overflow-wrap: break-word;
-                hyphens: auto;
-            }
-            .hero-subtitle {
-                font-size: 0.95rem;
-                line-height: 1.4;
-                margin-bottom: 20px;
-                max-width: 100%;
-            }
-            .hero-cta {
-                flex-direction: column;
-                gap: 12px;
-                width: 100%;
-                max-width: 280px;
-                margin: 0 auto;
-            }
-            .btn-hero {
-                padding: 14px 20px;
-                font-size: 14px;
-                border-radius: 8px;
-                width: 100%;
-                justify-content: center;
-            }
-            .hero-visual {
-                margin-top: 30px;
-                display: block;
-            }
-        }
-        
-        /* Small Mobile Optimizations */
-        @media (max-width: 480px) {
-            .hero-fullscreen {
-                padding: 0;
-                min-height: auto;
-            }
-            .hero-content {
-                padding: 80px 12px 40px;
-                gap: 30px;
-            }
-            .hero-title {
-                font-size: clamp(1.8rem, 8vw, 2.5rem) !important;
-                line-height: 1.1;
-                margin-bottom: 16px !important;
-            }
-            .hero-title::after {
-                width: 80px;
-                height: 3px;
-            }
-            .hero-subtitle {
-                font-size: clamp(0.95rem, 4vw, 1.1rem) !important;
-                line-height: 1.5;
-                margin-bottom: 25px !important;
-                padding-top: 12px;
-            }
-            .hero-eyebrow {
-                font-size: 0.85rem !important;
-                padding: 8px 16px !important;
-                margin-bottom: 16px !important;
-                gap: 6px;
-            }
-            .hero-eyebrow i {
-                display: none; /* Hide stars on very small screens */
-            }
-            .btn-hero {
-                padding: 14px 18px;
-                font-size: 14px;
-                border-radius: 8px;
-            }
-            .hero-cta {
-                max-width: 260px;
-                gap: 12px;
-            }
-            .hero-visual {
-                margin-top: 25px;
-            }
-            .iso-graphic {
-                padding: 20px !important;
-                border-radius: 12px;
-            }
-            .iso-dropdown-header {
-                padding: 12px !important;
-            }
-            .iso-benefit-icon {
-                font-size: 1.3rem !important;
-                margin-right: 10px !important;
-            }
-            .iso-benefit-text {
-                font-size: 0.9rem !important;
-                line-height: 1.3;
-            }
-            .dropdown-arrow {
-                font-size: 0.7rem !important;
-            }
-        }
-        
-        /* Responsive Navbar */
-        @media (max-width: 991px) {
-            .navbar-brand {
-                padding: 5px 10px !important;
-            }
-            .navbar-brand img {
-                height: 70px !important;
-                width: 200px !important;
-                max-height: 70px !important;
-                max-width: 200px !important;
-                min-width: 200px !important;
-                min-height: 70px !important;
-            }
-            .navbar {
-                height: 80px !important;
-                min-height: 80px !important;
-                max-height: 80px !important;
-            }
-            .top-header {
-                height: 80px !important;
-            }
-            .navbar-toggler {
-                padding: 0.5rem 0.75rem;
-                font-size: 1.25rem;
-                line-height: 1;
-                background-color: transparent;
-                border: 1px solid rgba(255, 255, 255, 0.1);
-                border-radius: 0.25rem;
-            }
-            .navbar-collapse {
-                background: #1a1a1a;
-                padding: 20px;
-                margin-top: 10px;
-                border-radius: 8px;
-            }
-            .nav-primary {
-                flex-direction: column;
-                gap: 15px;
-            }
-            .nav-link {
-                padding: 10px 15px !important;
-                border-radius: 6px;
-            }
-            .nav-link:hover {
-                background: rgba(255, 255, 255, 0.1);
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
             }
         }
 
-        @media (max-width: 991px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 30px;
-                padding: 80px 15px 40px;
-                min-height: auto;
+        /* Responsive Breakpoints */
+        @media (max-width: 1100px) {
+            .principles-grid, .process-steps-grid {
+                grid-template-columns: repeat(3, 1fr);
             }
-            
-            .hero-text-content {
-                order: 1;
-                text-align: center;
-            }
-            
-            .hero-visual {
-                order: 2;
-                margin-top: 0;
-            }
-            
-            .hero-title {
-                font-size: 32px !important;
-                line-height: 1.3;
-                text-align: center;
-                margin: 0 auto 20px !important;
-                max-width: 100%;
-            }
-            
-            .hero-subtitle {
-                font-size: 16px !important;
-                text-align: center;
-                margin: 0 auto 30px !important;
-                max-width: 100%;
-            }
-            
-            .hero-cta {
-                justify-content: center;
-                max-width: 100% !important;
-                margin: 0 auto;
-            }
-            
-            .section-title {
-                font-size: 28px !important;
-            }
-            
-            .hero-fullscreen {
-                min-height: auto;
-                padding: 0;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .hero-fullscreen {
-                min-height: auto;
-                padding: 0;
-            }
-            
-            .hero-content {
-                padding: 70px 15px 30px;
-                gap: 25px;
-            }
-            
-            .hero-title {
-                font-size: 26px !important;
-                margin-bottom: 15px !important;
-            }
-            
-            .hero-subtitle {
-                font-size: 15px !important;
-                margin-bottom: 25px !important;
-            }
-            
-            .hero-cta {
-                flex-direction: column;
-                gap: 12px;
-                width: 100%;
-            }
-            
-            .btn-hero {
-                width: 100%;
-                justify-content: center;
-                padding: 14px 20px;
-            }
-            
-            .hero-visual {
-                margin-top: 20px;
-            }
-            
-            .iso-graphic {
-                padding: 15px !important;
-            }
-            
-            .iso-dropdown-header {
-                padding: 12px 15px !important;
-            }
-            
-            .iso-benefit-icon {
-                font-size: 20px !important;
-                margin-right: 12px !important;
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        @media (max-width: 480px) {
-            .hero-content {
-                padding: 60px 12px 30px;
-            }
-            
-            .hero-title {
-                font-size: 24px !important;
-                margin-bottom: 12px !important;
-            }
-            
-            .hero-subtitle {
-                font-size: 14px !important;
-                margin-bottom: 20px !important;
-            }
-            
-            .btn-hero {
-                padding: 12px 15px;
-                font-size: 14px;
-            }
-            
-            .iso-dropdown-header {
-                padding: 10px 12px !important;
-            }
-            
-            .iso-benefit-icon {
-                font-size: 18px !important;
-                margin-right: 10px !important;
-            }
-            
-            .iso-benefit-text {
-                font-size: 14px !important;
-            }
-            .hero-subtitle {
-                font-size: 0.85rem;
-                margin-bottom: 15px;
-            }
-            .btn-hero {
-                padding: 10px 16px;
-                font-size: 12px;
-            }
-            .hero-cta {
-                max-width: 220px;
-            }
-        }
-        
-        /* Enhanced Mobile Dropdown Styles */
         @media (max-width: 992px) {
-            .hero-visual {
-                display: block;
-                margin-top: 30px;
+            .hero-fullscreen-wrap {
+                padding-top: 110px;
+                min-height: auto;
+                padding-bottom: 60px;
             }
-            .iso-graphic {
-                max-width: 100%;
-                padding: 30px;
-                margin: 0 auto;
+            .hero-split-content {
+                grid-template-columns: 1fr;
+                gap: 36px;
+                text-align: center;
             }
-            .iso-dropdown-item {
-                margin-bottom: 12px;
-                border-radius: 10px;
-            }
-            .iso-dropdown-header {
-                padding: 16px;
+            .hero-main-content {
                 align-items: center;
+                text-align: center;
+                max-width: 100%;
             }
-            .iso-dropdown-header .iso-benefit-icon {
-                font-size: 1.4rem;
-                margin-right: 12px;
-                flex-shrink: 0;
+            .hero-tagline::before {
+                display: none;
             }
-            .iso-dropdown-header .iso-benefit-text {
-                font-size: 0.95rem;
-                line-height: 1.4;
-                margin: 0;
-                flex: 1;
-                text-align: left;
+            .hero-cta-group {
+                justify-content: center;
             }
-            .dropdown-arrow {
-                margin-left: 10px;
-                transition: transform 0.3s ease;
-                flex-shrink: 0;
+            .hero-trust-chips {
+                justify-content: center;
             }
-            .iso-dropdown-content {
-                padding: 0 16px 16px 16px;
-                font-size: 0.9rem;
-                line-height: 1.5;
+            .hero-visual-side {
+                justify-content: center;
             }
-            .iso-dropdown-content p {
-                margin: 0;
-                padding: 0;
+            .hero-glass-card {
+                max-width: 440px;
             }
-        }
-        
-        @media (max-width: 768px) {
-            .iso-graphic {
-                padding: 18px;
+            .showcase-card, .showcase-card.reverse {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                text-align: center;
             }
-            .iso-dropdown-header {
-                padding: 10px;
+            .showcase-media {
+                max-width: 380px;
+                height: 280px;
+                margin: 0 auto;
             }
-            .iso-dropdown-header .iso-benefit-icon {
-                font-size: 1.1rem;
-                margin-right: 8px;
-            }
-            .iso-dropdown-header .iso-benefit-text {
-                font-size: 0.8rem;
-            }
-            .iso-dropdown-content p {
-                font-size: 0.75rem;
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 440px;
+                margin-left: auto;
+                margin-right: auto;
             }
         }
-        
+
+        @media (max-width: 720px) {
+            .section-wrapper {
+                padding: 60px 0;
+            }
+            .principles-grid, .features-grid, .process-steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            .hero-cta-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn-hero-primary, .btn-hero-secondary, .btn-brand-primary, .btn-brand-secondary, .btn-brand-outline-dark {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .hero-fullscreen-wrap {
+                padding-top: 100px;
+                padding-bottom: 45px;
+            }
+            .hero-trust-chips {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
         @media (max-width: 480px) {
-            .iso-graphic {
-                padding: 15px;
-            }
-            .iso-dropdown-item {
-                margin-bottom: 6px;
-            }
-            .iso-dropdown-header {
-                padding: 8px;
-            }
-            .iso-dropdown-header .iso-benefit-icon {
-                font-size: 1rem;
-                margin-right: 6px;
-            }
-            .iso-dropdown-header .iso-benefit-text {
-                font-size: 0.75rem;
-            }
-            .dropdown-arrow {
-                font-size: 0.6rem;
-            }
-            .iso-dropdown-content p {
-                font-size: 0.7rem;
-                line-height: 1.4;
+            .principles-grid, .features-grid, .process-steps-grid {
+                grid-template-columns: 1fr;
             }
         }
-        
- 
     </style>
 </head>
 <body>
+    <!-- Top Reading Scroll Progress Bar -->
+    <div class="scroll-progress-indicator" id="scrollProgress"></div>
+
     <?php include './headerSource.php'; ?>
 
-    <!-- Modern Hero Section -->
-    <section class="hero-fullscreen">
-        <div class="hero-background">
-            <img src="aitfImages/hero img.png" alt="Varkly Hero Image" class="hero-image">
+    <!-- ==========================================
+         SECTION 1: HERO SECTION (FULL-BLEED BEHIND NAVBAR)
+         ========================================== -->
+    <section class="hero-fullscreen-wrap" id="hero">
+        <!-- High-res Executive Auditor Background extending behind navbar -->
+        <div class="hero-bg-media">
+            <img src="aitfImages/hero_executive.jpg" alt="Varkly Global Corporate Audit Assessment">
         </div>
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <div class="hero-text-content">
-                <div class="hero-eyebrow">
-                    <i class="fas fa-star" style="color: #FF6B00; margin-right: 8px;"></i>
-                    Welcome to Varkly Global Private Limited
-                    <i class="fas fa-star" style="color: #FF6B00; margin-left: 8px;"></i>
-                </div>
-                <p class="hero-tagline">Driven by Accuracy. Defined by Trust.</p>
-                <h1 class="hero-title">Independent ISO Assessments and Structured Audits</h1>
-                <p class="hero-subtitle">We conduct audits against ISO requirements (ISO 9001, ISO 45001, ISO 14001). We evaluate systems, processes, and documented information and issue assessment reports with findings.</p>
-                <div class="hero-cta">
-                  
-                    
-                        <!-- <a href="#contactUS.php" class="btn-hero btn-hero-secondary">
-                            <i class="fas fa-envelope"></i> Contact Us
-                        </a> -->
-                        <a href="application.php" class="btn-hero" style="background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%); color: #ffffff; border: none; box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 16px 34px;">
-                            <i class="fas fa-file-alt" style="margin-right: 10px;"></i> Apply Now
+        
+        <!-- Multi-layer Directional Scrim for crisp typography & glowing holographic UI -->
+        <div class="hero-bg-scrim"></div>
+        <div class="hero-grid-pattern"></div>
+        <div class="hero-ambient-orb"></div>
+
+        <div class="page-container" style="position: relative; z-index: 5;">
+            <div class="hero-split-content">
+                <!-- Left Column: Content & Actions -->
+                <div class="hero-main-content">
+                    <div class="hero-eyebrow-pill">
+                        <span class="hero-pulse-dot"></span>
+                        VARKLY GLOBAL PRIVATE LIMITED
+                    </div>
+
+                    <h1 class="hero-headline">
+                        Independent Conformity <br>
+                        <span class="gradient-text">Assessment &amp; Certification</span> Body
+                    </h1>
+
+                    <div class="hero-tagline">
+                        Independent. Impartial. Unbiased.
+                    </div>
+
+                    <p class="hero-lead-text">
+                        Varkly Global Private Limited provides conformity assessment and certification services for management systems based on internationally recognized ISO standards.
+                    </p>
+
+                    <p class="hero-sublead-text">
+                        We assess organizations against applicable requirements and provide certification through an unbiased and impartial certification process.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="application.php" class="btn-hero-primary">
+                            <span>Apply for Certification</span>
+                            <i class="fas fa-arrow-right arrow-icon"></i>
                         </a>
-                        <style>
-                            .btn-hero[href="application.php"] {
-                                transition: all 0.3s ease;
-                            }
-                            .btn-hero[href="application.php"]:hover {
-                                transform: translateY(-3px);
-                                box-shadow: 0 8px 25px rgba(255, 107, 0, 0.4);
-                                background: linear-gradient(135deg, #FF8C00 0%, #FF6B00 100%);
-                            }
-                        </style>
+                        <a href="#services" class="btn-hero-secondary">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Explore Our Services</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-trust-chips">
+                        <div class="trust-chip">
+                            <i class="fas fa-shield-halved"></i>
+                            <span>ISO Standards Certified</span>
+                        </div>
+                        <div class="trust-chip">
+                            <i class="fas fa-scale-balanced"></i>
+                            <span>100% Impartial &amp; Independent</span>
+                        </div>
+                        <div class="trust-chip">
+                            <i class="fas fa-user-check"></i>
+                            <span>Competent Assessors</span>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="hero-visual">
-                <div class="iso-graphic">
-                    <div class="iso-dropdown-container">
-                        <div class="iso-dropdown-item">
-                            <button class="iso-dropdown-header">
-                                <div class="iso-benefit-icon">📈</div>
-                                <p class="iso-benefit-text">Independent Conformity Evidence</p>
-                                <span class="dropdown-arrow">▼</span>
-                            </button>
-                            <div class="iso-dropdown-content">
-                                <p>ISO certification audits provide independent evaluation against defined requirements. Audit reports record objective evidence, findings, and nonconformities for the agreed scope.</p>
+
+                <!-- Right Column: Interactive Frosted Glass Card -->
+                <div class="hero-visual-side">
+                    <div class="hero-glass-card">
+                        <div class="glass-card-header">
+                            <div class="glass-card-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div>
+                                <div class="glass-card-title">Conformity Assessment</div>
+                                <div class="glass-card-sub">Impartial &amp; Independent Body</div>
                             </div>
                         </div>
-                        <div class="iso-dropdown-item">
-                            <button class="iso-dropdown-header">
-                                <div class="iso-benefit-icon">⚡</div>
-                                <p class="iso-benefit-text">Process Consistency</p>
-                                <span class="dropdown-arrow">▼</span>
-                            </button>
-                            <div class="iso-dropdown-content">
-                                <p>Audits evaluate whether processes are defined, followed, and supported by records. Findings highlight gaps between planned arrangements and actual practice.</p>
-                            </div>
-                        </div>
-                        <div class="iso-dropdown-item">
-                            <button class="iso-dropdown-header">
-                                <div class="iso-benefit-icon">🛡️</div>
-                                <p class="iso-benefit-text">Stronger Risk Management</p>
-                                <span class="dropdown-arrow">▼</span>
-                            </button>
-                            <div class="iso-dropdown-content">
-                                <p>Audits evaluate how risks and opportunities are identified and addressed within the management system, based on evidence reviewed during the audit.</p>
-                            </div>
-                        </div>
-                        <div class="iso-dropdown-item">
-                            <button class="iso-dropdown-header">
-                                <div class="iso-benefit-icon">🌍</div>
-                                <p class="iso-benefit-text">Internationally Recognized Standards</p>
-                                <span class="dropdown-arrow">▼</span>
-                            </button>
-                            <div class="iso-dropdown-content">
-                                <p>ISO standards are used globally. Certification audits evaluate conformity to the selected standard and provide a basis for certification decisions and ongoing surveillance.</p>
-                            </div>
+                        <div class="glass-card-divider"></div>
+                        <div class="glass-card-badges">
+                            <span class="mini-pill">ISO 9001 (QMS)</span>
+                            <span class="mini-pill">ISO 14001 (EMS)</span>
+                            <span class="mini-pill">ISO 45001 (OHSMS)</span>
                         </div>
                     </div>
                 </div>
@@ -1759,244 +1445,353 @@
         </div>
     </section>
 
-    <section class="content-section" id="information">
-        <h2 class="section-title">Information</h2>
-        <p class="section-lead">Varkly Global Private Limited provides independent, evidence-based ISO assessments and structured audits to help organizations demonstrate conformity, identify gaps, and strengthen management system performance.</p>
-        <div class="info-points">
-            <div class="info-point">
-                <span class="info-point-title">Evidence-Based Audits</span>
-                <p class="info-point-text">Audit conclusions are supported through objective evidence, sampling, and clear documentation.</p>
-            </div>
-            <div class="info-point">
-                <span class="info-point-title">Clear Findings</span>
-                <p class="info-point-text">Reports summarize conformity status, nonconformities, and opportunities for improvement.</p>
-            </div>
-            <div class="info-point">
-                <span class="info-point-title">Relevant ISO Scope</span>
-                <p class="info-point-text">Audits are planned against defined scope, criteria, and applicable standard requirements.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="content-section">
-        <h2 class="section-title">Why Organizations Select Varkly Global Private Limited</h2>
-        <div class="features-grid">
-            <div class="feature-card quality-audit-card">
-                <div class="quality-audit-image">
-                    <img src="aitfImages/quality 2.jpeg" alt="Quality Audit" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+    <!-- ==========================================
+         SECTION 2: ABOUT VARKLY GLOBAL
+         ========================================== -->
+    <section class="section-wrapper reveal-fade" id="about">
+        <div class="page-container">
+            <div class="showcase-card">
+                <div class="showcase-text">
+                    <span class="section-eyebrow">ABOUT VARKLY GLOBAL</span>
+                    <h2>About Varkly Global</h2>
+                    <h3>Independent Assessment. Trusted Certification.</h3>
+                    <p style="font-weight: 500; color: var(--text-dark);">
+                        Varkly Global Private Limited is an independent conformity assessment body providing management system certification services.
+                    </p>
+                    <p>
+                        Our work is built around <strong>independence, impartiality and professional competence</strong>. We assess management systems against applicable ISO standards and make certification decisions based on the results of the assessment.
+                    </p>
                 </div>
-                <div class="quality-audit-content">
-                    <h3 class="feature-title">Quality Audit</h3>
-                    <p class="feature-description">Planned audits with defined scope, audit criteria, and objective evidence sampling.</p>
-                </div>
-            </div>
-            <div class="feature-card quality-audit-card">
-                <div class="quality-audit-image">
-                    <img src="aitfImages/qulity img.jpeg" alt="Auditing Excellence" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                </div>
-                <div class="quality-audit-content">
-                    <h3 class="feature-title">Auditing Excellence</h3>
-                    <p class="feature-description">Consistent methodology, competent auditors, and structured reporting based on evidence.</p>
-                </div>
-            </div>
-            <div class="feature-card quality-audit-card">
-                <div class="quality-audit-image">
-                    <img src="aitfImages/ISO_9001-2015.jpg" alt="Certification Assessment" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                </div>
-                <div class="quality-audit-content">
-                    <h3 class="feature-title">Certification Audits</h3>
-                    <p class="feature-description">Certification audits aligned to ISO requirements, including document review and on-site evaluation.</p>
+                <div class="showcase-media">
+                    <img src="aitfImages/qulity img.jpeg" alt="About Varkly Global Assessment">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ISO Auditing Section -->
-    <section class="content-section">
-        <h2 class="section-title">ISO Auditing Excellence</h2>
-        <div style="text-align: center; max-width: 800px; margin: 0 auto 60px; color: var(--muted); line-height: 1.8;">
-            <p style="font-size: 18px; margin-bottom: 20px;">We conduct ISO management system audits and assessments. Each engagement is defined by scope and audit criteria, and results are issued as a structured assessment report.</p>
-        </div>
-        
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">🏅</div>
-                <h3 class="feature-title">ISO 9001 Quality Management</h3>
-                <p class="feature-description">We evaluate the quality management system within scope, including processes and documented information, and report conformity status and nonconformities.</p>
+    <!-- ==========================================
+         SECTION 3: OUR SERVICES
+         ========================================== -->
+    <section class="section-wrapper bg-alt reveal-fade" id="services">
+        <div class="page-container">
+            <div class="section-header-center">
+                <span class="section-eyebrow">OUR SERVICES</span>
+                <h2 class="section-title">Our Services</h2>
+                <div class="section-subtitle">Management System Certification</div>
+                <p class="section-desc">
+                    We provide conformity assessment and certification services for internationally recognized management system standards.
+                </p>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <h3 class="feature-title">ISO 45001 Occupational Health & Safety</h3>
-                <p class="feature-description">We evaluate OH&S management system controls, hazard and risk processes, and records, and issue findings based on objective evidence.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🌱</div>
-                <h3 class="feature-title">ISO 14001 Environmental Management</h3>
-                <p class="feature-description">We evaluate environmental management controls, compliance obligations, and evidence of system operation, and report findings and nonconformities.</p>
-            </div>
-        </div>
-        
-        <div style="text-align: center; margin-top: 50px;">
-            <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; margin-bottom: 20px; color: var(--text);">Assessment Auditing Process</h3>
-            <p style="color: var(--muted); max-width: 700px; margin: 0 auto 30px; line-height: 1.7;">
-                Our assessment process is clear and structured. We confirm scope, review documents, evaluate implementation on-site, and share a final report with findings for the defined scope.
-            </p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; margin-bottom: 10px;">📊</div>
-                    <h4 style="color: var(--text); margin-bottom: 10px;">Readiness Assessment</h4>
-                    <p style="color: var(--muted); font-size: 14px;">Optional pre-assessment to confirm scope, sites/processes, audit schedule, and availability of key records before the audit.</p>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; margin-bottom: 10px;">🔍</div>
-                    <h4 style="color: var(--text); margin-bottom: 10px;">Documentation Review</h4>
-                    <p style="color: var(--muted); font-size: 14px;">Review of policies, procedures, manuals, and key records to check alignment with ISO requirements and plan the on-site audit.</p>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; margin-bottom: 10px;">🏭</div>
-                    <h4 style="color: var(--text); margin-bottom: 10px;">On-Site Audit</h4>
-                    <p style="color: var(--muted); font-size: 14px;">On-site evaluation through interviews, observations, and record sampling to verify implementation across the defined scope.</p>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; margin-bottom: 10px;">📋</div>
-                    <h4 style="color: var(--text); margin-bottom: 10px;">Audit Conclusion</h4>
-                    <p style="color: var(--muted); font-size: 14px;">Closing meeting, summary of findings, and a structured report with next steps and corrective action timelines (if applicable).</p>
-                </div>
-            </div>
-            <div style="max-width: 820px; margin: 30px auto 0; color: var(--muted); font-size: 14px; line-height: 1.8;">
-                Deliverables include an audit plan, clear findings/nonconformity statements (if any), and a formal assessment report. The exact stages may vary based on scope, number of sites, and selected standard(s).
-            </div>
-        </div>
-    </section>
 
-    <!-- Additional Content Section -->
-    <section class="content-section">
-        <h2 class="section-title">Our Approach</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">🏆</div>
-                <h3 class="feature-title">Independent Evaluation</h3>
-                <p class="feature-description">We evaluate against defined criteria and maintain clear engagement boundaries.</p>
+            <div class="services-grid reveal-stagger">
+                <!-- ISO 9001 -->
+                <div class="service-box">
+                    <div class="service-box-img">
+                        <img src="aitfImages/qms.jpeg" alt="ISO 9001 Quality Management System">
+                    </div>
+                    <div class="service-box-content">
+                        <h4>ISO 9001</h4>
+                        <strong>Quality Management System</strong>
+                        <p>Certification of Quality Management Systems based on the requirements of ISO 9001.</p>
+                    </div>
+                </div>
+
+                <!-- ISO 14001 -->
+                <div class="service-box">
+                    <div class="service-box-img">
+                        <img src="aitfImages/ems.jpeg" alt="ISO 14001 Environmental Management System">
+                    </div>
+                    <div class="service-box-content">
+                        <h4>ISO 14001</h4>
+                        <strong>Environmental Management System</strong>
+                        <p>Certification of Environmental Management Systems based on the requirements of ISO 14001.</p>
+                    </div>
+                </div>
+
+                <!-- ISO 45001 -->
+                <div class="service-box">
+                    <div class="service-box-img">
+                        <img src="aitfImages/ohsms.jpeg" alt="ISO 45001 Occupational Health & Safety">
+                    </div>
+                    <div class="service-box-content">
+                        <h4>ISO 45001</h4>
+                        <strong>Occupational Health &amp; Safety Management System</strong>
+                        <p>Certification of Occupational Health &amp; Safety Management Systems based on the requirements of ISO 45001.</p>
+                    </div>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">🤝</div>
-                <h3 class="feature-title">Evidence-Based Auditing</h3>
-                <p class="feature-description">Findings are based on objective evidence reviewed during audits and assessments.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🌍</div>
-                <h3 class="feature-title">Clear Reporting</h3>
-                <p class="feature-description">Reports state scope, criteria, evidence sampled, and findings in a structured format.</p>
+
+            <div style="text-align: center;">
+                <a href="aboutISO.php" class="btn-brand-outline-dark">View All Services</a>
             </div>
         </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="content-section faq-section">
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <div style="text-align: center; max-width: 600px; margin: 0 auto 60px; color: var(--muted); line-height: 1.8;">
-            <p style="font-size: 18px;">Common questions about ISO audits, assessments, and certification audit cycles</p>
+    <!-- ==========================================
+         SECTION 4: OUR PRINCIPLES (ILLUSIMAGE)
+         ========================================== -->
+    <section class="section-wrapper reveal-fade" id="principles">
+        <div class="page-container">
+            <div class="section-header-center">
+                <span class="section-eyebrow">OUR PRINCIPLES</span>
+                <h2 class="section-title">Our Principles</h2>
+                <div class="section-subtitle">What We Stand For</div>
+            </div>
+
+            <div class="principles-grid reveal-stagger">
+                <!-- Impartiality -->
+                <div class="principle-box">
+                    <div class="principle-box-media">
+                        <img src="illusimage/impartiality.jpg" alt="Impartiality">
+                    </div>
+                    <div class="principle-box-body">
+                        <h4>Impartiality</h4>
+                        <p>We maintain impartiality throughout our assessment and certification activities.</p>
+                    </div>
+                </div>
+
+                <!-- Independence -->
+                <div class="principle-box">
+                    <div class="principle-box-media">
+                        <img src="illusimage/independence.jpg" alt="Independence">
+                    </div>
+                    <div class="principle-box-body">
+                        <h4>Independence</h4>
+                        <p>Our certification activities are carried out independently and without conflicts of interest.</p>
+                    </div>
+                </div>
+
+                <!-- Competence -->
+                <div class="principle-box">
+                    <div class="principle-box-media">
+                        <img src="illusimage/competance.webp" alt="Competence">
+                    </div>
+                    <div class="principle-box-body">
+                        <h4>Competence</h4>
+                        <p>Our assessments are conducted by qualified, certified auditors with relevant technical knowledge and experience.</p>
+                    </div>
+                </div>
+
+                <!-- Confidentiality -->
+                <div class="principle-box">
+                    <div class="principle-box-media">
+                        <img src="illusimage/Confidentiality.avif" alt="Confidentiality">
+                    </div>
+                    <div class="principle-box-body">
+                        <h4>Confidentiality</h4>
+                        <p>We ensure complete confidentiality and strictly protect all client information, proprietary data, and audit findings.</p>
+                    </div>
+                </div>
+
+                <!-- Integrity -->
+                <div class="principle-box">
+                    <div class="principle-box-media">
+                        <img src="illusimage/integrity.webp" alt="Integrity">
+                    </div>
+                    <div class="principle-box-body">
+                        <h4>Integrity</h4>
+                        <p>We uphold the highest standards of integrity, ethics, and transparency in all our certification activities.</p>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-        <!-- Search Box -->
-        <div class="faq-search-container">
-            <div class="search-box">
-                <i class="fas fa-search search-icon"></i>
-                <input type="text" id="faqSearch" placeholder="Search for questions..." class="search-input">
-                <button id="clearSearch" class="clear-btn">Clear</button>
+    </section>
+
+    <!-- ==========================================
+         SECTION 5: CONFORMITY ASSESSMENT
+         ========================================== -->
+    <section class="section-wrapper bg-alt reveal-fade" id="conformity-assessment">
+        <div class="page-container">
+            <div class="showcase-card reverse">
+                <div class="showcase-media">
+                    <img src="aitfImages/quality 2.jpeg" alt="Conformity Assessment by Varkly Global">
+                </div>
+                <div class="showcase-text">
+                    <span class="section-eyebrow">ASSESSMENT METHODOLOGY</span>
+                    <h2>Conformity Assessment</h2>
+                    <h3>Assessment Against ISO Requirements</h3>
+                    <p style="font-weight: 500; color: var(--text-dark);">
+                        Varkly Global assesses management systems against the requirements of the relevant ISO standard.
+                    </p>
+                    <p>
+                        Our assessments are carried out by competent assessors within a defined certification framework, with the final certification decision based on the assessment results.
+                    </p>
+                </div>
             </div>
-            <div id="searchResults" class="search-results"></div>
         </div>
-        
-        <div class="faq-container">
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>What is ISO certification?</span>
-                    <i class="fas fa-plus faq-icon"></i>
+    </section>
+
+    <!-- ==========================================
+         SECTION 6: WHY VARKLY GLOBAL
+         ========================================== -->
+    <section class="section-wrapper reveal-fade" id="why-varkly">
+        <div class="page-container">
+            <div class="section-header-center">
+                <h2 class="section-title">Why Varkly Global</h2>
+                <div class="section-subtitle">A Reliable Certification Process</div>
+            </div>
+
+            <div class="features-grid reveal-stagger">
+                <!-- Impartial Decisions -->
+                <div class="feature-item-card">
+                    <div class="feature-icon-badge">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h4>Impartial Decisions</h4>
+                    <p>Certification decisions are made without bias or conflict of interest.</p>
                 </div>
-                <div class="faq-answer">
-                    ISO certification indicates that an independent audit has evaluated a management system against an ISO standard. Certification decisions are based on audit results and applicable rules for the defined scope.
+
+                <!-- Competent Assessors -->
+                <div class="feature-item-card">
+                    <div class="feature-icon-badge">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h4>Competent Assessors</h4>
+                    <p>Our assessors bring relevant technical knowledge and extensive audit experience.</p>
+                </div>
+
+                <!-- Consistent Process -->
+                <div class="feature-item-card">
+                    <div class="feature-icon-badge">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h4>Consistent Process</h4>
+                    <p>Our certification activities follow established procedures and requirements.</p>
+                </div>
+
+                <!-- Ethical Standards -->
+                <div class="feature-item-card">
+                    <div class="feature-icon-badge">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h4>Ethical Standards</h4>
+                    <p>We maintain high standards of integrity, confidentiality and ethical conduct.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 7: ISO 9001 CERTIFICATION
+         ========================================== -->
+    <section class="section-wrapper bg-alt reveal-fade" id="iso-9001">
+        <div class="page-container">
+            <div class="showcase-card">
+                <div class="showcase-text">
+                    <span class="section-eyebrow">FEATURED STANDARD</span>
+                    <h2>ISO 9001 Certification</h2>
+                    <h3>Quality Management System Certification</h3>
+                    <p style="font-weight: 500; color: var(--text-dark);">
+                        ISO 9001 is the internationally recognized standard for Quality Management Systems.
+                    </p>
+                    <p>
+                        Varkly Global conducts conformity assessments against ISO 9001 requirements and provides certification to organizations that meet the applicable requirements of the standard.
+                    </p>
+                    <div style="margin-top: 24px;">
+                        <a href="aboutISO.php" class="btn-brand-outline-dark">Explore ISO 9001</a>
+                    </div>
+                </div>
+                <div class="showcase-media">
+                    <img src="aitfImages/ISO_9001-2015.jpg" alt="ISO 9001:2015 Certification">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 8: CERTIFICATION ROADMAP
+         ========================================== -->
+    <section class="section-wrapper reveal-fade" id="certification-roadmap">
+        <div class="page-container">
+            <div class="section-header-center">
+                <span class="section-eyebrow">ROADMAP</span>
+                <h2 class="section-title">Certification Roadmap</h2>
+                <div class="section-subtitle">Key Stages of the 3-Year Assessment & Certification Cycle</div>
+            </div>
+
+            <div class="process-steps-grid reveal-stagger">
+                <!-- 01 -->
+                <div class="process-step-box">
+                    <span class="step-num-pill">PHASE 01</span>
+                    <h4>01 — Application & Scoping</h4>
+                    <p>Scope determination, standard selection, and initial application review.</p>
+                </div>
+
+                <!-- 02 -->
+                <div class="process-step-box">
+                    <span class="step-num-pill">PHASE 02</span>
+                    <h4>02 — Two-Stage Audit</h4>
+                    <p>Stage 1 documentation evaluation followed by on-site Stage 2 compliance audit.</p>
+                </div>
+
+                <!-- 03 -->
+                <div class="process-step-box">
+                    <span class="step-num-pill">PHASE 03</span>
+                    <h4>03 — Technical Review</h4>
+                    <p>Objective evaluation of audit findings, compliance evidence, and corrective actions.</p>
+                </div>
+
+                <!-- 04 -->
+                <div class="process-step-box">
+                    <span class="step-num-pill">PHASE 04</span>
+                    <h4>04 — Decision & Granting</h4>
+                    <p>Independent certification granting decision by an impartial technical committee.</p>
+                </div>
+
+                <!-- 05 -->
+                <div class="process-step-box">
+                    <span class="step-num-pill">PHASE 05</span>
+                    <h4>05 — Surveillance & Cycle</h4>
+                    <p>Annual surveillance audits to ensure ongoing conformity throughout the 3-year cycle.</p>
                 </div>
             </div>
 
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>What is the typical timeline for ISO certification process?</span>
-                    <i class="fas fa-plus faq-icon"></i>
+            <div style="text-align: center;">
+                <a href="certificationProcess.php" class="btn-brand-outline-dark">View Complete Detailed Process</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 9: CERTIFICATE VERIFICATION
+         ========================================== -->
+    <section class="section-wrapper bg-alt reveal-fade" id="certificate-verification">
+        <div class="page-container">
+            <div class="verification-box">
+                <div class="verification-icon">
+                    <i class="fas fa-certificate"></i>
                 </div>
-                <div class="faq-answer">
-                    Timing depends on audit scope, number of sites, readiness, and scheduling. The certification audit cycle typically includes Stage 1 (document review) and Stage 2 (on-site audit), followed by reporting and any required verification of nonconformity closure.
+                <span class="section-eyebrow">ONLINE VALIDATION</span>
+                <h2 class="section-title">Certificate Verification</h2>
+                <div class="section-subtitle">Verify a Varkly Global Certificate</div>
+                <p class="section-desc" style="margin-bottom: 30px;">
+                    Verify the certification status and scope of certificates issued by Varkly Global.
+                </p>
+                <div>
+                    <a href="validation.php" class="btn-brand-primary">Verify Certificate</a>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>What factors determine the cost of ISO certification?</span>
-                    <i class="fas fa-plus faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    Audit fees depend on the standard, scope, number of sites, audit duration (audit days), and complexity. Costs are determined by audit time and the effort required to evaluate the defined scope.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>Do you provide training or system preparation services?</span>
-                    <i class="fas fa-plus faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    No. Varkly Global Private Limited performs independent assessments and audits only. We do not design, develop, or maintain client management systems.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>What are the next steps after achieving ISO certification?</span>
-                    <i class="fas fa-plus faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    After certification, surveillance audits are conducted periodically within the certification cycle to evaluate ongoing conformity. Organizations address any nonconformities raised during audits.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>What are the eligibility requirements for ISO certification?</span>
-                    <i class="fas fa-plus faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    Any organization can be audited when scope and criteria are defined. Relevant documented information and records must be available for evaluation, and responsible personnel should be available during the audit.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>What is the complete process for obtaining ISO certification?</span>
-                    <i class="fas fa-plus faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    A typical certification audit cycle includes: 1) Define scope and selected ISO standard(s), 2) Application and contract review, 3) Stage 1 audit (document review), 4) Stage 2 audit (on-site audit), 5) Nonconformities are addressed by the organization and verified as applicable, 6) Certification decision and certificate issuance, 7) Surveillance audits, 8) Recertification audit at the end of the cycle.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>What is the validity period of ISO certificates?</span>
-                    <i class="fas fa-plus faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    ISO certificates are typically valid for 3 years from the date of issue. However, this depends on the specific ISO standard and your organization's compliance with surveillance audits. Some certificates may have different validity periods based on the certification body and standard requirements.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>Which ISO standards does your team specialize in?</span>
-                    <i class="fas fa-plus faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    We specialize in ISO 9001 (Quality Management), ISO 14001 (Environmental Management), ISO 45001 (Occupational Health & Safety), ISO 27001 (Information Security), ISO 22000 (Food Safety), and ISO 50001 (Energy Management).
+    <!-- ==========================================
+         SECTION 10: START YOUR CERTIFICATION
+         ========================================== -->
+    <section class="section-wrapper reveal-fade" id="start-certification">
+        <div class="page-container">
+            <div class="cta-dark-banner">
+                <span class="section-eyebrow" style="color: #FF8C00;">GET STARTED</span>
+                <h2>Start Your Certification</h2>
+                <h3>Apply for ISO Certification</h3>
+                <p class="lead-text">
+                    Take the first step towards certification with Varkly Global.
+                </p>
+                <p class="sub-text">
+                    Submit your certification application and our team will review the details of your request.
+                </p>
+                <div class="hero-cta-group" style="justify-content: center;">
+                    <a href="application.php" class="btn-brand-primary">Apply for Certification</a>
+                    <a href="contactUS.php" class="btn-brand-secondary">Contact Us</a>
                 </div>
             </div>
         </div>
@@ -2004,137 +1799,63 @@
 
     <?php include './footer.php'; ?>
 
-    <!-- Bootstrap JS for responsive navbar toggler -->
+    <!-- Bootstrap JS bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <script>
-        // Page initialization
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('Varkly website loaded successfully');
-            
-            // Dropdown functionality
-            const dropdownHeaders = document.querySelectorAll('.iso-dropdown-header');
-            
-            dropdownHeaders.forEach(header => {
-                header.addEventListener('click', function() {
-                    const dropdownItem = this.parentElement;
-                    const isActive = dropdownItem.classList.contains('active');
-                    
-                    // Close all dropdowns
-                    document.querySelectorAll('.iso-dropdown-item').forEach(item => {
-                        item.classList.remove('active');
-                    });
-                    
-                    // Toggle current dropdown
-                    if (!isActive) {
-                        dropdownItem.classList.add('active');
-                    }
-                });
-            });
+            // Navbar transparent-to-solid transition & Scroll Progress Tracker
+            const topHeader = document.querySelector('.top-header');
+            const scrollProgressBar = document.getElementById('scrollProgress');
 
-            // FAQ Accordion functionality
-            const faqQuestions = document.querySelectorAll('.faq-question');
-            
-            faqQuestions.forEach(question => {
-                question.addEventListener('click', () => {
-                    const faqItem = question.parentElement;
-                    const isActive = faqItem.classList.contains('active');
-                    
-                    // Close all FAQ items
-                    document.querySelectorAll('.faq-item').forEach(item => {
-                        item.classList.remove('active');
-                    });
-                    
-                    // Open clicked item if it wasn't active
-                    if (!isActive) {
-                        faqItem.classList.add('active');
-                    }
-                });
-            });
-
-            // FAQ Search Functionality
-            const faqSearch = document.getElementById('faqSearch');
-            const clearSearchBtn = document.getElementById('clearSearch');
-            const searchResults = document.getElementById('searchResults');
-            const faqItems = document.querySelectorAll('.faq-item');
-            
-            function performSearch() {
-                const searchTerm = faqSearch.value.toLowerCase().trim();
-                
-                if (searchTerm === '') {
-                    // Show all items
-                    faqItems.forEach(item => {
-                        item.style.display = 'block';
-                    });
-                    searchResults.classList.remove('active');
-                    searchResults.innerHTML = '';
-                    return;
-                }
-                
-                let foundCount = 0;
-                const searchTerms = searchTerm.split(' ');
-                
-                faqItems.forEach(item => {
-                    const question = item.querySelector('.faq-question span').textContent.toLowerCase();
-                    const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
-                    
-                    const isRelevant = searchTerms.some(term => 
-                        question.includes(term) || answer.includes(term)
-                    );
-                    
-                    if (isRelevant) {
-                        item.style.display = 'block';
-                        // Highlight matching terms
-                        const questionElement = item.querySelector('.faq-question span');
-                        let highlightedQuestion = question;
-                        
-                        searchTerms.forEach(term => {
-                            if (term.length > 2) {
-                                const regex = new RegExp(`(${term})`, 'gi');
-                                highlightedQuestion = highlightedQuestion.replace(regex, '<span class="highlight">$1</span>');
-                            }
-                        });
-                        
-                        questionElement.innerHTML = highlightedQuestion;
-                        foundCount++;
+            function handleScroll() {
+                const scrollY = window.scrollY;
+                if (topHeader) {
+                    if (scrollY > 35) {
+                        topHeader.classList.add('header-scrolled');
                     } else {
-                        item.style.display = 'none';
+                        topHeader.classList.remove('header-scrolled');
                     }
-                });
-                
-                // Show search results message
-                if (foundCount > 0) {
-                    searchResults.classList.add('active');
-                    searchResults.innerHTML = `Found <strong>${foundCount}</strong> relevant question${foundCount > 1 ? 's' : ''}`;
-                } else {
-                    searchResults.classList.add('active');
-                    searchResults.innerHTML = '<div class="no-results">No relevant questions found. Try different keywords.</div>';
+                }
+
+                // Top scroll reading progress bar
+                if (scrollProgressBar) {
+                    const totalDocHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    if (totalDocHeight > 0) {
+                        const progress = (scrollY / totalDocHeight) * 100;
+                        scrollProgressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+                    }
                 }
             }
-            
-            function clearSearch() {
-                faqSearch.value = '';
-                faqItems.forEach(item => {
-                    item.style.display = 'block';
-                    const questionElement = item.querySelector('.faq-question span');
-                    questionElement.innerHTML = questionElement.textContent;
+
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            handleScroll();
+
+            // Smooth Scroll Reveal via IntersectionObserver
+            const animatedTargets = document.querySelectorAll(
+                '.reveal-fade, .reveal-stagger, .showcase-card, .verification-box, .cta-dark-banner'
+            );
+
+            if ('IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries, observer) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-revealed');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { 
+                    threshold: 0.12,
+                    rootMargin: '0px 0px -40px 0px'
                 });
-                searchResults.classList.remove('active');
-                searchResults.innerHTML = '';
-            }
-            
-            // Event listeners
-            if (faqSearch) {
-                faqSearch.addEventListener('input', performSearch);
-                faqSearch.addEventListener('keyup', (e) => {
-                    if (e.key === 'Escape') {
-                        clearSearch();
-                    }
+
+                animatedTargets.forEach(function(el) {
+                    revealObserver.observe(el);
                 });
-            }
-            
-            if (clearSearchBtn) {
-                clearSearchBtn.addEventListener('click', clearSearch);
+            } else {
+                animatedTargets.forEach(function(el) {
+                    el.classList.add('is-revealed');
+                });
             }
         });
     </script>
