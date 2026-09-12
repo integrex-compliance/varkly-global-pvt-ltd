@@ -325,7 +325,7 @@ $html = '<br><br><table border="1"  cellpadding="4" cellspacing="0" >
 <tr>
         <td style="width:100%;" bgcolor="#f2dbdb">
         <br>
-       <b>DECLARATION FOR <u>IMPARTIALITY</u> AND<u> CONFIDENTIALITY</u> BY Varkly Global AUDIT TEAM<br>
+       <b>DECLARATION FOR <u>IMPARTIALITY</u> AND<u> CONFIDENTIALITY</u> BY VGPL AUDIT TEAM<br>
        MEMBER/S:</b>
        <br>
        
@@ -360,7 +360,7 @@ $html = '<br><br><table border="1"  cellpadding="4" cellspacing="0" >
         <br>
         objection to the individual(s) assigned to the Audit, the client has to be communicate to the
         <br>
-        Varkly Global including the justification for such un-acceptance, The same will be considered on 
+        VGPL including the justification for such un-acceptance, The same will be considered on 
         <br>
         merits.
         </th>
@@ -379,14 +379,14 @@ $html = '<br><br><table border="1"  cellpadding="4" cellspacing="0" >
         <br>
         Client Signature:
         </th>
-        <th  style="width:40%";><b>Varkly Global</b>
+        <th  style="width:40%";><b>VGPL</b>
        
         <hr style="width:103%;">
         Name: '.$auditInfo['appointed_by'].'
         <br>
         <br>
         <br>
-        Varkly Global Signature:
+        VGPL Signature:
         <br>
         Designation:  '.$auditInfo['mcl_designation'].'
         </th>        
@@ -400,9 +400,10 @@ $html = '<br><br><table border="1"  cellpadding="4" cellspacing="0" >
             <br>
             <br>
             <br>
+            <br>
         </td>
         <td style="width:40%;"><br>
-            <b>Re-approval-Varkly Global.</b>
+            <b>Re-approval-VGPL.</b>
         </td>
 </tr>
 </table>

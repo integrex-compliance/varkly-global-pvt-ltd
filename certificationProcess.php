@@ -577,7 +577,7 @@
         <!-- Overview Section -->
         <section id="overview" class="content-section">
             <h2>Overview</h2>
-            <p>Varkly Global conducts a planned audit programme throughout the three-year certification cycle. The programme delivers a consistent and objective, evidence-based assessment of the management system against the relevant standard, from initial certification through surveillance and recertification activities.</p>
+            <p>VGPL conducts a planned audit programme throughout the three-year certification cycle. The programme delivers a consistent and objective, evidence-based assessment of the management system against the relevant standard, from initial certification through surveillance and recertification activities.</p>
             
             <div class="info-box">
                 <div class="info-box-title">Key Features</div>
@@ -599,7 +599,7 @@
                     <div class="step-number">1.</div>
                     <div class="step-title">New Inquiry & Application</div>
                     <div class="step-description">
-                        <p>Begin your path to ISO certification with Varkly Global. Our audit team confirms scope, scheduling, and required documentation for each step of the process.</p>
+                        <p>Begin your path to ISO certification with VGPL. Our audit team confirms scope, scheduling, and required documentation for each step of the process.</p>
                         
                         <h4>Initial Contact</h4>
                         <ul class="feature-list">
@@ -614,7 +614,7 @@
                     <div class="step-number">2.</div>
                     <div class="step-title">Quotation & Agreement</div>
                     <div class="step-description">
-                        <p>Based on the completed questionnaire, the manager reviews the available scopes within Varkly Global and prepares the quotation and registration service agreement.</p>
+                        <p>Based on the completed questionnaire, the manager reviews the available scopes within VGPL and prepares the quotation and registration service agreement.</p>
                         
                         <h4>Quotation Details</h4>
                         <ul class="feature-list">
@@ -633,14 +633,14 @@
                     <div class="step-number">3.</div>
                     <div class="step-title">Contract Review & Pre-Assessment</div>
                     <div class="step-description">
-                        <p>After receiving the signed service agreement, Varkly Global's contract review team reviews it. If any changes are required, the contract is revised and the client is informed.</p>
+                        <p>After receiving the signed service agreement, VGPL's contract review team reviews it. If any changes are required, the contract is revised and the client is informed.</p>
                         
                         <h4>Pre-Assessment Review</h4>
-                        <p>Varkly Global carries out a pre-assessment review to analyze and plan the certification activity with respect to:</p>
+                        <p>VGPL carries out a pre-assessment review to analyze and plan the certification activity with respect to:</p>
                         <ul class="feature-list">
                             <li class="feature-item">Auditee organization details (scope, name, address)</li>
                             <li class="feature-item">Details of client management system and previous certification status</li>
-                            <li class="feature-item">Analysis of Varkly Global's capability to provide requested service</li>
+                            <li class="feature-item">Analysis of VGPL's capability to provide requested service</li>
                             <li class="feature-item">Implementation status of the applicant</li>
                             <li class="feature-item">Tentative assessment plan</li>
                         </ul>
@@ -651,7 +651,7 @@
                     <div class="step-number">4.</div>
                     <div class="step-title">Audit Planning & Assignment</div>
                     <div class="step-description">
-                        <p>Varkly Global sends a notification with assignment of auditor(s) to the client for acceptance of planned date(s) and auditor(s), including confirmation of no conflict of interest.</p>
+                        <p>VGPL sends a notification with assignment of auditor(s) to the client for acceptance of planned date(s) and auditor(s), including confirmation of no conflict of interest.</p>
                         
                         <h4>Planning Activities</h4>
                         <ul class="feature-list">
@@ -787,7 +787,7 @@
                     <li class="feature-item">The quality system is maintained and all certified non-conformances are closed to satisfaction</li>
                     <li class="feature-item">Internal audit and management reviews are conducted as scheduled</li>
                     <li class="feature-item">Records of customer complaints and remedial actions are maintained</li>
-                    <li class="feature-item">All outstanding dues to Varkly Global are paid</li>
+                    <li class="feature-item">All outstanding dues to VGPL are paid</li>
                 </ul>
             </div>
         </section>
@@ -919,7 +919,7 @@
                             <ul>
                                 <li>Requested corrective actions are not performed within agreed time limits</li>
                                 <li>Improper use of the certificate of conformity or accreditation mark</li>
-                                <li>Failure to inform Varkly Global about matters vital to the certified management system</li>
+                                <li>Failure to inform VGPL about matters vital to the certified management system</li>
                                 <li>Failure to settle outstanding dues</li>
                             </ul>
                         </div>
@@ -930,7 +930,7 @@
                     <h3>Withdrawal</h3>
                     <div class="horizontal-content">
                         <div class="content-text">
-                            <p>The certificate will be cancelled if the certificate holder does not wish to prolong the agreement. Varkly Global will withdraw/cancel the certificate by informing the certificate holder in writing.</p>
+                            <p>The certificate will be cancelled if the certificate holder does not wish to prolong the agreement. VGPL will withdraw/cancel the certificate by informing the certificate holder in writing.</p>
                         </div>
                         <div class="content-list">
                             <ul>
@@ -963,7 +963,7 @@
             <ul class="feature-list">
                 <li class="feature-item">ISO/IEC 17021-1:2015 - Conformity assessment</li>
                 <li class="feature-item">IAF MD 1:2018 - Mandatory Documents for Certification Bodies</li>
-                <li class="feature-item">Varkly Global Certification Service Agreement</li>
+                <li class="feature-item">VGPL Certification Service Agreement</li>
             </ul>
         </section>
     </div>
@@ -1970,7 +1970,7 @@
         <div class="container">
             <div class="process-card" data-step="01">
                 <h2>Assessment Process Overview</h2>
-                <p>Varkly Global operates a structured audit program for the full 3-year certification cycle. The process provides a consistent, evidence-based evaluation of your management system against the applicable standard, from the initial audit through surveillance and recertification.</p>
+                <p>VGPL operates a structured audit program for the full 3-year certification cycle. The process provides a consistent, evidence-based evaluation of your management system against the applicable standard, from the initial audit through surveillance and recertification.</p>
                 
                 <div class="process-feature">
                     <div class="icon"><i class="fa fa-check-circle"></i></div>
@@ -2003,7 +2003,7 @@
                             <div class="cert-arrow-vertical"></div>
 
                             <div class="cert-node cert-node-rect cert-color-light-blue">
-                                <div class="cert-node-title-main">APPLICATION REVIEW AND ACCEPTANCE BY VARKLY GLOBAL</div>
+                                <div class="cert-node-title-main">APPLICATION REVIEW AND ACCEPTANCE BY VGPL</div>
                             </div>
 
                             <div class="cert-arrow-vertical"></div>
@@ -2365,7 +2365,7 @@
                     <div class="col-md-12 layout_padding_2">
                                     <div class="process-card" data-step="11">
                 <h2>10. Get Started with Your Certification Journey</h2>
-                <p>Begin your path to ISO certification with Varkly Global. Our audit team confirms scope, scheduling, and required documentation for each step of the process.</p>
+                <p>Begin your path to ISO certification with VGPL. Our audit team confirms scope, scheduling, and required documentation for each step of the process.</p>
                 
                 <div class="row">
                     <div class="col-md-6">
@@ -2455,7 +2455,7 @@
                         </div>
                         <div class="full">
                             <p>Required organizational details are obtained through the audit application form. This supports understanding of the client’s certification requirements, activities carried out at the client’s organization, and key parameters such as number of employees.</p>
-                            <p>Based on the information received, Varkly Global issues a quotation for certification, primarily based on the required man-days for auditing the organization. This information is also used to analyze competence requirements to appoint a competent auditor.</p>
+                            <p>Based on the information received, VGPL issues a quotation for certification, primarily based on the required man-days for auditing the organization. This information is also used to analyze competence requirements to appoint a competent auditor.</p>
                         </div>
                     </div>
                 </div>
@@ -2466,8 +2466,8 @@
                             <h3><b>QUOTATION ISSUANCE</b></h3>
                         </div>
                         <div class="full">
-                            <p>Based on the completed questionnaire, the manager reviews the available scopes within Varkly Global and prepares the quotation and registration service agreement. The quotation is then sent to the client organization for acceptance. Quotations are prepared using a uniform policy after confirming the effort required to audit the organization.</p>
-                            <p>The quotation indicates the frequency of surveillance visits and the terms and conditions for granting and maintaining certification. The quotation is accompanied by a copy of the certification criteria. In many cases, the quotation activity may be combined with the agreement process to support timely completion, including acceptance of terms and conditions by both the client and Varkly Global.</p>
+                            <p>Based on the completed questionnaire, the manager reviews the available scopes within VGPL and prepares the quotation and registration service agreement. The quotation is then sent to the client organization for acceptance. Quotations are prepared using a uniform policy after confirming the effort required to audit the organization.</p>
+                            <p>The quotation indicates the frequency of surveillance visits and the terms and conditions for granting and maintaining certification. The quotation is accompanied by a copy of the certification criteria. In many cases, the quotation activity may be combined with the agreement process to support timely completion, including acceptance of terms and conditions by both the client and VGPL.</p>
                         </div>
                     </div>
                 </div>
@@ -2489,7 +2489,7 @@
                             <h3><b>CONTRACT</b></h3>
                         </div>
                         <div class="full">
-                            <p>After receiving the signed service agreement, Varkly Global’s contract review team reviews it. If any changes are required, the contract is revised and the client is informed. Once accepted, the pre-assessment review is conducted.</p>
+                            <p>After receiving the signed service agreement, VGPL’s contract review team reviews it. If any changes are required, the contract is revised and the client is informed. Once accepted, the pre-assessment review is conducted.</p>
                         </div>
                     </div>
                 </div>
@@ -2500,10 +2500,10 @@
                             <h3><b>PRE-ASSESSMENT REVIEW</b></h3>
                         </div>
                         <div class="full">
-                            <p>Varkly Global carries out a pre-assessment review to analyze and plan the certification activity with respect to the following factors:</p>
-                            <p><span class="fa fa-arrow-circle-right"> &nbsp;</span>Auditee organization details (scope, name, address) to ensure clear understanding of requirements between the client and Varkly Global, including audit language requirements.</p>
+                            <p>VGPL carries out a pre-assessment review to analyze and plan the certification activity with respect to the following factors:</p>
+                            <p><span class="fa fa-arrow-circle-right"> &nbsp;</span>Auditee organization details (scope, name, address) to ensure clear understanding of requirements between the client and VGPL, including audit language requirements.</p>
                             <p><span class="fa fa-arrow-circle-right"> &nbsp;</span>Details of client Management system if previously certified.</p>
-                            <p><span class="fa fa-arrow-circle-right"> &nbsp;</span>Analysis of Varkly Global’s capability to provide the requested certification service.</p>
+                            <p><span class="fa fa-arrow-circle-right"> &nbsp;</span>Analysis of VGPL’s capability to provide the requested certification service.</p>
                             <p><span class="fa fa-arrow-circle-right"> &nbsp;</span>Implementation status of the Applicant.</p>
                             <p><span class="fa fa-arrow-circle-right"> &nbsp;</span>Tentative Assessment Plan.</p>
                         </div>
@@ -2516,7 +2516,7 @@
                             <h3><b>AUDIT NOTIFICATION WITH ASSIGNMENT OF AUDITOR</b></h3>
                         </div>
                         <div class="full">
-                            <p>Varkly Global sends a notification with assignment of auditor(s) to the client for acceptance of planned date(s) and auditor(s), including confirmation of no conflict of interest among the auditors and the auditee organization.</p>
+                            <p>VGPL sends a notification with assignment of auditor(s) to the client for acceptance of planned date(s) and auditor(s), including confirmation of no conflict of interest among the auditors and the auditee organization.</p>
                         </div>
                     </div>
                 </div>
@@ -2615,10 +2615,10 @@
                         <div class="full">
                             <p>The certification is maintained for a period of 3 years under the following conditions:</p>
                             <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>Surveillance audits are conducted as scheduled to ensure continuance of certification and to maintain validity of certificate.</p>
-                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>The quality system is maintained by the certified client and all the certified non-conformances raised during surveillance are closed <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; to the satisfaction of Varkly Global assessors within the time frame agreed.</p>
+                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>The quality system is maintained by the certified client and all the certified non-conformances raised during surveillance are closed <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; to the satisfaction of VGPL assessors within the time frame agreed.</p>
                             <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>The internal audit and the management reviews are conducted as scheduled and there are no issues pending.</p>
-                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>The client shall maintain suitable records of customer complaints and keep the records of investigation and remedial actions taken <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; with respect to such complaints for verification by the Varkly Global assessors.</p>
-                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>All outstanding dues to Varkly Global are paid.</p>
+                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>The client shall maintain suitable records of customer complaints and keep the records of investigation and remedial actions taken <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; with respect to such complaints for verification by the VGPL assessors.</p>
+                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>All outstanding dues to VGPL are paid.</p>
                         </div>
                     </div>
                 </div>
@@ -2629,7 +2629,7 @@
                             <h3><b>CRITERIA FOR SUSPENSION, WITHDRAWAL, CANCELLATION</b></h3>
                         </div>
                         <div class="full">
-                            <p>The following is the policy and procedure for suspending, withdrawing, or reducing the scope of certification and the subsequent actions by Varkly Global:</p>
+                            <p>The following is the policy and procedure for suspending, withdrawing, or reducing the scope of certification and the subsequent actions by VGPL:</p>
                         </div>
                     </div>
                 </div>
@@ -2643,9 +2643,9 @@
                             <p>The certificate may be suspended for the following reasons:</p>
                             <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>Requested corrective actions are not performed within agreed time limits;</p>
                             <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>Improper use of the certificate of conformity or accreditation mark, e.g. misleading publication or advertisement;</p>
-                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>The holder of the certificate neglects to inform Varkly Global about matters of vital importance for the certified management system.</p>
-                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>Failure to settle outstanding dues due to Varkly Global. An official suspension of the certificate will be confirmed in writing to the certificate<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; holder. Varkly Global shall indicate the conditions under which the suspension will be removed (e.g., corrective actions to be taken). The accreditation<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; authority will be informed. At the end of the suspension period, Varkly Global will determine if the indicated conditions for re-issuing the certificate<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; have been fulfilled. On fulfillment, the suspension shall be removed by notifying the certificate holder that the certificate has been <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reinstated.</p>
-                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>Under suspension, the client's management system certification is temporarily invalid. Varkly Global has enforceable arrangements <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(F 7.03 Certification Service Agreement Cl.6 Last Para) with its clients to ensure that in case of suspension/Withdrawal the client refrains <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from further promotion of its certification. Varkly Global shall make the suspended status of the certification publicly available and shall take <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;any other measures it deems appropriate.</p>
+                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>The holder of the certificate neglects to inform VGPL about matters of vital importance for the certified management system.</p>
+                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>Failure to settle outstanding dues due to VGPL. An official suspension of the certificate will be confirmed in writing to the certificate<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; holder. VGPL shall indicate the conditions under which the suspension will be removed (e.g., corrective actions to be taken). The accreditation<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; authority will be informed. At the end of the suspension period, VGPL will determine if the indicated conditions for re-issuing the certificate<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; have been fulfilled. On fulfillment, the suspension shall be removed by notifying the certificate holder that the certificate has been <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reinstated.</p>
+                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>Under suspension, the client's management system certification is temporarily invalid. VGPL has enforceable arrangements <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(F 7.03 Certification Service Agreement Cl.6 Last Para) with its clients to ensure that in case of suspension/Withdrawal the client refrains <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from further promotion of its certification. VGPL shall make the suspended status of the certification publicly available and shall take <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;any other measures it deems appropriate.</p>
                         </div>
                     </div>
                 </div>
@@ -2659,7 +2659,7 @@
                             <p>The certificate may be withdrawn in the following cases:</p>
                             <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>If periodical audits reveal nonconformities of serious nature;</p>
                             <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>If the certificate holder fails to comply with the due settlement of his financial obligation despite several reminders with no response <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from the client;</p>
-                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>If inadequate measures are taken by the certificate holder in case of suspension, and failure to resolve the issues that resulted in <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the suspension within a time established by Varkly Global, this shall result in withdrawal or reduction of the scope of certification. The suspension <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shall not exceed 6 months and may result in withdrawal or scope reduction.</p>
+                            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fa fa-arrow-circle-right"> &nbsp;</span>If inadequate measures are taken by the certificate holder in case of suspension, and failure to resolve the issues that resulted in <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the suspension within a time established by VGPL, this shall result in withdrawal or reduction of the scope of certification. The suspension <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shall not exceed 6 months and may result in withdrawal or scope reduction.</p>
                         </div>
                     </div>
                 </div>
@@ -2670,7 +2670,7 @@
                             <h3><b>CANCELLATION</b></h3>
                         </div>
                         <div class="full">
-                            <p>The certificate will be cancelled if the certificate holder does not wish to prolong the agreement. Varkly Global will withdraw/cancel the certificate by informing the certificate holder in writing.</p>
+                            <p>The certificate will be cancelled if the certificate holder does not wish to prolong the agreement. VGPL will withdraw/cancel the certificate by informing the certificate holder in writing.</p>
                         </div>
                     </div>
                 </div>
@@ -2682,8 +2682,8 @@
                         </div>
                         <div class="full">
                             <p>If the client requests it, or if during assessment it is found that the client does not have the indicated (scope) activity in existence, the scope will be reduced during any type of assessment.</p>
-                            <p>Varkly Global shall reduce the client's scope of certification to exclude parts not meeting the requirements when the client has persistently or seriously failed to meet the certification requirements of those parts of the scope of certification. Any such reduction shall be in line with the requirements of the standard used for certification. Varkly Global’s decision on reducing the scope of certification shall be communicated to the client, in writing, through letter F 7.38.</p>
-                            <p>The established criteria for suspension, withdrawal, cancellation and scope reduction shall be followed. Upon request by any party, Varkly Global shall correctly state the certification status of a client's management system as being suspended, withdrawn or reduced.</p>
+                            <p>VGPL shall reduce the client's scope of certification to exclude parts not meeting the requirements when the client has persistently or seriously failed to meet the certification requirements of those parts of the scope of certification. Any such reduction shall be in line with the requirements of the standard used for certification. VGPL’s decision on reducing the scope of certification shall be communicated to the client, in writing, through letter F 7.38.</p>
+                            <p>The established criteria for suspension, withdrawal, cancellation and scope reduction shall be followed. Upon request by any party, VGPL shall correctly state the certification status of a client's management system as being suspended, withdrawn or reduced.</p>
                             <p>The Certificate will be withdrawn in its entirety if client or in multisite case the central office or any of the sites does not fulfil the necessary provision for the maintenance of the certification.</p>
                         </div>
                     </div>

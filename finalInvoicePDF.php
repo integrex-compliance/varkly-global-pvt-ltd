@@ -418,7 +418,7 @@ $pdf->AddPage();
 // create some HTML content
 //$html = '<table><tr><td width="10%" style="text-align:right"><img src="" alt="logo" height="50" width="50"></td><td width="90%" style="text-align:center; color:blue; font-size:1.6em; vertical-align: middle;"><br><span style="font-size:0.6em"></span> </td></tr>
 //        <tr><td></td></tr></table>
-//        <h2  style="text-align:center"><i>Varkly Global</i></h2>
+//        <h2  style="text-align:center"><i>VGPL</i></h2>
 //        <h2  style="text-align:center">(NABCB Accredited Certification Registrar for QMS)</h2>
 //        <h2  style="text-align:center">PROFORMA INVOICE</h2>';
 // output the HTML content
@@ -575,7 +575,7 @@ $html = '
             <td style="font-family:helvetica; font-size:9.5px; line-height:13px;">
                 <b>NOTE-</b>
                 <ul style="margin:0; padding-left:16px;">
-                    <li>Please issue a payment in favor of Varkly Global. Cash Payment is not acceptable.</li>
+                    <li>Please issue a payment in favor of VGPL. Cash Payment is not acceptable.</li>
                     <li><b>GSTIN No.: ' . $issuerGstin . ',</b></li>
                     <li>PAN Number : ' . $issuerPan . '</li>
                     <li>Bank details: ' . $issuerBank . ' Address - ' . $issuerBankAddress . '</li>
@@ -594,7 +594,7 @@ $html = '
     Mail : varklyglobal@gmail.com <br/> 
     Web – www.varklyglobal.com <br/> 
     </td>
-    <td style="text-align:right;border-bottom:0.1px solid white; font-family:helvetica; font-size:9.5px; line-height:13px;"><b>Varkly Global</b><br/>
+    <td style="text-align:right;border-bottom:0.1px solid white; font-family:helvetica; font-size:9.5px; line-height:13px;"><b>VGPL</b><br/>
     ' . ($signaturePath !== '' ? '<img src="' . $signaturePath . '" alt="logo" height="50" width="90"><br/>' : '') . '
     Administrator
     </td>

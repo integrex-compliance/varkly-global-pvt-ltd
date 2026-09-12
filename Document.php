@@ -4,7 +4,7 @@
     <?php include 'headsource.php'; ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Documents - Varkly Global</title>
+    <title>Documents - VGPL</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -240,14 +240,14 @@
                 <div class="document-card">
                     <i class="fas fa-file-alt"></i>
                     <h3>CIRCULARS</h3>
-                    <p>Official circulars and notifications from Varkly Global.</p>
+                    <p>Official circulars and notifications from VGPL.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
                 <div class="document-card">
                     <i class="fas fa-file-alt"></i>
                     <h3>LOGO USAGE GUIDELINE</h3>
-                    <p>Guidelines for proper usage of Varkly Global certification logo.</p>
+                    <p>Guidelines for proper usage of VGPL certification logo.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
@@ -282,7 +282,7 @@
                 <div class="document-card">
                     <i class="fas fa-file-alt"></i>
                     <h3>Our Policy</h3>
-                    <p>Varkly Global corporate policies and procedures.</p>
+                    <p>VGPL corporate policies and procedures.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
             </div>

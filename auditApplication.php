@@ -1197,7 +1197,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 <tr>
         <td colspan="15">
         <br><u>Feasibility &amp; Risk Analysis Considerations</u>
-      <br><br>Varkly Global team considered the following questions, intended to be all-inclusive in performing certification 
+      <br><br>VGPL team considered the following questions, intended to be all-inclusive in performing certification 
       assessment service. The audit application form and/or Information provided by client have been used as a basis 
       for analyse.  All "no" answers are supported with comments identifying our concerns and/or proposed changes to 
       enable requirements with the decision of accepting/Refusing application.
@@ -1211,13 +1211,13 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 </tr> 
 <tr>
       <td colspan="1" align="center">1. </td>
-      <td colspan="10" >Is Varkly Global having adequate capacity for providing assessment & certification service.</td>
+      <td colspan="10" >Is VGPL having adequate capacity for providing assessment & certification service.</td>
       <td colspan="2" align="center"> <span> ' . $yes . '</span></td>
       <td colspan="2" align="center"> <span>' . $no . ' </span> </td>
 </tr> 
 <tr>
       <td colspan="1" align="center">2. </td>
-      <td colspan="10" >Does Varkly Global having adequate resources to render the service.</td>
+      <td colspan="10" >Does VGPL having adequate resources to render the service.</td>
       <td colspan="2" align="center"><span> ' . $yes1 . '</span>  </td>
       <td colspan="2" align="center"><span>' . $no1 . ' </span> </td>
 </tr> 
@@ -1235,7 +1235,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 </tr> 
 <tr>
       <td colspan="1" align="center">5. </td>
-      <td colspan="10" >Varkly Global having scope auditor including competent team for the certification decision.</td>
+      <td colspan="10" >VGPL having scope auditor including competent team for the certification decision.</td>
       <td colspan="2" align="center"><span> ' . $yes4 . '</span>   </td>
       <td colspan="2" align="center"> <span> ' . $no4 . '</span> </td>
 </tr> 
@@ -1253,7 +1253,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 </tr> 
 <tr>
       <td colspan="1" align="center">8. </td>
-      <td colspan="10" >Verified that there is no risk involved regarding conflict of interest or any  breach of Varkly Global policies</td>
+      <td colspan="10" >Verified that there is no risk involved regarding conflict of interest or any  breach of VGPL policies</td>
       <td colspan="2" align="center"><span> ' . $yes7 . '</span> </td>
       <td colspan="2" align="center"> <span> ' . $no7 . '</span> </td>
 </tr> 
@@ -1266,7 +1266,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
         <td colspan="15">
         <br>A. Feasible: Certification service can perform.
         <br>B. Feasible but changes recommended to perform the service(see attached)
-        <br>C. Not Feasible Varkly Global refuse to application
+        <br>C. Not Feasible VGPL refuse to application
         </td>
 </tr> 
 <tr>

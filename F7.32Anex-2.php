@@ -344,7 +344,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="8"
     
     '.$rowval.'
      <tr>
-        <td colspan="3" ><b>Remark: </b>' . $r .' All the audit process of audit and audit report has been verified, The information and evidences provided in the audit report are sufficient for recommendation made by auditor and acceptable to Varkly Global<br>?:--
+        <td colspan="3" ><b>Remark: </b>' . $r .' All the audit process of audit and audit report has been verified, The information and evidences provided in the audit report are sufficient for recommendation made by auditor and acceptable to VGPL<br>?:--
         <br><br>
        ' . $reviewer_comments . '
         </td></tr>

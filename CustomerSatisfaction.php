@@ -296,7 +296,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="8.
 </tr> 
 
 <tr  bgcolor="#DCDCDC">
-     <td align="center" colspan="6"><b>3.Rating for Varkly Global (Including certification division staff &amp; committees)</b></td>
+     <td align="center" colspan="6"><b>3.Rating for VGPL (Including certification division staff &amp; committees)</b></td>
 </tr>
   <tr>
         <td colspan="6">
@@ -366,7 +366,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="8.
     - Between 69-60% = Partially Satisfied-Identification the dissatisfaction area &amp;<br>
       &ensp;&ensp;initiate a plan to eliminate them.<br>
     - Less Than 60% = Dissatisfied- Immediate action to be taken with communication <br>
-      &ensp;&ensp;to client &amp; Varkly Global M.D.
+      &ensp;&ensp;to client &amp; VGPL M.D.
      </td>
 </tr>
 </table><br><br><br>

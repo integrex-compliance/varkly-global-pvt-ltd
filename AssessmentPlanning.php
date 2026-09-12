@@ -297,7 +297,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
             <br><br>
             <table border="1"  cellpadding="4" cellspacing="0" >
                 <tr bgcolor="#DCDCDC">
-                    <td align="" colspan="15"><b> Varkly – Global Capability Assessment</b></td>
+                    <td align="" colspan="15"><b> VGPL Capability Assessment</b></td>
                 </tr>
                 <tr>
                     <td colspan="15">Availability of QMS Scope : ' . $assessmentInfo['qms_scope'] . '</td>
