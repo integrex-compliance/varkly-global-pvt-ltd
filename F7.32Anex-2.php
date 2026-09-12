@@ -243,10 +243,10 @@ class MYPDF extends TCPDF {
     public function Footer() {
 
         $html = '<table border="1"  cellpadding="4" cellspacing="0">';
-        $html .= '<tr><td colspan="2">Form No. F 7.32 (Anexture-2) Rev.:03</td>';
-        $html .= '<td colspan="2">Date: 01.06.2017</td>';
+        $html .= '<tr><td colspan="2">Form No. F 7.32 (Anexture-2) Rev. 00</td>';
+        $html .= '<td colspan="2">dt.01.02.2025</td>';
         $html .= '<td colspan="1">Issue: 01</td>';
-        $html .= '<td colspan="2">Date: 01.06.2017</td></tr>';
+        $html .= '<td colspan="2">dt.01.02.2025</td></tr>';
         $html .= '</table>';
         // Position at 15 mm from bottom
         $this->SetY(-15);

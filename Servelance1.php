@@ -146,8 +146,8 @@ class MYPDF extends TCPDF {
         $html = '<table border="1"  cellpadding="4" cellspacing="0">';
          $html .= '<tr><td colspan="6">Confidential when completed</td></tr>';
         $html .= '<tr><td colspan="1">Form No. F 7.14</td>';
-        $html .= '<td colspan="2">Rev.:02, Date: 01.06.2017</td>';
-        $html .= '<td colspan="2">Issue.: 01, Date: 01.06.2017</td>';
+        $html .= '<td colspan="2">Rev. 00 dt.01.02.2025</td>';
+        $html .= '<td colspan="2">Issue.: 01, Date: 01.02.2025</td>';
         $html .= '<td colspan="1">[P a g e ' . $this->count . ' of '. $this->getAliasNbPages() .']</td></tr>';
         $html .= '</table>';
         // Position at 15 mm from bottom

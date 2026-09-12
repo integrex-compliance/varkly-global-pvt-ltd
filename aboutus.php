@@ -1219,7 +1219,7 @@ body {
         <div class="container">
             <div class="about-content">
                 <h2>Varkly Global Private Limited</h2>
-                <p>Varkly Global Private Limited operates as an certification body committed to supporting organizations through effective management system certification. We provide end-to-end certification services that help organizations demonstrate compliance, improve operational performance, and support sustainable growth.</p>
+                <p>Varkly Global Private Limited operates as an certification body committed to evaluating organizations through effective management system certification. We provide end-to-end certification services that help organizations demonstrate compliance, improve operational performance, and  sustainable growth.</p>
                 <p>Leveraging worldwide reach with localized knowledge, we connect international benchmarks with practical business execution, transforming certification into a powerful catalyst for genuine organizational evolution.</p>
                 
                 <h3>Our Aspiration</h3>

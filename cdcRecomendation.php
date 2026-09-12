@@ -2163,8 +2163,8 @@ class MYPDF extends TCPDF {
     public function Footer() {
         $html = '<table border="0"  cellpadding="4" cellspacing="0">';
         $html .= '<tr><td colspan="1">F 7.33</td>';
-        $html .= '<td colspan="1">Rev.:04</td>';
-        $html .= '<td colspan="1">Date: 01.06.2019</td>';
+        $html .= '<td colspan="1">Rev. 00</td>';
+        $html .= '<td colspan="1">dt.01.02.2025</td>';
 
         $html .= '</tr></table>';
         // Position at 15 mm from bottom

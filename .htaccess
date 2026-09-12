@@ -3,6 +3,52 @@ RewriteCond %{HTTP_HOST} varklyglobal\.co\.in [NC]
 RewriteCond %{SERVER_PORT} 80
 RewriteRule ^(.*)$ https://varklyglobal.co.in/$1 [R,L]
 
+# ----------------------------------------------------
+# 1. Login Route Mappings
+# ----------------------------------------------------
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^login/?$ login.php [NC,L,QSA]
+
+RewriteRule ^login/?$ loginSelection.php [NC,L,QSA]
+RewriteRule ^loginSelection/?$ loginSelection.php [NC,L,QSA]
+
+# ----------------------------------------------------
+# 2. Modern Friendly Route Mappings
+# ----------------------------------------------------
+RewriteRule ^about-us/?$ aboutus.php [NC,L,QSA]
+RewriteRule ^about/?$ aboutus.php [NC,L,QSA]
+RewriteRule ^contact-us/?$ contactUS.php [NC,L,QSA]
+RewriteRule ^contact/?$ contactUS.php [NC,L,QSA]
+RewriteRule ^certification-process/?$ certificationProcess.php [NC,L,QSA]
+RewriteRule ^expected-outcomes?/?$ expectedOutcome.php [NC,L,QSA]
+RewriteRule ^complaints-(and-)?appeals/?$ complaintsAppeals.php [NC,L,QSA]
+RewriteRule ^impartiality/?$ impartiality.php [NC,L,QSA]
+RewriteRule ^certificate-validation/?$ validation.php [NC,L,QSA]
+RewriteRule ^validation/?$ validation.php [NC,L,QSA]
+RewriteRule ^application-form/?$ application.php [NC,L,QSA]
+RewriteRule ^application/?$ application.php [NC,L,QSA]
+RewriteRule ^certification-guidelines?/?$ certificationGuideline.php [NC,L,QSA]
+RewriteRule ^auditor-guidelines?/?$ auditorGuideline.php [NC,L,QSA]
+RewriteRule ^logo-usage-guidelines?/?$ useOfLogo.php [NC,L,QSA]
+RewriteRule ^use-of-logo/?$ useOfLogo.php [NC,L,QSA]
+RewriteRule ^transition-guidelines?/?$ transitionGuideline.php [NC,L,QSA]
+RewriteRule ^nc-closure/?$ ncClosure.php [NC,L,QSA]
+RewriteRule ^terms-and-conditions/?$ policy.php [NC,L,QSA]
+RewriteRule ^terms-conditions/?$ policy.php [NC,L,QSA]
+RewriteRule ^terms/?$ policy.php [NC,L,QSA]
+RewriteRule ^services?/?$ service.php [NC,L,QSA]
+RewriteRule ^faqs?/?$ faq.php [NC,L,QSA]
+RewriteRule ^circulars?/?$ circuler.php [NC,L,QSA]
+RewriteRule ^policy/?$ policy.php [NC,L,QSA]
+
+# ----------------------------------------------------
+# 3. Internal Rewrite: /page -> /page.php if page.php exists
+# ----------------------------------------------------
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L,QSA]
+
 # Enable compression for text assets
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json application/xml image/svg+xml

@@ -18,6 +18,11 @@ if (!isset($db) || !$db) {
     exit;
 }
 
+if (strtoupper($_SERVER['REQUEST_METHOD']) === 'GET') {
+    header("Location: loginSelection.php");
+    exit;
+}
+
 if (
     strtoupper($_SERVER['REQUEST_METHOD']) === 'POST'
     && function_exists('aitf_is_recaptcha_ready')

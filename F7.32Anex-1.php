@@ -181,8 +181,8 @@ class MYPDF extends TCPDF {
     // Page footer
     public function Footer() {
         $html = '<table border="1"  cellpadding="4" cellspacing="0">';
-        $html .= '<tr><td colspan="2">Form No. F 7.32 (Anexture-1)     Rev.:01</td>';
-        $html .= '<td colspan="2">Date: 01.12.2016</td>';
+        $html .= '<tr><td colspan="2">Form No. F 7.32 (Anexture-1)     Rev. 00</td>';
+        $html .= '<td colspan="2">dt.01.02.2025</td>';
         $html .= '<td colspan="1">Issue: 01</td>';
         $html .= '<td colspan="1">[P a g e ' . $this->count . ' of 1]</td></tr>';
         $html .= '</table>';

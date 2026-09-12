@@ -287,8 +287,8 @@ class MYPDF extends TCPDF {
 
         $html = '<table border="1"  cellpadding="4" cellspacing="0">';
         $html .= '<tr><td colspan="2">Form No. (F 12.02) Annex 1</td>';
-        $html .= '<td colspan="2">Rev.:01, Date: 10.05.2017</td>';
-        $html .= '<td colspan="2">Issue.: 01, Date: 10.05.2017</td>';
+        $html .= '<td colspan="2">Rev. 00 dt.01.02.2025</td>';
+        $html .= '<td colspan="2">Issue.: 01, Date: 01.02.2025</td>';
         $html .= '<td colspan="1">[P a g e ' . $this->count . ' of 1]</td></tr>';
         $html .= '</table>';
         // Position at 15 mm from bottom
