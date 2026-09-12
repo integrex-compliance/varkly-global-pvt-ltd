@@ -344,7 +344,7 @@ $html = '<br>
     
      <br>VGPL is pleased to introduce itself as an assessment agency. Established on January 25th, 2025, VGPL is a Private limited company functioning as a management certification assessment organization. With a team of qualified and experienced auditors, VGPL aims to provide necessary support to industry and service organizations in achieving their goals towards<b> <i>"Excellence in Quality and Continual Improvement"</i></b>
      <br>
-     <br><b>VGPL </b> is established with plan as a certification body with its main objectives to safeguard life, property, and environment through Impartial, Independent and value-added assessment as per international standards like ISO 9001 (QMS), ISO14001 (EMS), and ISO 45001 (OHSMS).
+     <br><b>VGPL </b> is established with plan as a certification body with its main objectives to safeguard life, property, and environment through Impartial, Independent and value-added assessment as per international standards like ISO 9001 (QMS)
      <br>
      <br><b>Policy</b>
      <br>
