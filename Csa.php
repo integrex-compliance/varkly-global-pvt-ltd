@@ -177,30 +177,24 @@ class MYPDF extends TCPDF {
             $this->SetAlpha(1);
         }
 
-        // Logo on the right side (as in reference letterhead)
+        // Logo on the right side
         $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
         if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 180.5, 2.5, 13.5, 13.5, 'PNG', '', 'T', false, 500, '', false, false, 0, false, false, false);
+            $this->Image($logoFile, 180, 2.5, 15, 15, 'PNG', '', 'T', false, 500, '', false, false, 0, false, false, false);
         }
 
-        // Company Name - Left aligned, uppercase, serif bold, slate-blue (#6B82A6)
-        $this->SetFont('times', 'B', 15);
+        // Company Name - Centered, uppercase, serif bold, slate-blue (#6B82A6)
+        $this->SetFont('times', 'B', 18);
         $this->SetTextColor(107, 130, 166);
-        $this->SetXY(15, 3.5);
-        $this->Cell(155, 5.5, 'VARKLY GLOBAL PRIVATE LIMITED', 0, false, 'L', 0, '', 0, false, 'T', 'M');
+        $this->SetXY(0, 3.5);
+        $this->Cell($this->getPageWidth(), 7.5, 'VARKLY GLOBAL PRIVATE LIMITED', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
-        // Address - 2 lines, Left aligned, gray/charcoal (#555555)
-        $this->SetFont('helvetica', '', 7.2);
-        $this->SetTextColor(85, 85, 85);
-        $this->SetXY(15, 9.2);
-        $this->Cell(155, 3.2, 'Registered Office: Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar,', 0, false, 'L', 0, '', 0, false, 'T', 'M');
+        // Form Title in place of address - Centered, black
+        $this->SetFont('helvetica', 'B', 13);
+        $this->SetTextColor(0, 0, 0);
+        $this->SetXY(0, 11.5);
+        $this->Cell($this->getPageWidth(), 6, 'CERTIFICATION SERVICE AGREEMENT', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
-        $this->SetXY(15, 12.4);
-        $this->Cell(155, 3.2, 'Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, Maharashtra, India.', 0, false, 'L', 0, '', 0, false, 'T', 'M');
-
-        // Divider Line across page width (below both address and logo)
-        $this->SetLineStyle(array('width' => 0.5, 'color' => array(130, 130, 130)));
-        $this->Line(15, 16.8, 195, 16.8);
         $this->SetTextColor(0, 0, 0);
 
 //        $this->Line(10, 10, $this->getPageWidth() - 10, 10);
@@ -243,7 +237,7 @@ $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
 $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
 
 // set margins
-$pdf->SetMargins(PDF_MARGIN_LEFT, 15, 5);
+$pdf->SetMargins(PDF_MARGIN_LEFT, 19, 5);
 $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
 $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
 
@@ -266,8 +260,7 @@ $pdf->SetFont('helvetica', '', 9.5);
 // add a page
 $pdf->AddPage();
 
-$html = '<br><div style="text-align:center;"><font size="12" color="#21b8b8"><b>CERTIFICATION SERVICE AGREEMENT</b></font></div><br>
-    <p  style="text-align: justify; text-justify: inter-word;"><font size="10"><b>To-</b> ' . $orgName . '
+$html = '<p  style="text-align: justify; text-justify: inter-word;"><font size="10"><b>To-</b> ' . $orgName . '
     <p><b>Address: </b>' . $address . '
     <br>
     ' . $certificationRow . '
