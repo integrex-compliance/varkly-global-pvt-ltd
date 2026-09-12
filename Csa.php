@@ -275,7 +275,7 @@ $html = '<br><div style="text-align:center;"><font size="12" color="#21b8b8"><b>
     <br>
     <br>
    
-    <br>1. 	Information about VGPL (this abbreviation used in entire agreement on behalf of VGPL Private Limited.)
+    <br>1. 	Information about VGPL (this abbreviation used in entire agreement on behalf of Varkly Global Private Limited.)
 
     <br>
     <br>2. STRATEGY
