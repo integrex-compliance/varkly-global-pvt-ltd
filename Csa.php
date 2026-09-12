@@ -260,7 +260,7 @@ $pdf->SetFont('helvetica', '', 9.5);
 // add a page
 $pdf->AddPage();
 
-$html = '<p  style="text-align: justify; text-justify: inter-word;"><font size="10"><b>To-</b> ' . $orgName . '
+$html = '<br><p  style="text-align: justify; text-justify: inter-word;"><font size="10"><b>To-</b> ' . $orgName . '
     <p><b>Address: </b>' . $address . '
     <br>
     ' . $certificationRow . '
@@ -577,8 +577,8 @@ $pdf->lastPage();
 // add a page
 $pdf->AddPage();
 
-$html = '<br><p  style="text-align: justify; text-justify: inter-word;">
-<br>h.	Client required to amends all advertising matter if scope of certification has been reduced,
+$html = '<p  style="text-align: justify; text-justify: inter-word;">
+h.	Client required to amends all advertising matter if scope of certification has been reduced,
 <br>i.	Reference to the certificate of conformity can be made; this should however, not be done in such a way as to imply that products, services or process is certified.
 <br>j.	Also does not imply that the certification applies to activities that are outside the scope of certification.
 <br>k.	Does not use certification in such a manner that would bring the VGPL and/or certification system into disrepute and lose public trust.
@@ -951,7 +951,7 @@ $pdf->lastPage();
 
 // add a page
 $pdf->AddPage();
-$html = '<br><p  style="text-align: justify; text-justify: inter-word;">
+$html = '<p  style="text-align: justify; text-justify: inter-word;">
         <b>•	Surveillance/ Recertification: </b>
        NC closer reviewed and accepted with verification of evidence within 90 days from the date of audit. 
        However in the event if additional time required for closer of any major nonconformity can be provide but
@@ -977,7 +977,6 @@ $html = '<br><p  style="text-align: justify; text-justify: inter-word;">
         <br>A certificate of compliance will be issued upon acceptance of the system documentation and when audit 
         results prove that the implementation of the system is in accordance with the requirement of applicable 
         standard and that nonconformities are cleared or answered to the satisfaction of the auditor.
-        <br>
         <br>The Managing Director of the VGPL shall decide upon approval of the certification and sign the 
         certificate of conformity. The certificate of conformity, dated on granted the certification decision, will 
         be given a validity period of three years, provided continued fulfillment of certification conditions.
@@ -1019,7 +1018,6 @@ $html = '<br><p  style="text-align: justify; text-justify: inter-word;">
         
         <br>Confidentiality is committed and facilitated through signed commitments by personnel and procedures 
         requiring limited controlled distribution of records and properly lockable facilities for archiving.
-        <br>
         <br>In addition to the restriction of the circulation of documents of the auditee and the certifying unit, 
         VGPL wish to advise that any confidential Information arising from any contact, visit or audit will not be 
         disclosed to any third party except where the auditee has agreed and when it is required by the 
