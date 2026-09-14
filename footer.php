@@ -8,7 +8,7 @@
         <div class="footer-column footer-brand-col">
             <h3 class="column-title">Varkly Global</h3>
             <p class="company-description">
-                Independent Conformity Assessment &amp; Certification Body delivering objective, impartial audits and internationally recognized ISO certifications.
+                Independent Conformity Assessment &amp; Certification Body delivering competent, impartial audits and internationally recognized ISO certifications.
             </p>
             <div class="footer-social-links">
                 <a href="#" class="social-link" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>

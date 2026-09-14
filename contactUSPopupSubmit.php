@@ -118,12 +118,12 @@ $body = "
     <strong>Email:</strong> {$formData['email']}<br>
     <strong>Mobile:</strong> {$mobileClean}<br>
     <strong>Company:</strong> {$formData['company']}<br>
-    <strong>Services Interested:</strong> {$servicesText}</p>
+    <strong>Certification Interested:</strong> {$servicesText}</p>
     <p><strong>About the client / requirement:</strong><br>" . nl2br(htmlspecialchars($formData['about'], ENT_QUOTES, 'UTF-8')) . "</p>
 ";
 $mail->isHTML(true);
 $mail->Body = $body;
-$mail->AltBody = "Name: {$formData['name']}\nEmail: {$formData['email']}\nMobile: {$mobileClean}\nCompany: {$formData['company']}\nServices: {$servicesText}\nAbout:\n{$formData['about']}";
+$mail->AltBody = "Name: {$formData['name']}\nEmail: {$formData['email']}\nMobile: {$mobileClean}\nCompany: {$formData['company']}\nCertification Interested: {$servicesText}\nAbout:\n{$formData['about']}";
 
 $primaryOk = false;
 $successfulAttempt = null;

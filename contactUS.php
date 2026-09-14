@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $formData['about'] === '' ||
         empty($formData['services'])
     ) {
-        $errorMsg = 'Please fill in all required fields (name, email, mobile, company, about, services).';
+        $errorMsg = 'Please fill in all required fields (name, email, mobile, company, about, certification).';
     } elseif (!filter_var($formData['email'], FILTER_VALIDATE_EMAIL)) {
         $errorMsg = 'Please enter a valid email address.';
     } elseif (!preg_match('/^[0-9]{10,15}$/', preg_replace('/\D/', '', $formData['mobile']))) {
@@ -131,12 +131,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <strong>Email:</strong> {$formData['email']}<br>
                 <strong>Mobile:</strong> {$mobileClean}<br>
                 <strong>Company:</strong> {$formData['company']}<br>
-                <strong>Services Interested:</strong> {$servicesText}</p>
+                <strong>Certification Interested:</strong> {$servicesText}</p>
                 <p><strong>About the client / requirement:</strong><br>" . nl2br(htmlspecialchars($formData['about'], ENT_QUOTES, 'UTF-8')) . "</p>
             ";
             $mail->isHTML(true);
             $mail->Body = $body;
-            $mail->AltBody = "Name: {$formData['name']}\nEmail: {$formData['email']}\nMobile: {$mobileClean}\nCompany: {$formData['company']}\nServices: {$servicesText}\nAbout:\n{$formData['about']}";
+            $mail->AltBody = "Name: {$formData['name']}\nEmail: {$formData['email']}\nMobile: {$mobileClean}\nCompany: {$formData['company']}\nCertification Interested: {$servicesText}\nAbout:\n{$formData['about']}";
 
         $primaryOk = false;
         $primaryErrs = [];
@@ -1482,7 +1482,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div class="form-group full-width">
-                    <label class="form-label"> Services Interested In *</label>
+                    <label class="form-label"> Certification Interested *</label>
                     <div class="services-grid">
                         <?php foreach ($serviceOptions as $service): ?>
                             <div class="service-item">

@@ -1278,21 +1278,15 @@ body {
                         <h4>Exhaustive Documentation</h4>
                         <p>In-depth analysis with implementable suggestions for enduring progression</p>
                     </div>
-                    
-                    <div class="value-item">
-                        <i class="fas fa-medal"></i>
-                        <h4>Accreditation Superiority</h4>
-                        <p>Navigating your path to successful accreditation and continuous advancement</p>
-                    </div>
                 </div>
                 
-                <p>We collaborate with your enterprise to convert accreditation into a strategic leverage point that fuels enduring expansion and operational distinction.</p>
+                <p>We collaborate with your enterprise to convert certification into a strategic leverage point that fuels enduring expansion and operational distinction.</p>
                 
                 <h3>The Varkly Global Private Limited Distinction</h3>
                 <ul style="list-style-type: none; margin: 20px 0; padding: 0;">
                     <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
                         <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
-                        <span>Elite accreditation proficiency spanning every significant business sector</span>
+                        <span>Elite certification proficiency spanning every significant business sector</span>
                     </li>
                     <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
                         <i class="fas fa-check" style="color: #4CAF50; position: absolute; left: 0; top: 5px;"></i>
@@ -1329,20 +1323,13 @@ body {
     <section class="services">
         <div class="container">
             <h2>Our Services</h2>
-            <div class="service-grid">
+            <div class="service-grid" style="max-width: 650px; margin: 3rem auto 0; grid-template-columns: 1fr;">
                 <div class="service-card">
                     <i class="fas fa-certificate"></i>
                     <h3>Who We Are</h3>
                     <p>Varkly Global Private Limited is committed to providing assessments through qualified auditors to improve business performance.</p>
                 </div>
-                
-                <div class="service-card">
-                    <i class="fas fa-shield-alt"></i>
-                    <h3>NABCB Accredited</h3>
-                    <p>NABCB assesses the competence and impartiality of Varkly Global Private Limited based on international standards, ensuring reliable certification services.</p>
-                </div>
-                
-                            </div>
+            </div>
         </div>
     </section>
 
@@ -1354,7 +1341,6 @@ body {
             <div class="about-content">
                 <h3>Our Methodology</h3>
                 <p>We at Varkly Global Private Limited are committed to providing assessments through qualified auditors to improve the business performance of our customers with value-added audits of clients' processes/systems.</p>
-                <p>The National Accreditation Board for Certification Bodies (NABCB) is a key entity in India's quality infrastructure, serving as a constituent board of the Quality Council of India (QCI).</p>
             </div>
             
             <div class="about-content">

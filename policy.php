@@ -4,7 +4,7 @@
     <?php include './headsource.php'; ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Policy | Varkly Global</title>
+    <title>Organisation Policy | Varkly Global</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,6 +89,38 @@
             margin-bottom: 0;
         }
 
+        .policy-pillars {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 22px 0;
+        }
+
+        .policy-pillars li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 16px;
+            font-size: 15.5px;
+            line-height: 1.8;
+            color: var(--text-body);
+            text-align: justify;
+        }
+
+        .policy-pillars li::before {
+            content: "\f058";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 3px;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .policy-pillars li strong {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
         .policy-image-box {
             display: flex;
             justify-content: center;
@@ -163,15 +195,21 @@
     <main class="policy-wrapper">
         <div class="policy-container">
             <div class="policy-header">
-                <h1>Policy</h1>
+                <h1>ORGANISATION POLICY</h1>
             </div>
             <div class="policy-grid">
                 <div class="policy-content">
-                    <p>VGPL, as an independent and impartial organization for providing management systems certification will not have any business relationship, direct or indirect, with its related bodies. It will not interfere with the policies and decisions related to administrative/ technical/ commercial operations of the related bodies or let them interfere with the same in VGPL.</p>
+                    <p>Varkly Global Private Limited (VGPL) is dedicated to providing assessment and management system certification services. Our commitment is built on following pillars:</p>
 
-                    <p>VGPL, as a Certification body, will ensure that the ownership/ governance/ management / personnel / shared resources/ finances / contracts / marketing and payment of sales commission or other inducement for referring new client etc., of its related bodies do not pose a threat to the impartiality of VGPL in carrying out its certification activities.</p>
+                    <ul class="policy-pillars">
+                        <li><strong>Compliance & Standards:</strong> We operate in accordance with ISO/IEC 17021-1, ISO/IEC 17021-3, and relevant guidelines of the Accreditation Body.</li>
+                        <li><strong>Impartiality & Ethics:</strong> We deliver services independently and impartially, strictly adhering to our Code of Conduct. We proactively manage conflicts of interest to ensure total integrity, objectivity, and confidentiality.</li>
+                        <li><strong>Legal Responsibility:</strong> We comply with all applicable legal and statutory requirements while protecting the interests of our stakeholders.</li>
+                        <li><strong>Continual Improvement:</strong> We are committed to the ongoing enhancement of our certification processes and the effectiveness of our management system.</li>
+                        <li><strong>Resource Management:</strong> We provide necessary resources and periodic, role-specific training to ensure our personnel are highly competent in the certification process.</li>
+                    </ul>
 
-                    <p>VGPL will also ensure that it will not engage itself in providing consultancy, training or internal audit services on management system to its clients and the same policy applies to VGPL related bodies too.  It also ensures that none of its personnel, auditors or those in the related body state or imply that certification would be simpler, easier, faster or less expensive, if a specified consultancy organization were used.</p>
+                    <p>We establish, monitor, and analyse key performance objectives periodically to ensure this policy and management system of VGPL is effectively implemented and maintained.</p>
                 </div>
                 <div class="policy-image-box">
                     <div class="policy-img-card">

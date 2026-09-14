@@ -119,8 +119,8 @@
                             </div>
                         </div>
 
-                        <div class="vqp-services" aria-label="Services">
-                            <p class="vqp-services-title">Services interested *</p>
+                        <div class="vqp-services" aria-label="Certifications">
+                            <p class="vqp-services-title">Certification interested *</p>
                             <div class="vqp-services-grid">
                                 <label class="vqp-check"><input type="checkbox" name="services[]" value="ISO 9001" required /> ISO 9001</label>
                                 <label class="vqp-check"><input type="checkbox" name="services[]" value="ISO 45001" /> ISO 45001</label>
@@ -288,7 +288,7 @@
             clearAlert();
 
             if (!form.checkValidity() || !validateServices()) {
-                showAlert('err', 'Please fill all required fields and select at least one service.');
+                showAlert('err', 'Please fill all required fields and select at least one certification.');
                 return;
             }
 
