@@ -25,6 +25,7 @@
                 <li><a href="aboutISO.php">ISO 14001 (Environment)</a></li>
                 <li><a href="aboutISO.php">ISO 45001 (Health &amp; Safety)</a></li>
                 <li><a href="aboutISO.php">Conformity Assessment</a></li>
+                <li><a href="faq.php">Frequently Asked Questions (FAQ)</a></li>
             </ul>
         </div>
 

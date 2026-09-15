@@ -1390,7 +1390,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <section class="hero-section">
         <div class="hero-content">
             <h1>Contact Us</h1>
-            <p>We're here to help and answer any questions you might have. Reach out and we'll respond as soon as possible.</p>
+            <p>We're here to answer any questions you might have. Reach out and we'll respond as soon as possible.</p>
         </div>
     </section>
 
@@ -1401,7 +1401,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <i class="fas fa-comments"></i>
             </div>
             <h3>Chat to our team </h3>
-            <p>Speak to our friendly team about your certification needs and requirements.</p>
+            <p>Speak to our team about your certification needs and requirements.</p>
             <a href="tel:8624942427" class="contact-link phone-link" data-phone="8624942427" data-wa="https://wa.me/918624942427">
                 <i class="fas fa-phone"></i>
                 8624942427
@@ -1413,7 +1413,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <i class="fas fa-headset"></i>
             </div>
             <h3>Chat for certification enquiry</h3>
-            <p>Get help from our team for any technical assistance or queries.</p>
+            <p>Get in touch for any queries.</p>
             <a href="mailto:varklyglobal@gmail.com" class="contact-link">
                 <i class="fas fa-envelope"></i>
                 varklyglobal@gmail.com
@@ -1437,7 +1437,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <i class="fas fa-phone-alt"></i>
             </div>
             <h3>Call Us</h3>
-            <p>Mon-Fri from 9am to 6pm. We're available to help you with your queries.</p>
+            <p>Mon-Sat from 9am to 6pm. We're available to answer you with your queries.</p>
             <a href="tel:8624942427" class="contact-link phone-link" data-phone="8624942427" data-wa="https://wa.me/918624942427">
                 <i class="fas fa-phone"></i>
                 8624942427

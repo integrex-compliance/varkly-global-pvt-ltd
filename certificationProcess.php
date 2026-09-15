@@ -577,7 +577,7 @@
         <!-- Overview Section -->
         <section id="overview" class="content-section">
             <h2>Overview</h2>
-            <p>VGPL conducts a planned audit programme throughout the three-year certification cycle. The programme delivers a consistent and objective, evidence-based assessment of the management system against the relevant standard, from initial certification through surveillance and recertification activities.</p>
+            <p>VGPL conducts a planned audit programme throughout the three-year certification cycle. The programme delivers a consistent and  evidence-based assessment of the management system against the relevant standard, from initial certification through surveillance and recertification activities.</p>
             
             <div class="info-box">
                 <div class="info-box-title">Key Features</div>
@@ -585,7 +585,7 @@
                     <li class="feature-item">Evidence-based evaluation methodology</li>
                     <li class="feature-item">Three-year certification cycle</li>
                     <li class="feature-item">Annual surveillance audits</li>
-                    <li class="feature-item">Comprehensive documentation review</li>
+                   
                 </ul>
             </div>
         </section>
@@ -599,7 +599,7 @@
                     <div class="step-number">1.</div>
                     <div class="step-title">New Inquiry & Application</div>
                     <div class="step-description">
-                        <p>Begin your path to ISO certification with VGPL. Our audit team confirms scope, scheduling, and required documentation for each step of the process.</p>
+                        <p>Begin your path to ISO certification with Varkly Global. Our audit team define scope for each step of the process.</p>
                         
                         <h4>Initial Contact</h4>
                         <ul class="feature-list">
@@ -614,35 +614,23 @@
                     <div class="step-number">2.</div>
                     <div class="step-title">Quotation & Agreement</div>
                     <div class="step-description">
-                        <p>Based on the completed questionnaire, the manager reviews the available scopes within VGPL and prepares the quotation and registration service agreement.</p>
-                        
-                        <h4>Quotation Details</h4>
-                        <ul class="feature-list">
-                            <li class="feature-item">Prepared using uniform policy after confirming audit effort</li>
-                            <li class="feature-item">Indicates frequency of surveillance visits</li>
-                            <li class="feature-item">Includes terms and conditions for certification</li>
-                        </ul>
-                        
-                        <div class="highlight-box">
-                            <p><strong>Note:</strong> In many cases, quotation activity may be combined with agreement process to support timely completion.</p>
-                        </div>
+                        <p>Based on the completed questionnaire, the manager reviews the available scopes within Varkly Global and prepares the quotation and service agreement.</p>
                     </div>
                 </div>
                 
                 <div class="process-step">
                     <div class="step-number">3.</div>
-                    <div class="step-title">Contract Review & Pre-Assessment</div>
+                    <div class="step-title">Contract Review</div>
                     <div class="step-description">
-                        <p>After receiving the signed service agreement, VGPL's contract review team reviews it. If any changes are required, the contract is revised and the client is informed.</p>
+                        <p>After receiving the signed service agreement, Varkly Global's contract review team reviews it. If any changes are required, the contract is revised and the client is informed.</p>
                         
-                        <h4>Pre-Assessment Review</h4>
-                        <p>VGPL carries out a pre-assessment review to analyze and plan the certification activity with respect to:</p>
+                    
                         <ul class="feature-list">
                             <li class="feature-item">Auditee organization details (scope, name, address)</li>
                             <li class="feature-item">Details of client management system and previous certification status</li>
-                            <li class="feature-item">Analysis of VGPL's capability to provide requested service</li>
+                            <li class="feature-item">Analysis of Varkly Global's capability to provide requested service</li>
                             <li class="feature-item">Implementation status of the applicant</li>
-                            <li class="feature-item">Tentative assessment plan</li>
+                          
                         </ul>
                     </div>
                 </div>
@@ -651,17 +639,17 @@
                     <div class="step-number">4.</div>
                     <div class="step-title">Audit Planning & Assignment</div>
                     <div class="step-description">
-                        <p>VGPL sends a notification with assignment of auditor(s) to the client for acceptance of planned date(s) and auditor(s), including confirmation of no conflict of interest.</p>
+                        <p>Varkly Global sends a notification with assignment of auditor(s) to the client for acceptance of planned date(s) and auditor(s), including confirmation of no conflict of interest.</p>
                         
                         <h4>Planning Activities</h4>
                         <ul class="feature-list">
-                            <li class="feature-item">Pre-assessment review to analyze inputs and plan the audit</li>
+                            <li class="feature-item">assessment planningto analyze inputs and plan the audit</li>
                             <li class="feature-item">Schedule the stage 1 and stage 2 audit dates</li>
                         </ul>
                         
                         <div class="info-box">
-                            <div class="info-box-title">Pre-Assessment Focus Areas</div>
-                            <p>Scope, processes, sites, and readiness for the certification audit.</p>
+                            <div class="info-box-title">Assessment Focus Areas</div>
+                            <p>Scope, processes, sites for the certification audit.</p>
                         </div>
                     </div>
                 </div>
@@ -675,24 +663,15 @@
             <div class="process-section">
                 <div class="process-step">
                     <div class="step-number">5.</div>
-                    <div class="step-title">Stage 1 Audit (Documentation Review)</div>
+                    <div class="step-title">Stage 1 Audit</div>
                     <div class="step-description">
-                        <p>The first stage focuses on reviewing management system documentation and evaluating readiness for the Stage 2 audit.</p>
-                        
-                        <h4>Objectives</h4>
-                        <ul class="timeline-list">
-                            <li class="timeline-item">
-                                <span class="timeline-date">Documentation Review:</span>
-                                Evaluation of your management system documentation against the requirements of the standard
-                            </li>
+                        <p>The first stage focuses on reviewing management system and evaluating readiness for the Stage 2 audit.</p>
+                     
                             <li class="timeline-item">
                                 <span class="timeline-date">On-site Assessment:</span>
                                 A brief visit to your premises to understand operations and confirm audit planning
                             </li>
-                            <li class="timeline-item">
-                                <span class="timeline-date">Readiness Evaluation:</span>
-                                Confirmation of your organization's readiness for the stage 2 certification audit
-                            </li>
+
                         </ul>
                         
                         <h4>Key Activities</h4>
@@ -705,7 +684,7 @@
                 
                 <div class="process-step">
                     <div class="step-number">6.</div>
-                    <div class="step-title">Stage 2 Audit (Certification Audit)</div>
+                    <div class="step-title">Stage 2 Audit</div>
                     <div class="step-description">
                         <p>The Stage 2 audit evaluates the implementation and effectiveness of your management system against the requirements of the standard.</p>
                         
@@ -713,11 +692,11 @@
                         <ul class="feature-list">
                             <li class="feature-item">Comprehensive on-site audit of your management system implementation</li>
                             <li class="feature-item">Verification of compliance with all applicable requirements</li>
-                            <li class="feature-item">Documentation of findings and opportunities for improvement</li>
+                            <li class="feature-item">Assessment of findings and opportunities for improvement</li>
                         </ul>
                         
                         <div class="highlight-box">
-                            <p><strong>Audit Duration:</strong> The length of the stage 2 audit depends on the size and complexity of your organization, typically ranging from 2-5 days.</p>
+                            <p><strong>Audit Duration:</strong> The length of the stage 2 audit depends on the size and complexity of your organization, typically ranging from 3-5 days.</p>
                         </div>
                     </div>
                 </div>
@@ -773,7 +752,7 @@
                         </ul>
                         
                         <div class="highlight-box">
-                            <p><strong>Recertification:</strong> After three years, a complete recertification audit is required to maintain your certification.</p>
+                            <p><strong>Recertification:</strong> After 3 years, a complete recertification audit is required to maintain your certification.</p>
                         </div>
                     </div>
                 </div>
@@ -787,7 +766,7 @@
                     <li class="feature-item">The quality system is maintained and all certified non-conformances are closed to satisfaction</li>
                     <li class="feature-item">Internal audit and management reviews are conducted as scheduled</li>
                     <li class="feature-item">Records of customer complaints and remedial actions are maintained</li>
-                    <li class="feature-item">All outstanding dues to VGPL are paid</li>
+                   
                 </ul>
             </div>
         </section>
@@ -882,20 +861,9 @@
                 </div>
             </div>
             
-            <div class="subsection">
-                <h3>Follow-up Audit (If Required)</h3>
-                <div class="content-grid">
-                    <div class="content-card">
-                        <h4>Purpose</h4>
-                        <div class="horizontal-content">
-                            <div class="content-text">
-                                <p>A follow-up audit is recommended when on-site verification is required to verify corrective actions for non-conformances recorded during any base audit.</p>
-                            </div>
+            
                             <div class="content-list">
-                                <ul>
-                                    <li>Verify effectiveness of corrective actions taken</li>
-                                    <li>Review revisions to system documents, if any</li>
-                                </ul>
+                              
                             </div>
                         </div>
                     </div>
