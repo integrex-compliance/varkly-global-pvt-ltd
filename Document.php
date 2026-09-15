@@ -203,6 +203,59 @@
             font-size: 0.875rem;
             display: inline-block;
             font-weight: 500;
+            margin-top: auto;
+            align-self: flex-start;
+        }
+
+        .document-card-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 0.5rem;
+        }
+
+        .btn-doc {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.6rem 1.15rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none !important;
+            transition: var(--transition);
+            font-family: inherit;
+            cursor: pointer;
+            line-height: 1.4;
+        }
+
+        .btn-apply {
+            background: #000000;
+            color: #ffffff !important;
+            border: 1.5px solid #000000;
+        }
+
+        .btn-apply:hover {
+            background: #333333;
+            border-color: #333333;
+            color: #ffffff !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .btn-download {
+            background: #ffffff;
+            color: #000000 !important;
+            border: 1.5px solid #000000;
+        }
+
+        .btn-download:hover {
+            background: #000000;
+            color: #ffffff !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
         }
     </style>
 </head>
@@ -223,6 +276,30 @@
     <section class="documents-container">
         <div class="container">
             <div class="documents-grid">
+                <div class="document-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>APPLICATION FORM</h3>
+                    <p>Application form for certification and audit services.</p>
+                    <div class="document-card-actions">
+                        <a href="application.php" class="btn-doc btn-apply">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                            Apply Online
+                        </a>
+                        <a href="office docs/Audit application form QMS.doc" download="Audit application form QMS.doc" class="btn-doc btn-download">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download Form
+                        </a>
+                    </div>
+                </div>
+
                 <div class="document-card">
                     <i class="fas fa-file-alt"></i>
                     <h3>NC REPORT & CLOSURE</h3>
@@ -255,13 +332,6 @@
                     <i class="fas fa-file-alt"></i>
                     <h3>TRANSITION GUIDELINE</h3>
                     <p>Transition guidelines for certification standards and procedures.</p>
-                    <span class="coming-soon">Coming Soon</span>
-                </div>
-                
-                <div class="document-card">
-                    <i class="fas fa-file-alt"></i>
-                    <h3>APPLICATION FORM</h3>
-                    <p>Application form for certification and audit services.</p>
                     <span class="coming-soon">Coming Soon</span>
                 </div>
                 
