@@ -116,7 +116,7 @@
         }
     </style>
     <head>
-        <?php include './headSource.php'; ?>
+        <?php include __DIR__ . '/headsource.php'; ?>
     </head>
 
     <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
@@ -127,7 +127,7 @@
     <!-- Start Banner -->
     <div class="conatiner"> 
         <!-- background image -->
-        <img class="gfg" src="aitf globalImages/information-security-iso-01.jpg"> 
+        <img class="gfg" src="aitfImages/information-security-iso-01.jpg"> 
         <!-- title and tag line with button -->
     </div> 
     <!-- End Banner -->
@@ -368,5 +368,3 @@
     <?php include './footerSource.php'; ?>
 </body>
 </html>
-
-

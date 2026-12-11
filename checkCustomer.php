@@ -6,9 +6,72 @@
  * and open the template in the editor.
  */
 
-session_start();
 include_once './dbConnect.php';
+include_once './include/certification_cycle_helper.php';
 date_default_timezone_set('Asia/Kolkata');
+
+function getNextAllotmentSequence($db, $customerId, $year, $month)
+{
+    $month = str_pad((int) $month, 2, '0', STR_PAD_LEFT);
+    $year = (string) (int) $year;
+    $monthName = date('M', mktime(0, 0, 0, (int) $month, 1));
+    $yy = substr($year, -2);
+    $monthPrefix = 'AITF/' . $monthName . '-' . $yy . '/%';
+
+    // 1. Get max client_count from allotment_count as a number.
+    $maxCountFromAllotment = 0;
+    $sql1 = "SELECT MAX(CAST(client_count AS UNSIGNED)) as max_count FROM allotment_count WHERE year = :year AND CAST(month AS UNSIGNED) = :month";
+    $stmt1 = $db->prepare($sql1);
+    $stmt1->bindParam(':year', $year);
+    $monthIntForCount = (int) $month;
+    $stmt1->bindParam(':month', $monthIntForCount, PDO::PARAM_INT);
+    $stmt1->execute();
+    $row1 = $stmt1->fetch(PDO::FETCH_ASSOC);
+    if ($row1 && $row1['max_count'] !== null) {
+        $maxCountFromAllotment = (int) $row1['max_count'];
+    }
+
+    // 2. Get max sequence from certification_aggrement for the same Agreement month/year.
+    // Explicitly exclude RC agreements so RC recertifications never bump new client sequence
+    $maxCountFromAgreement = 0;
+    $sql2 = "SELECT aggrement_no FROM certification_aggrement WHERE YEAR(aggrement_date) = :year AND MONTH(aggrement_date) = :month AND aggrement_no LIKE :prefix AND aggrement_no NOT LIKE '%Rc-%' AND aggrement_no NOT LIKE '%-RC-%'";
+    $stmt2 = $db->prepare($sql2);
+    $monthInt = (int) $month;
+    $stmt2->bindParam(':year', $year);
+    $stmt2->bindParam(':month', $monthInt, PDO::PARAM_INT);
+    $stmt2->bindParam(':prefix', $monthPrefix);
+    $stmt2->execute();
+    $rows2 = $stmt2->fetchAll(PDO::FETCH_ASSOC);
+    foreach ($rows2 as $row2) {
+        $agNo = $row2['aggrement_no'];
+        if ($agNo && preg_match('/^AITF\/' . preg_quote($monthName, '/') . '-' . preg_quote($yy, '/') . '\/(\d+)$/i', $agNo, $matches)) {
+            $seq = (int) $matches[1];
+            if ($seq > $maxCountFromAgreement) {
+                $maxCountFromAgreement = $seq;
+            }
+        }
+    }
+
+    $candidate = max($maxCountFromAllotment, $maxCountFromAgreement) + 1;
+
+    // Loop to ensure candidate number doesn't match any existing allotment number
+    while (true) {
+        $candidateNo = 'AITF/' . $monthName . '-' . $yy . '/' . $candidate;
+
+        $sqlCheck = "SELECT COUNT(*) as count FROM certification_aggrement WHERE aggrement_no = :no";
+        $stmtCheck = $db->prepare($sqlCheck);
+        $stmtCheck->bindParam(':no', $candidateNo);
+        $stmtCheck->execute();
+        $resCheck = $stmtCheck->fetch();
+
+        if (!$resCheck || (int) $resCheck['count'] === 0) {
+            break; // Unique!
+        }
+        $candidate++;
+    }
+
+    return $candidate;
+}
 
 if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
     try {
@@ -22,7 +85,7 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             echo 0;
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_GET['customerName']) && !empty($_GET['customerName']) && isset($_GET["customerphone"]) && !empty($_GET["customerphone"])) {
     try {
@@ -36,7 +99,7 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             echo 0;
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_GET["contactNo"]) && !empty($_GET["contactNo"]) && isset($_GET["customername"]) && !empty($_GET["customername"])) {
     try {
@@ -50,7 +113,7 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             echo 0;
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_POST['taxcation']) && !empty($_POST['taxcation'])) {
     try {
@@ -64,7 +127,7 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             echo 0;
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_POST['auditor']) && !empty($_POST['auditor'])) {
     try {
@@ -78,7 +141,7 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             echo 0;
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_GET["nextDate"]) && !empty($_GET["nextDate"])) {
     try {
@@ -88,10 +151,11 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
         $day = $orderdate[2];
         $year = $orderdate[0];
 
-        $clientCount = "SELECT client_count, certification_date FROM allotment_count WHERE year= :year and month = :month ORDER BY client_count DESC LIMIT 1";
+        $clientCount = "SELECT client_count, certification_date FROM allotment_count WHERE year= :year and CAST(month AS UNSIGNED) = :month ORDER BY CAST(client_count AS UNSIGNED) DESC LIMIT 1";
         $statement = $db->prepare($clientCount);
         $statement->bindParam(":year", $year);
-        $statement->bindParam(":month", $month);
+        $monthInt = (int) $month;
+        $statement->bindParam(":month", $monthInt, PDO::PARAM_INT);
         $statement->execute();
         $count = $statement->fetch();
         //echo "new date -> ".$date. " Prev date -> ". $count["certification_date"];
@@ -99,7 +163,7 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             echo "1";
         } else {
             $date = date("Y-m-d", strtotime($_GET["nextDate"]));
-//         $custid="select customer_id from service where service_id = :id";
+            //         $custid="select customer_id from service where service_id = :id";
 //         $statement = $db->prepare($custid);
 //            $statement->bindParam(":id", $_GET["serviceid"]);
 //            $statement->execute();
@@ -119,7 +183,7 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
                 }
             }
 
-         
+
             $auditReviewDate = "SELECT review_date FROM audit_application where uni_svc_id = :id";
             $statement = $db->prepare($auditReviewDate);
             $statement->bindParam(":id", $max);
@@ -132,17 +196,17 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             }
         }
     } catch (Exception $e) {
-        
+
     }
 } else if (isset($_GET["checkServiceType"]) && $_GET["checkServiceType"] == "true" && isset($_GET["serviceid"])) {
     // Check if a service is an RC/CR/CA type
     // Note: serviceid could be cr_id, ca_id, rc_id, etc.
     try {
         error_log("🔍 checkServiceType called for service_id: " . $_GET["serviceid"]);
-        
+
         // Try to find the service type by checking all service type tables
         $serviceType = null;
-        
+
         // Check service_type_cr table
         $crSql = "SELECT s.service_type FROM service_type_cr cr 
                   INNER JOIN service s ON cr.service = s.service_id 
@@ -151,10 +215,10 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
         $statement->bindParam(':sid', $_GET["serviceid"]);
         $statement->execute();
         $result = $statement->fetch();
-        
+
         if ($result && isset($result['service_type'])) {
             $serviceType = $result['service_type'];
-            error_log("✅ Found in CR table, service_type: " . $serviceType);
+            error_log(" Found in CR table, service_type: " . $serviceType);
         } else {
             // Check service_type_ca table
             $caSql = "SELECT s.service_type FROM service_type_ca ca 
@@ -164,10 +228,10 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             $statement->bindParam(':sid', $_GET["serviceid"]);
             $statement->execute();
             $result = $statement->fetch();
-            
+
             if ($result && isset($result['service_type'])) {
                 $serviceType = $result['service_type'];
-                error_log("✅ Found in CA table, service_type: " . $serviceType);
+                error_log(" Found in CA table, service_type: " . $serviceType);
             } else {
                 // Check service_type_rc table
                 $rcSql = "SELECT s.service_type FROM service_type_rc rc 
@@ -177,131 +241,54 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
                 $statement->bindParam(':sid', $_GET["serviceid"]);
                 $statement->execute();
                 $result = $statement->fetch();
-                
+
                 if ($result && isset($result['service_type'])) {
                     $serviceType = $result['service_type'];
-                    error_log("✅ Found in RC table, service_type: " . $serviceType);
+                    error_log(" Found in RC table, service_type: " . $serviceType);
                 }
             }
         }
-        
+
         if ($serviceType) {
             echo json_encode(array('service_type' => $serviceType));
         } else {
-            error_log("❌ Service not found in any service_type table with ID: " . $_GET["serviceid"]);
+            error_log(" Service not found in any service_type table with ID: " . $_GET["serviceid"]);
             echo json_encode(array('service_type' => null, 'error' => 'Service not found', 'service_id_checked' => $_GET["serviceid"]));
         }
     } catch (Exception $ex) {
-        error_log("❌ Exception in checkServiceType: " . $ex->getMessage());
+        error_log(" Exception in checkServiceType: " . $ex->getMessage());
         echo json_encode(array('service_type' => null, 'error' => $ex->getMessage()));
     }
 } else if (isset($_GET["checkPreviousServices"]) && $_GET["checkPreviousServices"] == "true" && isset($_GET["customerId"]) && isset($_GET["serviceid"])) {
-    // Check if customer has previous CA/SA services
-    // Note: serviceid could be cr_id, ca_id, rc_id, etc., need to get actual service_id
+    // Check if customer has previous Contract Reviews (CR) or previous CA/SA services
+    // Note: serviceid could be cr_id, ca_id, rc_id, or service_id
     try {
-        error_log("🔍 checkPreviousServices called for customer: " . $_GET["customerId"] . ", serviceid: " . $_GET["serviceid"]);
-        
-        // First, get the actual service_id from the service_type table
-        $actualServiceId = null;
-        
-        // Check CR table
-        $crSql = "SELECT service FROM service_type_cr WHERE cr_id = :sid";
-        $statement = $db->prepare($crSql);
-        $statement->bindParam(':sid', $_GET["serviceid"]);
-        $statement->execute();
-        $result = $statement->fetch();
-        
-        if ($result && isset($result['service'])) {
-            $actualServiceId = $result['service'];
+        $svcRecord = aitf_resolve_service_record($db, $_GET["serviceid"], $_GET["customerId"]);
+        if ($svcRecord) {
+            $rcInfo = aitf_get_rc_info_for_service($db, $_GET["customerId"], $_GET["serviceid"]);
+            $hasPrevious = ($rcInfo['rc_count'] >= 1);
+            echo json_encode(array(
+                'has_previous' => $hasPrevious,
+                'cr_count' => $rcInfo['cr_count'],
+                'rc_count' => $rcInfo['rc_count']
+            ));
         } else {
-            // Check CA table
-            $caSql = "SELECT service FROM service_type_ca WHERE ca_id = :sid";
-            $statement = $db->prepare($caSql);
-            $statement->bindParam(':sid', $_GET["serviceid"]);
-            $statement->execute();
-            $result = $statement->fetch();
-            
-            if ($result && isset($result['service'])) {
-                $actualServiceId = $result['service'];
-            } else {
-                // Check RC table
-                $rcSql = "SELECT service FROM service_type_rc WHERE rc_id = :sid";
-                $statement = $db->prepare($rcSql);
-                $statement->bindParam(':sid', $_GET["serviceid"]);
-                $statement->execute();
-                $result = $statement->fetch();
-                
-                if ($result && isset($result['service'])) {
-                    $actualServiceId = $result['service'];
-                }
-            }
-        }
-        
-        error_log("🔍 Actual service_id found: " . ($actualServiceId ? $actualServiceId : 'NONE'));
-        
-        if ($actualServiceId) {
-            // Now check for previous CA/SA services
-            $previousServiceSql = "SELECT COUNT(*) as service_count FROM service WHERE customer_id = :cid AND service_type IN ('CA', 'SA-I', 'SA-II') AND service_id < :current_sid";
-            $statement = $db->prepare($previousServiceSql);
-            $statement->bindParam(':cid', $_GET["customerId"]);
-            $statement->bindParam(':current_sid', $actualServiceId);
-            $statement->execute();
-            $result = $statement->fetch();
-            
-            $hasPrevious = ($result && $result['service_count'] > 0);
-            error_log("✅ Has previous CA/SA services: " . ($hasPrevious ? 'YES' : 'NO') . " (count: " . ($result['service_count'] ?? 0) . ")");
-            
-            echo json_encode(array('has_previous' => $hasPrevious));
-        } else {
-            error_log("❌ Could not find actual service_id for id: " . $_GET["serviceid"]);
             echo json_encode(array('has_previous' => false, 'error' => 'Service not found'));
         }
     } catch (Exception $ex) {
-        error_log("❌ Exception in checkPreviousServices: " . $ex->getMessage());
+        error_log(" Exception in checkPreviousServices: " . $ex->getMessage());
         echo json_encode(array('has_previous' => false, 'error' => $ex->getMessage()));
     }
 } else if (isset($_GET["getBaseAllotment"]) && $_GET["getBaseAllotment"] == "true" && isset($_GET["customerId"]) && isset($_GET["serviceid"])) {
-    // Get the base allotment number for RC service and calculate RC count
+    // Get the base allotment number and exact Rc-{count} based on Contract Review (CR) count
     try {
-        // Get the original base allotment number (first non-RC service for this customer)
-        $baseAllotmentSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :cid AND aggrement_no NOT LIKE '% Rc-%' ORDER BY id ASC LIMIT 1";
-        $statement = $db->prepare($baseAllotmentSql);
-        $statement->bindParam(':cid', $_GET["customerId"]);
-        $statement->execute();
-        $baseResult = $statement->fetch();
-        
-        if ($baseResult && !empty($baseResult['aggrement_no'])) {
-            $baseAllotment = preg_replace('/^(AITF)\//i', 'VGPL/', $baseResult['aggrement_no']);
-            
-            // ROBUST RC COUNT: Find the highest existing RC suffix in saved certification agreements
-            $existingRcSql = "SELECT aggrement_no FROM certification_aggrement 
-                             WHERE customer_id = :cid 
-                             AND aggrement_no LIKE :pattern 
-                             ORDER BY id DESC";
-            $statement = $db->prepare($existingRcSql);
-            $statement->bindParam(':cid', $_GET["customerId"]);
-            $pattern = '% Rc-%';
-            $statement->bindParam(':pattern', $pattern);
-            $statement->execute();
-            $existingRcAgreements = $statement->fetchAll();
-            
-            // Extract the highest RC number from existing agreements
-            $maxRcNumber = 0;
-            foreach ($existingRcAgreements as $agreement) {
-                if (preg_match('/\sRc-(\d+)$/i', $agreement['aggrement_no'], $matches)) {
-                    $rcNum = intval($matches[1]);
-                    if ($rcNum > $maxRcNumber) {
-                        $maxRcNumber = $rcNum;
-                    }
-                }
-            }
-            
-            // Next RC will be highest existing + 1, or 1 if no RC agreements exist yet
-            $rcCount = $maxRcNumber + 1;
-            
+        $rcInfo = aitf_get_rc_info_for_service($db, $_GET["customerId"], $_GET["serviceid"]);
+        if (!empty($rcInfo['base_allotment'])) {
             echo json_encode(array(
-                'base_allotment' => $baseAllotment,
-                'rc_count' => $rcCount
+                'base_allotment' => $rcInfo['base_allotment'],
+                'rc_count' => $rcInfo['rc_count'],
+                'cr_count' => $rcInfo['cr_count'],
+                'agreement_no' => $rcInfo['agreement_no']
             ));
         } else {
             echo json_encode(array('error' => 'No base allotment found'));
@@ -341,7 +328,7 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             echo json_encode(array("no deta"));
         }
     } catch (Exception $e) {
-        
+
     }
 } else if (isset($_GET["certId"]) && !empty($_GET["certId"]) && isset($_GET["svceid"]) && !empty($_GET["svceid"])) {
     try {
@@ -366,7 +353,7 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             echo "1";
         }
     } catch (Exception $e) {
-        
+
     }
 } else if (isset($_GET["assessmentDate"]) && !empty($_GET["assessmentDate"]) && isset($_GET["svcid"]) && !empty($_GET["svcid"])) {
     try {
@@ -380,32 +367,38 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             echo "1";
         }
     } catch (Exception $e) {
-        
+
     }
 } else if (isset($_GET["intimationDate"]) && !empty($_GET["intimationDate"]) && isset($_GET["svc_id"]) && !empty($_GET["svc_id"])) {
     try {
         //		echo $_GET["svc_id"].$_GET["intimationDate"];
         $date = date("Y-m-d", strtotime($_GET["intimationDate"]));
-        
-        // Check service type
-        $serviceTypeQuery = "SELECT service_type FROM service WHERE service_id = :svc";
-        $stmt = $db->prepare($serviceTypeQuery);
-        $stmt->bindParam(":svc", $_GET["svc_id"]);
-        $stmt->execute();
-        $serviceData = $stmt->fetch();
+
+        $trueServiceType = isset($_GET['service_type']) ? $_GET['service_type'] : '';
+        $svc_id1 = isset($_GET['svc_id1']) ? $_GET['svc_id1'] : '';
         
         // For SA-I (SA-01) and SA-II (SA-02), check against information updation review date
-        if (isset($serviceData["service_type"]) && ($serviceData["service_type"] == 'SA-I' || $serviceData["service_type"] == 'SA-II')) {
-            // For SA-I (SA-01) and SA-II (SA-02) types, check information updation review date
-            $infoReviewQuery = "SELECT review_date FROM information_updation_review WHERE service_id = :svc ORDER BY review_date DESC LIMIT 1";
-            $statement = $db->prepare($infoReviewQuery);
-            $statement->bindParam(":svc", $_GET["svc_id"]);
-            $statement->execute();
-            $reviewDate = $statement->fetch();
+        if ($trueServiceType === 'service-type-sai' || $trueServiceType === 'service-type-saii') {
+            $customerId = isset($_GET['cust_id']) ? $_GET['cust_id'] : '';
+            $saiId = isset($_GET['svc_id']) ? $_GET['svc_id'] : '';
+            $jsonFile = __DIR__ . '/uploads/reviews/data_' . $saiId . '_' . $customerId . '.json';
             
-            if ($reviewDate && $reviewDate["review_date"] > $date) {
-                echo "1";
+            if (file_exists($jsonFile)) {
+                $jsonData = json_decode(file_get_contents($jsonFile), true);
+                if ($jsonData && isset($jsonData['review_date'])) {
+                    $reviewDateStr = $jsonData['review_date'];
+                    // Parse "DD.MM.YYYY" safely
+                    $dateObj = DateTime::createFromFormat('d.m.Y', $reviewDateStr);
+                    if ($dateObj) {
+                        $reviewDateFormatted = $dateObj->format('Y-m-d');
+                        if ($reviewDateFormatted > $date) {
+                            echo $dateObj->format('d.m.Y');
+                            exit;
+                        }
+                    }
+                }
             }
+            echo "0";
         } else {
             // For CA, RC (Recertification), and other types, check assessment planning date
             $assessmentDate = "SELECT date FROM assessment_planning where service_id = :svc";
@@ -413,13 +406,14 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
             $statement->bindParam(":svc", $_GET["svc_id"]);
             $statement->execute();
             $aDate = $statement->fetch();
-            //		print_r($aDate);
-            if ($aDate["date"] > $date) {
-                echo "1";
+            if ($aDate && $aDate["date"] > $date) {
+                echo date('d.m.Y', strtotime($aDate["date"]));
+            } else {
+                echo "0";
             }
         }
     } catch (Exception $e) {
-        
+
     }
 } else if (isset($_GET["reviewDate"]) && !empty($_GET["reviewDate"]) && isset($_GET["svcId"]) && !empty($_GET["svcId"])) {
     try {
@@ -433,12 +427,12 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
         foreach ($aspectDate as $dates) {
             $dateval = date("Y-m-d", strtotime($dates));
         }
-//        echo $dateval;
+        //        echo $dateval;
         if ($dateval > $date) {
             echo "1";
         }
     } catch (Exception $e) {
-        
+
     }
 } else if (isset($_GET["intimationDateii"]) && !empty($_GET["intimationDateii"]) && isset($_GET["notisvcId"]) && !empty($_GET["notisvcId"])) {
     try {
@@ -452,48 +446,55 @@ if (isset($_POST['customerEmail']) && !empty($_POST['customerEmail'])) {
         $lastDate = $dates[count($dates) - 1];
         $lastDate = DateTime::createFromFormat('d.m.Y', $lastDate);
 
-// Format the date as YYYY-MM-DD
-$lastDate = $lastDate->format('Y-m-d');
+        // Format the date as YYYY-MM-DD
+        $lastDate = $lastDate->format('Y-m-d');
         if ($lastDate > $date) {
             echo "1";
         }
     } catch (Exception $e) {
-        
+
     }
 } else if (isset($_GET["reviewDateAnnex"]) && !empty($_GET["reviewDateAnnex"]) && isset($_GET["service_Id"]) && !empty($_GET["service_Id"])) {
     try {
-//		echo $_GET["service_Id"];
         $date = date("Y-m-d", strtotime($_GET["reviewDateAnnex"]));
-        $revDate = "SELECT scheduleii_date FROM audit_scheduleii_id WHERE ca_service = :svc";
+        $revDate = "SELECT audit_dates FROM stage_twoaudit_id WHERE service_id = :svc ORDER BY audit_stageii_id DESC LIMIT 1";
         $statement = $db->prepare($revDate);
         $statement->bindParam(":svc", $_GET["service_Id"]);
         $statement->execute();
         $rowDate = $statement->fetch();
-        if ($rowDate) {
-            $aspectDate = explode(', ', $rowDate["scheduleii_date"]);
-            foreach ($aspectDate as $dates) {
-                $dateval = date("Y-m-d", strtotime($dates));
+        if ($rowDate && !empty($rowDate["audit_dates"])) {
+            $aspectDate = array_values(array_filter(array_map('trim', explode(',', $rowDate["audit_dates"]))));
+            $dateval = null;
+            foreach ($aspectDate as $singleDate) {
+                $normalizedDate = date("Y-m-d", strtotime($singleDate));
+                if ($normalizedDate !== false && ($dateval === null || $normalizedDate < $dateval)) {
+                    $dateval = $normalizedDate;
+                }
             }
-            if ($dateval > $date) {
+            if ($dateval !== null && $dateval > $date) {
                 echo "1";
             }
         } else {
-            $revDate = "SELECT * FROM stage_oneaudit_id where ca_service_id = :svc";
+            $revDate = "SELECT audit_dates FROM stage_ii_audit_id where ca_service_id = :svc ORDER BY stage_ii_id DESC LIMIT 1";
             $statement = $db->prepare($revDate);
             $statement->bindParam(":svc", $_GET["service_Id"]);
             $statement->execute();
             $rowDate = $statement->fetch();
 
-            $aspectDate = explode(', ', $rowDate["audit_dates"]);
-            foreach ($aspectDate as $dates) {
-                $dateval = date("Y-m-d", strtotime($dates));
+            $aspectDate = $rowDate && !empty($rowDate["audit_dates"]) ? array_values(array_filter(array_map('trim', explode(',', $rowDate["audit_dates"])))) : array();
+            $dateval = null;
+            foreach ($aspectDate as $singleDate) {
+                $normalizedDate = date("Y-m-d", strtotime($singleDate));
+                if ($normalizedDate !== false && ($dateval === null || $normalizedDate < $dateval)) {
+                    $dateval = $normalizedDate;
+                }
             }
-            if ($dateval > $date) {
+            if ($dateval !== null && $dateval > $date) {
                 echo "1";
             }
         }
     } catch (Exception $e) {
-        
+
     }
 } else if (isset($_GET["periodicalaudit"]) && !empty($_GET["periodicalaudit"]) && isset($_GET["clientId"]) && !empty($_GET["clientId"])) {
     try {
@@ -560,7 +561,7 @@ $lastDate = $lastDate->format('Y-m-d');
             echo "1";
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_GET["certifyRegistrationDate"]) && !empty($_GET["certifyRegistrationDate"]) && isset($_GET["certifyServiceId"]) && !empty($_GET["certifyServiceId"])) {
     try {
@@ -570,39 +571,66 @@ $lastDate = $lastDate->format('Y-m-d');
         $statement->bindParam(":svc", $_GET["certifyServiceId"]);
         $statement->execute();
         $cdcRegDate = $statement->fetch();
-        if ($cdcRegDate["Date"] != $date) {
+        if (!$cdcRegDate) {
+            echo "1";
+            return;
+        }
+        $expectedDate = $cdcRegDate["Date"];
+        $certificateDates = aitfBuildCertificatePrintDates($db, null, $_GET["certifyServiceId"], null, '', $cdcRegDate ? $cdcRegDate : array());
+        if (!empty($certificateDates) && !empty($certificateDates['registration_date'])) {
+            $expectedDate = $certificateDates['registration_date'];
+        }
+        if ($expectedDate != $date) {
             echo "1";
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_GET["certifyValidTill"]) && !empty($_GET["certifyValidTill"]) && isset($_GET["certifyService_Id"]) && !empty($_GET["certifyService_Id"])) {
     try {
         $date = date("Y-m-d", strtotime($_GET["certifyValidTill"]));
-        $expDate = "SELECT expiredate FROM cdc_report_review WHERE ca_service_id = :svc ";
+        $expDate = "SELECT * FROM cdc_report_review WHERE ca_service_id = :svc ";
         $statement = $db->prepare($expDate);
         $statement->bindParam(":svc", $_GET["certifyService_Id"]);
         $statement->execute();
         $expDateRoe = $statement->fetch();
-        if ($expDateRoe["expiredate"] != $date) {
+        if (!$expDateRoe) {
+            echo "1";
+            return;
+        }
+        $expectedDate = $expDateRoe["expiredate"];
+        $certificateDates = aitfBuildCertificatePrintDates($db, null, $_GET["certifyService_Id"], null, isset($expDateRoe['audit_type']) ? $expDateRoe['audit_type'] : '', $expDateRoe ? $expDateRoe : array());
+        if (!empty($certificateDates) && !empty($certificateDates['valid_until'])) {
+            $expectedDate = $certificateDates['valid_until'];
+        }
+        if ($expectedDate != $date) {
             echo "1";
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_GET["certifyBeforeDate"]) && !empty($_GET["certifyBeforeDate"]) && isset($_GET["certifyService_ID"]) && !empty($_GET["certifyService_ID"])) {
     try {
         $date = date("Y-m-d", strtotime($_GET["certifyBeforeDate"]));
-        $expDate = "SELECT periodicalaudit FROM cdc_report_review WHERE ca_service_id = :svc ";
+        $expDate = "SELECT * FROM cdc_report_review WHERE ca_service_id = :svc ";
         $statement = $db->prepare($expDate);
         $statement->bindParam(":svc", $_GET["certifyService_ID"]);
         $statement->execute();
         $expDateRoe = $statement->fetch();
-        if ($expDateRoe["periodicalaudit"] != $date) {
+        if (!$expDateRoe) {
+            echo "1";
+            return;
+        }
+        $expectedDate = $expDateRoe["periodicalaudit"];
+        $certificateDates = aitfBuildCertificatePrintDates($db, null, $_GET["certifyService_ID"], null, isset($expDateRoe['audit_type']) ? $expDateRoe['audit_type'] : '', $expDateRoe ? $expDateRoe : array());
+        if (!empty($certificateDates) && !empty($certificateDates['before_date'])) {
+            $expectedDate = $certificateDates['before_date'];
+        }
+        if ($expectedDate != $date) {
             echo "1";
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_GET["survayAuditDates"]) && !empty($_GET["survayAuditDates"]) && isset($_GET["survayService_ID"]) && !empty($_GET["survayService_ID"])) {
     try {
@@ -616,7 +644,7 @@ $lastDate = $lastDate->format('Y-m-d');
             echo "1";
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_GET["controlFormat1CertDate"]) && !empty($_GET["controlFormat1CertDate"]) && isset($_GET["cf1Service_ID"]) && !empty($_GET["cf1Service_ID"])) {
     try {
@@ -630,7 +658,7 @@ $lastDate = $lastDate->format('Y-m-d');
             echo "1";
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_GET["controlFormat2CertDate"]) && !empty($_GET["controlFormat2CertDate"]) && isset($_GET["cf2Service_ID"]) && !empty($_GET["cf2Service_ID"])) {
     try {
@@ -644,7 +672,7 @@ $lastDate = $lastDate->format('Y-m-d');
             echo "1";
         }
     } catch (Exception $ex) {
-        
+
     }
 } else if (isset($_GET["rev_Datecdc"]) && !empty($_GET["rev_Datecdc"]) && isset($_GET["servic_ID"]) && !empty($_GET["servic_ID"]) && isset($_GET["uni_svc"]) && !empty($_GET["uni_svc"]) && isset($_GET["customer"]) && !empty($_GET["customer"])) {
     $secondMaxSvc = "SELECT MAX(service_id) as id FROM `service` WHERE service_type = 'SA-II' AND customer_id = :cust";
@@ -652,15 +680,15 @@ $lastDate = $lastDate->format('Y-m-d');
     $statement->bindParam(":cust", $_GET['customer']);
     $statement->execute();
     $maxid = $statement->fetch();
-    
+
     $expdate = "SELECT due_date FROM `ca_service_dates` WHERE `service_id` = :id AND action = 'Expire Letter'";
     $statement = $db->prepare($expdate);
     $statement->bindParam(":id", $maxid['id']);
     $statement->execute();
     $expdate = $statement->fetch();
-    
+
     date("Y-m-d", strtotime($_GET["rev_Datecdc"]));
-    if(date("Y-m-d", strtotime($_GET["rev_Datecdc"])) > $expdate["due_date"]){
+    if (date("Y-m-d", strtotime($_GET["rev_Datecdc"])) > $expdate["due_date"]) {
         echo "1";
     } else {
         echo "0";
@@ -671,25 +699,16 @@ $lastDate = $lastDate->format('Y-m-d');
         $currentDate = date('Y-m-d');
         $currentMonth = date('m');
         $currentYear = date('Y');
-        
-        // Get the highest counter for current month/year
-        $countQuery = "SELECT MAX(client_count) as max_count FROM allotment_count WHERE month = :month AND year = :year";
-        $statement = $db->prepare($countQuery);
-        $statement->bindParam(":month", $currentMonth);
-        $statement->bindParam(":year", $currentYear);
-        $statement->execute();
-        $countResult = $statement->fetch();
-        
-        // Increment counter
-        $newCounter = ($countResult && $countResult['max_count']) ? ($countResult['max_count'] + 1) : 1;
-        
-        // Format the allotment number: VGPL/MonthName-YY/Counter
-        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-        $monthName = $monthNames[intval($currentMonth) - 1];
+
+        // Get the highest counter for current month/year using helper
+        $newCounter = getNextAllotmentSequence($db, null, $currentYear, $currentMonth);
+
+        // Format the allotment number: AITF/Mon-YY/Counter
+        $monthName = date('M', mktime(0, 0, 0, intval($currentMonth), 1));
         $year = date('y'); // 2-digit year
-        
-        $allotmentNumber = 'VGPL/' . $monthName . '-' . $year . '/' . $newCounter;
-        
+
+        $allotmentNumber = 'AITF/' . $monthName . '-' . $year . '/' . $newCounter;
+
         echo json_encode(array(
             'success' => true,
             'allotmentNumber' => $allotmentNumber,

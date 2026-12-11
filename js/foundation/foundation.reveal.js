@@ -520,6 +520,3 @@
     };
   }
 }(jQuery, window, window.document));
-
-
-

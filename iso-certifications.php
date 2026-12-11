@@ -1,9 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18544303561"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'AW-18544303561');
+    </script>
+    <script>
+      gtag('config', 'G-ZH2QWSFTB0');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ISO Certifications - aitf global</title>
+    <title>ISO Certifications - AITF</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -479,7 +491,7 @@
     <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="#" class="nav-logo">aitf global</a>
+            <a href="#" class="nav-logo">AITF</a>
             <ul class="nav-menu" id="navMenu">
                 <li class="nav-item">
                     <a href="#home" class="nav-link active" data-section="home">Home</a>
@@ -800,7 +812,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <div class="footer-logo">aitf global</div>
+            <div class="footer-logo">AITF</div>
             <p class="footer-text">Your trusted partner for ISO certification and compliance solutions</p>
             <div class="footer-links">
                 <a href="#home">Home</a>
@@ -810,7 +822,7 @@
                 <a href="#jis-iso">JIS ISO</a>
             </div>
             <p style="color: var(--gray-500); font-size: 0.9rem; margin-top: 30px;">
-                © 2024 aitf global. All rights reserved.
+                © 2024 AITF. All rights reserved.
             </p>
         </div>
     </footer>
@@ -895,6 +907,3 @@
     </script>
 </body>
 </html>
-
-
-

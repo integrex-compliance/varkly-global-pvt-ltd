@@ -51,9 +51,9 @@
 		try
 		{
 		$hostname='localhost';
-		$username='aitf global-mcl';
-		$password='aitf globalmcl';
-		$dbh = new PDO("mysql:host=$hostname;dbname=aitf globalweb",$username,$password);
+		$username='aitf-mcl';
+		$password='aitfmcl';
+		$dbh = new PDO("mysql:host=$hostname;dbname=aitfweb",$username,$password);
 		$dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 		$sql = "INSERT INTO olapplications(contact_no,organisation_name,contact_name,email_id,app_file) VALUES (?,?,?,?,?)";                             
 		$stmt = $dbh->prepare($sql);
@@ -69,10 +69,10 @@
 			}
 		$email = new PHPMailer();
 		$email->From      = $eid;
-		$email->FromName  = 'aitf global.co.in';
+		$email->FromName  = 'aitf.co.in';
 		$email->Subject   = 'New application on website';
 		$email->Body      = 'New application from '.$oname.' organisation contact person '.$name.' Conatact no '.$cno.'.';
-		$email->AddAddress( 'aitf globalacct@gmail.com' );
+		$email->AddAddress( 'aitfacct@gmail.com' );
 		//$email->AddAttachment( $_FILES['uploaded_file']['tmp_name'],$_FILES['uploaded_file']['name']);
  		$email->Send(); 
 		$mess = "successfully applied we will get to u soon";
@@ -90,5 +90,3 @@
  }
 }
 ?>
-
-

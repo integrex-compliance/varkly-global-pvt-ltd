@@ -139,6 +139,3 @@ dp.SyntaxHighlighter = {
 		}
 	}
 };
-
-
-

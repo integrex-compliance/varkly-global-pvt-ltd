@@ -169,7 +169,7 @@
         }
     </style>
     <head>
-        <?php include './headSource.php'; ?>
+        <?php include __DIR__ . '/headsource.php'; ?>
     </head>
 
     <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
@@ -179,7 +179,7 @@
 
     <!-- Hero Banner -->
     <div class="hero-banner">
-        <img src="aitf globalImages/information-security-iso-01.jpg" alt="Information Security Management System">
+        <img src="aitfImages/information-security-iso-01.jpg" alt="Information Security Management System">
         <div class="hero-content">
             <h1>Information Security Management System</h1>
             <h3 class="text-white">ISO 27001:2013 Training Program</h3>
@@ -199,6 +199,7 @@
                         <h3><i class="fas fa-info-circle"></i> Training Details</h3>
                         <p><strong>Course:</strong> Awareness Course: ISMS 27001</p>
                         <p><strong>Duration:</strong> 1 Day</p>
+                        <p style="font-size: 0.90rem; color: #6c757d; font-style: italic; margin-top: 8px;">The above duration training is customised as per organizational need. Please contact us in case of requirement.</p>
                         <p><strong>Class Timing:</strong> 9:00 AM to 6:00 PM</p>
                         <p><strong>Maximum Participants:</strong> 20 Delegates</p>
                     </div>
@@ -283,7 +284,7 @@
                                     <p>Enrollment process:</p>
                                     <ol>
                                         <li>Download the Participant Nomination Form</li>
-                                        <li>Email the completed form to: <a href="mailto:training1@aitf global.co.in">training1@aitf global.co.in</a> or <a href="mailto:training2@aitf global.co.in">training2@aitf global.co.in</a></li>
+                                        <li>Email the completed form to: <a href="mailto:training1@aitf.co.in">training1@aitf.co.in</a> or <a href="mailto:training2@aitf.co.in">training2@aitf.co.in</a></li>
                                         <li>Complete the advance payment to secure your seat</li>
                                     </ol>
                                     <p class="mt-3"><em>Note: For cancellations, please notify us at least two business days before the course commencement. Transfer of nomination to another participant is permitted.</em></p>
@@ -300,5 +301,3 @@
     <?php include './footerSource.php'; ?>
 </body>
 </html>
-
-

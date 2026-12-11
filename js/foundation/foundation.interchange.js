@@ -358,6 +358,3 @@
   };
 
 }(jQuery, window, window.document));
-
-
-

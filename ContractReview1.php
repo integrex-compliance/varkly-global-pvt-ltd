@@ -184,7 +184,6 @@ $statement->execute();
 $customerInfo = $statement->fetch();
 
 $id = "";
-$agreementNo = isset($customerInfo['unique_id']) ? (string)$customerInfo['unique_id'] : '';
 
 if (isset($_POST['contractid'])) {
 
@@ -194,33 +193,18 @@ if (isset($_POST['contractid'])) {
     $statement->execute();
     $contractInfo = $statement->fetch();
 
-    try {
-        $customerId = isset($_POST['customer']) ? $_POST['customer'] : null;
-        $caServiceId = isset($contractInfo['ca_service_id']) ? $contractInfo['ca_service_id'] : null;
-
-        if ($customerId && $caServiceId) {
-            $agreementSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :customer_id AND service = :service_id AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1";
-            $agreementStmt = $db->prepare($agreementSql);
-            $agreementStmt->bindParam(':customer_id', $customerId);
-            $agreementStmt->bindParam(':service_id', $caServiceId);
-            $agreementStmt->execute();
-            $agreementRow = $agreementStmt->fetch();
-            if ($agreementRow && !empty($agreementRow['aggrement_no'])) {
-                $agreementNo = (string)$agreementRow['aggrement_no'];
+    if ($contractInfo && !empty($contractInfo['ca_service_id']) && !empty($_POST['customer'])) {
+        $svcAgStmt = $db->prepare("SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :cid AND service = :sid AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1");
+        $svcAgStmt->execute([':cid' => $_POST['customer'], ':sid' => $contractInfo['ca_service_id']]);
+        $svcAgRow = $svcAgStmt->fetch();
+        if ($svcAgRow && !empty($svcAgRow['aggrement_no'])) {
+            $customerInfo['unique_id'] = trim($svcAgRow['aggrement_no']);
+        } else if (function_exists('aitf_get_rc_info_for_service')) {
+            $rcInfo = aitf_get_rc_info_for_service($db, $_POST['customer'], $contractInfo['ca_service_id']);
+            if (!empty($rcInfo['agreement_no'])) {
+                $customerInfo['unique_id'] = $rcInfo['agreement_no'];
             }
         }
-
-        if (($agreementNo === '' || trim($agreementNo) === '') && $customerId) {
-            $agreementFallbackSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :customer_id AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1";
-            $agreementFallbackStmt = $db->prepare($agreementFallbackSql);
-            $agreementFallbackStmt->bindParam(':customer_id', $customerId);
-            $agreementFallbackStmt->execute();
-            $agreementFallbackRow = $agreementFallbackStmt->fetch();
-            if ($agreementFallbackRow && !empty($agreementFallbackRow['aggrement_no'])) {
-                $agreementNo = (string)$agreementFallbackRow['aggrement_no'];
-            }
-        }
-    } catch (Exception $ex) {
     }
 
     if (isset($contractInfo['review_date']) && !empty($contractInfo['review_date'])) {
@@ -626,50 +610,31 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        $watermarkFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
-        if (@file_exists($watermarkFile)) {
-            $margins = $this->getMargins();
-            $pageW = $this->getPageWidth();
-            $pageH = $this->getPageHeight();
-            $usableW = $pageW - $margins['left'] - $margins['right'];
-            $usableH = $pageH - $margins['top'] - $margins['bottom'];
-            $targetW = $usableW * 0.72;
-            $targetH = $usableH * 0.72;
-            $imgInfo = @getimagesize($watermarkFile);
-            if ($imgInfo && !empty($imgInfo[0]) && !empty($imgInfo[1])) {
-                $ratio = $imgInfo[1] / $imgInfo[0];
-                $targetH = $targetW * $ratio;
-                if ($targetH > ($usableH * 0.72)) {
-                    $targetH = $usableH * 0.72;
-                    $targetW = $targetH / $ratio;
-                }
-            }
-            $x = $margins['left'] + (($usableW - $targetW) / 2);
-            $y = $margins['top'] + (($usableH - $targetH) / 2);
-            $this->SetAlpha(0.10);
-            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'PNG', '', '', false, 300, '', false, false, 0, false, false, false);
-            $this->SetAlpha(1);
-        }
+        // Logo
+        $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        $this->Image($image_file, 17, 5, 43, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        // Set font
+        $this->SetFont('helvetica', 'B', 17.5);
+        // Title
+        $this->SetXY(60, 10);
+        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
-        // Logo on the right side
-        $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 180, 2.5, 15, 15, 'PNG', '', 'T', false, 500, '', false, false, 0, false, false, false);
-        }
+        $this->SetXY(50, 18);
+        $this->SetFont('helvetica', 'B', 12);
+        // $this->Ln(7);
+        //SubTitle
+        $this->Cell(0, 25, 'CONTRACT REVIEW', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
-        // Company Name - Centered, uppercase, serif bold, slate-blue (#6B82A6)
-        $this->SetFont('times', 'B', 18);
-        $this->SetTextColor(107, 130, 166);
-        $this->SetXY(0, 3.5);
-        $this->Cell($this->getPageWidth(), 7.5, 'VARKLY GLOBAL PRIVATE LIMITED', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        //page Bordar
 
-        // Form Title in place of address - Centered, black
-        $this->SetFont('helvetica', 'B', 13);
-        $this->SetTextColor(0, 0, 0);
-        $this->SetXY(0, 11.5);
-        $this->Cell($this->getPageWidth(), 6, 'CONTRACT REVIEW', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
+        $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
 
-        $this->SetTextColor(0, 0, 0);
+//        $this->Line(5, 5, $this->getPageWidth() - 5, 5);
+//
+//        $this->Line($this->getPageWidth() - 5, 5, $this->getPageWidth() - 5, $this->getPageHeight() - 5);
+//        $this->Line(5, $this->getPageHeight() - 5, $this->getPageWidth() - 5, $this->getPageHeight() - 5);
+//        $this->Line(5, 5, 5, $this->getPageHeight() - 5);
     }
 
     // Page footer
@@ -677,8 +642,8 @@ class MYPDF extends TCPDF {
 
         $html = '<table border="1"  cellpadding="4" cellspacing="0">';
         $html .= '<tr><td colspan="1">Form No. F 7.04</td>';
-        $html .= '<td colspan="2">Rev. 00 dt.01.02.2025</td>';
-        $html .= '<td colspan="2">Issue.: 01, Date: 01.02.2025</td>';
+        $html .= '<td colspan="2">Rev.:00, Date: 01.10.2013</td>';
+        $html .= '<td colspan="2">Issue.: 01, Date: 01.10.2013</td>';
         $html .= '<td colspan="1">[P a g e ' . $this->count . ' of 1]</td></tr>';
         $html .= '</table>';
         // Position at 15 mm from bottom
@@ -698,10 +663,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global Private Limited');
+$pdf->SetAuthor('AITF');
 $pdf->SetTitle('Contract Review');
-$pdf->SetSubject('Varkly Global Private Limited');
-$pdf->SetKeywords('Varkly Global Private Limited, PDF, contract review');
+$pdf->SetSubject('AITF');
+$pdf->SetKeywords('AITF, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -714,7 +679,7 @@ $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
 $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
 
 // set margins
-$pdf->SetMargins(PDF_MARGIN_LEFT, 19, 5);
+$pdf->SetMargins(PDF_MARGIN_LEFT, 22, 5);
 $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
 $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
 
@@ -764,7 +729,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="8"
                         <font size="8"><i> Contract Agreement No:</i></font>     
                     </td>
                     <td colspan="70%">
-                        <font size="8"><i>' . $agreementNo . '</i></font>
+                        <font size="8"><i>' . $customerInfo['unique_id'] . '</i></font>
                     </td>        
                 </tr>    
             </table>

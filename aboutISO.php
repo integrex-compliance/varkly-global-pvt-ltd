@@ -841,7 +841,55 @@
                         At Varkly, we implement a streamlined certification pathway tailored to your organization's unique requirements and industry context.
                     </p>
                     
-                   
+                    <div class="grid">
+                        <div class="feature-box">
+                            <div class="feature-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3>Initial Assessment</h3>
+                            <p>Comprehensive evaluation of existing processes against ISO requirements to identify improvement opportunities</p>
+                        </div>
+                        
+                        <div class="feature-box">
+                            <div class="feature-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h3>Documentation Development</h3>
+                            <p>Creation of tailored documentation and procedures that align with ISO standards and your business objectives</p>
+                        </div>
+                        
+                        <div class="feature-box">
+                            <div class="feature-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3>System Implementation</h3>
+                            <p>Guided integration of ISO requirements into daily operations with minimal disruption to business activities</p>
+                        </div>
+                        
+                        <div class="feature-box">
+                            <div class="feature-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>Team Development</h3>
+                            <p>Specialized training programs ensuring your team can effectively maintain and improve the management system</p>
+                        </div>
+                        
+                        <div class="feature-box">
+                            <div class="feature-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h3>Internal Verification</h3>
+                            <p>Thorough internal audits to validate system effectiveness before external certification assessment</p>
+                        </div>
+                        
+                        <div class="feature-box">
+                            <div class="feature-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <h3>Certification Achievement</h3>
+                            <p>Expert guidance through the final certification process with accredited international bodies</p>
+                        </div>
+                    </div>
                     
                     <h3 style="color: var(--text-primary); font-size: 1.6rem; font-weight: 600; margin: 2.5rem 0 1.5rem;">Strategic Advantages of ISO Certification</h3>
                     <ul class="benefit-list">
@@ -859,7 +907,7 @@
             <div class="cta-section animate-up">
                 <div class="cta-content">
                     <h3>Begin Your ISO Certification Journey</h3>
-                    <p>Take the decisive step toward operational excellence and global market recognition.</p>
+                    <p>Take the decisive step toward operational excellence and global market recognition. Our expert consultants are ready to guide you through every phase of your certification process.</p>
                     <a href="contactUS.php" class="btn">
                         <i class="fas fa-rocket"></i>
                         Start Your Certification

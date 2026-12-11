@@ -12,7 +12,7 @@ date_default_timezone_set('Asia/Kolkata');
 class FileUploadsSP {
     
     static function uploadFileSignedNotiSP($file, $cid, $crid) {
-        $uploaddir = 'vgdocs/serviceSP/signedNotiSP/'.$cid.'/'.$crid.'/';
+        $uploaddir = 'uploads/serviceSP/signedNotiSP/'.$cid.'/'.$crid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -27,7 +27,7 @@ class FileUploadsSP {
     }
     
     static function uploadFileSignedCopySP($file, $cid, $crid) {
-        $uploaddir = 'vgdocs/serviceSP/signedCopySP/'.$cid.'/'.$crid.'/';
+        $uploaddir = 'uploads/serviceSP/signedCopySP/'.$cid.'/'.$crid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -42,7 +42,7 @@ class FileUploadsSP {
     }
     
     static function uploadFileAuditReportSP($file, $cid, $crid) {
-        $uploaddir = 'vgdocs/serviceSP/auditReportSP/'.$cid.'/'.$crid.'/';
+        $uploaddir = 'uploads/serviceSP/auditReportSP/'.$cid.'/'.$crid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -57,5 +57,3 @@ class FileUploadsSP {
     }
     
 }
-
-

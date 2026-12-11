@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once 'tcpdf_include.php';
 require_once 'dbConnect.php';
 date_default_timezone_set('Asia/Kolkata');
@@ -22,8 +24,126 @@ if (!$submission) {
     die("Submission not found");
 }
 
+function infoUpdH($value)
+{
+    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
+
+function infoUpdTick($checked)
+{
+    return $checked ? '<span style="font-family: dejavusans; font-size: 12pt; font-weight: bold;">&#10003;</span>' : '';
+}
+
+function infoUpdParseSiteAdditionRows($details)
+{
+    $rows = [];
+    $lines = preg_split("/\r\n|\n|\r/", (string)$details);
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '') {
+            continue;
+        }
+
+        if (preg_match('/^\s*\d+\)\s*Name\/Type:\s*(.*?)\s*\|\s*Address:\s*(.*?)\s*\|\s*Activity:\s*(.*?)\s*\|\s*No\.?\s*Staff:\s*(.*?)\s*$/i', $line, $m)) {
+            $rows[] = [
+                'name' => trim($m[1]),
+                'address' => trim($m[2]),
+                'activity' => trim($m[3]),
+                'staff' => trim($m[4]),
+            ];
+        }
+    }
+    return $rows;
+}
+
+function infoUpdParseEmployeeBlocks($details)
+{
+    $blocks = [];
+    $current = null;
+    $lines = preg_split("/\r\n|\n|\r/", (string)$details);
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '') {
+            continue;
+        }
+
+        if (preg_match('/^Site\s+(\d+)\s+Name\/Type:\s*(.*)$/i', $line, $m)) {
+            $idx = max(0, ((int)$m[1]) - 1);
+            $current = $idx;
+            if (!isset($blocks[$idx])) {
+                $blocks[$idx] = [
+                    'site' => trim($m[2]),
+                    'administration' => [],
+                    'design' => [],
+                    'production' => [],
+                ];
+            } else {
+                $blocks[$idx]['site'] = trim($m[2]);
+            }
+            continue;
+        }
+
+        if ($current === null) {
+            continue;
+        }
+
+        $deptKey = null;
+        if (stripos($line, 'Administration') === 0) {
+            $deptKey = 'administration';
+        } elseif (stripos($line, 'Design') === 0) {
+            $deptKey = 'design';
+        } elseif (stripos($line, 'Production') === 0) {
+            $deptKey = 'production';
+        }
+
+        if ($deptKey === null) {
+            continue;
+        }
+
+        if (preg_match('/^.*?:\s*GS\(Per=([^,]*),\s*Cas=([^\)]*)\),\s*Shift\s*I\(Per=([^,]*),\s*Cas=([^\)]*)\),\s*Shift\s*II\(Per=([^,]*),\s*Cas=([^\)]*)\),\s*Shift\s*III\(Per=([^,]*),\s*Cas=([^\)]*)\)\s*$/i', $line, $m)) {
+            $blocks[$current][$deptKey] = [
+                'gs_per' => trim($m[1]),
+                'gs_cas' => trim($m[2]),
+                's1_per' => trim($m[3]),
+                's1_cas' => trim($m[4]),
+                's2_per' => trim($m[5]),
+                's2_cas' => trim($m[6]),
+                's3_per' => trim($m[7]),
+                's3_cas' => trim($m[8]),
+            ];
+        }
+    }
+
+    ksort($blocks);
+    return array_values($blocks);
+}
+
+class InfoUpdationFormPDF extends TCPDF
+{
+    public function Header()
+    {
+        $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        if (@file_exists($image_file)) {
+            $this->Image($image_file, 17, 5, 43, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        }
+
+        $this->SetTextColor(11, 42, 122);
+        $this->SetFont('times', 'B', 18);
+        $this->SetXY(63, 10);
+        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+
+        $this->SetXY(63, 18);
+        $this->SetTextColor(0, 0, 0);
+        $this->SetFont('times', 'BU', 14);
+        $this->Cell(0, 25, 'INFORMATION UPDATION FORM', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+
+        $this->SetLineStyle(['width' => 0.65, 'color' => [0, 0, 0]]);
+        $this->Line($this->original_lMargin, 29, $this->w - $this->original_rMargin, 29);
+    }
+}
+
 // Create PDF
-$pdf = new TCPDF('P', 'mm', 'A4', true, 'UTF-8', false);
+$pdf = new InfoUpdationFormPDF('P', 'mm', 'A4', true, 'UTF-8', false);
 
 // Set document information
 $pdf->SetCreator('AITF Management Certification Limited');
@@ -31,267 +151,290 @@ $pdf->SetAuthor('AITF');
 $pdf->SetTitle('Information Updation Form');
 $pdf->SetSubject('Information Updation Form');
 
-// Remove default header/footer
-$pdf->setPrintHeader(false);
+// Header on, footer off
+$pdf->setPrintHeader(true);
 $pdf->setPrintFooter(false);
 
 // Set margins
-$pdf->SetMargins(15, 15, 15);
+$pdf->SetMargins(15, 35, 15);
+$pdf->SetHeaderMargin(8);
 $pdf->SetAutoPageBreak(TRUE, 15);
 
-// Add a page
-$pdf->AddPage();
+$sigPath = isset($submission['signature_image']) ? (string)$submission['signature_image'] : '';
+$sigPathFs = $sigPath !== '' ? str_replace('\\', '/', $sigPath) : '';
+$sigExt = $sigPath !== '' ? strtolower(pathinfo($sigPath, PATHINFO_EXTENSION)) : '';
+$sigExists = $sigPath !== '' && $sigExt !== 'pdf' && @file_exists($sigPath);
 
-// Set font
-$pdf->SetFont('helvetica', '', 10);
-
-// Build HTML content
-$html = '
-<style>
-table.meta {
-    width: 100%;
-    border-collapse: collapse;
-}
-table.meta td {
-    border: 1px solid #000;
-    padding: 4px 8px;
-    font-size: 9pt;
-}
-.header-box {
-    border: 2px solid #000;
-    padding: 12px 10px;
-    margin-bottom: 12px;
-}
-.header-title {
-    font-size: 16pt;
-    font-weight: bold;
-    color: #1e3a8a;
-    margin-bottom: 3px;
-}
-.header-subtitle {
-    font-size: 13pt;
-    font-weight: bold;
-    text-decoration: underline;
-}
-.field {
-    margin-bottom: 10px;
-    font-size: 10.5pt;
-    line-height: 1.4;
-}
-.intro {
-    margin: 15px 0;
-    font-size: 10pt;
-    line-height: 1.5;
-}
-.method {
-    margin: 12px 0;
-    font-size: 9.5pt;
-    font-style: italic;
-    line-height: 1.5;
-}
-h3 {
-    font-size: 11pt;
-    text-decoration: underline;
-    margin: 15px 0 10px 0;
-}
-.change-row {
-    padding: 10px 5px;
-    border-bottom: 1px solid #ddd;
-    font-size: 10pt;
-}
-.change-label {
-    font-weight: bold;
-    margin-bottom: 5px;
-}
-.details {
-    margin-top: 8px;
-    padding: 8px;
-    background-color: #f5f5f5;
-    border-left: 3px solid #666;
-    font-size: 9.5pt;
-}
-.note {
-    margin-top: 15px;
-    font-size: 9.5pt;
-}
-.note ul {
-    margin: 5px 0 0 20px;
-}
-.note li {
-    margin-bottom: 3px;
-}
-.footer-box {
-    margin-top: 12px;
-    border: 2px solid #000;
-    padding: 10px;
-}
-table.sig-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
-}
-table.sig-table td {
-    border: 1px solid #000;
-    padding: 10px;
-    vertical-align: top;
-    font-size: 10pt;
-}
-.review-box {
-    height: 70px;
-    border: 1px solid #999;
-    margin-top: 8px;
-    background-color: #fafafa;
-}
-</style>
-
-<div class="header-box">
-    <table style="width: 100%; border: none;" cellpadding="0" cellspacing="0">
-        <tr>
-            <td style="width: 140px; text-align: left; border: none; vertical-align: middle; padding-right: 10px;">
-                <img src="aitfImages/newlogo.png" style="width: 130px; height: auto;">
-            </td>
-            <td style="text-align: center; border: none; vertical-align: middle;">
-                <div style="font-size: 18pt; font-weight: bold; color: #1e3a8a; margin-bottom: 5px;">AITF MANAGEMENT CERTIFICATION LIMITED</div>
-                <div style="font-size: 14pt; font-weight: bold; text-decoration: underline;">INFORMATION UPDATION FORM</div>
-            </td>
-        </tr>
-    </table>
-</div>
-
-<div class="field">
-    <strong>Name of certified organisation:</strong> ' . htmlspecialchars($submission['org_name'], ENT_QUOTES, 'UTF-8') . '
-</div>
-
-<div class="field">
-    <strong>Certificate number:</strong> ' . htmlspecialchars($submission['certificate_number'], ENT_QUOTES, 'UTF-8') . '
-</div>
-
-<p class="intro">
-    <strong>This form need to be filled before next periodical/surveillance audit for changes made in your organisation since from last certified by AITF.</strong>
-</p>
-
-<p class="method">
-    <strong>Method of Filling:</strong> all the fields in sections 1, 2, 3, 4, 5 and 6 are to be completed, use tick Mark (√/☑) whereas appropriate, where not applicable put N.A. or " – "
-</p>
-
-<h3>Review of change in data of organisation -</h3>
-';
-
-$changes = [
+$changesPage1 = [
     ['label' => 'Company name', 'change' => 'company_name_change', 'details' => 'company_name_details'],
     ['label' => 'Change of organisation ownership', 'change' => 'ownership_change', 'details' => 'ownership_details'],
     ['label' => 'Change of Legal Status (Ltd / Pvt Ltd etc.)', 'change' => 'legal_status_change', 'details' => 'legal_status_details'],
     ['label' => 'Change of Address/location/s has been certified', 'change' => 'address_change', 'details' => 'address_details'],
-    ['label' => 'Addition of site/s to be covered under the audit scope', 'change' => 'site_addition_change', 'details' => 'site_addition_details'],
     ['label' => 'Change in office / Communication address', 'change' => 'office_address_change', 'details' => 'office_address_details'],
     ['label' => 'Telephone, Mobile', 'change' => 'phone_change', 'details' => 'phone_change_details'],
     ['label' => 'E-Mail , Web-site', 'change' => 'email_change', 'details' => 'email_change_details'],
     ['label' => 'Contact person', 'change' => 'contact_person_change', 'details' => 'contact_person_change_details'],
-    ['label' => 'Change of certified activity (addition/Reduction) i.e. Scope of the audit', 'change' => 'activity_change', 'details' => 'activity_details'],
-    ['label' => 'Change of number of employees (addition/Reduction)', 'change' => 'employee_change', 'details' => 'employee_details']
+    ['label' => 'Change of certified activity (addition/Reduction) i.e. Scope of the audit', 'change' => 'activity_change', 'details' => 'activity_details']
 ];
 
-foreach ($changes as $change) {
-    $hasChange = $submission[$change['change']] === 'Yes';
-    $html .= '<div class="change-row">';
-    $html .= '<div class="change-label">' . $change['label'] . ': ';
-    $html .= 'No change [' . (!$hasChange ? '✓' : '&nbsp;&nbsp;') . '], ';
-    $html .= 'IF change? [' . ($hasChange ? '✓' : '&nbsp;&nbsp;') . ']';
-    $html .= '</div>';
-    
-    if ($hasChange && !empty($submission[$change['details']])) {
-        $html .= '<div class="details">' . nl2br(htmlspecialchars($submission[$change['details']], ENT_QUOTES, 'UTF-8')) . '</div>';
-    }
-    $html .= '</div>';
-}
+$pdf->AddPage();
+$pdf->SetFont('times', '', 11);
 
-$html .= '
-<div style="margin-top: 15px;">
-    <div class="change-label">
-        Have consultancy services or in-house training been performed after certified by AITF on the subject of ISO 9001:
-        [' . ($submission['consultancy_services'] === 'Yes' ? '✓' : '&nbsp;&nbsp;') . '] Yes
-        [' . ($submission['consultancy_services'] === 'No' ? '✓' : '&nbsp;&nbsp;') . '] no
-    </div>';
+$page1 = '
+<style>
+    .fieldline { font-family: times; font-size: 11pt; line-height: 1.35; }
+    .para { font-family: times; font-size: 11pt; line-height: 1.35; }
+    .small { font-family: times; font-size: 10pt; line-height: 1.35; }
+    .labelu { font-weight: bold; text-decoration: underline; }
+    .details { font-family: times; font-size: 10.5pt; margin-top: 2mm; margin-left: 5mm; }
+    table.grid { width:100%; border-collapse: collapse; }
+    table.grid th { border: 1px solid #000; padding: 1.5mm; font-family: times; font-size: 10pt; text-align: left; font-weight: normal; }
+    table.grid td { border-left: 1px solid #000; border-right: 1px solid #000; padding: 1.5mm; font-family: times; font-size: 10pt; height: 10mm; }
+    tr.grid-row td { border-bottom: 1px dashed #000; }
+    tr.grid-last td { border-bottom: 1px solid #000; }
+</style>
+<div style="height:1mm;"></div>
+<div class="fieldline"><span class="labelu">Name of certified organisation:</span> ' . infoUpdH($submission['org_name'] ?? '') . '</div>
+<div style="height:8mm;"></div>
+<div class="fieldline"><span class="labelu">Certificate number:</span> ' . infoUpdH($submission['certificate_number'] ?? '') . '</div>
+<div style="height:6mm;"></div>
+<div class="para"><span class="labelu">Review of change in data of organisation -</span></div>
+<div style="height:2mm;"></div>
+';
 
-if ($submission['consultancy_services'] === 'Yes' && !empty($submission['consultancy_details'])) {
-    $html .= '<div style="margin-top: 8px;"><strong>If yes, by whom?:</strong>';
-    $html .= '<div class="details">' . nl2br(htmlspecialchars($submission['consultancy_details'], ENT_QUOTES, 'UTF-8')) . '</div></div>';
-}
-
-$html .= '</div>
-
-<div class="note">
-    <strong>Note –</strong>
-    <ul>
-        <li>Surveillance manday will be decided with considering present information of the organisation status.</li>
-        <li>Any change in organisation production/Service realisation Process flow, organisation brochure, and customer specific requirements, please enclose with this form.</li>
-    </ul>
-</div>
-
-<div class="footer-box">
-    <p style="font-weight: bold; margin: 0 0 10px 0; font-size: 10pt;">We herewith confirm the completeness and accuracy of the change of information given above.</p>
-    
-    <table class="sig-table" cellpadding="0" cellspacing="0">
-        <tr>
-            <td style="width: 50%;">
-                <strong>Name:</strong><br>' . htmlspecialchars($submission['sign_name'], ENT_QUOTES, 'UTF-8') . '
-            </td>
-            <td rowspan="3" style="width: 50%; text-align: center;">
-                <strong>Sign with duly stamped</strong><br>';
-
-if (!empty($submission['signature_image'])) {
-    $sig_path = $submission['signature_image'];
-    $ext = strtolower(pathinfo($sig_path, PATHINFO_EXTENSION));
-    if ($ext !== 'pdf' && file_exists($sig_path)) {
-        $html .= '<br><img src="' . $sig_path . '" style="max-width: 160px; max-height: 70px;">';
+foreach ($changesPage1 as $change) {
+    $hasChange = isset($submission[$change['change']]) && $submission[$change['change']] === 'Yes';
+    $page1 .= '<div class="para" style="margin-top:4mm;">'
+        . '<span class="labelu">' . infoUpdH($change['label']) . ':</span> ';
+    if (!$hasChange) {
+        $page1 .= 'No change ' . infoUpdTick(true);
     } else {
-        $html .= '<br><em>[Signature]</em>';
+        $details = trim((string)($submission[$change['details']] ?? ''));
+        $page1 .= ($details !== '' ? nl2br(infoUpdH($details)) : '&nbsp;');
     }
+    $page1 .= '</div>';
 }
 
-$html .= '
-            </td>
-        </tr>
-        <tr>
-            <td><strong>Designation:</strong><br>' . htmlspecialchars($submission['sign_designation'], ENT_QUOTES, 'UTF-8') . '</td>
-        </tr>
-        <tr>
-            <td><strong>Date:</strong><br>' . htmlspecialchars($submission['sign_date'], ENT_QUOTES, 'UTF-8') . '</td>
-        </tr>
-    </table>
+$siteChange = isset($submission['site_addition_change']) && $submission['site_addition_change'] === 'Yes';
+$siteRows = $siteChange ? infoUpdParseSiteAdditionRows($submission['site_addition_details'] ?? '') : [];
+$page1 .= '
+<div class="para" style="margin-top:4mm;">
+    <span class="labelu">Addition of site/s to be covered under the audit scope</span>
+    <span class="small">(other sites to be certified and/or operational sites and/or external works, for additional details please attach annexure in the same format.)</span>
+    : ' . ($siteChange ? '&nbsp;' : 'No change ' . infoUpdTick(true)) . '
 </div>
+';
 
-<div class="footer-box">
-    <strong style="font-size: 10pt;">FOR COMMUNICATION TO AITF- REGISTERED OFFICE ADDRESS:</strong>
-    <p style="margin: 5px 0 0 0; font-size: 9.5pt; line-height: 1.4;">
-        <strong>AITF MANAGEMENT CERTIFICATION LIMITED</strong><br>
-        Devi Indrayani Wing B 26, Gat No. 382+3+4/1, Talawade, Pune – 411 062. Maharashtra, India.<br>
-        <strong>OFFICE PHONE</strong> ☎ 020 65116677, <strong>WEB SITE</strong> – www.aitf.co.in<br>
-        <strong>Communication MAIL ID</strong> – aitfmcl@gmail.com (CERTIFICATION MANAGER)
-    </p>
-</div>
-
-<div class="footer-box">
-    <strong style="font-size: 10pt;">FOR AITF REVIEW :</strong>
-    <div class="review-box">
-        <p style="text-align: right; margin: 50px 10px 0 0; font-size: 9pt; font-style: italic;">Sign of reviewer (AITF)</p>
-    </div>
-</div>
-
-<table class="meta" style="margin-top: 15px;" cellpadding="0" cellspacing="0">
+if ($siteChange) {
+    $page1 .= '<div style="height:2mm;"></div>
+<table class="grid" cellpadding="0" cellspacing="0" nobr="true">
     <tr>
-        <td><strong>Form No. F 7.31</strong></td>
-        <td><strong>Rev.:</strong>00, <strong>Date:</strong> 01.10.2013</td>
-        <td><strong>Issue.:</strong> 01, <strong>Date:</strong> 01.10.2013</td>
-        <td><strong>Page:</strong> 1 of 1</td>
+        <th style="width:26%;">Name or type</th>
+        <th style="width:36%;">Address of Site/s</th>
+        <th style="width:30%;">Activity to be carried-out</th>
+        <th style="width:8%;">N&deg; staff</th>
+    </tr>
+    <tr class="grid-row"><td>' . infoUpdH($siteRows[0]['name'] ?? '') . '</td><td>' . infoUpdH($siteRows[0]['address'] ?? '') . '</td><td>' . infoUpdH($siteRows[0]['activity'] ?? '') . '</td><td>' . infoUpdH($siteRows[0]['staff'] ?? '') . '</td></tr>
+    <tr class="grid-row"><td>' . infoUpdH($siteRows[1]['name'] ?? '') . '</td><td>' . infoUpdH($siteRows[1]['address'] ?? '') . '</td><td>' . infoUpdH($siteRows[1]['activity'] ?? '') . '</td><td>' . infoUpdH($siteRows[1]['staff'] ?? '') . '</td></tr>
+    <tr class="grid-row"><td>' . infoUpdH($siteRows[2]['name'] ?? '') . '</td><td>' . infoUpdH($siteRows[2]['address'] ?? '') . '</td><td>' . infoUpdH($siteRows[2]['activity'] ?? '') . '</td><td>' . infoUpdH($siteRows[2]['staff'] ?? '') . '</td></tr>
+    <tr class="grid-last"><td>' . infoUpdH($siteRows[3]['name'] ?? '') . '</td><td>' . infoUpdH($siteRows[3]['address'] ?? '') . '</td><td>' . infoUpdH($siteRows[3]['activity'] ?? '') . '</td><td>' . infoUpdH($siteRows[3]['staff'] ?? '') . '</td></tr>
+</table>
+';
+}
+
+$pdf->writeHTML($page1, true, false, true, false, '');
+
+$pdf->AddPage();
+$pdf->SetFont('times', '', 11);
+
+$employeeChange = isset($submission['employee_change']) && $submission['employee_change'] === 'Yes';
+$employeeBlocks = $employeeChange ? infoUpdParseEmployeeBlocks($submission['employee_details'] ?? '') : [];
+$emp1 = $employeeBlocks[0] ?? ['site' => '', 'administration' => [], 'design' => [], 'production' => []];
+$emp2 = $employeeBlocks[1] ?? ['site' => '', 'administration' => [], 'design' => [], 'production' => []];
+$consultancyYes = isset($submission['consultancy_services']) && $submission['consultancy_services'] === 'Yes';
+$consultancyNo = isset($submission['consultancy_services']) && $submission['consultancy_services'] === 'No';
+
+$page2 = '
+<style>
+    .para { font-family: times; font-size: 11pt; line-height: 1.35; }
+    .small { font-family: times; font-size: 10pt; line-height: 1.35; }
+    .tiny { font-family: times; font-size: 9pt; line-height: 1.25; }
+    .labelu { font-weight: bold; text-decoration: underline; }
+    table.emp { width:100%; border-collapse: collapse; }
+    table.emp th, table.emp td { border: 1px solid #000; padding: 1.6mm; font-family: times; font-size: 9pt; }
+    table.emp th { text-align: center; font-weight: bold; }
+    table.emp td { height: 7mm; }
+    table.meta { width: 100%; border-collapse: collapse; }
+    table.meta td { border: 1px solid #000; padding: 2mm; font-family: times; font-size: 9pt; }
+    .details { font-family: times; font-size: 10.5pt; margin-top: 2mm; margin-left: 5mm; }
+    table.decl { width:100%; border-collapse: collapse; border: 1px solid #000; }
+    table.decl td { border: 1px solid #000; font-family: times; font-size: 10pt; padding: 3mm; }
+</style>
+<div class="para">
+    <span class="labelu">Change of number of employees (addition/Reduction):</span>
+    ' . ($employeeChange ? '&nbsp;' : 'No change ' . infoUpdTick(true)) . '
+</div>
+';
+
+if ($employeeChange) {
+    $page2 .= '
+<div style="height:2mm;"></div>
+<table class="emp" cellpadding="0" cellspacing="0" nobr="true">
+    <tr>
+        <th style="width:12%;">Site/s</th>
+        <th style="width:18%;">Department</th>
+        <th style="width:10%;">General Shift<br><span class="tiny">Per.</span></th>
+        <th style="width:10%;">General Shift<br><span class="tiny">Cas.</span></th>
+        <th style="width:10%;">Shift I<br><span class="tiny">Per.</span></th>
+        <th style="width:10%;">Shift I<br><span class="tiny">Cas.</span></th>
+        <th style="width:10%;">Shift II<br><span class="tiny">Per.</span></th>
+        <th style="width:10%;">Shift II<br><span class="tiny">Cas.</span></th>
+        <th style="width:10%;">Shift III<br><span class="tiny">Per.</span></th>
+        <th style="width:10%;">Shift III<br><span class="tiny">Cas.</span></th>
+    </tr>
+    <tr>
+        <td rowspan="3" style="vertical-align:top;"><strong>Name or type:</strong><br>' . infoUpdH($emp1['site'] ?? '') . '</td>
+        <td><strong>Administration</strong><br><span class="tiny">(Inc. Mktg. / Others)</span></td>
+        <td>' . infoUpdH($emp1['administration']['gs_per'] ?? '') . '</td><td>' . infoUpdH($emp1['administration']['gs_cas'] ?? '') . '</td><td>' . infoUpdH($emp1['administration']['s1_per'] ?? '') . '</td><td>' . infoUpdH($emp1['administration']['s1_cas'] ?? '') . '</td><td>' . infoUpdH($emp1['administration']['s2_per'] ?? '') . '</td><td>' . infoUpdH($emp1['administration']['s2_cas'] ?? '') . '</td><td>' . infoUpdH($emp1['administration']['s3_per'] ?? '') . '</td><td>' . infoUpdH($emp1['administration']['s3_cas'] ?? '') . '</td>
+    </tr>
+    <tr>
+        <td><strong>Design</strong></td>
+        <td>' . infoUpdH($emp1['design']['gs_per'] ?? '') . '</td><td>' . infoUpdH($emp1['design']['gs_cas'] ?? '') . '</td><td>' . infoUpdH($emp1['design']['s1_per'] ?? '') . '</td><td>' . infoUpdH($emp1['design']['s1_cas'] ?? '') . '</td><td>' . infoUpdH($emp1['design']['s2_per'] ?? '') . '</td><td>' . infoUpdH($emp1['design']['s2_cas'] ?? '') . '</td><td>' . infoUpdH($emp1['design']['s3_per'] ?? '') . '</td><td>' . infoUpdH($emp1['design']['s3_cas'] ?? '') . '</td>
+    </tr>
+    <tr>
+        <td><strong>Production</strong><br><span class="tiny">(Inc. Quality)</span></td>
+        <td>' . infoUpdH($emp1['production']['gs_per'] ?? '') . '</td><td>' . infoUpdH($emp1['production']['gs_cas'] ?? '') . '</td><td>' . infoUpdH($emp1['production']['s1_per'] ?? '') . '</td><td>' . infoUpdH($emp1['production']['s1_cas'] ?? '') . '</td><td>' . infoUpdH($emp1['production']['s2_per'] ?? '') . '</td><td>' . infoUpdH($emp1['production']['s2_cas'] ?? '') . '</td><td>' . infoUpdH($emp1['production']['s3_per'] ?? '') . '</td><td>' . infoUpdH($emp1['production']['s3_cas'] ?? '') . '</td>
+    </tr>
+    <tr>
+        <td rowspan="3" style="vertical-align:top;"><strong>Name or type:</strong><br>' . infoUpdH($emp2['site'] ?? '') . '</td>
+        <td><strong>Administration</strong><br><span class="tiny">(Inc. Mktg. / Others)</span></td>
+        <td>' . infoUpdH($emp2['administration']['gs_per'] ?? '') . '</td><td>' . infoUpdH($emp2['administration']['gs_cas'] ?? '') . '</td><td>' . infoUpdH($emp2['administration']['s1_per'] ?? '') . '</td><td>' . infoUpdH($emp2['administration']['s1_cas'] ?? '') . '</td><td>' . infoUpdH($emp2['administration']['s2_per'] ?? '') . '</td><td>' . infoUpdH($emp2['administration']['s2_cas'] ?? '') . '</td><td>' . infoUpdH($emp2['administration']['s3_per'] ?? '') . '</td><td>' . infoUpdH($emp2['administration']['s3_cas'] ?? '') . '</td>
+    </tr>
+    <tr>
+        <td><strong>Design</strong></td>
+        <td>' . infoUpdH($emp2['design']['gs_per'] ?? '') . '</td><td>' . infoUpdH($emp2['design']['gs_cas'] ?? '') . '</td><td>' . infoUpdH($emp2['design']['s1_per'] ?? '') . '</td><td>' . infoUpdH($emp2['design']['s1_cas'] ?? '') . '</td><td>' . infoUpdH($emp2['design']['s2_per'] ?? '') . '</td><td>' . infoUpdH($emp2['design']['s2_cas'] ?? '') . '</td><td>' . infoUpdH($emp2['design']['s3_per'] ?? '') . '</td><td>' . infoUpdH($emp2['design']['s3_cas'] ?? '') . '</td>
+    </tr>
+    <tr>
+        <td><strong>Production</strong><br><span class="tiny">(Inc. Quality)</span></td>
+        <td>' . infoUpdH($emp2['production']['gs_per'] ?? '') . '</td><td>' . infoUpdH($emp2['production']['gs_cas'] ?? '') . '</td><td>' . infoUpdH($emp2['production']['s1_per'] ?? '') . '</td><td>' . infoUpdH($emp2['production']['s1_cas'] ?? '') . '</td><td>' . infoUpdH($emp2['production']['s2_per'] ?? '') . '</td><td>' . infoUpdH($emp2['production']['s2_cas'] ?? '') . '</td><td>' . infoUpdH($emp2['production']['s3_per'] ?? '') . '</td><td>' . infoUpdH($emp2['production']['s3_cas'] ?? '') . '</td>
+    </tr>
+    <tr>
+        <td colspan="2" style="text-align:center; font-weight:bold;">Total N&deg; Employee</td>
+        <td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td>
+    </tr>
+</table>
+';
+}
+
+if ($employeeChange) {
+    $page2 .= '
+<div style="height:3mm;"></div>
+';
+}
+
+$page2 .= '
+<div style="height:3mm;"></div>
+<div class="para">
+    Have consultancy services or in-house training been performed after certified by AITF on the subject of ISO 9001:
+    Yes ' . infoUpdTick($consultancyYes) . '&nbsp;&nbsp;&nbsp; no ' . infoUpdTick($consultancyNo) . '
+</div>
+';
+
+if ($consultancyYes) {
+    $page2 .= '<div class="para" style="margin-top:2mm;"><span class="labelu">If yes, by whom ?</span> ' . infoUpdH($submission['consultancy_details'] ?? '') . '</div>';
+}
+
+$page2 .= '
+<div style="height:3mm;"></div>
+<div class="para"><strong>Note &ndash;</strong></div>
+<div class="para" style="margin-left:5mm;">&#8226; Surveillance manday will be decided with considering present information of the organisation status.</div>
+<div class="para" style="margin-left:5mm;">&#8226; Any change in organisation production/Service realisation Process flow, organisation brochure, and customer specific requirements, please enclose with this form.</div>
+<div style="height:3mm;"></div>
+<div class="para"><strong>We herewith confirm the completeness and accuracy of the change of information given above.</strong></div>
+<div style="height:2mm;"></div>
+<table class="decl" cellpadding="0" cellspacing="0" nobr="true">
+    <tr>
+        <td style="width:55%; height:42mm; text-align:center; vertical-align:top;">
+            <div style="margin-top:3mm; font-size: 10pt;">Sign with duly stamped</div>
+            ' . ($sigExists ? '<div style="margin-top:6mm;"><img src="' . $sigPathFs . '" style="width:60mm; height:auto;"></div>' : '<div style="margin-top:28mm;">&nbsp;</div>') . '
+        </td>
+        <td style="width:45%; padding:0;">
+            <table style="width:100%; border-collapse:collapse;" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="border-bottom:1px solid #000; padding:3mm 3mm 2.5mm 3mm; height:14mm; vertical-align:middle;">
+                        <span class="labelu">Name:</span> ' . infoUpdH($submission['sign_name'] ?? '') . '
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border-bottom:1px solid #000; padding:3mm 3mm 2.5mm 3mm; height:14mm; vertical-align:middle;">
+                        <span class="labelu">Designation:</span> ' . infoUpdH($submission['sign_designation'] ?? '') . '
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:3mm 3mm 2.5mm 3mm; height:14mm; vertical-align:middle;">
+                        <span class="labelu">Date:</span> ' . infoUpdH($submission['sign_date'] ?? '') . '
+                    </td>
+                </tr>
+            </table>
+        </td>
     </tr>
 </table>
 ';
 
-// Write HTML
-$pdf->writeHTML($html, true, false, true, false, '');
+$page2 .= '
+<div style="height:3mm;"></div>
+<table style="width:100%; border:1px solid #000;" cellpadding="0" cellspacing="0">
+    <tr>
+        <td style="padding:3mm; font-family: times; font-size: 9.5pt;">
+            <strong>FOR COMMUNICATION TO AITF- REGISTERED OFFICE ADDRESS:</strong><br>
+            <strong>AITF MANAGEMENT CERTIFICATION LIMITED</strong><br>
+            Devi Indrayani Wing B 26, Gat No. 382+3+4/1, Talawade, Pune &ndash; 411 062. Maharashtra, India.<br>
+            <strong>OFFICE PHONE</strong> &#9742; 020 65116677, <strong>WEB SITE</strong> &ndash; www.aitf.co.in<br>
+            <strong>Communication MAIL ID</strong> &ndash; aitfmcl@gmail.com (CERTIFICATION MANAGER)
+        </td>
+    </tr>
+</table>
+<div style="height:2mm;"></div>
+<table style="width:100%; border:1px solid #000;" cellpadding="0" cellspacing="0">
+    <tr>
+        <td style="padding:3mm; font-family: times; font-size: 10pt;">
+            <strong>FOR AITF REVIEW :</strong>
+        </td>
+    </tr>
+    <tr>
+        <td style="height:35mm; border-top:1px solid #000; font-family: times; font-size: 9pt; vertical-align:top; padding:3mm;">
+            <div style="font-family: times; font-size: 9pt; font-style: italic; line-height: 1.35; text-align: justify;">
+                ' . (trim((string)($submission['aitf_review'] ?? '')) !== '' ? nl2br(infoUpdH($submission['aitf_review'])) : '&nbsp;') . '
+            </div>
+            <div style="height:8mm;"></div>
+            <div style="text-align:right;">
+                Sign of reviewer &nbsp;&nbsp;(AITF)
+            </div>
+        </td>
+    </tr>
+</table>
+<div style="height:3mm;"></div>
+<table class="meta" cellpadding="0" cellspacing="0">
+    <tr>
+        <td style="width:22%;"><strong>Form No. F 7.31</strong></td>
+        <td style="width:28%;"><strong>Rev.:</strong>00, <strong>Date:</strong> 01.10.2013</td>
+        <td style="width:28%;"><strong>Issue.:</strong> 01, <strong>Date:</strong> 01.10.2013</td>
+        <td style="width:22%;"><strong>Page:</strong> 1 of 1</td>
+    </tr>
+</table>
+';
+
+$pdf->writeHTML($page2, true, false, true, false, '');
 
 // Output PDF
 $filename = 'Information_Updation_Form_' . $submission['org_name'] . '_' . date('Y-m-d') . '.pdf';
-$pdf->Output($filename, 'D'); // 'D' = force download
+
+$outputMode = isset($pdfOutputMode) ? $pdfOutputMode : 'D';
+if ($outputMode === 'F') {
+    if (isset($pdfOutputPath)) {
+        $pdf->Output($pdfOutputPath, 'F');
+    }
+} else {
+    $pdf->Output($filename, 'D'); // 'D' = force download
+}
 ?>

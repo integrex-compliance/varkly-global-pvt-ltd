@@ -59,18 +59,13 @@ if (isset($_POST['control-format2-id']) && !empty($_POST['control-format2-id']))
                 } else {
                     $riskDegreeVal = "";
                 }
-                $questionText = str_replace(
-                    ['AITF-MCL', "AITF's", 'AITF’s', 'AITF'],
-                    ['Varkly Global', "Varkly Global's", "Varkly Global's", 'Varkly Global'],
-                    $question[$i]
-                );
                 $controlFormat = "INSERT INTO control_formatii(control2_id, caservice, control2_sr, control2_title, control2_question, comments2, risks2, risk_degree2, controls2) VALUES (:id,:service,:srno,:title,:question,:comment,:risk,:riskDegree,:controls)";
                 $statement = $db->prepare($controlFormat);
                 $statement->bindParam(':id', $cfid);
                 $statement->bindParam(':service', $_POST['control-format2-service']);
                 $statement->bindParam(':srno', $srno[$i]);
                 $statement->bindParam(':title', $title[$i]);
-                $statement->bindParam(':question', $questionText);
+                $statement->bindParam(':question', $question[$i]);
                 $statement->bindParam(':comment', $comment[$i]);
                 $statement->bindParam(':risk', $risk[$i]);
                 $statement->bindParam(':riskDegree', $riskDegreeVal);
@@ -143,18 +138,13 @@ if (isset($_POST['control-format2-id']) && !empty($_POST['control-format2-id']))
                         } else {
                             $riskDegreeVal = "";
                         }
-                        $questionText = str_replace(
-                            ['AITF-MCL', "AITF's", 'AITF’s', 'AITF'],
-                            ['Varkly Global', "Varkly Global's", "Varkly Global's", 'Varkly Global'],
-                            $question[$i]
-                        );
                         $controlFormat = "INSERT INTO control_formatii(control2_id, caservice, control2_sr, control2_title, control2_question, comments2, risks2, risk_degree2, controls2) VALUES (:id,:service,:srno,:title,:question,:comment,:risk,:riskDegree,:controls)";
                         $statement = $db->prepare($controlFormat);
                         $statement->bindParam(':id', $controlid);
                         $statement->bindParam(':service', $_POST['control-format2-service']);
                         $statement->bindParam(':srno', $srno[$i]);
                         $statement->bindParam(':title', $title[$i]);
-                        $statement->bindParam(':question', $questionText);
+                        $statement->bindParam(':question', $question[$i]);
                         $statement->bindParam(':comment', $comment[$i]);
                         $statement->bindParam(':risk', $risk[$i]);
                         $statement->bindParam(':riskDegree', $riskDegreeVal);

@@ -61,14 +61,14 @@ if (isset($_POST['stageiid'])) {
     $reviewerName = $stageiInfo['reviewer_name'];
     if (isset($stageiInfo['reviewer_comments']) && !empty($stageiInfo['reviewer_comments'])) {
         $reviewer_comments = '<tr>
-        <td colspan="3"> 
-        <b>REVIEWER COMMENTS:</b> ' . $stageiInfo['reviewer_comments'] . '        
+        <td colspan="3" ><br> 
+        REVIEWER COMMENTS: ' . $stageiInfo['reviewer_comments'] . '        
         </td>
         </tr>';
     } else {
         $reviewer_comments = '<tr>
-        <td colspan="3"> 
-        <b>REMARK:</b> <img src="./images/checkboxChecked.png" width="9" height="9"> The stage 1 report has been verified and recommended to conduct stage 2.        
+        <td colspan="3" ><br> 
+        REMARK: <img src="./images/checkboxChecked.png"  width="10" height="10"> The stage 1 report has been verified and recommended to conduct stage 2.        
         </td>
         </tr>';
     }
@@ -79,19 +79,19 @@ if (isset($_POST['stageiid'])) {
     }
 
     if ($stageiInfo['accepted'] == "Accepted") {
-        $accepted = '<img src="./images/checkboxChecked.png" width="10" height="10">';
+        $accepted = '<img src="./images/checkboxChecked.png"  width="10" height="10">';
     } else {
-        $accepted = '<img src="./images/uncheckedCheckbox.png" width="10" height="10">';
+        $accepted = '<img src="./images/uncheckedCheckbox.png"  width="10" height="10">';
     }
     if ($stageiInfo['accepted'] == "Not Accepted") {
-        $notAccepted = '<img src="./images/checkboxChecked.png" width="10" height="10">';
+        $notAccepted = '<img src="./images/checkboxChecked.png"  width="10" height="10">';
     } else {
-        $notAccepted = '<img src="./images/uncheckedCheckbox.png" width="10" height="10">';
+        $notAccepted = '<img src="./images/uncheckedCheckbox.png"  width="10" height="10">';
     }
     if ($stageiInfo['remark'] == "eremark") {
-        $r = '<img src="./images/checkboxChecked.png" width="10" height="10">';
+        $r = '<img src="./images/checkboxChecked.png"  width="10" height="10">';
     } else {
-        $r = '<img src="./images/uncheckedCheckbox.png" width="10" height="10">';
+        $r = '<img src="./images/uncheckedCheckbox.png"  width="10" height="10">';
     }
     $stageiData = "SELECT * FROM stage_i_audit WHERE ca_service_audit = :id";
     $statement = $db->prepare($stageiData);
@@ -102,7 +102,7 @@ if (isset($_POST['stageiid'])) {
     foreach ($stageiInfoi as $value) {
         $rowval = $rowval.'<tr>
                                 <td style="width:70%;">'.$value['audit_aspect'].'</td>
-                                <td style="width:12%; text-align:center;"> ' . $value['audit_response'] . ' </td>
+                                <td style="width:12%;"> ' . $value['audit_response'] . ' </td>
                                 <td style="width:18%;"> ' . $value['remark'] . ' </td>
                             </tr>'; 
         
@@ -150,39 +150,48 @@ class MYPDF extends TCPDF {
             $this->SetAlpha(1);
         }
 
-        // Logo on the right side
         $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
+        $logoX = 17;
+        $logoY = $headerTop;
         if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 180, 2.5, 15, 15, 'PNG', '', 'T', false, 500, '', false, false, 0, false, false, false);
+            $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         }
 
-        // Company Name - Centered, uppercase, serif bold, slate-blue (#6B82A6)
-        $this->SetFont('times', 'B', 18);
-        $this->SetTextColor(107, 130, 166);
-        $this->SetXY(0, 3.5);
-        $this->Cell($this->getPageWidth(), 7.5, 'VARKLY GLOBAL PRIVATE LIMITED', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetFont('helvetica', 'B', 20);
+        $this->SetXY(20, $headerTop + 1);
+        $this->SetTextColor(16, 14, 63);
+        $this->Cell($this->getPageWidth() - 40, 9, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
-        // Form Title in place of address - Centered, black
-        $this->SetFont('helvetica', 'B', 12);
+        $this->SetFont('helvetica', 'B', 11);
+        $this->SetXY(20, $headerTop + 10);
+        $this->SetTextColor(33, 184, 184);
+        $this->Cell($this->getPageWidth() - 40, 9, 'Annex-1:Review of Audit processes(Stage 1 Audit)', 0, false, 'C', 0, '', 0, false, 'T', 'M');
         $this->SetTextColor(0, 0, 0);
-        $this->SetXY(0, 11.5);
-        $this->Cell($this->getPageWidth(), 6, 'Annex-1: Review of Audit processes (Stage 1 Audit)', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
-        $this->SetTextColor(0, 0, 0);
+        $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
+        $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
+
+//        $this->Line(5, 5, $this->getPageWidth() - 5, 5);
+//
+//        $this->Line($this->getPageWidth() - 5, 5, $this->getPageWidth() - 5, $this->getPageHeight() - 5);
+//        $this->Line(5, $this->getPageHeight() - 5, $this->getPageWidth() - 5, $this->getPageHeight() - 5);
+//        $this->Line(5, 5, 5, $this->getPageHeight() - 5);
     }
 
     // Page footer
     public function Footer() {
-        $html = '<table border="1" cellpadding="3.5" cellspacing="0" width="100%">';
-        $html .= '<tr><td colspan="2">Form No. F 7.32 (Anexture-1)     Rev. 00</td>';
-        $html .= '<td colspan="2">dt.01.02.2025</td>';
+        $html = '<table border="1"  cellpadding="4" cellspacing="0">';
+        $html .= '<tr><td colspan="2">Form No. F 7.32 (Anexture-1)     Rev.:01</td>';
+        $html .= '<td colspan="2">Date: 01.12.2016</td>';
         $html .= '<td colspan="1">Issue: 01</td>';
         $html .= '<td colspan="1">[P a g e ' . $this->count . ' of 1]</td></tr>';
         $html .= '</table>';
-        // Position at 13.5 mm from bottom
-        $this->SetY(-13.5);
+        // Position at 15 mm from bottom
+        $this->SetY(-15);
         // Set font
         $this->SetFont('helvetica', '', 8);
+        // Page number
+//        $this->Cell(0, 10, 'Page ' . $this->getAliasNumPage() . '/' . $this->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
         $this->writeHTMLCell(0, 0, '', '', $html, 0, 0, false, "L", true);
         $this->count = $this->count + 1;
     }
@@ -210,12 +219,12 @@ $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
 $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
 
 // set margins
-$pdf->SetMargins(12, 19, 8);
+$pdf->SetMargins(PDF_MARGIN_LEFT, 32, PDF_MARGIN_RIGHT);
 $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
 $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
 
 // set auto page breaks
-$pdf->SetAutoPageBreak(TRUE, 14);
+$pdf->SetAutoPageBreak(TRUE, PDF_MARGIN_BOTTOM);
 
 // set image scale factor
 $pdf->setImageScale(PDF_IMAGE_SCALE_RATIO);
@@ -228,35 +237,49 @@ if (@file_exists(dirname(__FILE__) . '/lang/eng.php')) {
 
 // ---------------------------------------------------------
 // set font
-$pdf->SetFont('helvetica', '', 9.5);
+$pdf->SetFont('helvetica', '', 10);
 
 // add a page
 $pdf->AddPage();
 
+
+
 // create some HTML content
-$html = '<div style="font-size:9.5pt; line-height: 1.6;">
-    <span>Name of Audited Organisation: ' . $auditOrganisation . '</span><br>
-    <span>Date(s) of Audit Conducted: ' . $auditDate . '</span><br>
-    <span>Lead Auditor: ' . $leadAuditor . '</span><br>
-    <span>Agreement Number: ' . $referenceNumber . '</span><br>
-    <span>Reviewer Acceptance: for no Conflict of interest with the above organization ' . $accepted . '&nbsp;&nbsp;<label for="Accepted">Accepted</label>&nbsp;&nbsp;' . $notAccepted . '&nbsp;&nbsp;<label for="NotAccepted">Not Accepted</label></span>
-</div>
-<div style="font-size:5pt;">&nbsp;</div>
-<table border="1" cellpadding="3.6" cellspacing="0" style="width:100%; font-size:9pt;">
-<tr bgcolor="#DCDCDC">
-    <th align="center" style="width:70%;"><b>ASPECT TO VERIFY</b></th>
-    <th align="center" style="width:12%;"><b>Yes/No/NA</b></th>
-    <th align="center" style="width:18%;"><b>REMARK/DETAILS(IF ANY)</b></th>
-</tr>
-'.$rowval.'
-'.$reviewer_comments.'
-<tr>
-    <td colspan="3">
-        <b>Date Of REVIEWS:</b> ' . $reviewDate . '<br><br>
-        <b>REVIEWER NAME :</b> ' . $reviewerName . '
-    </td>
- </tr>
-</table>';
+$html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9">
+    <br>
+        <span>Name of Audited Organisation: ' . $auditOrganisation . '  </span> <br>
+        <br>
+        <span>Date(s) of Audit Conducted: ' . $auditDate . '  </span> <br>
+        <br>
+        <span>Lead Auditor: ' . $leadAuditor . '  </span><br>
+          <br>
+        <span>Agreement Number: ' . $referenceNumber . '  </span><br>
+        
+      <br><span> Reviewer Acceptance: for no Conflict of interest with the above organization 
+        ' . $accepted . '&nbsp;&nbsp;<label for="Accepted">Accepted</label>
+        ' . $notAccepted . '&nbsp;&nbsp;<label for="NotAccepted">Not Accepted</label> </span><br><br>
+    <table border="1"  cellpadding="4" cellspacing="0">
+    <tr bgcolor="#DCDCDC">
+        <th align="center" style="width:70%;">ASPECT TO VERIFY</th>
+        <th align="center" style="width:12%";>Yes/No/NA</th>
+        <th align="center" style="width:18%">REMARK/DETAILS(IF ANY)</th>
+       
+    </tr>
+    '.$rowval.'
+    
+    '.$reviewer_comments.'
+    <tr>
+        <td colspan="3"> <br>
+      
+        Date Of REVIEWS: ' . $reviewDate . '
+        <br><br>
+        
+       REVIEWER NAME : ' . $reviewerName . '
+       </td>
+     </tr>
+    </table>
+    
+</font></p>';
 
 // output the HTML content
 $pdf->writeHTML($html, true, false, true, false, '');

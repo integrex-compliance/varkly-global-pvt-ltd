@@ -655,7 +655,7 @@
                 
                 <div class="content-card">
                     <h3>Thorough Investigation</h3>
-                    <p>For written complaints related to certified management systems, VGPL conducts an investigation to identify the underlying cause and determine appropriate action.</p>
+                    <p>For written complaints related to certified management systems, Varkly Global conducts an investigation to identify the underlying cause and determine appropriate action.</p>
                 </div>
             </div>
         </section>
@@ -720,7 +720,7 @@
             
             <p>Confidentiality is maintained through signed commitments by personnel and procedures that require controlled distribution of records and secure, lockable storage for archiving.</p>
             
-            <p>In addition to restricting circulation of auditee and certification unit documents, VGPL maintains confidentiality of information arising from any contact, visit, or audit. This information will not be disclosed to any third party except with the customer’s prior written consent or when required by the accreditation authority.</p>
+            <p>In addition to restricting circulation of auditee and certification unit documents, Varkly Global maintains confidentiality of information arising from any contact, visit, or audit. This information will not be disclosed to any third party except with the customer’s prior written consent or when required by the accreditation authority.</p>
             
             <div class="content-grid">
                 <div class="content-card">
@@ -749,9 +749,9 @@
         <section id="independency" class="content-section">
             <h2>Independency</h2>
             
-            <p>VGPL does not outsource certification activities and remains fully responsible for decisions relating to granting, maintaining, extending, reducing, suspending, and withdrawing certifications.</p>
+            <p>Varkly Global does not outsource certification activities and remains fully responsible for decisions relating to granting, maintaining, extending, reducing, suspending, and withdrawing certifications.</p>
             
-            <p>VGPL activities are not marketed or offered in any way that links them with organizations providing management system consultancy. The certification body takes action to correct inappropriate claims by any consultancy organization stating or implying that certification would be simpler, easier, faster, or less expensive if taken by VGPL. VGPL does not recognize any consultancy organization or consultant that makes such claims, including claims that certification would be simpler, easier, faster, or less expensive if a specified consultancy organization were used.</p>
+            <p>Varkly Global activities are not marketed or offered in any way that links them with organizations providing management system consultancy. The certification body takes action to correct inappropriate claims by any consultancy organization stating or implying that certification would be simpler, easier, faster, or less expensive if taken by Varkly Global. Varkly Global does not recognize any consultancy organization or consultant that makes such claims, including claims that certification would be simpler, easier, faster, or less expensive if a specified consultancy organization were used.</p>
             
             <div class="highlight-box">
                 <p><strong>Independence Commitment:</strong> We maintain independence from consultancy organizations to ensure impartial certification decisions.</p>
@@ -776,7 +776,7 @@
             <h2>References</h2>
             <ul class="feature-list">
                 <li class="feature-item">ISO/IEC 17021-1:2015 - Conformity assessment</li>
-                <li class="feature-item">VGPL Certification Service Agreement</li>
+                <li class="feature-item">Varkly Global Certification Service Agreement</li>
                 <li class="feature-item">Technical Committee Operating Procedures</li>
             </ul>
         </section>
@@ -818,7 +818,7 @@
                         <div class="card-style">
                             <i class="fas fa-comment-dots"></i>
                             <h3 class="mb-4" style="color: var(--primary-color);">Submit a Complaint</h3>
-                            <p>In the event of a complaint received against VGPL, our Technical Committee will perform a thorough analysis and respond to the complainant, outlining how we will address the issue.</p>
+                            <p>In the event of a complaint received against Varkly Global, our Technical Committee will perform a thorough analysis and respond to the complainant, outlining how we will address the issue.</p>
                             <p>We implement appropriate corrective actions within two months, which are approved by the approval committee and communicated to all relevant parties to prevent recurrence.</p>
                             <div class="mt-4">
                                 <a href="text/complaint_form.DOC" class="btn-download">
@@ -834,14 +834,14 @@
                         <div class="card-style h-100">
                             <i class="fas fa-shield-alt"></i>
                             <h4>Impartial Handling</h4>
-                            <p>If a complaint cannot be resolved by VGPL, it is escalated to the Stakeholder Committee, which ensures impartial handling and appropriate action.</p>
+                            <p>If a complaint cannot be resolved by Varkly Global, it is escalated to the Stakeholder Committee, which ensures impartial handling and appropriate action.</p>
                         </div>
                     </div>
                     <div class="col-md-6 mb-4">
                         <div class="card-style h-100">
                             <i class="fas fa-search"></i>
                             <h4>Thorough Investigation</h4>
-                            <p>For written complaints regarding certified management systems, VGPL is committed to conducting a comprehensive investigation to identify and address the root cause.</p>
+                            <p>For written complaints regarding certified management systems, Varkly Global is committed to conducting a comprehensive investigation to identify and address the root cause.</p>
                         </div>
                     </div>
                 </div>
@@ -896,7 +896,7 @@
                             <div class="row align-items-center">
                                 <div class="col-md-8">
                                     <h3 class="mb-3" style="color: var(--primary-color);">Need to File an Appeal?</h3>
-                                    <p class="mb-0">If you wish to appeal a decision made by VGPL regarding certification, please ensure you provide all relevant documentation to support your case. Our Technical Committee will review your appeal thoroughly and respond within the stipulated timeframe.</p>
+                                    <p class="mb-0">If you wish to appeal a decision made by Varkly Global regarding certification, please ensure you provide all relevant documentation to support your case. Our Technical Committee will review your appeal thoroughly and respond within the stipulated timeframe.</p>
                                 </div>
                                 <div class="col-md-4 text-md-right mt-3 mt-md-0">
                                     <a href="#" class="btn-download">
@@ -929,7 +929,7 @@
                                     <div class="process-step">
                                         <div class="process-content">
                                             <p>Confidentiality is committed and facilitated through signed commitments by personnel and procedures requiring limited controlled distribution of records and properly lockable facilities for archiving.</p>
-                                            <p class="mb-0">In addition to the restriction of the circulation of documents of the auditee and the certifying unit, VGPL is committed to maintaining confidentiality of information arising from any contact, visit or audit. This information will not be disclosed to any third party except with the customer's prior written consent or when required by the accreditation authority.</p>
+                                            <p class="mb-0">In addition to the restriction of the circulation of documents of the auditee and the certifying unit, Varkly Global is committed to maintaining confidentiality of information arising from any contact, visit or audit. This information will not be disclosed to any third party except with the customer's prior written consent or when required by the accreditation authority.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -955,12 +955,12 @@
                                 <div class="col-lg-8 order-lg-1 order-2">
                                     <div class="process-step">
                                         <div class="process-content">
-                                            <p>VGPL operates independently and does not outsource certification decision activities. The organization maintains full authority and responsibility for decisions concerning the granting, maintenance, extension, reduction, suspension, and withdrawal of certifications.</p>
-                                            <p class="mb-0">VGPL ensures that its certification services are presented independently and are not linked, promoted, or packaged together with the services of management system consultancy organizations.
+                                            <p>Varkly Global operates independently and does not outsource certification decision activities. The organization maintains full authority and responsibility for decisions concerning the granting, maintenance, extension, reduction, suspension, and withdrawal of certifications.</p>
+                                            <p class="mb-0">Varkly Global ensures that its certification services are presented independently and are not linked, promoted, or packaged together with the services of management system consultancy organizations.
 
-The certification body actively responds to and seeks to correct any false or misleading statements made by consultancy firms that suggest certification through VGPL would be easier, faster, simpler, or less costly.
+The certification body actively responds to and seeks to correct any false or misleading statements made by consultancy firms that suggest certification through Varkly Global would be easier, faster, simpler, or less costly.
 
-VGPL neither recommends nor formally recognizes any consultancy organization or individual consultant that implies certification success or advantage is connected to using a specific consultancy provider.</p>
+Varkly Global neither recommends nor formally recognizes any consultancy organization or individual consultant that implies certification success or advantage is connected to using a specific consultancy provider.</p>
                                         </div>
                                     </div>
                                 </div>

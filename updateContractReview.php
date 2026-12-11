@@ -73,5 +73,3 @@ if (isset($_POST['contract-id']) && !empty($_POST['contract-id'])) {
         echo $ex;
     }
 }
-
-

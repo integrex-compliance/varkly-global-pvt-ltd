@@ -12,23 +12,13 @@ $statement = $db->prepare($customerStatus);
 $statement->execute();
 $status = $statement->fetchAll();
 
-
-
-
-
-
-$sqlinv = "SELECT max(invoice_date) as invdate FROM invoice_details";
-$statement = $db->prepare($sqlinv);
-$statement->execute();
-$lastinvdate = $statement->fetch();
-
 $sql = "SELECT * FROM `firm_services`";
 $statement = $db->prepare($sql);
 $statement->execute();
-$globalservices = $statement->fetchAll();
+$aitfservices = $statement->fetchAll();
 
 $svclist = "";
-foreach ($globalservices as $svc) {
+foreach ($aitfservices as $svc) {
     $svclist .= $svc["firm_service"] . ",";
 }
 
@@ -42,6 +32,46 @@ $statement = $db->prepare($taxation);
 $statement->execute();
 $taxationDetails = $statement->fetch();
 $csgttax = $taxationDetails["rate"];
+
+$indianGstStates = array(
+    'Andaman and Nicobar Islands' => '35',
+    'Andhra Pradesh' => '37',
+    'Arunachal Pradesh' => '12',
+    'Assam' => '18',
+    'Bihar' => '10',
+    'Chandigarh' => '04',
+    'Chhattisgarh' => '22',
+    'Dadra and Nagar Haveli and Daman and Diu' => '26',
+    'Delhi' => '07',
+    'Goa' => '30',
+    'Gujarat' => '24',
+    'Haryana' => '06',
+    'Himachal Pradesh' => '02',
+    'Jammu and Kashmir' => '01',
+    'Jharkhand' => '20',
+    'Karnataka' => '29',
+    'Kerala' => '32',
+    'Ladakh' => '38',
+    'Lakshadweep' => '31',
+    'Madhya Pradesh' => '23',
+    'Maharashtra' => '27',
+    'Manipur' => '14',
+    'Meghalaya' => '17',
+    'Mizoram' => '15',
+    'Nagaland' => '13',
+    'Odisha' => '21',
+    'Puducherry' => '34',
+    'Punjab' => '03',
+    'Rajasthan' => '08',
+    'Sikkim' => '11',
+    'Tamil Nadu' => '33',
+    'Telangana' => '36',
+    'Tripura' => '16',
+    'Uttar Pradesh' => '09',
+    'Uttarakhand' => '05',
+    'West Bengal' => '19',
+    'Other Territory' => '97'
+);
 ?>
 <script src="js/form-fancy-control.js"></script>
 <link rel="stylesheet" href="css/float-label.css">
@@ -159,51 +189,69 @@ $csgttax = $taxationDetails["rate"];
 </div>
 
 <div class="modal fade" id="customerAdd" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">
-                    <span aria-hidden="true">x</span><span class="sr-only">Close</span>
+    <div class="modal-dialog modal-lg" style="max-width: 780px;">
+        <div class="modal-content" style="border-radius: 12px; overflow: hidden; border: none; box-shadow: 0 15px 35px rgba(0,0,0,0.2);">
+            <div class="modal-header" style="background: linear-gradient(135deg, #0d4d8b 0%, #1e40af 100%); color: #ffffff; padding: 14px 20px;">
+                <button type="button" class="close" data-dismiss="modal" style="color: #ffffff; opacity: 0.9; font-size: 22px; margin-top: -2px;">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
                 </button>
-                <h4 class="modal-title" id="myModalLabel">Client Information</h4>
+                <h4 class="modal-title" id="myModalLabel" style="color: #ffffff; font-weight: 700; font-size: 16px; margin: 0;">
+                    <i class="fa fa-building" style="margin-right: 8px;"></i> Client Information
+                </h4>
             </div>
             <form action="addCustomer.php" method="post">
-                <div class="modal-body">
+                <div class="modal-body" style="padding: 20px 24px 10px;">
+                    
+                    <!-- Section 1: Basic Information -->
+                    <div style="font-weight: 700; color: #0d4d8b; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; padding-bottom: 5px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 6px;">
+                        <i class="fa fa-info-circle"></i> Basic Details
+                    </div>
                     <div class="row">
-                        <div class="col-sm-12 form-group float-label-control">
-                            <label>Client Name</label>
-                            <input type="text" class="customerName" id="customerName" name="customerName" placeholder="Client Name">
+                        <div class="col-sm-12 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Client / Company Name <span style="color: #dc2626;">*</span></label>
+                            <input type="text" class="form-control customerName" id="customerName" name="customerName" placeholder="Enter Client / Company Name" style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">
                         </div>
                     </div>
                     <div class="row">
-                        <div id="companyNameError" style="display: none">
+                        <div id="companyNameError" style="display: none; padding-left: 15px; margin-bottom: 8px;">
                             <small><span id="companyNameErrorMsg" style="color: #c9513c; font-style: italic;"></span></small>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-sm-6 form-group float-label-control">
-                            <label>Comment</label>
-                            <textarea name="addnotes" rows="3" class="form-control form-group addnotes" id="addnotes" placeholder="Enter Comment"></textarea>
+                        <div class="col-sm-6 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">GSTIN Number</label>                            
+                            <input type="text" class="form-control gstin_no" id="gstin_no" name="gstin_no" placeholder="Enter GSTIN Number" onkeypress="return AvoidSpace(event)" style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">                                                               
                         </div>
-                        <div class="col-sm-6 form-group float-label-control">
-                            <label for="">Country</label>
-                            <input type="text" name="country" class="form-control country" id="country" placeholder="Country" value="India">
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-12 form-group float-label-control">
-                            <label for="">Street Address</label>
-                            <textarea name="streetAddress" rows="2" class="form-control form-group streetAddress" id="streetAddress" placeholder="Enter Street Address"></textarea>
+                        <div class="col-sm-6 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Scope of Certification</label>
+                            <input type="text" class="form-control scope" id="scope" name="scope" placeholder="Enter Scope" style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-sm-6 form-group float-label-control">
-                            <label for="">City</label>
-                            <input type="text" name="city" class="form-control city" id="city" placeholder="City">
+                        <div class="col-sm-12 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Comment / Notes</label>
+                            <textarea name="addnotes" rows="2" class="form-control addnotes" id="addnotes" placeholder="Enter Comment or Notes" style="border-radius: 6px; border: 1px solid #cbd5e1; min-height: 55px; resize: vertical; font-size: 13px;"></textarea>
                         </div>
-                        <div class="col-sm-6 form-group float-label-control">
-                            <label for="">State</label>
-                            <select name="state" class="form-control state" id="state">
+                    </div>
+
+                    <!-- Section 2: Address Information -->
+                    <div style="font-weight: 700; color: #0d4d8b; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 12px 0; padding-bottom: 5px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 6px;">
+                        <i class="fa fa-map-marker"></i> Address Details
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Street / Office & Site Address</label>
+                            <textarea name="streetAddress" rows="4" class="form-control streetAddress" id="streetAddress" placeholder="Enter Street Address / Office & Site Address (supports multiple lines for office & site addresses)" style="border-radius: 6px; border: 1px solid #cbd5e1; min-height: 90px; resize: vertical; font-size: 13px; line-height: 1.45;"></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">City</label>
+                            <input type="text" name="city" class="form-control city" id="city" placeholder="City" style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">
+                        </div>
+                        <div class="col-sm-6 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">State</label>
+                            <select name="state" class="form-control state" id="state" style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">
                                 <option value="">Select State</option>
                                 <option value="Andhra Pradesh">Andhra Pradesh</option>
                                 <option value="Arunachal Pradesh">Arunachal Pradesh</option>
@@ -245,57 +293,44 @@ $csgttax = $taxationDetails["rate"];
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-sm-6 form-group float-label-control">
-                            <label for="">Post Code</label>
-                            <input type="text" name="postCode" class="form-control postCode" id="postCode" placeholder="Post Code">
+                        <div class="col-sm-6 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Post Code / Pin Code</label>
+                            <input type="text" name="postCode" class="form-control postCode" id="postCode" placeholder="Enter Post Code (e.g. 400063)" style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">
+                        </div>
+                        <div class="col-sm-6 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Country</label>
+                            <input type="text" name="country" class="form-control country" id="country" placeholder="Country" value="India" style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-sm-6 form-group float-label-control">
-                            <label>GSTIN Number</label>                            
-                            <input type="text" class="gstin_no" id="gstin_no" name="gstin_no" placeholder="GSTIN Number" onkeypress="return AvoidSpace(event)">                                                               
-                    <!--<input type="text" class="auditStatus" id="auditStatus" name="auditStatus" placeholder="Audit Status">-->
-                        </div>
-                        <div class="col-sm-6 form-group float-label-control">
-                            <label>Scope</label>
-                            <input type="text" class="scope" id="scope" name="scope" placeholder="Scope">
-                        </div>
+
+                    <!-- Section 3: Contact Information -->
+                    <div style="font-weight: 700; color: #0d4d8b; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 12px 0; padding-bottom: 5px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 6px;">
+                        <i class="fa fa-phone"></i> Contact Details
                     </div>
                     <div class="row">
-                        <div class="col-sm-4 form-group float-label-control">
-                            <div class="row form-group float-label-control">
-                                <label>Contact Person</label>
-                                <input type="text" class="customerCntctPerson" id="customerCntctPerson" name="customerCntctPerson" placeholder="Contact Person">
-                            </div>
-                            <div class="row form-group float-label-control">
-                                <div id="contactPersonError" style="display: ">
-                                    <small><span id="contactPersonErrorMsg" style="color: #c9513c; font-style: italic;"></span></small>
-                                </div>
+                        <div class="col-sm-4 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Contact Person</label>
+                            <input type="text" class="form-control customerCntctPerson" id="customerCntctPerson" name="customerCntctPerson" placeholder="Contact Person" style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">
+                            <div id="contactPersonError" style="display: none; margin-top: 4px;">
+                                <small><span id="contactPersonErrorMsg" style="color: #c9513c; font-style: italic;"></span></small>
                             </div>
                         </div>
-                        <div class="col-sm-4 form-group float-label-control">
-                            <div class="row form-group float-label-control">
-                                <label>Email Id</label>
-                                <input type="email" class="customerEmail" id="customerEmail" name="customerEmail" placeholder="Client Email">
-                            </div>
-                            <div class="row form-group float-label-control">
-                                <div id="contactEmailError" style="display: ">
-                                    <small><span id="contactEmailErrorMsg" style="color: #c9513c; font-style: italic;"></span></small>
-                                </div>
+                        <div class="col-sm-4 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Email Id</label>
+                            <input type="email" class="form-control customerEmail" id="customerEmail" name="customerEmail" placeholder="Client Email" style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">
+                            <div id="contactEmailError" style="display: none; margin-top: 4px;">
+                                <small><span id="contactEmailErrorMsg" style="color: #c9513c; font-style: italic;"></span></small>
                             </div>
                         </div>
-                        <div class="col-sm-3 form-group float-label-control">
-                            <div class="row form-group float-label-control"><label>Contact No.</label>
-                                <input type="text" class="contactNo" id="contactNo" name="contactNo" placeholder="Contact No.">
-                            </div>
-                            <div class="row form-group float-label-control">
-                                <div id="contactNoError" style="display: none">
-                                    <small><span id="contactNoErrorMsg" style="color: #c9513c; font-style: italic;"></span></small>
-                                </div>
+                        <div class="col-sm-3 form-group" style="margin-bottom: 12px;">
+                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Contact No.</label>
+                            <input type="text" class="form-control contactNo" id="contactNo" name="contactNo" placeholder="Contact No." style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">
+                            <div id="contactNoError" style="display: none; margin-top: 4px;">
+                                <small><span id="contactNoErrorMsg" style="color: #c9513c; font-style: italic;"></span></small>
                             </div>
                         </div>
-                        <div class="col-sm-1 form-group float-label-control">
-                            <a class="newContactNo" style="" title="Add Multiple Contact"><i class="fa fa-plus"></i></a>
+                        <div class="col-sm-1 form-group" style="margin-bottom: 12px; padding-top: 24px;">
+                            <a class="newContactNo" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: #0d4d8b; color: white !important; border-radius: 6px; text-decoration: none; cursor: pointer;" title="Add Multiple Contact"><i class="fa fa-plus"></i></a>
                         </div>
                     </div>
                     <div class="addMultipleContact"></div>
@@ -304,8 +339,9 @@ $csgttax = $taxationDetails["rate"];
                 <input type="hidden" class="customerContactHidden" name="customerContactHidden" value=""> 
                 <input type="hidden" class="customerContactEmlHidden" name="customerContactEmlHidden" value=""> 
                 <input type="hidden" class="editCustomerId" name="editCustomerId" value="">
-                <div class="modal-footer">
-                    <button type="submit" class="btn btn-xs btn-info addCustomerToService">Save</button>
+                <div class="modal-footer" style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 14px 24px; display: flex; justify-content: flex-end; gap: 10px;">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" style="border-radius: 6px; font-weight: 600; padding: 7px 16px;">Cancel</button>
+                    <button type="submit" class="btn btn-info addCustomerToService" style="background: linear-gradient(135deg, #0d4d8b 0%, #1e40af 100%); border: none; border-radius: 6px; padding: 7px 22px; font-weight: 600; box-shadow: 0 2px 6px rgba(13,77,139,0.25);">Save Client</button>
                 </div>
             </form>
         </div>
@@ -494,7 +530,7 @@ $csgttax = $taxationDetails["rate"];
                 <h4 class="modal-title" id="myModalLabel">Invoice</h4>
             </div>
             <form id="invoice-form" action="invoicePdf.php" method="post" target="_blank" enctype="multipart/form-data" onkeypress="return event.keyCode != 13;">
-                <input type="hidden"  name="invoiceCustomerId" class="invoiceCustomerId" id="invoiceCustomerId" value="<?php echo $_GET['customerid'] ?>"> <!--<input type="hidden" name="invoiceFirmId" class="invoiceFirmId" id="invoiceFirmId" value="" />-->
+                <input type="hidden"  name="invoiceCustomerId" class="invoiceCustomerId" id="invoiceCustomerId" value="<?php echo htmlspecialchars($_GET['customerid'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"> <!--<input type="hidden" name="invoiceFirmId" class="invoiceFirmId" id="invoiceFirmId" value="" />-->
                 <input type="hidden" name="invoiceId" class="invoiceId" id="invoiceId"  value="">                
                 <div class="modal-body">
                     <div class="row">
@@ -532,11 +568,26 @@ $csgttax = $taxationDetails["rate"];
                     <div class="row">
                         <div class="col-sm-6 form-group float-label-control">
                             <label>State</label> 
-                            <input type="text" class="invoiceState" id="invoiceState" name="invoiceState"   placeholder="State" value="Maharashtra">
+                            <select class="form-control invoiceState" id="invoiceState" name="invoiceState">
+                                <option value="">Select State</option>
+                                <?php foreach ($indianGstStates as $sName => $sCode) { ?>
+                                    <option value="<?php echo htmlspecialchars($sName); ?>" data-code="<?php echo $sCode; ?>" <?php echo ($sName === 'Maharashtra') ? 'selected' : ''; ?>><?php echo htmlspecialchars($sName); ?></option>
+                                <?php } ?>
+                            </select>
                         </div>
                         <div class="col-sm-6 form-group float-label-control">
                             <label>State Code</label>
                             <input type="text" class="invoiceStateCode" id="invoiceStateCode" name="invoiceStateCode" placeholder="State Code" value="27">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 form-group float-label-control">
+                            <label>Agreement No</label> 
+                            <input type="text" class="invoiceAgreementNo" id="invoiceAgreementNo" name="invoiceAgreementNo" placeholder="Agreement No" value="">
+                        </div>
+                        <div class="col-sm-6 form-group float-label-control">
+                            <label>P.O Ref:</label>
+                            <input type="text" class="invoicePoRef" id="invoicePoRef" name="invoicePoRef" placeholder="P.O Ref (Optional)" value="">
                         </div>
                     </div>
                     <div class="row" style="">
@@ -545,11 +596,10 @@ $csgttax = $taxationDetails["rate"];
                             <a  class="addServiceAmtRow pull-right" id='addServiceAmtRow' style="cursor: pointer;"><i style="margin-top: 9px; color: white;" class="glyphicon glyphicon-plus-sign" title="Add new Service"></i></a>
                         </div>
                     </div>
-                    <div class="row" style="margin-top: 10px;">
-                        <div class="col-sm-12 form-group">
+                    <div class="row" style="padding-top: 10px;">
+                        <div class="col-sm-12">
                             <label style="font-weight: 600;">
-                                <input type="checkbox" class="toggleQtyRate" name="showQtyRate" value="1">
-                                Include Quantity &amp; Rate
+                                <input type="checkbox" class="includeQtyRate" name="includeQtyRate" value="1"> Include Quantity & Rate
                             </label>
                         </div>
                     </div>
@@ -560,20 +610,12 @@ $csgttax = $taxationDetails["rate"];
                                     <label for="">Service</label>
                                     <input type="text" class="form-control invoiceService dropdown-toggle" name="invoiceService[]" value="" placeholder="Service">
                                     <ul class="dropdown-menu">
-                                        <?php foreach ($globalservices as $service) { ?>
+                                        <?php foreach ($aitfservices as $service) { ?>
                                             <li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li>
                                         <?php } ?>
                                     </ul>
                                     <span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span>
                                 </div>
-                            </div>
-                            <div class="col-sm-2 form-group float-label-control invoiceQtyCol" style="padding-top: 10px; display: none;">
-                                <label for="">Qty</label> 
-                                <input type="number" step="0.01" min="0" name="invoiceServiceQty[]" class="form-control invoiceServiceQty" placeholder="Qty">
-                            </div>
-                            <div class="col-sm-2 form-group float-label-control invoiceRateCol" style="padding-top: 10px; display: none;">
-                                <label for="">Rate</label> 
-                                <input type="number" step="0.01" min="0" name="invoiceServiceRate[]" class="form-control invoiceServiceRate" placeholder="Rate">
                             </div>
                             <div class="col-sm-4 form-group float-label-control invoiceAmountCol" style="padding-top: 10px;">
                                 <label for="">Amount</label> 
@@ -626,7 +668,6 @@ $csgttax = $taxationDetails["rate"];
                         </div>
                     </div>
                 </div>
-                <input type="hidden" class="previnvdate" name="previnvdate" id="previnvdate" value="<?php echo date("d.m.Y", strtotime($lastinvdate["invdate"])) ?>">
                 <div class="modal-footer">
                     <button type="button" class="btn btn-xs btn-default calculateGST">Reset GST</button>
                     <button type="button" class="btn btn-xs btn-info invoiceGenerate" disabled>Generate</button>
@@ -646,7 +687,7 @@ $csgttax = $taxationDetails["rate"];
                 <h4 class="modal-title" id="myModalLabel">Final Invoice</h4>
             </div>
             <form id="final-invoice-id" action="finalInvoicePDF.php" method="post" target="_blank" enctype="multipart/form-data" onkeypress="return event.keyCode != 13;">
-                <input type="hidden"  name="invoiceCustomerId" class="invoiceCustomerId" id="invoiceCustomerId" value="<?php echo $_GET['customerid'] ?>" /> <!--<input type="hidden" name="invoiceFirmId" class="invoiceFirmId" id="invoiceFirmId" value="" />-->
+                <input type="hidden"  name="invoiceCustomerId" class="invoiceCustomerId" id="invoiceCustomerId" value="<?php echo htmlspecialchars($_GET['customerid'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" /> <!--<input type="hidden" name="invoiceFirmId" class="invoiceFirmId" id="invoiceFirmId" value="" />-->
                 <input type="hidden" name="invoiceId" class="invoiceId" id="invoiceId"  value="" />                
                 <div class="modal-body">
                     <div class="row">
@@ -663,13 +704,13 @@ $csgttax = $taxationDetails["rate"];
                             <div class="row">
                                 <div class="col-sm-12 form-group float-label-control">
                                     <label>Invoice Date</label>
-                                    <input type="text" class="invoiceDt" id="invoiceDt" name="invoiceDt" placeholder="Invoice Date" required>
+                                    <input type="text" class="invoiceDt finalInvoiceDt" id="finalInvoiceDt" name="invoiceDt" placeholder="Invoice Date" required>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12 form-group float-label-control">
-                                    <div id="invoiceDtError" style="display: none">
-                                        <small><span  id="invoiceDtErrorMsg" style="color: #c9513c; font-style: italic;"></span></small>
+                                    <div id="finalInvoiceDtError" style="display: none">
+                                        <small><span id="finalInvoiceDtErrorMsg" style="color: #c9513c; font-style: italic;"></span></small>
                                     </div>
                                 </div>
                             </div>
@@ -684,11 +725,52 @@ $csgttax = $taxationDetails["rate"];
                     <div class="row">
                         <div class="col-sm-6 form-group float-label-control">
                             <label>State</label> 
-                            <input type="text" class="invoiceState" id="invoiceState" name="invoiceState"   placeholder="State" value="Maharashtra">
+                            <select class="form-control invoiceState" id="finalInvoiceState" name="invoiceState">
+                                <option value="">Select State</option>
+                                <?php foreach ($indianGstStates as $sName => $sCode) { ?>
+                                    <option value="<?php echo htmlspecialchars($sName); ?>" data-code="<?php echo $sCode; ?>" <?php echo ($sName === 'Maharashtra') ? 'selected' : ''; ?>><?php echo htmlspecialchars($sName); ?></option>
+                                <?php } ?>
+                            </select>
                         </div>
                         <div class="col-sm-6 form-group float-label-control">
                             <label>State Code</label>
-                            <input type="text" class="invoiceStateCode" id="invoiceStateCode" name="invoiceStateCode" placeholder="State Code" value="27">
+                            <input type="text" class="invoiceStateCode" id="finalInvoiceStateCode" name="invoiceStateCode" placeholder="State Code" value="27">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 form-group float-label-control">
+                            <label>Agreement No</label> 
+                            <input type="text" class="invoiceAgreementNo" id="finalInvoiceAgreementNo" name="invoiceAgreementNo" placeholder="Agreement No" value="">
+                        </div>
+                        <div class="col-sm-6 form-group float-label-control">
+                            <label>P.O Ref:</label>
+                            <input type="text" class="invoicePoRef" id="finalInvoicePoRef" name="invoicePoRef" placeholder="P.O Ref (Optional)" value="">
+                        </div>
+                    </div>
+                    <div class="row move-invoice-section-wrapper" style="display: none; margin-top: 6px; margin-bottom: 10px;">
+                        <div class="col-sm-12" style="background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 6px; padding: 10px 14px; box-shadow: 0 1px 3px rgba(37,99,235,0.06);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                                <label for="finalInvoiceSectionService" style="font-weight: 700; color: #1e3a8a; font-size: 12.5px; margin: 0; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+                                    <i class="fa fa-arrows-alt" style="color: #2563eb; font-size: 13px;"></i> Move invoice to another header:
+                                </label>
+                                <div style="display: inline-flex; align-items: center; gap: 8px; flex: 1; min-width: 240px; justify-content: flex-end;">
+                                    <select name="sectionServiceType" class="form-control finalInvoiceSectionService moveInvoiceSectionSelect" id="finalInvoiceSectionService" style="border: 1.5px solid #2563eb; font-weight: 700; font-size: 12px; background: #ffffff; color: #1e3a8a; border-radius: 4px; height: 34px; padding: 2px 10px; max-width: 280px; width: 100%;">
+                                    </select>
+                                    <button type="button" class="btn btn-primary btn-sm btnConfirmMoveInvoice" id="btnConfirmMoveInvoice" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); border: 1px solid #1e40af; font-weight: 700; font-size: 11.5px; height: 34px; padding: 4px 14px; border-radius: 4px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+                                        <i class="fa fa-arrows-h"></i> Move
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="newMoveInvoiceHeaderPanel" style="display:none; margin-top:10px; border-top:1px solid #cbd5e1; padding-top:10px;">
+                                <label for="newMoveInvoiceHeaderService" style="font-size:12px; color:#1e3a8a;">New service header</label>
+                                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                    <select id="newMoveInvoiceHeaderService" class="form-control" style="max-width:280px; height:34px;"></select>
+                                    <input id="newMoveInvoiceHeaderName" class="form-control" type="text" maxlength="100" placeholder="Service header name" aria-label="Service header name" style="display:none; max-width:240px; height:34px;" />
+                                    <button type="button" id="btnSaveMoveInvoiceHeader" class="btn btn-primary btn-sm">Done</button>
+                                    <button type="button" id="btnCancelMoveInvoiceHeader" class="btn btn-default btn-sm">Cancel</button>
+                                </div>
+                            </div>
+                            <div id="moveInvoiceHeaderError" role="alert" style="color:#b91c1c; font-size:12px; margin-top:6px;"></div>
                         </div>
                     </div>
                     <div class="row" style="">
@@ -697,13 +779,20 @@ $csgttax = $taxationDetails["rate"];
                             <a  class="addFinalServiceAmtRow pull-right" id='addFinalServiceAmtRow' style="cursor: pointer;"><i style="margin-top: 9px; color: white;" class="glyphicon glyphicon-plus-sign" title="Add new Service"></i></a>                            
                         </div>
                     </div>
+                    <div class="row" style="padding-top: 10px;">
+                        <div class="col-sm-12">
+                            <label style="font-weight: 600;">
+                                <input type="checkbox" class="includeFinalQtyRate" name="includeFinalQtyRate" value="1"> Include Quantity & Rate
+                            </label>
+                        </div>
+                    </div>
                     <div class='finalserviceAmtTd'>
                         <!--                        <div class="row invoiceService" style="padding-top: 10px;">
                                                     <div class="col-sm-8 form-group float-label-control">
                                                         <label for="">Service</label>
                                                         <select name="finalInvoiceService[]" class="form-control finalInvoiceService" id="finalInvoiceService">
                                                             <option value="">Select Service</option>
-                        <?php foreach ($globalservices as $service) { ?> 
+                        <?php foreach ($aitfservices as $service) { ?> 
                                                                                                 <option value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></option>
                         <?php } ?>
                                                         </select>
@@ -711,7 +800,7 @@ $csgttax = $taxationDetails["rate"];
                                                     </div>
                                                     <div class="col-sm-4 form-group float-label-control" style="padding-top: 10px;">
                                                         <label for="">Amount</label> 
-                                                        <input type="number" min="1" name="finalInvoiceServiceAmt[]" class="form-control form-group finalInvoiceServiceAmt" id="finalInvoiceServiceAmt" placeholder="Amount">
+                                                        <input type="number" min="0" name="finalInvoiceServiceAmt[]" class="form-control form-group finalInvoiceServiceAmt" id="finalInvoiceServiceAmt" placeholder="Amount">
                                                     </div>
                                                 </div>-->
                     </div>
@@ -760,7 +849,6 @@ $csgttax = $taxationDetails["rate"];
                         </div>
                     </div>
                 </div>
-                <input type="hidden" class="previnvdate" name="previnvdate" id="previnvdate" value="<?php echo date("d.m.Y", strtotime($lastinvdate["invdate"])) ?>">
                 <div class="modal-footer">
                     <button type="button" class="btn btn-xs btn-default calculateFinalGST">Reset GST</button>
                     <button type="button" class="btn btn-xs btn-info fianlInvoiceGenerate" disabled="">Generate</button>
@@ -780,7 +868,7 @@ $csgttax = $taxationDetails["rate"];
                 <h4 class="modal-title" id="myModalLabel">Quotation</h4>
             </div>
             <form action="quotationPdf.php" method="post" target="_blank" enctype="multipart/form-data">
-                <input type="hidden" name="quoteCustomerId" id="quoteCustomerId" value="<?php echo $_GET['customerid'] ?>" /> <!--<input type="hidden" name="consultingFirmId" id="consultingFirmId" value="" />-->
+                <input type="hidden" name="quoteCustomerId" id="quoteCustomerId" value="<?php echo htmlspecialchars($_GET['customerid'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" /> <!--<input type="hidden" name="consultingFirmId" id="consultingFirmId" value="" />-->
                 <input type="hidden" name="quotationId" class="quotationId" id="quotationId" value="" />
                 <div class="modal-body">
                     <div class="row"><!--<div class="col-sm-6 form-group float-label-control">
@@ -857,7 +945,7 @@ $csgttax = $taxationDetails["rate"];
                 <button type="button" class="close" data-dismiss="modal">
                     <span aria-hidden="true">x</span><span class="sr-only">Close</span>
                 </button>
-                <h4 class="modal-title" id="myModalLabel">Varkly Global</h4>
+                <h4 class="modal-title" id="myModalLabel">AITF MCL</h4>
             </div>
             <form action="addConsultingFirm.php" method="post" enctype="multipart/form-data">
                 <div class="modal-body">
@@ -1126,7 +1214,7 @@ $csgttax = $taxationDetails["rate"];
 //            e.preventDefault();
         });
 
-        $('#invoiceDt').datepicker({
+        $('.invoiceDt').datepicker({
             minDate: '-100Y',
             maxDate: '+100Y',
             changeYear: true,
@@ -1135,7 +1223,7 @@ $csgttax = $taxationDetails["rate"];
             dateFormat: 'dd.mm.yy',
             autoclose: true
         });
-        $("#invoiceDt").keydown(function (e) {
+        $(".invoiceDt").keydown(function (e) {
 //            e.preventDefault();
         });
 
@@ -1162,6 +1250,18 @@ $csgttax = $taxationDetails["rate"];
             if ($(this).val() != "") {
                 certificationDetails();
             }
+        });
+        
+        $('#certificatePrintModal').on('shown.bs.modal', function () {
+            DateChronologyValidator.init({
+                customerId: $('.csId').val() || '<?php echo isset($_GET["customerid"]) ? $_GET["customerid"] : "" ?>',
+                typedServiceId: $(".service").val() || '<?php echo isset($_GET["service"]) ? $_GET["service"] : "" ?>',
+                fields: {
+                    'aggrement_date': { input: '.newRegistrationDate', errorDiv: '#newRegistrationDateError', errorMsg: '#newRegistrationDateErrorMsg' }
+                },
+                submitBtn: '.addCertificationForm', // Assuming submit button class
+                formSelector: '#certificatePrintModal form'
+            });
         });
     });
     
@@ -1486,71 +1586,50 @@ $csgttax = $taxationDetails["rate"];
     }
 
     function invoiceDate() {
-//        alert(moment($('.invoiceDt').val(), "DD/MM/YYYY")+" prev date "+ moment($('.previnvdate').val(), "DD/MM/YYYY"));       
         $isError = false;
-        if ($('.invoiceDt').val() == "") {
-            $('#invoiceDtErrorMsg').text("Invoice date can not be empty");
-            $('#invoiceDtError').show();
-            $('#invoiceDt').addClass('inputHighlight');
-            $isError = true;
-        } else if ($('.invoiceDt').val() != "" && $(".invoiceId").val() == "" && (moment($('.invoiceDt').val(), "DD/MM/YYYY") < moment($('.previnvdate').val(), "DD/MM/YYYY"))) {
-//            alert("in");
-            $('#invoiceDtErrorMsg').text("Date should be greator than or equal prevoius invoice");
-            $('#invoiceDtError').show();
-            $('#invoiceDt').addClass('inputHighlight');
+        var val = $('#invoiceModal .invoiceDt').val();
+        if (!val || val.trim() == "") {
+            $('#invoiceModal #invoiceDtErrorMsg').text("Invoice date can not be empty");
+            $('#invoiceModal #invoiceDtError').show();
+            $('#invoiceModal .invoiceDt').addClass('inputHighlight');
             $isError = true;
         } else {
-            $('#invoiceDtError').hide();
-            $('#invoiceDt').removeClass('inputHighlight');
+            $('#invoiceModal #invoiceDtError').hide();
+            $('#invoiceModal .invoiceDt').removeClass('inputHighlight');
+        }
+        return $isError;
+    }
+
+    function finalInvoiceDate() {
+        $isError = false;
+        var val = $('#finalinvoiceModal .invoiceDt').val() || $('#finalinvoiceModal input[name="invoiceDt"]').val();
+        if (!val || val.trim() == "") {
+            $('#finalinvoiceModal #finalInvoiceDtErrorMsg').text("Invoice date can not be empty");
+            $('#finalinvoiceModal #finalInvoiceDtError').show();
+            $('#finalinvoiceModal .invoiceDt').addClass('inputHighlight');
+            $isError = true;
+        } else {
+            $('#finalinvoiceModal #finalInvoiceDtError').hide();
+            $('#finalinvoiceModal .invoiceDt').removeClass('inputHighlight');
         }
         return $isError;
     }
 
     function certificationDetails() {
         $isError = false;
-//        alert($(".auditId").val());
         if ($(".newRegistrationDate").val() == "") {
-//			alert("in if");
             $('#newRegistrationDateErrorMsg').text("Agreement Date cannot be empty");
             $('#newRegistrationDateError').show();
             $('#newRegistrationDate').addClass('inputHighlight');
             $isError = true;
-        }else if ($(".newRegistrationDate").val() != "") {
-            // Prefer runtime value set when modal is opened; fallback to GET param
-            var customer = $('.csId').val() || '<?php echo isset($_GET['customerid']) ? $_GET['customerid'] : '' ?>';
-//            alert(" service id -> "+$('.newRegistrationDate').val()+ " service id -> "+$(".ServiceId").val()+ "customer id "+customer);
-            var idval = $(".newRegistrationDate").val();
-            $.ajax({
-                type: "GET",
-                url: "checkCustomer.php",
-                data: {
-                    nextDate: $('.newRegistrationDate').val(),
-                    serviceid: $(".service").val() || '<?php echo isset($_GET['service']) ? $_GET['service'] : '' ?>',
-                    custid: customer,
-                },
-                async: false,
-                success: function (data) {
-//                    alert(data);
-                    if (data == 1) {
-                        $('#newRegistrationDateErrorMsg').text("Agreement Date must be greater than or equal to the last Agreement Date");
-                        $('#newRegistrationDateError').show();
-                        $('#newRegistrationDate').addClass('inputHighlight');
-                        $isError = true;
-                    } else if (data == 2) {
-                        $('#newRegistrationDateErrorMsg').text("Agreement Date must be greater than or equal to the Review Date");
-                        $('#newRegistrationDateError').show();
-                        $('#newRegistrationDate').addClass('inputHighlight');
-                        $isError = true;
-                    } else {
-                        $('#newRegistrationDateError').hide();
-                        $('#newRegistrationDate').removeClass('inputHighlight');
-                    }
-                },
-                error: function (data, status, err)
-                {
-                    alert(status);
-                }
-            });
+        } else {
+            // Let the Chronology validator handle it
+            if (DateChronologyValidator.validateAll()) {
+                $isError = true;
+            } else {
+                $('#newRegistrationDateError').hide();
+                $('#newRegistrationDate').removeClass('inputHighlight');
+            }
         }
         return $isError;
     }
@@ -1691,51 +1770,6 @@ $csgttax = $taxationDetails["rate"];
             }
         });
 
-        function applyQtyRateLayout(enabled) {
-            $('.invoiceServiceRow').each(function () {
-                var $row = $(this);
-                var hasRemove = $row.find('.removeServiceAmtCol').length > 0;
-                var $serviceCol = $row.find('.invoiceServiceCol');
-                var $amountCol = $row.find('.invoiceAmountCol');
-
-                if (enabled) {
-                    $row.find('.invoiceQtyCol, .invoiceRateCol').show();
-                    $serviceCol.removeClass('col-sm-8').addClass('col-sm-5');
-                    if (hasRemove) {
-                        $amountCol.removeClass('col-sm-3').addClass('col-sm-2');
-                    } else {
-                        $amountCol.removeClass('col-sm-4').addClass('col-sm-3');
-                    }
-                    $row.find('.invoiceServiceAmt').prop('readonly', true);
-                } else {
-                    $row.find('.invoiceQtyCol, .invoiceRateCol').hide();
-                    $serviceCol.removeClass('col-sm-5').addClass('col-sm-8');
-                    if (hasRemove) {
-                        $amountCol.removeClass('col-sm-2').addClass('col-sm-3');
-                    } else {
-                        $amountCol.removeClass('col-sm-3').addClass('col-sm-4');
-                    }
-                    $row.find('.invoiceServiceAmt').prop('readonly', false);
-                }
-            });
-        }
-
-        $(document).on('change', '.toggleQtyRate', function () {
-            applyQtyRateLayout($(this).is(':checked'));
-        });
-
-        $(document).on('input', '.invoiceServiceQty, .invoiceServiceRate', function () {
-            var $row = $(this).closest('.invoiceServiceRow');
-            var qty = parseFloat($row.find('.invoiceServiceQty').val());
-            var rate = parseFloat($row.find('.invoiceServiceRate').val());
-            if (isNaN(qty) || isNaN(rate)) {
-                $row.find('.invoiceServiceAmt').val('');
-            } else {
-                $row.find('.invoiceServiceAmt').val((qty * rate).toFixed(2));
-            }
-            $row.find('.invoiceServiceAmt').trigger('change');
-        });
-
         function myFunction() {
             var texts = document.getElementsById("invoiceService");
             var sum = 0;
@@ -1782,7 +1816,7 @@ $csgttax = $taxationDetails["rate"];
 
         $('.invoiceconsultingFirmName').change(function () {
             $customerid = $(this).val();
-//            alert($(this).val());
+            var $modal = $(this).closest('.modal');
             $.ajax({
                 url: "addComments.php",
                 type: 'GET',
@@ -1791,13 +1825,86 @@ $csgttax = $taxationDetails["rate"];
                     custid: $customerid
                 },
                 success: function (data) {
-                    $('#invoiceAddress').val(data["address"]);
-                    $(".invoiceCustomerId").val(data["id"]);
+                    if (data) {
+                        $modal.find('.invoiceAddress, #invoiceAddress').val(data["address"] || '');
+                        $modal.find(".invoiceCustomerId").val(data["id"] || '');
+                        if (data["agreement_no"]) {
+                            $modal.find('.invoiceAgreementNo, input[name="invoiceAgreementNo"]').val(data["agreement_no"]);
+                        }
+                        if (data["state"]) {
+                            var custState = data["state"].trim();
+                            $modal.find('.invoiceState').val(custState);
+                            if (!$modal.find('.invoiceState').val()) {
+                                $modal.find('.invoiceState option').filter(function () {
+                                    return $(this).text().toLowerCase().trim() === custState.toLowerCase();
+                                }).prop('selected', true);
+                            }
+                            $modal.find('.invoiceState').trigger('change');
+                        }
+                    }
                 },
                 error: function (data, status, err) {
                     alert(status);
                 }
             });
+        });
+
+        var indianStateCodeMap = {
+            'andaman and nicobar islands': '35',
+            'andhra pradesh': '37',
+            'arunachal pradesh': '12',
+            'assam': '18',
+            'bihar': '10',
+            'chandigarh': '04',
+            'chhattisgarh': '22',
+            'dadra and nagar haveli and daman and diu': '26',
+            'daman and diu': '26',
+            'dadra and nagar haveli': '26',
+            'delhi': '07',
+            'goa': '30',
+            'gujarat': '24',
+            'haryana': '06',
+            'himachal pradesh': '02',
+            'jammu and kashmir': '01',
+            'jharkhand': '20',
+            'karnataka': '29',
+            'kerala': '32',
+            'ladakh': '38',
+            'lakshadweep': '31',
+            'madhya pradesh': '23',
+            'maharashtra': '27',
+            'manipur': '14',
+            'meghalaya': '17',
+            'mizoram': '15',
+            'nagaland': '13',
+            'odisha': '21',
+            'orissa': '21',
+            'puducherry': '34',
+            'pondicherry': '34',
+            'punjab': '03',
+            'rajasthan': '08',
+            'sikkim': '11',
+            'tamil nadu': '33',
+            'telangana': '36',
+            'tripura': '16',
+            'uttar pradesh': '09',
+            'uttarakhand': '05',
+            'uttaranchal': '05',
+            'west bengal': '19',
+            'other territory': '97'
+        };
+
+        $(document).on('change', '.invoiceState', function () {
+            var $modal = $(this).closest('.modal, form');
+            var selectedOpt = $(this).find('option:selected');
+            var code = selectedOpt.attr('data-code');
+            if (!code) {
+                var stateName = ($(this).val() || '').toLowerCase().trim();
+                code = indianStateCodeMap[stateName] || '';
+            }
+            if (code) {
+                $modal.find('.invoiceStateCode, input[name="invoiceStateCode"]').val(code).trigger('change');
+            }
         });
 
         $(".finaltaxtype").change(function () {
@@ -1931,7 +2038,7 @@ $csgttax = $taxationDetails["rate"];
 
             $sumofsvc = 0;
             $('.invoiceServiceAmt').each(function () {
-                $sumofsvc = $sumofsvc + parseInt($(this).val());
+                $sumofsvc = $sumofsvc + (+($(this).val() || 0));
             });
             $(".netPrice").val($sumofsvc);
 
@@ -2004,152 +2111,88 @@ $csgttax = $taxationDetails["rate"];
 //            $('#invoiceModal').modal('hide');
         });
 
-        $(".fianlInvoiceGenerate").click(function () {
-
+        function calculateFinalInvoiceGstNow() {
             var sum = 0;
-//            var taxrate = <?php echo $csgttax ?>;
-            $(".finalInvoiceServiceAmt").each(function () {
-                sum = sum + parseInt($(this).val());
-            });
-//            alert(<?php echo $csgttax ?>);
+            var isQtyRate = (typeof finalIncludeQtyRateEnabled === 'function') ? finalIncludeQtyRateEnabled() : $('.includeFinalQtyRate').is(':checked');
+            if (isQtyRate) {
+                $(".finalInvoiceServiceRow").each(function () {
+                    var $r = $(this);
+                    var q = parseFloat($r.find('.finalInvoiceServiceQty').val()) || 0;
+                    var r = parseFloat($r.find('.finalInvoiceServiceRate').val()) || 0;
+                    var a = (typeof round2 === 'function') ? round2(q * r) : Math.round(q * r * 100) / 100;
+                    var hasQtyRate = $r.find('.finalInvoiceServiceQty').val() !== '' && $r.find('.finalInvoiceServiceRate').val() !== '';
+                    $r.find('.finalInvoiceServiceAmt').val(hasQtyRate ? a : '');
+                    sum += a;
+                });
+            } else {
+                $(".finalInvoiceServiceAmt").each(function () {
+                    sum += (+($(this).val() || 0));
+                });
+            }
+            sum = (typeof round2 === 'function') ? round2(sum) : Math.round(sum * 100) / 100;
             $(".finalNetPrice").val(sum);
-            $sumofsvc = $(".finalNetPrice").val();
-//            alert($("input[name=finalTaxtype]:checked").val());
-            $taxtype = $("input[name=finalTaxtype]:checked").val();
-            if ($taxtype == "CGST & SGST") {
-                $.ajax({
-                    url: "getClientInfo.php",
-                    type: "GET",
-                    dataType: "json",
-                    data: {
-                        taxation: "taxation",
-                    },
-                    success: function (data)
-                    {
-                        for (var key in data) {
-//                            alert("In cgst <- " + data[key]['type_of_tax']);
-                            if (data[key]['type_of_tax'] == "CGST") {
-                                $sbTax = (($sumofsvc * data[key]['rate']) / 100);
-                                $(".finalcgst").val($sbTax);
-                                $(".finalsgst").val($sbTax);
-                                $(".finaligst").val("");
-                            }
-                        }
-                        $('.finalcgst').trigger('change');
-                        $('.finalsgst"]').trigger('change');
-                    },
-                    error: function (data, status, err)
-                    {
-                        alert(status);
-                    }
-                });
-            } else if ($taxtype == "IGST") {
-                $.ajax({
-                    url: "getClientInfo.php",
-                    type: "GET",
-                    dataType: "json",
-                    data: {
-                        taxation: "taxation",
-                    },
-                    success: function (data)
-                    {
-                        for (var key in data) {
-//                            alert("In igst -> " + data[key]['type_of_tax']);
-                            if (data[key]['type_of_tax'] == "IGST") {
-                                $kkTax = (($sumofsvc * data[key]['rate']) / 100);
-                                $(".finaligst").val($kkTax);
-                                $(".finalcgst").val("");
-                                $(".finalsgst").val("");
-                            }
-                        }
-                        $('.finaligst').trigger('change');
-                    },
-                    error: function (data, status, err)
-                    {
-//                        alert(status);
-                    }
-                });
+            
+            var taxtype = $("input[name=finalTaxtype]:checked").val() || "CGST & SGST";
+            if (taxtype === "IGST") {
+                var igst = (typeof round2 === 'function') ? round2(sum * 0.18) : Math.round(sum * 0.18 * 100) / 100;
+                $(".finaligst").val(igst);
+                $(".finalcgst").val("");
+                $(".finalsgst").val("");
+            } else {
+                var cgst = (typeof round2 === 'function') ? round2(sum * 0.09) : Math.round(sum * 0.09 * 100) / 100;
+                var sgst = (typeof round2 === 'function') ? round2(sum * 0.09) : Math.round(sum * 0.09 * 100) / 100;
+                $(".finalcgst").val(cgst);
+                $(".finalsgst").val(sgst);
+                $(".finaligst").val("");
             }
-            if ($(".finalNetPrice").val() != "") {
-                $(".fianlInvoiceGenerate").removeAttr('disabled');
+            
+            if (sum >= 0) {
+                $(".fianlInvoiceGenerate").removeAttr('disabled').prop('disabled', false);
             }
-            document.getElementById("final-invoice-id").submit();
-            $("#finalinvoiceModal").modal("hide");
+            return sum;
+        }
+
+        $(document).on("input change", ".finalInvoiceServiceAmt, .finalInvoiceServiceQty, .finalInvoiceServiceRate, input[name=finalTaxtype]", function () {
+            calculateFinalInvoiceGstNow();
         });
 
-        $(".finalNetPrice").click(function () {
-            var sum = 0;
-//            var taxrate = <?php echo $csgttax ?>;
-            $(".finalInvoiceServiceAmt").each(function () {
-                sum = sum + parseInt($(this).val());
-            });
-//            alert(<?php echo $csgttax ?>);
-            $(".finalNetPrice").val(sum);
-            $sumofsvc = $(".finalNetPrice").val();
-//            alert($("input[name=finalTaxtype]:checked").val());
-            $taxtype = $("input[name=finalTaxtype]:checked").val();
-            if ($taxtype == "CGST & SGST") {
-                $.ajax({
-                    url: "getClientInfo.php",
-                    type: "GET",
-                    dataType: "json",
-                    data: {
-                        taxation: "taxation",
-                    },
-                    success: function (data)
-                    {
-                        for (var key in data) {
-//                            alert("In cgst <- " + data[key]['type_of_tax']);
-                            if (data[key]['type_of_tax'] == "CGST") {
-                                $sbTax = (($sumofsvc * data[key]['rate']) / 100);
-                                $(".finalcgst").val($sbTax);
-                                $(".finalsgst").val($sbTax);
-                                $(".finaligst").val("");
-                            }
-                        }
-                        $('.finalcgst').trigger('change');
-                        $('.finalsgst"]').trigger('change');
-                    },
-                    error: function (data, status, err)
-                    {
-                        alert(status);
-                    }
-                });
-            } else if ($taxtype == "IGST") {
-                $.ajax({
-                    url: "getClientInfo.php",
-                    type: "GET",
-                    dataType: "json",
-                    data: {
-                        taxation: "taxation",
-                    },
-                    success: function (data)
-                    {
-                        for (var key in data) {
-//                            alert("In igst -> " + data[key]['type_of_tax']);
-                            if (data[key]['type_of_tax'] == "IGST") {
-                                $kkTax = (($sumofsvc * data[key]['rate']) / 100);
-                                $(".finaligst").val($kkTax);
-                                $(".finalcgst").val("");
-                                $(".finalsgst").val("");
-                            }
-                        }
-                        $('.finaligst').trigger('change');
-                    },
-                    error: function (data, status, err)
-                    {
-//                        alert(status);
-                    }
-                });
+        $(document).on("click", ".calculateFinalGST", function () {
+            calculateFinalInvoiceGstNow();
+        });
+
+        $(document).on("click", ".fianlInvoiceGenerate", function (e) {
+            var sum = calculateFinalInvoiceGstNow();
+            var hasAmount = $('.finalInvoiceServiceAmt').filter(function () {
+                return String($(this).val()).trim() !== '';
+            }).length > 0;
+            if (!hasAmount || !isFinite(sum) || sum < 0) {
+                alert('Please enter a service amount of 0 or more before generating invoice.');
+                if (e && e.preventDefault) e.preventDefault();
+                return false;
             }
-            $(".fianlInvoiceGenerate").removeAttr('disabled');
+            if (typeof finalInvoiceDate === 'function' && finalInvoiceDate()) {
+                if (e && e.preventDefault) e.preventDefault();
+                return false;
+            }
+            
+            var finalForm = document.getElementById("final-invoice-id");
+            if (finalForm) {
+                finalForm.submit();
+            }
+            $("#finalinvoiceModal").modal("hide");
+            
+            setTimeout(function () {
+                if (window.location.href.indexOf('customerAccount.php') !== -1) {
+                    window.location.reload();
+                }
+            }, 1200);
         });
 
         $(".netPrice").click(function () {
 //            myFunction();
             $sumofsvc = 0;
             $('.invoiceServiceAmt').each(function () {
-                $sumofsvc = $sumofsvc + parseInt($(this).val());
+                $sumofsvc = $sumofsvc + (+($(this).val() || 0));
             });
             $(".netPrice").val($sumofsvc);
 
@@ -2218,7 +2261,7 @@ $csgttax = $taxationDetails["rate"];
         $(".calculateGST").click(function () {
             $sumofsvc = 0;
             $('.invoiceServiceAmt').each(function () {
-                $sumofsvc = $sumofsvc + parseInt($(this).val());
+                $sumofsvc = $sumofsvc + (+($(this).val() || 0));
             });
             $(".netPrice").val($sumofsvc);
 
@@ -2286,73 +2329,7 @@ $csgttax = $taxationDetails["rate"];
             }
         });
 
-        $(".calculateFinalGST").click(function () {
-            var sum = 0;
-//            var taxrate = <?php echo $csgttax ?>;
-            $(".finalInvoiceServiceAmt").each(function () {
-                sum = sum + parseInt($(this).val());
-            });
-//            alert(<?php echo $csgttax ?>);
-            $(".finalNetPrice").val(sum);
-            $sumofsvc = $(".finalNetPrice").val();
-//            alert($("input[name=finalTaxtype]:checked").val());
-            $taxtype = $("input[name=finalTaxtype]:checked").val();
-            if ($taxtype == "CGST & SGST") {
-                $.ajax({
-                    url: "getClientInfo.php",
-                    type: "GET",
-                    dataType: "json",
-                    data: {
-                        taxation: "taxation",
-                    },
-                    success: function (data)
-                    {
-                        for (var key in data) {
-//                            alert("In cgst <- " + data[key]['type_of_tax']);
-                            if (data[key]['type_of_tax'] == "CGST") {
-                                $sbTax = (($sumofsvc * data[key]['rate']) / 100);
-                                $(".finalcgst").val($sbTax);
-                                $(".finalsgst").val($sbTax);
-                                $(".finaligst").val("");
-                            }
-                        }
-                        $('.finalcgst').trigger('change');
-                        $('.finalsgst"]').trigger('change');
-                    },
-                    error: function (data, status, err)
-                    {
-                        alert(status);
-                    }
-                });
-            } else if ($taxtype == "IGST") {
-                $.ajax({
-                    url: "getClientInfo.php",
-                    type: "GET",
-                    dataType: "json",
-                    data: {
-                        taxation: "taxation",
-                    },
-                    success: function (data)
-                    {
-                        for (var key in data) {
-//                            alert("In igst -> " + data[key]['type_of_tax']);
-                            if (data[key]['type_of_tax'] == "IGST") {
-                                $kkTax = (($sumofsvc * data[key]['rate']) / 100);
-                                $(".finaligst").val($kkTax);
-                                $(".finalcgst").val("");
-                                $(".finalsgst").val("");
-                            }
-                        }
-                        $('.finaligst').trigger('change');
-                    },
-                    error: function (data, status, err)
-                    {
-//                        alert(status);
-                    }
-                });
-            }
-            $(".fianlInvoiceGenerate").removeAttr('disabled');
-        });
+
 
         $('.addCertification').click(function (e) {
             var newCount = $(".newCount").val();
@@ -2399,12 +2376,47 @@ $csgttax = $taxationDetails["rate"];
 //            }
         });
 
+        function fetchAndApplyRcAllotment(customer, serviceId, idval) {
+            $.ajax({
+                url: "checkCustomer.php",
+                type: "GET",
+                dataType: "json",
+                data: {
+                    getBaseAllotment: "true",
+                    customerId: customer,
+                    serviceid: serviceId
+                },
+                success: function (rcData) {
+                    console.log('✅ Base allotment response:', rcData);
+                    if (rcData && rcData.base_allotment && parseInt(rcData.rc_count, 10) > 0) {
+                        var allotmentWithSuffix = rcData.base_allotment + ' Rc-' + rcData.rc_count;
+                        console.log('✅ Setting allotment:', allotmentWithSuffix);
+                        $('.allotmentNo').val(allotmentWithSuffix);
+                        $('.newCount').val('');
+                        $(".allotmentNo").trigger("change");
+                    } else if (rcData && rcData.base_allotment && parseInt(rcData.rc_count, 10) === 0) {
+                        generateNormalAllotment(customer, idval);
+                    } else {
+                        console.error('❌ Invalid RC data received:', rcData);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('❌ Error fetching RC allotment data:', status, error);
+                }
+            });
+        }
+
         $(".newRegistrationDate").change(function () {
 //        alert("in");
+            if (window._aitfSkipNextRegDateRegen) {
+                return;
+            }
             // Use runtime-set customer id from hidden field; fallback to GET
             var customer = $('.csId').val() || '<?php echo isset($_GET['customerid']) ? $_GET['customerid'] : '' ?>';
             var idval = $(this).val();
             var serviceId = $('.service').val() || '<?php echo isset($_GET['service']) ? $_GET['service'] : '' ?>';
+            var isEditMode = (($('.certificateid').val() || '').trim() !== '');
+            var existingAllotment = ($('.allotmentNo').val() || '').trim();
             
             console.log(' Date changed - Customer:', customer, 'Service ID:', serviceId, 'Date:', idval);
             
@@ -2413,11 +2425,13 @@ $csgttax = $taxationDetails["rate"];
                 // Validate serviceId exists
                 if (!serviceId || serviceId === '') {
                     console.error(' Service ID is not set!');
-                    generateNormalAllotment(customer, idval);
+                    if (!isEditMode || existingAllotment === '') {
+                        generateNormalAllotment(customer, idval);
+                    }
                     return;
                 }
                 
-                // First, check if this is an RC service
+                // First, check service type & Contract Review cycle count
                 console.log(' Checking service type for service ID:', serviceId);
                 $.ajax({
                     url: "checkCustomer.php",
@@ -2430,132 +2444,76 @@ $csgttax = $taxationDetails["rate"];
                     success: function (serviceTypeData) {
                         console.log('✅ Service type response:', serviceTypeData);
                         
-                        // Check for errors in response
                         if (serviceTypeData && serviceTypeData.error) {
                             console.error('⚠️ API returned error:', serviceTypeData.error);
-                            if (serviceTypeData.service_id_checked) {
-                                console.error('⚠️ Service ID checked:', serviceTypeData.service_id_checked);
-                            }
                         }
                         
                         var isRCService = (serviceTypeData && serviceTypeData.service_type === 'RC');
                         var isCRService = (serviceTypeData && serviceTypeData.service_type === 'CR');
                         console.log('🔍 Is RC?', isRCService, 'Is CR?', isCRService);
                         
-                        // Check if CR service has previous CA/SA services
+                        // Check if CR service has previous Contract Reviews / CA/SA services
                         if (isCRService) {
                             console.log('📞 CR service detected - checking for previous services...');
                             $.ajax({
                                 url: "checkCustomer.php",
                                 type: "GET",
-                                dataType: "text", // Get raw text first
+                                dataType: "text",
                                 data: {
                                     checkPreviousServices: "true",
                                     customerId: customer,
                                     serviceid: serviceId
                                 },
                                 success: function (rawResponse) {
-                                    console.log('📄 Raw response text:', rawResponse);
-                                    
-                                    // Try to parse it as JSON
                                     var prevData;
                                     try {
                                         prevData = JSON.parse(rawResponse);
-                                        console.log('✅ Parsed JSON response:', prevData);
                                     } catch (e) {
                                         console.error('❌ Failed to parse JSON:', e);
-                                        console.error('Raw response was:', rawResponse);
-                                        generateNormalAllotment(customer, idval);
+                                        if (!isEditMode || existingAllotment === '') {
+                                            generateNormalAllotment(customer, idval);
+                                        }
                                         return;
                                     }
                                     
-                                    console.log('🔍 Response type:', typeof prevData, 'Is array?', Array.isArray(prevData));
-                                    console.log('🔍 prevData.has_previous value:', prevData.has_previous, 'type:', typeof prevData.has_previous);
-                                    if (prevData.error) {
-                                        console.error('⚠️ Error in response:', prevData.error);
-                                    }
                                     var hasPreviousServices = (prevData && prevData.has_previous === true);
-                                    console.log('🔍 Has previous CA/SA?', hasPreviousServices);
-                                    
                                     if (hasPreviousServices) {
+                                        if (isEditMode && /\/Rev\s*\d+$/i.test(existingAllotment)) {
+                                            return;
+                                        }
                                         console.log('✅ CR is part of RC cycle - fetching base allotment...');
-                                        // This CR is for RC cycle, get base allotment with Rc suffix
-                                        $.ajax({
-                                            url: "checkCustomer.php",
-                                            type: "GET",
-                                            dataType: "json",
-                                            data: {
-                                                getBaseAllotment: "true",
-                                                customerId: customer,
-                                                serviceid: serviceId
-                                            },
-                                            success: function (rcData) {
-                                                console.log('✅ Base allotment response:', rcData);
-                                                if (rcData && rcData.base_allotment && rcData.rc_count) {
-                                                    // Display with RC suffix
-                                                    var allotmentWithSuffix = rcData.base_allotment + ' Rc-' + rcData.rc_count;
-                                                    console.log('✅ Setting allotment:', allotmentWithSuffix);
-                                                    $('.allotmentNo').val(allotmentWithSuffix);
-                                                    $(".allotmentNo").trigger("change");
-                                                } else {
-                                                    console.error('❌ Invalid RC data received:', rcData);
-                                                }
-                                            },
-                                            error: function (xhr, status, error) {
-                                                console.error('❌ Error fetching RC allotment data for CR:', status, error);
-                                            }
-                                        });
+                                        fetchAndApplyRcAllotment(customer, serviceId, idval);
                                     } else {
-                                        console.log('ℹ️ First time CR - generating normal allotment');
-                                        // First time CR, generate normal allotment
-                                        generateNormalAllotment(customer, idval);
+                                        if (!isEditMode || existingAllotment === '') {
+                                            console.log('ℹ️ First time CR - generating normal allotment');
+                                            generateNormalAllotment(customer, idval);
+                                        }
                                     }
                                 },
-                                error: function (xhr, status, error) {
-                                    console.error('❌ Error checking previous services:', status, error);
-                                    // If check fails, proceed with normal flow
-                                    generateNormalAllotment(customer, idval);
+                                error: function () {
+                                    if (!isEditMode || existingAllotment === '') {
+                                        generateNormalAllotment(customer, idval);
+                                    }
                                 }
                             });
                         } else if (isRCService) {
+                            if (isEditMode && /\/Rev\s*\d+$/i.test(existingAllotment)) {
+                                return;
+                            }
                             console.log('📞 RC service detected - fetching base allotment...');
-                            // For RC services, get the original base allotment and append RC suffix
-                            $.ajax({
-                                url: "checkCustomer.php",
-                                type: "GET",
-                                dataType: "json",
-                                data: {
-                                    getBaseAllotment: "true",
-                                    customerId: customer,
-                                    serviceid: serviceId
-                                },
-                                success: function (rcData) {
-                                    console.log('✅ RC Base allotment response:', rcData);
-                                    if (rcData && rcData.base_allotment && rcData.rc_count) {
-                                        // Display with RC suffix
-                                        var allotmentWithSuffix = rcData.base_allotment + ' Rc-' + rcData.rc_count;
-                                        console.log('✅ Setting RC allotment:', allotmentWithSuffix);
-                                        $('.allotmentNo').val(allotmentWithSuffix);
-                                        $(".allotmentNo").trigger("change");
-                                    } else {
-                                        console.error('❌ Invalid RC data:', rcData);
-                                    }
-                                },
-                                error: function (xhr, status, error) {
-                                    console.error('❌ Error fetching RC allotment data:', status, error);
-                                }
-                            });
+                            fetchAndApplyRcAllotment(customer, serviceId, idval);
                         } else {
-                            console.log('ℹ️ Non-RC/CR service (likely CA/SA) - generating new allotment');
-                            // For non-RC services, generate new allotment number as before
-                            generateNormalAllotment(customer, idval);
+                            if (!isEditMode || existingAllotment === '') {
+                                console.log('ℹ️ Non-RC/CR service (likely CA/SA) - generating new allotment');
+                                generateNormalAllotment(customer, idval);
+                            }
                         }
                     },
                     error: function (xhr, status, error) {
                         console.error('❌ Error checking service type:', status, error);
-                        console.log('Xhr response:', xhr.responseText);
-                        // If service type check fails, proceed with normal flow
-                        generateNormalAllotment(customer, idval);
+                        if (!isEditMode || existingAllotment === '') {
+                            generateNormalAllotment(customer, idval);
+                        }
                     }
                 });
             }
@@ -2574,22 +2532,17 @@ $csgttax = $taxationDetails["rate"];
                 },
                 success: function (data) {
                     console.log('✅ getClientInfo.php response:', data);
-                    if (data && typeof data === 'object' && data.error) {
-                        alert(data.message || 'Allotment number generate nahi ho paya');
-                        $('.allotmentNo').val('');
-                        $(".newCount").val('');
-                        return;
-                    }
                     if (data && data !== "no data" && !isNaN(data)) {
                         var date = idval;
-                        var dateArray = date.split(".");
+                        var separator = date.indexOf('.') !== -1 ? '.' : (date.indexOf('-') !== -1 ? '-' : '/');
+                        var dateArray = date.split(separator);
                         if (dateArray.length >= 3) {
-                            var monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
-                                            'July', 'August', 'September', 'October', 'November', 'December'];
+                            var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 
+                                            'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
                             var monthNumber = parseInt(dateArray[1], 10) - 1;
                             var monthName = monthNames[monthNumber] || dateArray[1];
                             var year = (typeof moment !== 'undefined') ? moment(dateArray[2], 'YYYY').format('YY') : dateArray[2].slice(-2);
-                            var newAllotment = 'VGPL/' + monthName + '-' + year + '/' + data;
+                            var newAllotment = 'AITF/' + monthName + '-' + year + '/' + data;
                             console.log('✅ Generated NEW allotment:', newAllotment);
                             $('.allotmentNo').val(newAllotment);
                             $(".newCount").val(data);
@@ -2634,27 +2587,27 @@ $csgttax = $taxationDetails["rate"];
         });
 
         $('.newContactNo').click(function () {
-            $('.addMultipleContact').append('<div class="row newContactRowParent">\n\
-                                            <div class="col-sm-4 form-group float-label-control">\n\
-                                            <label>Contact Person</label>\n\
-                                            <input type="text" class="customerCntctPerson" id="customerCntctPerson" name="customerCntctPerson" placeholder="Contact Person" >\n\
-                                            <div id="contactPersonError" style="display: none">\n\
+            $('.addMultipleContact').append('<div class="row newContactRowParent" style="margin-top: 10px;">\n\
+                                            <div class="col-sm-4 form-group" style="margin-bottom: 12px;">\n\
+                                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Contact Person</label>\n\
+                                            <input type="text" class="form-control customerCntctPerson" name="customerCntctPerson" placeholder="Contact Person" style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">\n\
+                                            <div id="contactPersonError" style="display: none; margin-top: 4px;">\n\
                                             <small><span id="contactPersonErrorMsg" style="color: #c9513c; font-style: italic;" ></span></small>\n\
                                             </div>\n\
                                             </div>\n\
-                                            <div class="col-sm-4 form-group float-label-control">\n\
-                                            <label>Client Email</label>\n\
-                                            <input type="email" class="customerEmail" id="customerEmail" name="customerEmail" placeholder="Client Email" >\n\
-                                            <div id="contactEmailError" style="display: none">\n\
+                                            <div class="col-sm-4 form-group" style="margin-bottom: 12px;">\n\
+                                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Email Id</label>\n\
+                                            <input type="email" class="form-control customerEmail" name="customerEmail" placeholder="Client Email" style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">\n\
+                                            <div id="contactEmailError" style="display: none; margin-top: 4px;">\n\
                                             <small><span id="contactEmailErrorMsg" style="color: #c9513c; font-style: italic;" ></span></small>\n\
                                             </div>\n\
                                             </div>\n\
-                                            <div class="col-sm-3 form-group float-label-control">\n\
-                                            <label>Contact No.</label>\n\
-                                            <input type="text" class="contactNo" id="contactNo" name="contactNo" placeholder="Contact No." >\n\
+                                            <div class="col-sm-3 form-group" style="margin-bottom: 12px;">\n\
+                                            <label style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Contact No.</label>\n\
+                                            <input type="text" class="form-control contactNo" name="contactNo" placeholder="Contact No." style="border-radius: 6px; border: 1px solid #cbd5e1; height: 38px; font-size: 13px;">\n\
                                             </div>\n\
-                                            <div class="col-sm-1 form-group float-label-control deleteNewContactParent">\n\
-                                            <a class="deleteContact" style="float: right;"><i class="fa fa-remove"></i></a>\n\
+                                            <div class="col-sm-1 form-group" style="margin-bottom: 12px; padding-top: 24px;">\n\
+                                            <a class="deleteContact" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: #ef4444; color: white !important; border-radius: 6px; text-decoration: none; cursor: pointer;" title="Remove Contact"><i class="fa fa-trash"></i></a>\n\
                                             </div>\n\
                                             </div>');
         });
@@ -2764,43 +2717,116 @@ $csgttax = $taxationDetails["rate"];
             }
         });
 
-        $(".addServiceAmtRow").on("click", function () {
-            var option1 = "";
-            var svcs = '<?php echo $svclist ?>';
-            var services = svcs.split(',');
-            var serviceLen = services.length;
-            var max = (Math.max(serviceLen));
-            for (var key = 0; key < max; key++) {
-                var svcname = key <= serviceLen && services[key] != null && services[key] != "" ? services[key] : "";
-                option1 += '<option value="' + svcname + '">' + svcname + '</option>';
+        function round2(val) {
+            var n = parseFloat(val);
+            if (isNaN(n)) {
+                return 0;
             }
+            return Math.round((n + Number.EPSILON) * 100) / 100;
+        }
 
-            $('.serviceAmtTd').append('<div class="row removeServiceAmtRow">\n\
-                                        <div class="row invoiceServiceRow" style="padding-top: 10px;">\n\
+        function proformaIncludeQtyRateEnabled() {
+            return $('.includeQtyRate').is(':checked');
+        }
+
+        function buildProformaServiceRowHtml(isFirst, includeQtyRate, service, qty, rate, amount) {
+            var svc = service || '';
+            var q = qty == null ? '' : qty;
+            var r = rate == null ? '' : rate;
+            var a = amount == null ? '' : amount;
+            if (includeQtyRate) {
+                if (a === '' && q !== '' && r !== '') {
+                    a = round2(round2(q) * round2(r));
+                }
+                if (q === '' && a !== '' && r === '') {
+                    q = 1;
+                    r = a;
+                }
+                var removeCol = isFirst ? '' : '<div class = "col-sm-1 removeServiceAmtCol form-group float-label-control" style = "padding-top:10px;" ><a  class="removeServiceAmt pull-right" id="removeServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a></div>';
+                return '<div class="row removeServiceAmtRow invoiceServiceRow" style="padding-top: 10px;">\n\
+                                        <div class="col-sm-5 form-group float-label-control invoiceServiceCol">\n\
+                                        <div class="input-group dropdown">\n\
+                                        <label for="">Service</label>\n\
+                                        <input type="text" class="form-control invoiceService dropdown-toggle" name="invoiceService[]" value="' + svc + '" placeholder="Service">\n\
+                                        <ul class="dropdown-menu"><?php foreach ($aitfservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
+                                        <div class="col-sm-2 form-group float-label-control" style="padding-top:10px;">\n\
+                                        <label for="">Qty</label>\n\
+                                        <input type="number" step="0.01" name="invoiceServiceQty[]" class="form-control form-group invoiceServiceQty" placeholder="Qty" value="' + q + '"></div>\n\
+                                        <div class="col-sm-2 form-group float-label-control" style="padding-top:10px;">\n\
+                                        <label for="">Rate</label>\n\
+                                        <input type="number" step="0.01" name="invoiceServiceRate[]" class="form-control form-group invoiceServiceRate" placeholder="Rate" value="' + r + '"></div>\n\
+                                        <div class="col-sm-2 removeSvcAmtVal form-group float-label-control invoiceAmountCol" style="padding-top:10px;">\n\
+                                        <label for="">Amount</label>\n\
+                                        <input type="number" step="0.01" name="invoiceServiceAmt[]" class="form-control form-group invoiceServiceAmt" id="invoiceService" placeholder="Amount" value="' + a + '" readonly></div>\n\
+                                        ' + removeCol + '\n\
+                                        </div>';
+            }
+            var removeCol = isFirst ? '' : '<div class = "col-sm-1 removeServiceAmtCol form-group float-label-control" style = "padding-top:10px;" ><a  class="removeServiceAmt pull-right" id="removeServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a></div>';
+            return '<div class="row removeServiceAmtRow invoiceServiceRow" style="padding-top: 10px;">\n\
                                         <div class="col-sm-8 form-group float-label-control invoiceServiceCol">\n\
                                         <div class="input-group dropdown">\n\
                                         <label for="">Service</label>\n\
-                                        <input type="text" class="form-control invoiceService dropdown-toggle" name="invoiceService[]" value="" placeholder="Service">\n\
-                                        <ul class="dropdown-menu"><?php foreach ($globalservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
-                                        <div class="col-sm-2 form-group float-label-control invoiceQtyCol" style="padding-top: 10px; display: none;">\n\
-                                        <label for="">Qty</label>\n\
-                                        <input type="number" step="0.01" min="0" name="invoiceServiceQty[]" class="form-control invoiceServiceQty" placeholder="Qty"></input>\n\
-                                        </div>\n\
-                                        <div class="col-sm-2 form-group float-label-control invoiceRateCol" style="padding-top: 10px; display: none;">\n\
-                                        <label for="">Rate</label>\n\
-                                        <input type="number" step="0.01" min="0" name="invoiceServiceRate[]" class="form-control invoiceServiceRate" placeholder="Rate"></input>\n\
-                                        </div>\n\
-                                        <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control invoiceAmountCol" style = "padding-top:10px;" > \n\
+                                        <input type="text" class="form-control invoiceService dropdown-toggle" name="invoiceService[]" value="' + svc + '" placeholder="Service">\n\
+                                        <ul class="dropdown-menu"><?php foreach ($aitfservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
+                                        <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control invoiceAmountCol" style = "padding-top:10px;" >\n\
                                         <label for = "" > Amount </label>\n\
-                                        <input type= "number" name= "invoiceServiceAmt[]" class ="form-control form-group invoiceServiceAmt" id = "invoiceService" placeholder = "Amount" > </input>\n\
+                                        <input type= "number" step="0.01" name= "invoiceServiceAmt[]" class ="form-control form-group invoiceServiceAmt" id = "invoiceService" placeholder = "Amount" value="' + a + '"> </input>\n\
                                         </div>\n\
-                                        <div class = "col-sm-1 removeServiceAmtCol form-group float-label-control" style = "padding-top:10px;" >\n\
-                                        <a  class="removeServiceAmt pull-right" id="removeServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a>\n\
-                                        </div>\n\
-                                        </div>\n\
-                                        </div>');
+                                        ' + removeCol + '\n\
+                                        </div>';
+        }
+
+        function rebuildProformaServiceRows() {
+            var includeQtyRate = proformaIncludeQtyRateEnabled();
+            var rows = [];
+            $('.serviceAmtTd .invoiceServiceRow').each(function () {
+                var $row = $(this);
+                var service = $row.find('input[name="invoiceService[]"]').val() || '';
+                var qty = $row.find('input[name="invoiceServiceQty[]"]').val() || '';
+                var rate = $row.find('input[name="invoiceServiceRate[]"]').val() || '';
+                var amt = $row.find('input[name="invoiceServiceAmt[]"]').val() || '';
+                rows.push({service: service, qty: qty, rate: rate, amt: amt});
+            });
+            if (rows.length === 0) {
+                rows.push({service: '', qty: '', rate: '', amt: ''});
+            }
+            $('.serviceAmtTd').empty();
+            for (var i = 0; i < rows.length; i++) {
+                $('.serviceAmtTd').append(buildProformaServiceRowHtml(i === 0, includeQtyRate, rows[i].service, rows[i].qty, rows[i].rate, rows[i].amt));
+            }
+            if (includeQtyRate) {
+                $('.serviceAmtTd .invoiceServiceRow').each(function () {
+                    var $r = $(this);
+                    var qty = $r.find('.invoiceServiceQty').val();
+                    var rate = $r.find('.invoiceServiceRate').val();
+                    var amt = round2(round2(qty) * round2(rate));
+                    if (!isNaN(amt)) {
+                        $r.find('.invoiceServiceAmt').val(amt).trigger('change');
+                    }
+                });
+            } else {
+                $('.serviceAmtTd .invoiceServiceAmt').trigger('change');
+            }
+        }
+
+        $(document).on('change', '.includeQtyRate', function () {
+            rebuildProformaServiceRows();
+        });
+
+        $(document).on('input', '.invoiceServiceQty, .invoiceServiceRate', function () {
+            if (!proformaIncludeQtyRateEnabled()) {
+                return;
+            }
+            var $row = $(this).closest('.invoiceServiceRow');
+            var qty = $row.find('.invoiceServiceQty').val();
+            var rate = $row.find('.invoiceServiceRate').val();
+            var amt = round2(round2(qty) * round2(rate));
+            $row.find('.invoiceServiceAmt').val(amt).trigger('change');
+        });
+
+        $(".addServiceAmtRow").on("click", function () {
+            $('.serviceAmtTd').append(buildProformaServiceRowHtml(false, proformaIncludeQtyRateEnabled(), '', '', '', ''));
             $('.serviceAmtTd').fadeIn("slow");
-            applyQtyRateLayout($('.toggleQtyRate').is(':checked'));
 //            $(".invoiceGenerate").removeAttr('disabled');
         });
 
@@ -2810,31 +2836,107 @@ $csgttax = $taxationDetails["rate"];
             $(this).parent("div.removeServiceAmtCol").parent('div.removeServiceAmtRow').remove();
         });
 
-        $(".addFinalServiceAmtRow").on("click", function () {
-            var option1 = "";
-            var svcs = '<?php echo $svclist ?>';
-            var services = svcs.split(',');
-            var serviceLen = services.length;
-            var max = (Math.max(serviceLen));
-            for (var key = 0; key < max; key++) {
-                var svcname = key <= serviceLen && services[key] != null && services[key] != "" ? services[key] : "";
-                option1 += '<option value="' + svcname + '">' + svcname + '</option>';
-            }
+        function finalIncludeQtyRateEnabled() {
+            return $('.includeFinalQtyRate').is(':checked');
+        }
 
-            $('.finalserviceAmtTd').append('<div class="row finalRemoveServiceAmtRow">\n\
-                                        <div class="col-sm-8 form-group float-label-control">\n\
+        function buildFinalServiceRowHtml(includeQtyRate, service, qty, rate, amount) {
+            var svc = service || '';
+            var q = qty == null ? '' : qty;
+            var r = rate == null ? '' : rate;
+            var a = amount == null ? '' : amount;
+            if (includeQtyRate) {
+                if (a === '' && q !== '' && r !== '') {
+                    a = round2(round2(q) * round2(r));
+                }
+                if (q === '' && a !== '' && r === '') {
+                    q = 1;
+                    r = a;
+                }
+                return '<div class="row finalRemoveServiceAmtRow finalInvoiceServiceRow">\n\
+                                        <div class="col-sm-5 form-group float-label-control">\n\
                                         <div class="input-group dropdown">\n\
                                         <label for="">Service</label>\n\
-                                        <input type="text" class="form-control finalInvoiceService dropdown-toggle" name="finalInvoiceService[]" value="" placeholder="Service">\n\
-                                        <ul class="dropdown-menu"><?php foreach ($globalservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
-                                        <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control" style = "padding-top:10px;" > \n\
+                                        <input type="text" class="form-control finalInvoiceService dropdown-toggle" name="finalInvoiceService[]" value="' + svc + '" placeholder="Service">\n\
+                                        <ul class="dropdown-menu"><?php foreach ($aitfservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
+                                        <div class="col-sm-2 form-group float-label-control" style="padding-top:10px;">\n\
+                                        <label for="">Qty</label>\n\
+                                        <input type="number" step="0.01" name="finalInvoiceServiceQty[]" class="form-control form-group finalInvoiceServiceQty" placeholder="Qty" value="' + q + '"></div>\n\
+                                        <div class="col-sm-2 form-group float-label-control" style="padding-top:10px;">\n\
+                                        <label for="">Rate</label>\n\
+                                        <input type="number" step="0.01" name="finalInvoiceServiceRate[]" class="form-control form-group finalInvoiceServiceRate" placeholder="Rate" value="' + r + '"></div>\n\
+                                        <div class = "col-sm-2 removeSvcAmtVal form-group float-label-control" style = "padding-top:10px;" >\n\
                                         <label for = "" > Amount </label>\n\
-                                        <input type= "number" name= "finalInvoiceServiceAmt[]" class ="form-control form-group finalInvoiceServiceAmt" id = "finalInvoiceServiceAmt" placeholder = "Amount" value=""> </input>\n\
+                                        <input type= "number" step="0.01" name= "finalInvoiceServiceAmt[]" class ="form-control form-group finalInvoiceServiceAmt" id = "finalInvoiceServiceAmt" placeholder = "Amount" value="' + a + '" readonly> </input>\n\
                                         </div>\n\
                                         <div class = "col-sm-1 finalRemoveServiceAmtCol form-group float-label-control" style = "padding-top:10px;" >\n\
                                         <a  class="finalRemoveServiceAmt pull-right" id="finalRemoveServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a>\n\
                                         </div>\n\
-                                        </div>');
+                                        </div>';
+            }
+            return '<div class="row finalRemoveServiceAmtRow finalInvoiceServiceRow">\n\
+                                        <div class="col-sm-8 form-group float-label-control">\n\
+                                        <div class="input-group dropdown">\n\
+                                        <label for="">Service</label>\n\
+                                        <input type="text" class="form-control finalInvoiceService dropdown-toggle" name="finalInvoiceService[]" value="' + svc + '" placeholder="Service">\n\
+                                        <ul class="dropdown-menu"><?php foreach ($aitfservices as $service) { ?><li><a href="#" data-value="<?php echo $service["firm_service"] ?>"><?php echo $service["firm_service"] ?></a></li><?php } ?></ul><span role="button" class="input-group-addon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="caret"></span></span></div></div>\n\
+                                        <div class = "col-sm-3 removeSvcAmtVal form-group float-label-control" style = "padding-top:10px;" > \n\
+                                        <label for = "" > Amount </label>\n\
+                                        <input type= "number" step="0.01" name= "finalInvoiceServiceAmt[]" class ="form-control form-group finalInvoiceServiceAmt" id = "finalInvoiceServiceAmt" placeholder = "Amount" value="' + a + '"> </input>\n\
+                                        </div>\n\
+                                        <div class = "col-sm-1 finalRemoveServiceAmtCol form-group float-label-control" style = "padding-top:10px;" >\n\
+                                        <a  class="finalRemoveServiceAmt pull-right" id="finalRemoveServiceAmt" style="cursor: pointer;"><i style="margin-top: 9px;" class="glyphicon glyphicon-remove" title="Remove Service"></i></a>\n\
+                                        </div>\n\
+                                        </div>';
+        }
+
+        function rebuildFinalServiceRows() {
+            var includeQtyRate = finalIncludeQtyRateEnabled();
+            var rows = [];
+            $('.finalserviceAmtTd .finalInvoiceServiceRow').each(function () {
+                var $row = $(this);
+                var service = $row.find('input[name="finalInvoiceService[]"]').val() || '';
+                var qty = $row.find('input[name="finalInvoiceServiceQty[]"]').val() || '';
+                var rate = $row.find('input[name="finalInvoiceServiceRate[]"]').val() || '';
+                var amt = $row.find('input[name="finalInvoiceServiceAmt[]"]').val() || '';
+                rows.push({service: service, qty: qty, rate: rate, amt: amt});
+            });
+            $('.finalserviceAmtTd').empty();
+            for (var i = 0; i < rows.length; i++) {
+                $('.finalserviceAmtTd').append(buildFinalServiceRowHtml(includeQtyRate, rows[i].service, rows[i].qty, rows[i].rate, rows[i].amt));
+            }
+            if (includeQtyRate) {
+                $('.finalserviceAmtTd .finalInvoiceServiceRow').each(function () {
+                    var $r = $(this);
+                    var qty = $r.find('.finalInvoiceServiceQty').val();
+                    var rate = $r.find('.finalInvoiceServiceRate').val();
+                    var amt = round2(round2(qty) * round2(rate));
+                    if (!isNaN(amt)) {
+                        $r.find('.finalInvoiceServiceAmt').val(amt).trigger('change');
+                    }
+                });
+            } else {
+                $('.finalserviceAmtTd .finalInvoiceServiceAmt').trigger('change');
+            }
+        }
+
+        $(document).on('change', '.includeFinalQtyRate', function () {
+            rebuildFinalServiceRows();
+        });
+
+        $(document).on('input', '.finalInvoiceServiceQty, .finalInvoiceServiceRate', function () {
+            if (!finalIncludeQtyRateEnabled()) {
+                return;
+            }
+            var $row = $(this).closest('.finalInvoiceServiceRow');
+            var qty = $row.find('.finalInvoiceServiceQty').val();
+            var rate = $row.find('.finalInvoiceServiceRate').val();
+            var amt = round2(round2(qty) * round2(rate));
+            $row.find('.finalInvoiceServiceAmt').val(amt).trigger('change');
+        });
+
+        $(".addFinalServiceAmtRow").on("click", function () {
+            $('.finalserviceAmtTd').append(buildFinalServiceRowHtml(finalIncludeQtyRateEnabled(), '', '', '', ''));
             $('.finalserviceAmtTd').fadeIn("slow");
             $(".fianlInvoiceGenerate").attr("disabled", true);
         });

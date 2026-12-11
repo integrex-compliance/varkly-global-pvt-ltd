@@ -1,4 +1,4 @@
-<?php
+c<?php
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -14,6 +14,8 @@ date_default_timezone_set('Asia/Kolkata');
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 ini_set('log_errors', 1);
+
+require_once __DIR__ . '/include/reviewer_conflict_helper.php';
 
 // Debug: Log what we received
 file_put_contents('debug_assessment.log', "POST Data: " . print_r($_POST, true) . "\n\n", FILE_APPEND);

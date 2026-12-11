@@ -2,7 +2,7 @@
 
 
 
-
+/**
  * @package com.tecnick.tcpdf
  * @abstract TCPDF - Example: Custom Header and Footer
  * @author Nicola Asuni
@@ -12,7 +12,8 @@
 require_once('tcpdf_include.php');
 
 // Extend the TCPDF class to create custom Header and Footer
-class MYPDF extends TCPDF {
+class MYPDF extends TCPDF
+{
 
     protected $processId = 0;
     protected $header = '';
@@ -20,21 +21,21 @@ class MYPDF extends TCPDF {
     static $errorMsg = '';
 
     //Page header
-    public function Header() {
-        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 17, 5, 40, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
+    public function Header()
+    {
+        // Logo
+        $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
 
-//        $this->Line(5, 5, $this->getPageWidth() - 5, 5);
+        //        $this->Line(5, 5, $this->getPageWidth() - 5, 5);
 //
 //        $this->Line($this->getPageWidth() - 5, 5, $this->getPageWidth() - 5, $this->getPageHeight() - 5);
 //        $this->Line(5, $this->getPageHeight() - 5, $this->getPageWidth() - 5, $this->getPageHeight() - 5);
@@ -42,7 +43,8 @@ class MYPDF extends TCPDF {
     }
 
     // Page footer
-    public function Footer() {
+    public function Footer()
+    {
         // Position at 15 mm from bottom
         $this->SetY(-15);
         // Set font
@@ -58,17 +60,17 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('AITF');
 $pdf->SetTitle('Expiry Of ISO 9001:2008');
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('AITF');
+$pdf->SetKeywords('AITF, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
 
 // set header and footer fonts
-$pdf->setHeaderFont(Array(PDF_FONT_NAME_MAIN, '', PDF_FONT_SIZE_MAIN));
-$pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
+$pdf->setHeaderFont(array(PDF_FONT_NAME_MAIN, '', PDF_FONT_SIZE_MAIN));
+$pdf->setFooterFont(array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
 
 // set default monospaced font
 $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
@@ -150,7 +152,7 @@ $pdf->AddPage();
 
 //html content Start Here
 $html = '<span style="text-align:justify;">'
-        . '<pre>Ref: ' . $customer['unique_id'] . '                                         Date: ' . date("d.m.Y", strtotime($withdrawndate)) . '</pre>
+    . '<pre>Ref: ' . $customer['unique_id'] . '                                         Date: ' . date("d.m.Y", strtotime($withdrawndate)) . '</pre>
     
     <span>TO: </span>
     <br><br>
@@ -181,7 +183,7 @@ $html = '<span style="text-align:justify;">'
     <span>- Certificate no.: ' . $customer['certification_no'] . ' Validity: From Dt. ' . $reg_date . ' To ' . $valid_until . '</span>
     <br>
     <br>
-    <span>In case you have already applied or recertification process has initiated by Varkly Global then Varkly Global can restore certification within 6 months provided that the outstanding recertification activities are completed, otherwise at least a stage 2 shall be conducted. If this is not the case then your organization needs to apply for new certification.</span>
+    <span>In case you have already applied or recertification process has initiated by AITF then AITF can restore certification within 6 months provided that the outstanding recertification activities are completed, otherwise at least a stage 2 shall be conducted. If this is not the case then your organization needs to apply for new certification.</span>
     <br>
     <br>
     <span>You are required to restrain from using the logos of certification on any of your promotional material, website, stationary etc.</span>
@@ -193,7 +195,7 @@ $html = '<span style="text-align:justify;">'
     <br><span>Thanks & regards,</span>
     <br><br><br><br><br>
     <br>Certification Manager
-    <br>(Varkly Global)
+    <br>(AITF Management Certification Ltd.)
 </font></p><span>';
 
 
@@ -205,7 +207,4 @@ $pdf->writeHTML($html, true, false, true, false, '');
 
 //Close and output PDF document
 $pdf->Output('withdrawn.pdf', 'I');
-
-
-
 

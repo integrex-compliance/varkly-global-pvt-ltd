@@ -5,7 +5,7 @@ if (file_exists($recaptchaHelperPath)) {
     require_once $recaptchaHelperPath;
 }
 $recaptchaFrontend = function_exists('aitf_get_recaptcha_frontend_config') ? aitf_get_recaptcha_frontend_config() : [
-    'enabled' => true,
+    'enabled' => false,
     'version' => 'v2_checkbox',
     'site_key' => '6LesEtlsAAAAANCPXY9V5jFkOKv7Gd4YN6WLkYVt',
     'action' => 'submit',
@@ -22,7 +22,7 @@ $recaptchaAction = (string)($recaptchaFrontend['action'] ?? 'submit');
 <html lang="en">
     <head>
         <?php include './headsource.php'; ?>
-        <title>varkly- Login</title>
+        <title>Varkly - Sign In</title>
         <!-- Font Awesome for icons -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <?php if ($recaptchaFrontendEnabled && $recaptchaVersion === 'v2_checkbox'): ?>
@@ -657,8 +657,17 @@ $recaptchaAction = (string)($recaptchaFrontend['action'] ?? 'submit');
             
             <div class="login-form-container">
                 <div class="login-header">
-                    <h2>Welcome Back</h2>
+                    <h2>Varkly Sign In</h2>
                     <p>Select login type to continue</p>
+                    <div id="login-form-error" class="login-error-alert" role="alert" style="display:none;">
+                        <div class="alert-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Sign In Failed</h4>
+                            <p></p>
+                        </div>
+                    </div>
                     <?php if (isset($_SESSION['login_error']) && $_SESSION['login_error']): ?>
                         <div class="login-error-alert">
                             <div class="alert-icon">
@@ -714,8 +723,8 @@ $recaptchaAction = (string)($recaptchaFrontend['action'] ?? 'submit');
                         <input type="hidden" name="g-recaptcha-response" id="admin-recaptcha-token" value="">
                     <?php endif; ?>
                     
-                    <button type="submit" class="btn btn-primary btn-block" disabled>
-                        <i class="fas fa-lock"></i> Please verify captcha
+                    <button type="submit" class="btn btn-primary btn-block"<?php echo $recaptchaFrontendEnabled ? ' disabled' : ''; ?>>
+                        <i class="fas fa-<?php echo $recaptchaFrontendEnabled ? 'lock' : 'sign-in-alt'; ?>"></i> <?php echo $recaptchaFrontendEnabled ? 'Please verify captcha' : 'Sign In'; ?>
                     </button>
                 </form>
 
@@ -750,8 +759,8 @@ $recaptchaAction = (string)($recaptchaFrontend['action'] ?? 'submit');
                         <input type="hidden" name="g-recaptcha-response" id="client-recaptcha-token" value="">
                     <?php endif; ?>
                     
-                    <button type="submit" name="login" class="btn btn-primary btn-block" disabled>
-                        <i class="fas fa-lock"></i> Please verify captcha
+                    <button type="submit" name="login" class="btn btn-primary btn-block"<?php echo $recaptchaFrontendEnabled ? ' disabled' : ''; ?>>
+                        <i class="fas fa-<?php echo $recaptchaFrontendEnabled ? 'lock' : 'sign-in-alt'; ?>"></i> <?php echo $recaptchaFrontendEnabled ? 'Please verify captcha' : 'Sign In'; ?>
                     </button>
                 </form>
 
@@ -830,6 +839,18 @@ $recaptchaAction = (string)($recaptchaFrontend['action'] ?? 'submit');
                 }
             }
 
+            function showLoginFormError(message) {
+                const errorBox = document.getElementById('login-form-error');
+                if (!errorBox) return;
+                errorBox.querySelector('.alert-content p').textContent = message;
+                errorBox.style.display = 'flex';
+            }
+
+            function clearLoginFormError() {
+                const errorBox = document.getElementById('login-form-error');
+                if (errorBox) errorBox.style.display = 'none';
+            }
+
             document.addEventListener('DOMContentLoaded', function () {
                 // Tab switching functionality
                 const tabButtons = document.querySelectorAll('.tab-btn');
@@ -899,38 +920,97 @@ $recaptchaAction = (string)($recaptchaFrontend['action'] ?? 'submit');
                 // Form submission handling
                 const forms = document.querySelectorAll('.login-form');
                 forms.forEach(form => {
-                    form.addEventListener('submit', function(e) {
+                    form.addEventListener('submit', async function(e) {
+                        e.preventDefault();
+                        clearLoginFormError();
+                        const isAdmin = this.id === 'admin-login-form';
+                        const submitBtn = this.querySelector('button[type="submit"]');
+
                         if (AITF_RECAPTCHA_ENABLED) {
                             if (AITF_RECAPTCHA_VERSION === 'v2_checkbox' && typeof grecaptcha !== 'undefined') {
-                                const isAdmin = this.id === 'admin-login-form';
                                 const wid = isAdmin ? aitfRecaptchaAdminId : aitfRecaptchaClientId;
                                 const token = wid !== null ? grecaptcha.getResponse(wid) : '';
                                 if (!token) {
-                                    e.preventDefault();
-                                    alert('Please complete the captcha.');
+                                    showLoginFormError('Please complete the captcha.');
                                     return;
                                 }
                             }
 
                             if (AITF_RECAPTCHA_VERSION === 'v3' && typeof grecaptcha !== 'undefined') {
-                                e.preventDefault();
-                                const isAdmin = this.id === 'admin-login-form';
                                 const tokenInput = document.getElementById(isAdmin ? 'admin-recaptcha-token' : 'client-recaptcha-token');
-                                grecaptcha.execute(AITF_RECAPTCHA_SITE_KEY, { action: AITF_RECAPTCHA_ACTION }).then((token) => {
+                                try {
+                                    const token = await grecaptcha.execute(AITF_RECAPTCHA_SITE_KEY, { action: AITF_RECAPTCHA_ACTION });
                                     if (tokenInput) tokenInput.value = token || '';
-                                    this.submit();
-                                }).catch(() => {
-                                    this.submit();
-                                });
-                                return;
+                                } catch (error) {
+                                    showLoginFormError('Captcha verification could not be completed. Please try again.');
+                                    return;
+                                }
                             }
                         }
-                        // Let the form submit normally
-                        // Just show loading state briefly
-                        const submitBtn = this.querySelector('button[type="submit"]');
+
+                        const identifier = this.querySelector(isAdmin ? '[name="useremail"]' : '[name="clientemail"]').value.trim();
+                        const password = this.querySelector(isAdmin ? '[name="password"]' : '[name="clientcid"]').value;
+                        let role = 'Client';
+                        const originalButtonHtml = submitBtn ? submitBtn.innerHTML : '';
+
                         if (submitBtn) {
                             submitBtn.disabled = true;
                             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+                        }
+
+                        const sendLoginRequest = async (values) => {
+                            const response = await fetch('login.php', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                                credentials: 'same-origin',
+                                body: new URLSearchParams(values).toString()
+                            });
+                            let data;
+                            try {
+                                data = await response.json();
+                            } catch (error) {
+                                throw new Error('Sign-in service returned an invalid response. Please try again.');
+                            }
+                            if (!data || typeof data !== 'object') {
+                                throw new Error('Sign-in service returned an invalid response. Please try again.');
+                            }
+                            if (!response.ok && !data.message) {
+                                throw new Error('Sign-in request failed. Please try again.');
+                            }
+                            return data;
+                        };
+
+                        try {
+                            if (isAdmin) {
+                                const account = await sendLoginRequest({
+                                    action: 'check_account',
+                                    identifier: identifier
+                                });
+                                if (!account.success || !account.role) {
+                                    showLoginFormError(account.message || 'We could not find this account.');
+                                    return;
+                                }
+                                role = account.role;
+                            }
+
+                            const result = await sendLoginRequest({
+                                action: 'login',
+                                identifier: identifier,
+                                password: password,
+                                role: role
+                            });
+                            if (result.success && result.redirect) {
+                                window.location.assign(result.redirect);
+                                return;
+                            }
+                            showLoginFormError(result.message || 'Sign in failed. Please check your details and try again.');
+                        } catch (error) {
+                            showLoginFormError(error instanceof Error ? error.message : 'Unable to reach the sign-in service. Please try again.');
+                        } finally {
+                            if (submitBtn) {
+                                submitBtn.disabled = false;
+                                submitBtn.innerHTML = originalButtonHtml;
+                            }
                         }
                     });
                 });

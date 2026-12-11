@@ -25,7 +25,7 @@ if (isset($_POST['emailTo']) && !empty($_POST['emailTo'])) {
 //        echo $_POST['action-id'];
         //           *** email send code ***
         if (isset($_FILES['input-notification']) && !( $_FILES['input-notification']['size'] == 0 ) && isset($_FILES ["input-notification"] ["name"])) {           
-            $mailSender = new aitf globalServiceEmailSender();
+            $mailSender = new AITFServiceEmailSender();
 
             $body = "<html>
                     <body>
@@ -37,7 +37,7 @@ if (isset($_POST['emailTo']) && !empty($_POST['emailTo'])) {
 
             $mailSender->sendAttachEmail($_POST['emailTo'], "", $body, $subject, $attachment);
         } else {
-            $mailSender = new aitf globalServiceEmailSender();
+            $mailSender = new AITFServiceEmailSender();
 
             $body = "<html>
                     <body>
@@ -55,5 +55,3 @@ if (isset($_POST['emailTo']) && !empty($_POST['emailTo'])) {
         echo $ex;
     }
 }
-
-

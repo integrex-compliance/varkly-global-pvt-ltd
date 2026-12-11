@@ -30,5 +30,3 @@ if (isset($_GET['auditor']) && !empty($_GET['auditor'])) {
    
     
 }
-
-

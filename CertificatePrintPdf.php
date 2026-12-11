@@ -637,10 +637,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global Private Limited');
-$pdf->SetTitle('Certificate');
-$pdf->SetSubject('Varkly Global Private Limited');
-$pdf->SetKeywords('Varkly Global Private Limited, PDF, example, test, guide');
+$pdf->SetAuthor('Varkly Global');
+$pdf->SetTitle('CERTIFICATE');
+$pdf->SetSubject('Varkly Global');
+$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -762,7 +762,7 @@ $html = '<br><br><br><br><p  style="text-align: center; text-justify: inter-word
     </td>
     </tr>
     </table>'
-        . '<br><br><font size="12" text-align: center;>VGPL Certify that</font><br>'
+        . '<br><br><font size="12" text-align: center;>V.A.R.K.L.Y GLOBAL Certify that</font><br>'
         . '<font size="12" text-align: center;> the management system of above organisation has been assessed <br>and found to be in compliance with the requirements of the</font><br><p>'
         . '<p  style="text-align: center; text-justify: inter-word; padding-bottom:10px" ><font size="18" text-align: center;><u>STANDARD</u></font><br>'
         . '<font size="18" text-align: center;><b>' . $standardDisplay . '</b></font><br>'
@@ -772,7 +772,7 @@ $html = '<br><br><br><br><p  style="text-align: center; text-justify: inter-word
         . $reviewSt. '<br><font size="11" text-align: center;>' . $saII
         . '<br><font size="10" text-align: center;>Note: This certificate will reissue after each assessment for next due and continuity of compliance
 </font><br>'
-        . '<br><p  style="text-align: justify; text-justify: inter-word;"><font size="12" text-align: center;><b> For and on behalf of VGPL</b></font><br><br><br><br>'
+        . '<br><p  style="text-align: justify; text-justify: inter-word;"><font size="12" text-align: center;><b> For and on behalf of V.A.R.K.L.Y GLOBAL</b></font><br><br><br><br>'
         . '<br><font size="10" text-align: center;>  Managing Director</font><br>'
         . '<font size="10" text-align: center;>  Revision No: ' . $certificateRevNo . '<br>  Date: ' . ($certificateRevDate ? date('d.m.Y', strtotime($certificateRevDate)) : '') . '</font><br><br></p>';
 // output the HTML content

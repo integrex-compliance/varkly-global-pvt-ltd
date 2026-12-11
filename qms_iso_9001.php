@@ -26,7 +26,7 @@
         } 
     </style> 
     <head>
-        <?php include './headSource.php'; ?>
+        <?php include __DIR__ . '/headsource.php'; ?>
     </head>
 
     <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
@@ -37,7 +37,7 @@
     <!-- Start Banner -->
     <div class="conatiner"> 
         <!-- background image -->
-        <img class="gfg" src="aitf globalImages/quality-iso-training-02.jpg"> 
+        <img class="gfg" src="aitfImages/quality-iso-training-02.jpg"> 
         <!-- title and tag line with button -->
     </div> 
     <!-- End Banner -->
@@ -170,6 +170,7 @@
                 <div class="col-md-9">
                     <div class="full">
                         <p>5 Days</p>
+                        <p style="font-size: 0.92rem; color: #6c757d; font-style: italic; margin-top: 10px;">The above duration training is customised as per organizational need. Please contact us in case of requirement.</p>
                     </div>
                 </div>
             </div>
@@ -180,5 +181,3 @@
     <?php include './footerSource.php'; ?>
 </body>
 </html>
-
-

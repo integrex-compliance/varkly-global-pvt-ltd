@@ -3,6 +3,7 @@
 
 
 
+/**
  * @package com.tecnick.tcpdf
  * @abstract TCPDF - Example: Custom Header and Footer
  * @author Nicola Asuni
@@ -24,15 +25,14 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 17, 5, 40, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
+        // Logo
+        $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
@@ -62,10 +62,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('AITF');
 $pdf->SetTitle('Reminder/Intimation');
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('AITF');
+$pdf->SetKeywords('AITF, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -161,7 +161,7 @@ $html = '<span style="text-align:justify;">'
     <br>
     <br><br><br><br><br><span>Thanks & regards,</span>
     <br><br><br><br>(STO)
-    <br>(Varkly Global)
+    <br>(AITF Management Certification Ltd.)
     
 </font></p></span>';
 $contactEmail = explode(',',$customer['email_id']);
@@ -174,28 +174,59 @@ $pdf->writeHTML($html, true, false, true, false, '');
 //$pdf->Output('reminder.pdf', 'I');
 $pdf->Output(__DIR__ . '/notification/'.$otp.'reminder.pdf', 'F');
 
-$body = '<html><body><p>Dear Sir / Mam,</p>'
-        . '<p>Your Reminder due notification has been sent, please find an attachment.</p>'
-        . '<p>Thanks,</p>'
-        . '<p>Varkly Global</p>'
-        . '<body></html>';
+$body = '<html><body style="font-family: Arial, sans-serif; font-size: 14px; color: #333333; line-height: 1.6; padding: 15px;">'
+        . '<p>Dear <strong>' . htmlspecialchars($customer['customer_name']) . '</strong> Team,</p>'
+        . '<p>Please find attached the reminder letter regarding the due audit for your organization.</p>'
+        . '<div style="margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 18px;">'
+        . '<p style="margin: 0 0 6px; color: #475569;">Regards,</p>'
+        . '<p style="margin: 0; line-height: 1.45;">'
+        . '<strong>AITF Management Certification Limited.</strong><br>'
+        . '<strong>QCI-NABCB Accredited Certification Body.</strong><br><br>'
+        . '<strong>Authorised Signatory</strong>'
+        . '</p>'
+        . '</div>'
+        . '<div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px 20px; font-size: 12px; color: #64748b; line-height: 1.5; margin-top: 24px; border-radius: 4px;">'
+        . '<strong>AITF Management Certification Limited</strong><br>'
+        . 'Devi Indrayani, Wing B-26, Near IT Park, Talawade, Pune &ndash; 411062, Maharashtra, India<br>'
+        . 'Email: <a href="mailto:certification@aitf.co.in" style="color: #2563eb; text-decoration: none;">certification@aitf.co.in</a> | Website: <a href="https://www.aitf.co.in" target="_blank" style="color: #2563eb; text-decoration: none;">www.aitf.co.in</a>'
+        . '</div>'
+        . '</body></html>';
 
-require 'PHPMailer/PHPMailerAutoload.php';
+
+$phpMailerAutoloadCandidates = array(
+    __DIR__ . '/PHPMailer/PHPMailerAutoload.php',
+    __DIR__ . '/phpmailer/PHPMailerAutoload.php',
+    __DIR__ . '/PHPMailerAutoload.php',
+);
+$phpMailerAutoloadLoaded = false;
+foreach ($phpMailerAutoloadCandidates as $phpMailerAutoloadPath) {
+    if (file_exists($phpMailerAutoloadPath)) {
+        require_once $phpMailerAutoloadPath;
+        $phpMailerAutoloadLoaded = true;
+        break;
+    }
+}
+if (!$phpMailerAutoloadLoaded) {
+    throw new Exception('PHPMailer autoload not found');
+}
+
+require_once __DIR__ . '/include/env_helper.php';
+$mailConfig = aitf_get_mail_config();
 
 $email = new PHPMailer;
 $email->IsSMTP();
-$email->Host='smtp.gmail.com';
-$email->Port=587;
-$email->SMTPAuth=true;
-$email->SMTPSecure='tls';
-$email->Username='varklyglobal@gmail.com';
-$email->Password='intimation@123';
-$email->setFrom('varklyglobal@gmail.com');
-$email->addReplyTo('varklyglobal@gmail.com');
+$email->Host = $mailConfig['host'];
+$email->Port = $mailConfig['port'];
+$email->SMTPAuth = ($mailConfig['username'] ?? '') !== '' && ($mailConfig['password'] ?? '') !== '';
+$email->SMTPSecure = $mailConfig['secure'];
+$email->Username = $mailConfig['username'];
+$email->Password = $mailConfig['password'];
+$email->setFrom('aitfintimation@gmail.com');
+$email->addReplyTo('aitfintimation@gmail.com');
 $email->Subject = 'Withdrawal Reminder For '.$servicedesc.' - '.$customer['customer_name'];
 $email->Body = $body;
 $email->isHTML(true);
-$email->addCC('varklyglobal@gmail.com');
+$email->addCC('aitfmcl@gmail.com');
 foreach($contactEmail as $e)
 {
     if($e != NULL)
@@ -223,5 +254,3 @@ header("Location: intimationLetter.php");
 //============================================================+
 // END OF FILE
 //============================================================+
-
-

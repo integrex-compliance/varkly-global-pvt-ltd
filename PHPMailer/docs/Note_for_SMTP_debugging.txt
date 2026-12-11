@@ -15,6 +15,3 @@ $mail->SMTPDebug = 1; ... will echo errors and server responses
 $mail->SMTPDebug = 2; ... will echo errors, server responses and client messages
 
 And finally, don't forget to disable debugging before going into production.
-
-
-

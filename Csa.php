@@ -177,24 +177,30 @@ class MYPDF extends TCPDF {
             $this->SetAlpha(1);
         }
 
-        // Logo on the right side
+        // Logo on the right side (as in reference letterhead)
         $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
         if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 180, 2.5, 15, 15, 'PNG', '', 'T', false, 500, '', false, false, 0, false, false, false);
+            $this->Image($logoFile, 180.5, 2.5, 13.5, 13.5, 'PNG', '', 'T', false, 500, '', false, false, 0, false, false, false);
         }
 
-        // Company Name - Centered, uppercase, serif bold, slate-blue (#6B82A6)
-        $this->SetFont('times', 'B', 18);
+        // Company Name - Left aligned, uppercase, serif bold, slate-blue (#6B82A6)
+        $this->SetFont('times', 'B', 15);
         $this->SetTextColor(107, 130, 166);
-        $this->SetXY(0, 3.5);
-        $this->Cell($this->getPageWidth(), 7.5, 'VARKLY GLOBAL PRIVATE LIMITED', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetXY(15, 3.5);
+        $this->Cell(155, 5.5, 'VARKLY GLOBAL PRIVATE LIMITED', 0, false, 'L', 0, '', 0, false, 'T', 'M');
 
-        // Form Title in place of address - Centered, black
-        $this->SetFont('helvetica', 'B', 13);
-        $this->SetTextColor(0, 0, 0);
-        $this->SetXY(0, 11.5);
-        $this->Cell($this->getPageWidth(), 6, 'CERTIFICATION SERVICE AGREEMENT', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        // Address - 2 lines, Left aligned, gray/charcoal (#555555)
+        $this->SetFont('helvetica', '', 7.2);
+        $this->SetTextColor(85, 85, 85);
+        $this->SetXY(15, 9.2);
+        $this->Cell(155, 3.2, 'Registered Office: Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar,', 0, false, 'L', 0, '', 0, false, 'T', 'M');
 
+        $this->SetXY(15, 12.4);
+        $this->Cell(155, 3.2, 'Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, Maharashtra, India.', 0, false, 'L', 0, '', 0, false, 'T', 'M');
+
+        // Divider Line across page width (below both address and logo)
+        $this->SetLineStyle(array('width' => 0.5, 'color' => array(130, 130, 130)));
+        $this->Line(15, 16.8, 195, 16.8);
         $this->SetTextColor(0, 0, 0);
 
 //        $this->Line(10, 10, $this->getPageWidth() - 10, 10);
@@ -221,10 +227,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('VGPL Private Limited');
+$pdf->SetAuthor('Varkly Global Private Limited');
 $pdf->SetTitle('CERTIFICATION SERVICE AGREEMENT');
-$pdf->SetSubject('VGPL Private Limited');
-$pdf->SetKeywords('VGPL Private Limited, PDF, certification service agreement');
+$pdf->SetSubject('Varkly Global Private Limited');
+$pdf->SetKeywords('Varkly Global Private Limited, PDF, certification service agreement');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -237,7 +243,7 @@ $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
 $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
 
 // set margins
-$pdf->SetMargins(PDF_MARGIN_LEFT, 19, 5);
+$pdf->SetMargins(PDF_MARGIN_LEFT, 15, 5);
 $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
 $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
 
@@ -260,7 +266,8 @@ $pdf->SetFont('helvetica', '', 9.5);
 // add a page
 $pdf->AddPage();
 
-$html = '<br><p  style="text-align: justify; text-justify: inter-word;"><font size="10"><b>To-</b> ' . $orgName . '
+$html = '<br><div style="text-align:center;"><font size="12" color="#21b8b8"><b>CERTIFICATION SERVICE AGREEMENT</b></font></div><br>
+    <p  style="text-align: justify; text-justify: inter-word;"><font size="10"><b>To-</b> ' . $orgName . '
     <p><b>Address: </b>' . $address . '
     <br>
     ' . $certificationRow . '
@@ -268,7 +275,7 @@ $html = '<br><p  style="text-align: justify; text-justify: inter-word;"><font si
     <br>
     <br>
    
-    <br>1. 	Information about VGPL (this abbreviation used in entire agreement on behalf of Varkly Global Private Limited.)
+    <br>1. 	Information about V.A.R.K.L.Y. (this abbreviation used in entire agreement on behalf of Varkly Global Private Limited.)
 
     <br>
     <br>2. STRATEGY
@@ -312,7 +319,7 @@ $html = '<br><p  style="text-align: justify; text-justify: inter-word;"><font si
 Sincerely, <br><br>
 <b>Kajal Shirsat</b><br>
 <b>Managing Director</b><br>
-<b>VGPL</b>
+<b>Varkly Global</b>
     </font>
 </p>
 ';
@@ -333,15 +340,15 @@ $pdf->AddPage();
 //html content Start Here
 
 $html = '<br>
-     <p  style="text-align: justify; text-justify: inter-word;"><font size="9"><b>1.<u>Information about certification &amp; VARKLY GLOBAL PRIVATE LIMITED</u></b>:<br>
+     <p  style="text-align: justify; text-justify: inter-word;"><font size="9"><b>1.<u>Information about certification &amp; V.A.R.K.L.Y. GLOBAL (Varkly Global)</u></b>:<br>
     
-     <br>VGPL is pleased to introduce itself as an assessment agency. Established on January 25th, 2025, VGPL is a Private limited company functioning as a management certification assessment organization. With a team of qualified and experienced auditors, VGPL aims to provide necessary support to industry and service organizations in achieving their goals towards<b> <i>"Excellence in Quality and Continual Improvement"</i></b>
+     <br>Varkly Global is pleased to introduce itself as an assessment agency. Established on January 25th, 2025, Varkly Global is a Private limited company functioning as a management certification assessment organization. With a team of qualified and experienced auditors, varkly Global aims to provide necessary support to industry and service organizations in achieving their goals towards<b> <i>"Excellence in Quality and Continual Improvement"</i></b>
      <br>
-     <br><b>VGPL </b> is established with plan as a certification body with its main objectives to safeguard life, property, and environment through Impartial, Independent and value-added assessment as per international standards like ISO 9001 (QMS)
+     <br><b>Varkly Global </b> is established with plan as a certification body with its main objectives to safeguard life, property, and environment through Impartial, Independent and value-added assessment as per international standards like ISO 9001 (QMS), ISO14001 (EMS), and ISO 45001 (OHSMS).
      <br>
      <br><b>Policy</b>
      <br>
-     <br>The VGPL is committed to provide assessment service for management certification to its clients as per the
+     <br>The Varkly Global is committed to provide assessment service for management certification to its clients as per the
         requirements specified by ISO/IEC 17021 and accreditation board guidelines.
      <br>
      <br>We are also committed to comply all applicable legal and other pertinent requirements, and protect the interests
@@ -382,13 +389,13 @@ $html = '<br>
   
     
     <p style="text-align: justify; text-justify: inter-word;">4.<b><u>MANAGEMENT SYSTEM ASSESSMENT AGREEMENT</u></b><br><font size="9">4.1.<u>The Services</u>
-       <br>VGPL agrees to provide the assessment services to its clients related 
+       <br>Varkly Global GLOBAL agrees to provide the assessment services to its clients related 
        with the scope of work to a management system certification and section 8 – Fees structure. In the execution
-       of services VGPL shall act as independent facilitator and auditors.
+       of services Varkly Global shall act as independent facilitator and auditors.
        The services will include audit of client business operation, business related documents and working site/s. 
        prior to the commencement of services, dates and the schedule for the execution of the services shall be 
-       communicated in writing.Subsequent to the audit by VGPL, VGPL will issue a report. The report will provide 
-       result and summary of the assessment made by VGPL along with findings and areas of improvements if any.
+       communicated in writing.Subsequent to the audit by Varkly Global, Varkly Global will issue a report. The report will provide 
+       result and summary of the assessment made by Varkly Global along with findings and areas of improvements if any.
 ';
 
 
@@ -407,76 +414,76 @@ $pdf->AddPage();
 $html = '
         <br><br>
        <br>4.2.<u>Warranty</u>
-       <br> VGPL ensures that the services shall be free from errors or defects. Any documented error or defect in 
-       the service will be corrected by VGPL within a reasonable period of time at VGPL’s expense. The said error 
-       or defect is not attributable to client for reasonable action of VGPL relying on Information provided by 
-       client and that VGPL is notified of said error or defect within 60 – sixty- days after completion of the 
+       <br>Varkly Global ensures that the services shall be free from errors or defects. Any documented error or defect in 
+       the service will be corrected by Varkly Global within a reasonable period of time at Varkly Global’s expense. The said error 
+       or defect is not attributable to client for reasonable action of Varkly Global relying on Information provided by 
+       client and that Varkly Global is notified of said error or defect within 60 – sixty- days after completion of the 
        relevant element of the service.
        <br>4.3.<u>Obligation</u>
-        <br>In consideration of the satisfactory services provided, Client shall pay to VGPL as per agreed price based on this agreement 
+        <br>In consideration of the satisfactory services provided, Client shall pay to Varkly Global as per agreed price based on this agreement 
         as detailed in section 8 - Fees structures.
-            Client shall use its best endeavors to co-operate with VGPL in order to facilitate the performance of the 
-            services, hereunder ensure that VGPL without undue delay, receives all relevant Information and documentation 
-            needed to perform the services and that VGPL\'s representative(s) is provided with necessary access to all work 
+            Client shall use its best endeavors to co-operate with Varkly Global in order to facilitate the performance of the 
+            services, hereunder ensure that Varkly Global without undue delay, receives all relevant Information and documentation 
+            needed to perform the services and that Varkly Global\'s representative(s) is provided with necessary access to all work 
             sites.
-        Client acknowledges that VGPL is an independent third party and that decisions concerning execution of the 
-        services may be taken at VGPL\'s discretion. Client confirms that it shall not in any way attempt to 
-        influence the execution of the services and/or VGPL in a manner, which may jeopardize VGPL\'s independence, 
+        Client acknowledges that Varkly Global is an independent third party and that decisions concerning execution of the 
+        services may be taken at Varkly Global\'s discretion. Client confirms that it shall not in any way attempt to 
+        influence the execution of the services and/or Varkly Global in a manner, which may jeopardize Varkly Global\'s independence, 
         integrity or its role.
-        When VGPL representatives are at client premises, client shall provide all adequate safety measures to 
+        When Varkly Global representatives are at client premises, client shall provide all adequate safety measures to 
         ensure working environment is safe and in accordance with all relevant legislation. Client shall indemnify, 
-        defend and hold VGPL harmless from all costs, expenses and/or claims incurred by VGPL as a direct 
+        defend and hold Varkly Global harmless from all costs, expenses and/or claims incurred by Varkly Global as a direct 
         consequence of client\'s failure to fulfill its obligations.
         <br>4.4.<u>Timing and Progress of the services</u>
-        <br>VGPL shall provide to client with a suggested time audit notification and assessment plan, including dates and 
+        <br>Varkly Global shall provide to client with a suggested time audit notification and assessment plan, including dates and 
         Sites for the execution of the services. When audit notification is accepted by client with its duly authorised signature, such 
         time schedule and assessment plan will form an incorporated part of this agreement. In case of any 
-        postponement or agreed changes VGPL and client shall agree on a revised time schedule and assessment 
+        postponement or agreed changes Varkly Global and client shall agree on a revised time schedule and assessment 
         plan as soon as possible to replace the previous one as an integrated part of this agreement.
-            VGPL shall execute the services according to the agreed lime schedule and assessment plan. 
-            VGPL  shall execute the services with due progress and keep informed to client of the progress of the services.
+            Varkly Global shall execute the services according to the agreed lime schedule and assessment plan. 
+            Varkly Global  shall execute the services with due progress and keep informed to client of the progress of the services.
             <br><u>4.5. Postponement of Services</u>
 <br>Client may postpone execution of the services as agreed in the time schedule and assessment plan, upon prior 
-written notice to VGPL (hereinafter referred to as notice of postponement).
-Subject only to force majeure (clause 4.11) and in the event that notice of postponement is received by VGPL later 
-than 7 (seven) days prior to the agreed date of Service, VGPL may entitled to 1 (one) manday rate if postponement 
+written notice to Varkly Global (hereinafter referred to as notice of postponement).
+Subject only to force majeure (clause 4.11) and in the event that notice of postponement is received by Varkly Global later 
+than 7 (seven) days prior to the agreed date of Service, Varkly Global may entitled to 1 (one) manday rate if postponement 
 happen as compensation for the postponement.
-In case of postponement of any audit from VGPL due to certain unavoidable circumstances other than force majeure 
-clause at 4.11, in that case VGPL will mutually agree with client the desired audit date .
+In case of postponement of any audit from Varkly Global due to certain unavoidable circumstances other than force majeure 
+clause at 4.11, in that case Varkly Global will mutually agree with client the desired audit date .
 
 <br>4.6.<u>Duration &amp;Termination</u>
 <br>This agreement shall remain in full force and effect until terminated by one of the party giving the other 
 no less than 3 weeks prior written notice to that effect.
-In the event of termination by client with no fault of VGPL at any stage of certification process, Client shall 
-pay VGPL the value as per agreed fees structure as detailed in section 8 of this agreement.
+In the event of termination by client with no fault of Varkly Global at any stage of certification process, Client shall 
+pay Varkly Global the value as per agreed fees structure as detailed in section 8 of this agreement.
 
 <br>4.7.<u>Confidentiality</u>
-<br>VGPL undertakes that both for the duration of this agreement and after its termination it will;
-<br>a) preserve and cause all VGPL personnel and sub-contractors to preserve the secrecy of any confidential information;
+<br>Varkly Global undertakes that both for the duration of this agreement and after its termination it will;
+<br>a) preserve and cause all Varkly Global personnel and sub-contractors to preserve the secrecy of any confidential information;
 
 <br>b) not disclose to any third party any confidential information except with client&#39;s prior, written consent;
-<br>c) not use any confidential information other than for the purpose for which it has been disclosed to VGPL.
+<br>c) not use any confidential information other than for the purpose for which it has been disclosed to Varkly Global.
 <br>
 <u>The undertaking in this clause 4.7 shall continue only insofar as the Confidential Information in question is not;</u>
-<br>a) at the time of disclosure already in the possession of VGPL, or
-<br>b) received by VGPL from a third party with the right to disclose such Information, or
-<br>c) now or later in the public domain, other than by an unauthorized act of VGPL, or
+<br>a) at the time of disclosure already in the possession of Varkly Global, or
+<br>b) received by Varkly Global from a third party with the right to disclose such Information, or
+<br>c) now or later in the public domain, other than by an unauthorized act of Varkly Global, or
 <br>d) required to be disclosed by public authorities in accordance with applicable law, or
 <br>e) Required to be disclosed by the relevant accreditation authority.
 <br><br>Irrespective of the provisions in this clause 4.7 and clause 4.8 (Intellectual property rights), Client 
-hereby authorises VGPL to use confidential information for statistical- and analytical purposes, even when such 
+hereby authorises Varkly Global to use confidential information for statistical- and analytical purposes, even when such 
 statistics and analysis will be published, always provided that such confidential information is made anonymous.
 <br><br>4.8.<u>Intellectual property rights</u>
-<br>Neither Client nor VGPL shall have the right of use other than for the purpose of and in accordance with this 
+<br>Neither Client nor Varkly Global shall have the right of use other than for the purpose of and in accordance with this 
 agreement of any patent, copyright, proprietary right or confidential know how or trademark provided by the other 
 party.
-<br><br>All rights of title to, copyright in and ownership of any items which VGPL provides in relation to the services 
+<br><br>All rights of title to, copyright in and ownership of any items which Varkly Global provides in relation to the services 
 which are merely supplemented, enhanced, modified or adapted in the course of the services or any such item 
-developed by VGPL outside the agreement shall remain with VGPL.
-Client shall save, indemnify, defend and hold harmless to VGPL from all claims, losses, damages, costs 
+developed by Varkly Global outside the agreement shall remain with Varkly Global.
+Client shall save, indemnify, defend and hold harmless to Varkly Global from all claims, losses, damages, costs 
 (including legal costs), expenses and liabilities of every kind arising out of any alleged infringement of any 
 patent or proprietary or protected right arising out of or in connection with the execution of the obligations of 
-VGPL under this agreement or the use by VGPL of any Information, material or data supplied by client.
+Varkly Global under this agreement or the use by Varkly Global of any Information, material or data supplied by client.
 </p>
 ';
 
@@ -494,7 +501,7 @@ $html = '<br>
 <p style="text-align: justify; text-justify: inter-word;"><font size="9">
  
 <br>4.9.<u>Payment</u>
-<br>Client shall pay the agreement price and all other payments agreed herein to VGPL. Government tax and levies 
+<br>Client shall pay the agreement price and all other payments agreed herein to Varkly Global. Government tax and levies 
 will be charged as per prevailing rates at the time of execution of services. Payment shall be made within 30 days 
 after issuance of the invoice. For late payment interest will be charged at a rate of 10% per month or part thereof.
 <br>4.10.<u>Indemnities and limitation of liabilities</u> 
@@ -504,17 +511,17 @@ of production, loss of product, loss of use and loss of revenue, profit or antic
 related to the performance of the agreement and whether or not such losses were foreseeable at the time of entering 
 into the agreement.
 
-<br>VGPL shall be responsible for and shall save, indemnify, defend and hold harmless from and against all claims, 
+<br>Varkly Global shall be responsible for and shall save, indemnify, defend and hold harmless from and against all claims, 
 losses, damages, costs (Including legal costs) expenses and liabilities in the respect of:
-<br>a. loss or damage to property whether owned, hired, leased or otherwise provided by VGPL arising from or 
+<br>a. loss or damage to property whether owned, hired, leased or otherwise provided by Varkly Global arising from or 
 relating to the performance of the agreement; and
-<br>b. personal injury Including death or disease to any person employed by VGPL arising from or relating to the 
+<br>b. personal injury Including death or disease to any person employed by Varkly Global arising from or relating to the 
 performance of the agreement; and
 <br>c. personal injury Including death or diseases or loss of or damage to the property of any third party to the 
 extent that any such injury, loss or damage is caused by the negligence or breach of duty (whether statutory or 
-otherwise) of VGPL.
+otherwise) of Varkly Global.
 <br>
-<br>Client shall be responsible for and shall save, indemnify, defend and hold harmless VGPL from and against all 
+<br>Client shall be responsible for and shall save, indemnify, defend and hold harmless Varkly Global from and against all 
 claims, losses, damages, costs (Including legal costs) expenses and liabilities in respect of:
 <br>a. loss or damage to property of client group whether owned, hired, leased or otherwise provided by client 
 arising from or relating to the performance of the agreement; and
@@ -525,10 +532,10 @@ arising from or relating to the performance of the agreement; and
     (whether statutory or otherwise) of client group.
     <br>d. d.	Subject to clause 4.6 (Termination) and except to the extent of any agreed liquidated damages 
     (Including any predetermined termination fees) provided for in the agreement, client shall save, identify, defend 
-    and hold harmless to VGPL.
+    and hold harmless to Varkly Global.
 
-    <br>Subject only to the indemnities given in this Clause 4.10, VGPL\'s maximum cumulative liability arising out 
-        of or related this agreement shall be limited to an amount equal to 5 - five - times the fee paid to VGPL 
+    <br>Subject only to the indemnities given in this Clause 4.10, Varkly Global\'s maximum cumulative liability arising out 
+        of or related this agreement shall be limited to an amount equal to 5 - five - times the fee paid to Varkly Global 
         by client under this agreement for the relevant plan of the services or INR 100,000 (or the equivalent 
         thereto), whichever is the less,
 <br>All exclusions and indemnities given under clause 4.10 shall apply irrespective of cause and notwithstanding
@@ -554,12 +561,12 @@ party may reasonably require completing the services.
 <br><i>This agreement shall be governed and considered in accordance with the laws of India.</i>
 <br>Any dispute arising in relation to or as a consequence of this agreement, which cannot be settled amicably 
 through negotiations between the parties, shall be subject to the courts of Pune, India.
-<br>4.14.<u>Publication and use of VGPL and Accreditation mark</u>
+<br>4.14.<u>Publication and use of Varkly Global and Accreditation mark</u>
 <br>a.	The valid certificate holder may publish a complete copy of the actual certificate of conformity.
 <br>b.	The certificate of conformity may only be used in advertisements or brochures in complete reproduction.
-<br>c.	Client may provide copies of audit reports issued by VGPL to interested third parties, but only in their entirety.
-<br>d.	The Client required to conforms to the requirements of VGPL when making reference to its certification status in communication media such as the internet, brochures or advertising, or other documents,
-<br>e.  If statements published by the holder of a certificate are found to be misleading or incorrect, they are to be retracted after written notification by VGPL.
+<br>c.	Client may provide copies of audit reports issued by Varkly Global to interested third parties, but only in their entirety.
+<br>d.	The Client required to conforms to the requirements of Varkly Global when making reference to its certification status in communication media such as the internet, brochures or advertising, or other documents,
+<br>e.  If statements published by the holder of a certificate are found to be misleading or incorrect, they are to be retracted after written notification by Varkly Global.
 <br>f.	Client shall not use or permit to use of a certification document or any part thereof in a misleading manner.
 <br>g.	Upon suspension or withdrawal of its certification, client shall discontinues its use of all advertising matter that contains a reference to certification.
 </font></p>';
@@ -577,28 +584,28 @@ $pdf->lastPage();
 // add a page
 $pdf->AddPage();
 
-$html = '<p  style="text-align: justify; text-justify: inter-word;">
-h.	Client required to amends all advertising matter if scope of certification has been reduced,
+$html = '<br><p  style="text-align: justify; text-justify: inter-word;">
+<br>h.	Client required to amends all advertising matter if scope of certification has been reduced,
 <br>i.	Reference to the certificate of conformity can be made; this should however, not be done in such a way as to imply that products, services or process is certified.
 <br>j.	Also does not imply that the certification applies to activities that are outside the scope of certification.
-<br>k.	Does not use certification in such a manner that would bring the VGPL and/or certification system into disrepute and lose public trust.
-<br>The holder of a certificate of conformity may provide copies of audit reports issued by VGPL to 
+<br>k.	Does not use certification in such a manner that would bring the Varkly Global and/or certification system into disrepute and lose public trust.
+<br>The holder of a certificate of conformity may provide copies of audit reports issued by Varkly Global to 
 interested third parties, but only in their entirety.
 <br>If statements published by the holder of a certificate are found to be misleading or incorrect, they are to 
-be retracted after written notification by VGPL.  
+be retracted after written notification by Varkly Global.  
  
 <br>4.15.<u>Complaints regarding certified companies</u>
-<br>In case VGPL receives written complaints in relation to the certified management system from a third party, 
-VGPL has an obligation to investigate the cause of the complaint. The holder of the certificate is obliged to give 
-assistance to the extent found necessary by VGPL.
+<br>In case Varkly Global receives written complaints in relation to the certified management system from a third party, 
+Varkly Global has an obligation to investigate the cause of the complaint. The holder of the certificate is obliged to give 
+assistance to the extent found necessary by Varkly Global.
  
 <br>4.16.<u>Initial certification</u>
-<br>The initial certification includes site/s audit (Stage 1 and Stage 2), document review may conduct at VGPL 
+<br>The initial certification includes site/s audit (Stage 1 and Stage 2), document review may conduct at Varkly Global 
 office or during stage 1 audit (onsite visit) with the purpose to determine the level of implementation of the 
 management system in order to find out readiness of the client for stage 2 and planning of stage 2. During stage 
-1 audit if any significant changes occurred that may impact to the management system then VGPL is considering the 
+1 audit if any significant changes occurred that may impact to the management system then Varkly Global is considering the 
 needs to repeat all or part of stage 1 i.e. stage 1 may lead to postponement or cancellation of stage 2 audit. 
-Further in affirmatives VGPL conducts (Stage 2) audit at client’s premises to determine the conformity of client 
+Further in affirmatives Varkly Global conducts (Stage 2) audit at client’s premises to determine the conformity of client 
 management system including its effectiveness. However intervals between stage 1 and stage 2 shall not exceeds six 
 months.
 
@@ -612,35 +619,35 @@ made during corrective actions, changes in organisation, changes in process, sco
 <br>4.19.<u>Special audit</u>
 <br>Perform in the circumstances of following:
 <br>- If client had made a significant change in his management system.
-<br>- If client wishes to extend existing scope of certified by VGPL.
+<br>- If client wishes to extend existing scope of certified by Varkly Global.
 <br>- If there is evidence that client’s management system is not adequately implemented and any valid third party 
-complaint to VGPL against certified client.
+complaint to Varkly Global against certified client.
 <br>4.20.<u>Recertification</u>
 <br>Performed during every cycle of three years of certification. (Before expiry of current certificate). 
 Recertification would be considered the performance of the management system over the most recent certification 
 cycle and the review of previous surveillance audit reports of client. Upon cancellation or interruption or in case 
-the fails to restore the re-certification, client has to apply for new certification, VGPL shall be entitled to 
+the fails to restore the re-certification, client has to apply for new certification, Varkly Global shall be entitled to 
 fees as detailed in the agreement.
 <br>
 <br><b>5. COMPLAINT &amp; APPEALS</b>
 
 <br>5.1.<u>Complaint</u>
-<br>Complaint can be made to Director of VGPL regarding functioning of VGPL in writing. VGPL will deal with the 
-complaint if valid and investigate as per VGPL procedure. The outcome will be communicated to complainer.
+<br>Complaint can be made to Director of Varkly Global regarding functioning of Varkly Global in writing. Varkly Global will deal with the 
+complaint if valid and investigate as per Varkly Global procedure. The outcome will be communicated to complainer.
 <br>In case of complaints relevant to public interest, the certified organization and the complainant shall be 
 consulted and if felt necessary information about the subject matter of the com-plaint as well as its solution and 
 resolution will be made available for public viewing.
 
 <br>5.2.<u>Appeals</u>
-<br>Appeals against the decisions taken by VGPL concerning the non-issuance, suspension or withdrawal of 
-certification. VGPL will deal and decision will communicate to the appealer.
+<br>Appeals against the decisions taken by Varkly Global concerning the non-issuance, suspension or withdrawal of 
+certification. Varkly Global will deal and decision will communicate to the appealer.
 <br>
 <br><b>6.SUSPENSION, WITHDRAWAL AND CANCELLATION OF CERTIFICATE</b>
 <br>In case of following cl. 6.1, 6.2, 6.3 the client\'s management system certification will invalid and client 
-shall refrain from further promotion of its certification. VGPL may make the status of the certification publicly 
+shall refrain from further promotion of its certification. Varkly Global may make the status of the certification publicly 
 available and shall take any other measures it deems appropriate.
 <br>6.1.<u>Suspension</u> 
-<br>- VGPL shall suspend certification in cases when, for example,  a certified client\'s management system
+<br>- Varkly Global shall suspend certification in cases when, for example,  a certified client\'s management system
 has persistently or seriously failed to meet certification requirements, including requirements for the 
 effectiveness of the management system, Periodical surveillance audit not complied as per agreed frequency
 <br>- Requested corrective actions are not performed within agreed time limits;
@@ -661,9 +668,9 @@ $pdf->AddPage();
 
 $html = '<br><p  style="text-align: justify; text-justify: inter-word;">
 
-- The holder of the certificate neglects to inform VGPL about matters of vital importance for the certified management system.
-<br>- Failure to settle the outstanding dues due to VGPL in spite of several reminders.
-<br>During suspension period if the issue of suspension resolved then the suspension shall be revoke and VGPL. 
+- The holder of the certificate neglects to inform Varkly Global about matters of vital importance for the certified management system.
+<br>- Failure to settle the outstanding dues due to Varkly Global in spite of several reminders.
+<br>During suspension period if the issue of suspension resolved then the suspension shall be revoke and Varkly Global. 
 However the suspension would not exceed 6 months & will be resulted in to withdrawal or reducing the scope of 
 certification if cause of suspension not resolved. 
 <br>
@@ -674,25 +681,25 @@ certification if cause of suspension not resolved.
 <br>- if inadequate measures are taken by the certificate holder in case of suspension.
 <br><br>6.3.<u>Cancellation</u>
  <br>The certificate will be cancelled if the certificate holder does not wish to prolong the agreement.
- VGPL will withdraw/ cancel the certificate by informing the certificate holder in writing.
+ Varkly Global will withdraw/ cancel the certificate by informing the certificate holder in writing.
     <br>
 <br><b>7.MISCELLANEOUS</b>
-<br>7.1 The client shall Inform VGPL without delay, of matters that may affect the capability of the management 
+<br>7.1 The client shall Inform Varkly Global without delay, of matters that may affect the capability of the management 
 system to continue to fulfill the requirements of the standard used for certification. These include: legal, 
 commercial, organizational status or ownership, organization and management (e.g. key managerial, decision-making 
 or technical staff), contact address and sites, scope of operations under the certified management system, and 
 major changes to the management system and processes.
 <br><br>7.2 Facilitate scheduling and conducting of - 1) yearly surveillance audits. 2) audits at short notice to
-investigate complaints or in response to changes or as follow up on suspended clients, by VGPL. 3)  The first 
+investigate complaints or in response to changes or as follow up on suspended clients, by Varkly Global. 3)  The first 
 surveillance audit following the initial certification audit becomes due in the 10th month and the second 
 surveillance audit in the 22nd month after the date of conduct of initial certification audit. Client is required 
 to intimate sufficiently in advance for the dates of the surveillance audits. The date of the first surveillance 
 audit following the initial certification shall not be more than 12 months from the certification decision. Any 
-advance intimations or reminders, which VGPL may send to the client regarding the surveillance audits due, will be 
+advance intimations or reminders, which Varkly Global may send to the client regarding the surveillance audits due, will be 
 an act of courtesy and non-receipt of such intimations or reminders by the client shall not be accepted as a 
 justification by the client for any delay in the surveillance audits.
-<br><br>- Permit the presence of observers & trainee auditors if assigned by VGPL during an audit.
-<br>- Client shall permit assessors of the accreditation body to witness the audit being carried out by the VGPL 
+<br><br>- Permit the presence of observers & trainee auditors if assigned by Varkly Global during an audit.
+<br>- Client shall permit assessors of the accreditation body to witness the audit being carried out by the Varkly Global 
 assessors at the client\'s premises or to visit the client\'s premises independently as per the requirements of the
 accreditation body. The client shall make at its cost the necessary logistic arrangements including accommodation 
 and local travel for the accreditation body assessors. For the assessment like OHSMS, the individuals responsible for legal accountability, 
@@ -700,19 +707,19 @@ responsible for employee health monitoring, and relevant to health and safety ma
  <br><br>7.3 The planning of the audit e.g. mandays, audit scheduling- are based on the information provided by the 
  client at the time of submitting the application. For any changes in planning which may necessitate increase in the
  mandays requirement and / or visits to additional Site an additional amount will be charged, as will be decided by
- the VGPL.
- <br><br>7.4 VGPL issues the certificate based on the recommendation made by the audit team and subsequent review of
- the audit report by certification decision committee. VGPL shall have the right to ask for any further 
+ the Varkly Global.
+ <br><br>7.4 Varkly Global issues the certificate based on the recommendation made by the audit team and subsequent review of
+ the audit report by certification decision committee. Varkly Global shall have the right to ask for any further 
  clarifications from the client and/or make a follow-up visit, if necessary.
  <br><br>7.5 Changes to the applicable ISO 9000 standard series must be implemented by the client within the time 
- frame specified by VGPL\'s accreditation body in order to maintain certification. Secondly, the resultant changes 
- to the client\'s management system must be evaluated by VGPL for their adequacy and implementation.  
-<br><br>7.6 Once certified, VGPL may put up the client\'s certification status on its website or provide to any third party on request.
+ frame specified by Varkly Global\'s accreditation body in order to maintain certification. Secondly, the resultant changes 
+ to the client\'s management system must be evaluated by Varkly Global for their adequacy and implementation.  
+<br><br>7.6 Once certified, Varkly Global may put up the client\'s certification status on its website or provide to any third party on request.
 <br><br>7.7 In the events of multi-site certification (same management operate same management system at a 
 number of sites under controlled and administered centralisely with the same scope). Failure to maintain the system
 at any Site places the entire certification at the risk of being withdrawn.
-<br><br>7.8 Client shall inform VGPL without delay, of any serious incident or breach of regulation if observed or any such enquiry, investigation that necessitating the involvement of a competent regulatory authority. 
-In such case VGPL may conduct special audit on short intimation and after the assessment VGPL reserve its rights of potential suspension or withdrawal of the relevant certification like OHSMS, on the basis of audit observation.
+<br><br>7.8 Client shall inform Varkly Global without delay, of any serious incident or breach of regulation if observed or any such enquiry, investigation that necessitating the involvement of a competent regulatory authority. 
+In such case Varkly Global may conduct special audit on short intimation and after the assessment Varkly Global reserve its rights of potential suspension or withdrawal of the relevant certification like OHSMS, on the basis of audit observation.
 </p>
 ';
 
@@ -798,7 +805,7 @@ $html = '
 <tr>
         <td colspan="1" align="center" valign="certer" height="50">E. </td>
         <td colspan="8" valign="certer" height="50">Recertification :
-        <br>This fee will be quoted by VGPL prior to the expiration of current certification cycle with new agreement.
+        <br>This fee will be quoted by Varkly Global prior to the expiration of current certification cycle with new agreement.
         </td>
  
 </tr> 
@@ -819,7 +826,7 @@ $html = '
 </tr> 
 <tr>
         <td colspan="1" align="center" valign="certer" height="50">H. </td>
-        <td colspan="8" valign="certer" height="50">In the event of revision of standard and if transition required for existing certification while surveillance/re-certification/special audit, mandays will be applicable as per published guideline for transition process by VGPL on its website - www.varklyglobal.com
+        <td colspan="8" valign="certer" height="50">In the event of revision of standard and if transition required for existing certification while surveillance/re-certification/special audit, mandays will be applicable as per published guideline for transition process by Varkly Global on its website - www.varklyglobal.com
          </td>
  
 </tr> 
@@ -835,12 +842,12 @@ $html = '
         <br>
         <br>Client acceptance -Authorise sign with duly stamped
         </td>
-        <td colspan="4" >VARKLY GLOBAL PRIVATE LIMITED
+        <td colspan="4" >V.A.R.K.L.Y. GLOBAL
         <br>
         <br>
         <br>
         <br>
-        <br>( VGPL Authorised Signatory).
+        <br>V.A.R.K.L.Y. (Authorised Signatory).
         <br>
         </td>
  
@@ -870,7 +877,7 @@ $html = '<br>
  <br>The management system certification applies to the industrial and service sectors
  <br>
  <br>The scope of the certification service is to assess and certify that a management system 
- complies with the requirements of a specified standard and the VGPL Policies.
+ complies with the requirements of a specified standard and the Varkly Global Policies.
  <br>
  <br>The Management System Certification contains four main elements:
  <br>- review of the documented information (Stage 1 audit) conducted with an visit to the client\'s premises;
@@ -932,8 +939,8 @@ certificate of conformity with its appendices contains the following Information
         <br><b>•	Initial audit:</b>
         NC closer shall be carried out with verification of evidence within 90 days from the date of audit. 
         however in the event if additional time required for closer of any major nonconformity 
-        (i.e. verification and acceptance of implementation of corrections and corrective actions by VGPL) 
-        shall not exceed 6 months after the last day of stage 2, if it exceeds then VGPL required to conduct 
+        (i.e. verification and acceptance of implementation of corrections and corrective actions by Varkly Global) 
+        shall not exceed 6 months after the last day of stage 2, if it exceeds then Varkly Global required to conduct 
         another full stage 2 for recommend the certification, however full stage 2 audit shall be conducted 
         within 3 months. If this is not the case then the existing certification process will be terminated and 
         client has to apply for fresh certification.  
@@ -951,7 +958,7 @@ $pdf->lastPage();
 
 // add a page
 $pdf->AddPage();
-$html = '<p  style="text-align: justify; text-justify: inter-word;">
+$html = '<br><p  style="text-align: justify; text-justify: inter-word;">
         <b>•	Surveillance/ Recertification: </b>
        NC closer reviewed and accepted with verification of evidence within 90 days from the date of audit. 
        However in the event if additional time required for closer of any major nonconformity can be provide but
@@ -963,7 +970,7 @@ $html = '<p  style="text-align: justify; text-justify: inter-word;">
         verification of evidence on next audit. Time period for submission of action plan for minor NC is maximum 
         up to 90 days. however in the event if additional time required for verification and acceptance to clients 
         plan for corrections and corrective actions, shall not exceed 6 months after the last day of stage 2 If it 
-        exceeds then VGPL required conducting another onsite audit limited to NC closer for further recommend/ 
+        exceeds then Varkly Global required conducting another onsite audit limited to NC closer for further recommend/ 
         continuation for certification, however such verification shall be completed within next 3 months. 
         If this is not the case then the existing certification process will be terminated.
         <br><b>•	Surveillance/ Recertification: </b>
@@ -977,11 +984,12 @@ $html = '<p  style="text-align: justify; text-justify: inter-word;">
         <br>A certificate of compliance will be issued upon acceptance of the system documentation and when audit 
         results prove that the implementation of the system is in accordance with the requirement of applicable 
         standard and that nonconformities are cleared or answered to the satisfaction of the auditor.
-        <br>The Managing Director of the VGPL shall decide upon approval of the certification and sign the 
+        <br>
+        <br>The Managing Director of the Varkly Global shall decide upon approval of the certification and sign the 
         certificate of conformity. The certificate of conformity, dated on granted the certification decision, will 
         be given a validity period of three years, provided continued fulfillment of certification conditions.
         <br>
-        <br>A periodical audit plan will be agreed, specifying VGPL\'s further involvement during the validity period
+        <br>A periodical audit plan will be agreed, specifying Varkly Global\'s further involvement during the validity period
         
         <br><b>E.<u>Renewal of the certificate</u></b>
         
@@ -992,34 +1000,35 @@ $html = '<p  style="text-align: justify; text-justify: inter-word;">
         <br><b>F.<u>Audit team</u></b>
       
         <br>Initial, surveillance, and recertification audits are to be planned and performed by a lead auditor, who 
-        is qualified according to VGPL\'s qualification criteria. If necessary he may be assisted by one or more auditors.
+        is qualified according to Varkly Global\'s qualification criteria. If necessary he may be assisted by one or more auditors.
         <br>
         <br>In case of a periodical audit, the lead auditor may appoint an auditor to execute the audit on his own, under the 
         supervision of the lead auditor.
         
         <br>The audit team shall be composed in such a way that the necessary expertise is available in the team to 
-        cover the specific line of business of the auditee. In order to accomplish this, VGPL approved technical 
-        specialists may supplement the audit team. Such a specialist may be an VGPL employee or an advisor from
-        outside VGPL. It is the responsibility of the lead auditor to decide on the use of specialists in the audit 
+        cover the specific line of business of the auditee. In order to accomplish this, Varkly Global approved technical 
+        specialists may supplement the audit team. Such a specialist may be an Varkly Global employee or an advisor from
+        outside Varkly Global. It is the responsibility of the lead auditor to decide on the use of specialists in the audit 
         team.
         <br>
         <br><b>G.<u>Control of mark</u></b>
         
-        <br>Requirements to the use of the VGPL and accreditation authority marks are given in the guideline G 1.02 -
-        for client to use of logo (VGPL and accreditation mark) belonging to the certificate of conformity.
+        <br>Requirements to the use of the Varkly Global and accreditation authority marks are given in the guideline G 1.02 -
+        for client to use of logo (Varkly Global and accreditation mark) belonging to the certificate of conformity.
         <br>
         <br><b>H.<u> Stake holder committee (SHC) </u></b>
        
-        <br>VGPL has established a committee of experts. The members of the committee are representatives of the 
-        interested parties from industry. The committee evaluates and comments on the certification service quality and scope of VGPL\'s 
+        <br>Varkly Global has established a committee of experts. The members of the committee are representatives of the 
+        interested parties from industry. The committee evaluates and comments on the certification service quality and scope of Varkly Global\'s 
         management system certification services.
         <br>
         <br><b>I.<u>Confidentiality and independence</u></b>
         
         <br>Confidentiality is committed and facilitated through signed commitments by personnel and procedures 
         requiring limited controlled distribution of records and properly lockable facilities for archiving.
+        <br>
         <br>In addition to the restriction of the circulation of documents of the auditee and the certifying unit, 
-        VGPL wish to advise that any confidential Information arising from any contact, visit or audit will not be 
+        Varkly Global wish to advise that any confidential Information arising from any contact, visit or audit will not be 
         disclosed to any third party except where the auditee has agreed and when it is required by the 
         accreditation authority.<br>Members of the audit team, who have been involved in a company as employee or consultant in this field, 
         shall not participate in an audit of the same company for a period of minimum two years.

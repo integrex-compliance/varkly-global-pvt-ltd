@@ -10,7 +10,7 @@ include 'headersource.php';
     <meta name="keywords" content="" />
     <meta name="description" content="" />
     <!-- Favicon --> 
-    <link rel="shortcut icon" href="imageused/fav.ico">
+    <link rel="shortcut icon" href="aitfImages/favico/favicon.ico?v=4">
     <!-- this styles only adds some repairs on idevices  -->
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <!-- Google fonts - witch you want to use - (rest you can just remove) -->
@@ -23,7 +23,7 @@ include 'headersource.php';
         <a href="transition_g.php?msg=".urlencode("")>Transition guideline of ISO 9001:2015</a>&ensp; &ensp;  &ensp;  &ensp;  &ensp;
         <a href="NC_closure.php?msg=".urlencode("")>NC report & closure</a>&ensp; &ensp;  &ensp;  &ensp;  &ensp;
         <a href="use_of_logo.php?msg=".urlencode("")>Use Of Logo Guideline</a>&ensp; &ensp;  &ensp;  &ensp;  &ensp;
-        <a href="info_update.php?msg=".urlencode("")>Information updation form</a>&ensp; &ensp;  &ensp;  &ensp;  &ensp;
+        <a href="info-updation">Information updation form</a>&ensp; &ensp;  &ensp;  &ensp;  &ensp;
         <a href="circular_auditing_doc.php?msg=".urlencode("")>Circular regarding auditing documents</a></li> &ensp; &ensp;  &ensp;  &ensp;  &ensp;
     <a href="guidline_g_1_11.php?msg=".urlencode("")>Certification Process</a>&ensp; &ensp;  &ensp;  &ensp;  &ensp;
     <a href="auditor_guidline.php?msg=".urlencode("")>Guidline to auditors</a>
@@ -38,7 +38,7 @@ include 'headersource.php';
         <h2>Welcome Here!</h2>
 
 
-        <h2>Varkly Global guideline to auditors</h2>
+        <h2>AITF guideline to auditors</h2>
         <embed src="text/Guideline_to_auditor.pdf" width="800px" height="2100px">
         <div class="clearfix mar_top2"></div>
     </div>
@@ -51,12 +51,12 @@ include 'headersource.php';
         <div class="down_arrow"></div>
 
         <div class="one_third">
-            <div class="footer_logo">Varkly Global<i></i></div>
+            <div class="footer_logo">AITF<i></i></div>
             <ul class="address-liste">
-                <li class="icon1">Office No. F, Stilt Floor, Building C-3, Suryoday Complex, Kalbhornagar, Akurdi, Tahsil-Haveli, Dist-Pune-411019, Maharashtra, India</li>
-                <li class="icon2">8624942427</li>
-                <li class="icon3">8624942427</li>
-                <li class="icon4"><a href="mailto:varklyglobal@gmail.com">varklyglobal@gmail.com</a></li>
+                <li class="icon1">Devi Indrayani Wing B 26, Gat No. 382+3+4/1, Near IT Park,Talawade, Pune - 411 062,<br /> Maharashtra, India</li>
+                <li class="icon2">+020-65116677</li>
+                <li class="icon3">+020-65116677</li>
+                <li class="icon4"><a href="mailto:aitfmcl@gmail.com">aitfmcl@gmail.com</a></li>
             </ul>
         </div><!-- end section -->
 

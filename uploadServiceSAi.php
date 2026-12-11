@@ -11,7 +11,7 @@ include_once './dbConnect.php';
 class FileUploadsSAi {
     
     static function uploadFileInfoUpdateForm($file, $cid, $saiid) {
-        $uploaddir = 'vgdocs/serviceSAI/infoUpdate/'.$cid.'/'.$saiid.'/';
+        $uploaddir = 'uploads/serviceSAI/infoUpdate/'.$cid.'/'.$saiid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -26,7 +26,7 @@ class FileUploadsSAi {
     }
     
     static function uploadFileSignedNoti($file, $cid, $saiid) {
-        $uploaddir = 'vgdocs/serviceSAI/signedNoti/'.$cid.'/'.$saiid.'/';
+        $uploaddir = 'uploads/serviceSAI/signedNoti/'.$cid.'/'.$saiid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -41,7 +41,7 @@ class FileUploadsSAi {
     }
     
     static function uploadFileSignedCopy($file, $cid, $saiid) {
-        $uploaddir = 'vgdocs/serviceSAI/signedCopy/'.$cid.'/'.$saiid.'/';
+        $uploaddir = 'uploads/serviceSAI/signedCopy/'.$cid.'/'.$saiid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -56,7 +56,7 @@ class FileUploadsSAi {
     }
     
     static function uploadFilesaiAuditReport($file, $cid, $saiid) {
-        $uploaddir = 'vgdocs/serviceSAI/saiauditReport/'.$cid.'/'.$saiid.'/';
+        $uploaddir = 'uploads/serviceSAI/saiauditReport/'.$cid.'/'.$saiid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -71,7 +71,7 @@ class FileUploadsSAi {
     }
     
     static function uploadFilesaiAuditorNotes($file, $cid, $saiid) {
-        $uploaddir = 'vgdocs/serviceSAI/saiauditorNotes/'.$cid.'/'.$saiid.'/';
+        $uploaddir = 'uploads/serviceSAI/saiauditorNotes/'.$cid.'/'.$saiid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -86,7 +86,7 @@ class FileUploadsSAi {
     }
     
     static function uploadFilesaiAuditsaEvidence($file, $cid, $saiid) {
-        $uploaddir = 'vgdocs/serviceSAI/auditsaEvidence/'.$cid.'/'.$saiid.'/';
+        $uploaddir = 'uploads/serviceSAI/auditsaEvidence/'.$cid.'/'.$saiid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -101,7 +101,7 @@ class FileUploadsSAi {
     }
     
     static function uploadFilesaiCustomersaiReview($file, $cid, $saiid) {
-        $uploaddir = 'vgdocs/serviceSAI/customersaiReview/'.$cid.'/'.$saiid.'/';
+        $uploaddir = 'uploads/serviceSAI/customersaiReview/'.$cid.'/'.$saiid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -116,7 +116,7 @@ class FileUploadsSAi {
     }
     
     static function uploadFilesaiCertificatePrint($file, $cid, $saiid) {
-        $uploaddir = 'vgdocs/serviceSAI/certificateprint/'.$cid.'/'.$saiid.'/';
+        $uploaddir = 'uploads/serviceSAI/certificateprint/'.$cid.'/'.$saiid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -130,5 +130,3 @@ class FileUploadsSAi {
         return $uploadfile;
     }
 }
-
-

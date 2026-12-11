@@ -474,6 +474,3 @@
   };
 
 }(jQuery, window, window.document));
-
-
-

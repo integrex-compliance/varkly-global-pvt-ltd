@@ -38,16 +38,15 @@ class MYPDF extends TCPDF {
     
     //Page header
     public function Header() {
-        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 10, 10, 15, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
+        // Logo
+        $image_file = K_PATH_IMAGES . 'logo_example.jpg';
+        $this->Image($image_file, 10, 10, 15, '', 'JPG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         // Set font
         $this->SetFont('helvetica', 'B', 20);
         // Title
-        $this->Cell(0, 15, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 15, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
-       
+
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -71,15 +70,16 @@ class MYPDF extends TCPDF {
 
 }
 
+
 // create new PDF document
 $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('AITF');
 $pdf->SetTitle('Suspension Of ISO 9001:2008');
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('AITF');
+$pdf->SetKeywords('AITF, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -117,7 +117,7 @@ $pdf->SetFont('dejavusans', '', 10);
 $pdf->AddPage();
 
 //html content Start Here
-$html = '<pre>Ref: Varkly Global/QMS/SELF/002                                         Date: 13-02-2016</pre>
+$html = '<pre>Ref: AITF-MCl/QMS/SELF/002                                         Date: 13-02-2016</pre>
     <p style="text-align: justify;text-justify: inter-word;"><font size="9">
     <span>TO: </span>
     <br><br>
@@ -168,7 +168,7 @@ $html = '<pre>Ref: Varkly Global/QMS/SELF/002                                   
     <br><span>  Sign</span>
     <br>
     <br>Your faithfully,(certification manager)
-    <br>Varkly Global
+    <br>AITF Management Certification Ltd.
     
 </font></p>';
 

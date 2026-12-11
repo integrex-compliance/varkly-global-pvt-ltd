@@ -294,6 +294,3 @@
   };
 
 }(jQuery, window, window.document));
-
-
-

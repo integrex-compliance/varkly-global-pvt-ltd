@@ -212,6 +212,3 @@
     }
   };
 }(jQuery, window, window.document));
-
-
-

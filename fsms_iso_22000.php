@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <?php include './headsource.php'; ?>
+    <?php include __DIR__ . '/headsource.php'; ?>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -259,6 +259,7 @@
                                 <small>Days</small>
                             </div>
                             <div>
+                                <p>The below duration training is customised as per organizational need. Please contact us in case of requirement.</p>
                                 <p class="mb-1"><i class="far fa-clock text-success mr-2"></i> Full-time intensive training</p>
                                 <p class="mb-1"><i class="fas fa-users text-success mr-2"></i> Interactive sessions</p>
                                 <p class="mb-1"><i class="fas fa-certificate text-success mr-2"></i> Certification included</p>

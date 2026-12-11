@@ -754,10 +754,99 @@ function removeUnwantedOptions(selector, optionsToRemove) {
 
     $(document).ready(function () {
 
+        var aitfServiceAuditorsRR = [];
+
+        function loadServiceAuditorsForReviewReport(serviceId, customerId) {
+            aitfServiceAuditorsRR = [];
+            if (!serviceId) return;
+            $.ajax({
+                url: "checkReviewerConflict.php",
+                type: "POST",
+                dataType: "json",
+                data: {
+                    action: "get_service_auditors",
+                    serviceId: serviceId,
+                    customerId: customerId || ""
+                },
+                success: function (resp) {
+                    if (resp && resp.auditors) {
+                        aitfServiceAuditorsRR = resp.auditors;
+                    }
+                }
+            });
+        }
+        function checkReviewerConflictWithServiceAuditorsRR(reviewerName) {
+            // Temporarily disabled
+            return false;
+        }
+
+        function showServiceReviewerConflictDialogueRR(auditorName, reviewerName) {
+            var nameToDisplay = auditorName || reviewerName || "This user";
+            var msg = nameToDisplay + " is Auditor of this service, cannot set as Reviewer.\n\nPlease select another Reviewer.";
+            if (typeof Swal !== 'undefined' && Swal.fire) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Conflict Detected',
+                    html: '<div class="aitf-conflict-card">' +
+                              '<div class="aitf-conflict-card-title">' +
+                                  '<span class="aitf-conflict-card-name">' + nameToDisplay + '</span> is Auditor of this service, cannot set as Reviewer.' +
+                              '</div>' +
+                              '<div class="aitf-conflict-card-sub">' +
+                                  'Please select another Reviewer.' +
+                              '</div>' +
+                          '</div>',
+                    confirmButtonText: 'OK, I Understood',
+                    confirmButtonColor: '#0F2742',
+                    customClass: {
+                        popup: 'aitf-conflict-swal',
+                        confirmButton: 'aitf-conflict-btn'
+                    }
+                });
+            } else {
+                alert(msg);
+            }
+        }
+
+        $(document).on('change', '.ReviewerName1, .reviewerNameEdit', function () {
+            var $select = $(this);
+            var revVal = ($select.val() || '').trim();
+            if (!revVal) return;
+
+            var confAud = checkReviewerConflictWithServiceAuditorsRR(revVal);
+            if (confAud) {
+                $select.val("");
+                showServiceReviewerConflictDialogueRR(confAud, revVal);
+                return;
+            }
+
+            var sid = $('.serviceId').val() || $('.serviceIdEdit').val();
+            var cid = $('.customerId').val() || $('.customerIdEdit').val();
+            if (sid) {
+                $.ajax({
+                    url: "checkReviewerConflict.php",
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        action: "check_service_reviewer",
+                        serviceId: sid,
+                        customerId: cid,
+                        reviewerName: revVal
+                    },
+                    success: function (resp) {
+                        if (resp && resp.conflict) {
+                            $select.val("");
+                            showServiceReviewerConflictDialogueRR(resp.conflicting_auditor || revVal, revVal);
+                        }
+                    }
+                });
+            }
+        });
+
         //code by app for Review Report (Annex I) Update
         $('.auditStage-I').click(function () {
             $('.serviceId').val($(this).attr('data-service'));
             $('.customerId').val($(this).attr('data-customer'));
+            loadServiceAuditorsForReviewReport($(this).attr('data-service'), $(this).attr('data-customer'));
             $.ajax({
                 url: "getClientInfo.php",
                 type: "GET",
@@ -768,25 +857,33 @@ function removeUnwantedOptions(selector, optionsToRemove) {
                 },
                 success: function (data)
                 {
-                 var isoStandards = '';
+                 var allStandards = [];
+                 if (data[4]) {
+                     if (data[4]['assessment_standard']) allStandards.push(data[4]['assessment_standard'].trim());
+                     if (data[4]['certification']) allStandards.push(data[4]['certification'].trim());
+                 }
+                 if (data[3]) {
+                     if (data[3]['assessment_standard']) allStandards.push(data[3]['assessment_standard'].trim());
+                     if (data[3]['certification']) allStandards.push(data[3]['certification'].trim());
+                 }
+                 if (data[1] && data[1]['audit_standard']) {
+                     allStandards.push(data[1]['audit_standard'].trim());
+                 }
                  
-                 // Get ISO standards - use same logic as audit application form
-                 // Priority: assessment_standard > certification (both can contain comma-separated values)
-                 if (data[4] && data[4]['assessment_standard'] && data[4]['assessment_standard'].trim() !== '') {
-                     isoStandards = data[4]['assessment_standard'].trim();
-                 } else if (data[4] && data[4]['certification'] && data[4]['certification'].trim() !== '') {
-                     isoStandards = data[4]['certification'].trim();
-                 } else if (data[3] && data[3]['assessment_standard'] && data[3]['assessment_standard'].trim() !== '') {
-                     isoStandards = data[3]['assessment_standard'].trim();
-                 } else if (data[3] && data[3]['certification'] && data[3]['certification'].trim() !== '') {
-                     isoStandards = data[3]['certification'].trim();
+                 if (allStandards.length > 0) {
+                     isoStandards = allStandards.join(', ');
                  } else {
                      isoStandards = 'ISO 9001:2015';
                  }
                  
                  // Clean up the standards - handle comma-separated values
-                 // Replace multiple commas with single comma and space
                  isoStandards = isoStandards.replace(/,+/g, ', ').replace(/\s*,\s*/g, ', ');
+                 
+                 // Deduplicate comma-separated values
+                 if (isoStandards) {
+                     var uniqueStandards = [...new Set(isoStandards.split(',').map(function(s) { return s.trim(); }).filter(function(s) { return s; }))];
+                     isoStandards = uniqueStandards.join(', ');
+                 }
                  
                  $('.assessmentStandard').val(isoStandards);
                     $('.auditOrganisation').val(data[0]['customer_name']);
@@ -843,7 +940,7 @@ removeUnwantedOptions('.ReviewerName1', optionsToRemove);
                         var today = new Date();
                         var month = today.toLocaleDateString('en-US', {month: 'short'});
                         var year = today.getFullYear().toString().substr(-2);
-                        agreementNumber = 'VGPL/' + month + '-' + year + '/' + today.getFullYear();
+                        agreementNumber = 'AITF/' + month + '-' + year + '/' + today.getFullYear();
                     }
                     $('.referenceNumber').val(agreementNumber);
                     var auditDate = data[1]['audit_dates'].split(', ');
@@ -886,6 +983,7 @@ removeUnwantedOptions('.ReviewerName1', optionsToRemove);
             $('.serviceIdEdit').val($(this).attr('data-service'));
             $('.customerIdEdit').val($(this).attr('data-customer'));
             $('.review-report-id').val($(this).attr('data-notification'));
+            loadServiceAuditorsForReviewReport($(this).attr('data-service'), $(this).attr('data-customer'));
             $.ajax({
                 url: "reviewReportData.php",
                 type: "GET",
@@ -954,17 +1052,30 @@ removeUnwantedOptions('.reviewerNameEdit', optionsToRemove);
                     $('.reviewerNameEdit').val(data[0]['reviewer_name']);
                     $('.referenceNumberEdit').val(data[0]['referenceNumber']);
                     // Enhanced logic for assessment standard in edit mode
+                    var editAllStandards = [];
+                    if (data[5]) {
+                        if (data[5]['assessment_standard']) editAllStandards.push(data[5]['assessment_standard'].trim());
+                        if (data[5]['certification']) editAllStandards.push(data[5]['certification'].trim());
+                    }
+                    if (data[4] && data[4]['audit_standard']) {
+                        editAllStandards.push(data[4]['audit_standard'].trim());
+                    }
+                    if (data[0] && data[0]['certificationStandered']) {
+                        editAllStandards.push(data[0]['certificationStandered'].trim());
+                    }
+                    
                     var editIsoStandards = '';
-                    if (data[5] && data[5]['assessment_standard'] && data[5]['assessment_standard'].trim() !== '') {
-                        editIsoStandards = data[5]['assessment_standard'];
-                    } else if (data[5] && data[5]['certification'] && data[5]['certification'].trim() !== '') {
-                        editIsoStandards = data[5]['certification'];
-                    } else if (data[0]['certificationStandered'] && data[0]['certificationStandered'].trim() !== '') {
-                        editIsoStandards = data[0]['certificationStandered'];
+                    if (editAllStandards.length > 0) {
+                        editIsoStandards = editAllStandards.join(', ');
                     } else {
-                        // Fallback to default if no data found
                         editIsoStandards = 'ISO 9001:2015';
                         console.warn('No assessment standard found in edit mode, using default: ISO 9001:2015');
+                    }
+                    
+                    editIsoStandards = editIsoStandards.replace(/,+/g, ', ').replace(/\s*,\s*/g, ', ');
+                    if (editIsoStandards) {
+                        var uniqueEditStandards = [...new Set(editIsoStandards.split(',').map(function(s) { return s.trim(); }).filter(function(s) { return s; }))];
+                        editIsoStandards = uniqueEditStandards.join(', ');
                     }
                     $('.assessmentStandard').val(editIsoStandards);
                     $('.acceptedEdit[value = "' + data[0]["accepted"] + '"]').prop('checked', true).trigger('change');
@@ -1031,6 +1142,15 @@ removeUnwantedOptions('.reviewerNameEdit', optionsToRemove);
                 return;
             }
 
+            var selectedRev = ($('.ReviewerName1').val() || '').trim();
+            var confAud1 = checkReviewerConflictWithServiceAuditorsRR(selectedRev);
+            if (confAud1) {
+                e.preventDefault();
+                $('.ReviewerName1').val('');
+                showServiceReviewerConflictDialogueRR(confAud1, selectedRev);
+                return false;
+            }
+
             var aspectpoint = [];
             $(".audit-aspect-hidden").each(function () {
                 aspectpoint.push($(this).val());
@@ -1072,9 +1192,18 @@ removeUnwantedOptions('.reviewerNameEdit', optionsToRemove);
         });
 
         $('.updateReviewReport').click(function (e) {
-                        if (validateAnexModel1()) {
+            if (validateAnexModel1()) {
                 e.preventDefault();
                 return;
+            }
+
+            var selectedRevEdit = ($('.reviewerNameEdit').val() || '').trim();
+            var confAudEdit = checkReviewerConflictWithServiceAuditorsRR(selectedRevEdit);
+            if (confAudEdit) {
+                e.preventDefault();
+                $('.reviewerNameEdit').val('');
+                showServiceReviewerConflictDialogueRR(confAudEdit, selectedRevEdit);
+                return false;
             }
 
             var aspectpoint = [];
@@ -1105,6 +1234,3 @@ removeUnwantedOptions('.reviewerNameEdit', optionsToRemove);
 
     });
 </script>
-
-
-

@@ -9840,6 +9840,3 @@ if ( !noGlobal ) {
 
 return jQuery;
 }));
-
-
-

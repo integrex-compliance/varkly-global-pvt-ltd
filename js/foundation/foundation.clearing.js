@@ -584,6 +584,3 @@
   };
 
 }(jQuery, window, window.document));
-
-
-

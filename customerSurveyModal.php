@@ -16,6 +16,8 @@
                 <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">x</span><span class="sr-only">Close</span></button>
                 Review of feedback
             </div>  
+
+            
             <form action="addCustomerSurvey.php" method="post">
                 <div class="modal-body">
                     <div class="row" style="">
@@ -36,11 +38,7 @@
                                     <div class="col-sm-12 form-group float-label-control">
                                         <label>Date of survey:</label>
                                         <input type="text" class="surveyDate" id="surveyDate" name="surveyDate" placeholder="Date of survey:" required>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-sm-12 ">
-                                        <div id="surveyDateError" style="display: none">
+                                        <div id="surveyDateError" style="display: none; margin-top: 5px;">
                                             <small> <span id="surveyDateErrorMsg" style="color: #c9513c; font-style: italic;"></span></small>
                                         </div>
                                     </div>
@@ -64,6 +62,9 @@
                             <span><i class="fa  ">1. Rating of Auditing Quality</i></span>
                         </div>
                     </div>
+
+
+
                     <div class="">
                         <div class="row " style="padding-top: 10px">
                             <div class="col-sm-8 form-group float-label-control">
@@ -126,7 +127,7 @@
                     </div>
                     <div class="row" style="">
                         <div class="col-xs-12  text-center btn  qms_complete_btn ">
-                            <span><i class="fa  ">3. Rating for Varkly Global (Including certification division staff & committees).</i></span>
+                            <span><i class="fa  ">3. Rating for AITF Management Certification Limited (Including certification division staff & committees).</i></span>
                         </div>
                     </div>
                     <div class="row " style="padding-top: 10px">
@@ -194,6 +195,7 @@
                 <input type="hidden" class="survey-customer-id" name="survey-customer-id" value="" >
                 <input type="hidden" class="survay-id" name="survay-id" value="" >
                 <input type="hidden" class="cs-service-id" name="cs-service-id" value="" >
+                <input type="hidden" class="survey-service-type" name="survey-service-type" value="" >
 
                 <input type="hidden" class="leadAuditorHidden" name="leadAuditorHidden" value="" >
                 <input type="hidden" class="leadResultHidden" name="leadResultHidden" value="" >
@@ -209,6 +211,19 @@
 
 <script type="text/javascript">
     $(function () {
+        $('#customerSurvey').on('shown.bs.modal', function () {
+            DateChronologyValidator.init({
+                customerId: $('.survey-customer-id').val() || $('.customer_Id').val() || $('.customerId').val(),
+                typedServiceId: $('.cs-service-id').val() || $('.survey-service-id').val() || $('.service_Id').val() || $('.serviceId').val(),
+                serviceType: $('.survey-service-type').val(),
+                fields: {
+                    'survey_date': { input: '.surveyDate', errorDiv: '#surveyDateError', errorMsg: '#surveyDateErrorMsg' },
+                    'feedback_review_date': { input: '.reviewDateSurvey', errorDiv: '#reviewDateSurveyError', errorMsg: '#reviewDateSurveyErrorMsg' }
+                },
+                submitBtn: '.addCustomerSurvey'
+            });
+        });
+
         $('.survayRevDate').datepicker({
             minDate: '-100Y',
             maxDate: '+100Y',
@@ -257,18 +272,11 @@
             dateFormat: 'dd.mm.yy',
             autoclose: true,
             onSelect: function() {
-                // Validate on date selection
-                validateCustomerSurvay();
+                $(this).trigger('change');
             }
         });
         $(".surveyDate").keydown(function (e) {
 //            e.preventDefault();
-        });
-        $('.surveyDate').on('change blur', function() {
-            // Validate Date of Survey on change/blur
-            if ($(this).val() != "") {
-                validateCustomerSurvay();
-            }
         });
 
         $('.reviewDateSurvey').datepicker({
@@ -278,7 +286,10 @@
             changeMonth: true,
             yearRange: "-20:+100",
             dateFormat: 'dd.mm.yy',
-            autoclose: true
+            autoclose: true,
+            onSelect: function() {
+                $(this).trigger('change');
+            }
         });
         $(".reviewDateSurvey").keydown(function (e) {
 //            e.preventDefault();
@@ -286,54 +297,7 @@
     });
 
     function validateCustomerSurvay() {
-        $isError = false;
-        if ($(".surveyDate").val() == "") {
-            $('#surveyDateErrorMsg').text("Date of Survey cannot be empty");
-            $('#surveyDateError').show();
-            $('#surveyDate').addClass('inputHighlight');
-            $isError = true;
-        } else if ($(".surveyDate").val() != "") {
-            $.ajax({
-                type: "GET",
-                url: "checkCustomer.php",
-                data: {
-                    survayAuditDates: $('.surveyDate').val(),
-                    survayService_ID: $('.survey-service-id').val(),
-                },
-                async: false,
-                success: function (data) {
-
-                    if (data == 1) {
-                        $('#surveyDateErrorMsg').text("Date of Survey must be greater than or equal to Review Date or Certificate Issue Date");
-                        $('#surveyDateError').show();
-                        $('#surveyDate').addClass('inputHighlight');
-                        $isError = "True";
-                    } else {
-                        $('#surveyDateError').hide();
-                        $('#surveyDate').removeClass('inputHighlight');
-                    }
-                }
-            });
-        }
-//        else {
-//            $('#surveyDateError').hide();
-//            $('#surveyDate').removeClass('inputHighlight');
-//        }
-        if ($(".reviewDateSurvey").val() == "") {
-            $('#reviewDateSurveyErrorMsg').text("Rev Date / Issue Date cannot be empty");
-            $('#reviewDateSurveyError').show();
-            $('#reviewDateSurvey').addClass('inputHighlight');
-            $isError = true;
-        } else if ($('.reviewDateSurvey').val() != "" && (moment($('.surveyDate').val(), "DD.MM.YYYY") > (moment($('.reviewDateSurvey').val(), "DD.MM.YYYY")))) {
-            $('#reviewDateSurveyErrorMsg').text("Rev Date / Issue Date must be greater than or equal to CDC Date");
-            $('#reviewDateSurveyError').show();
-            $('#reviewDateSurvey').addClass('inputHighlight');
-            $isError = true;
-        } else {
-            $('#reviewDateSurveyError').hide();
-            $('#reviewDateSurvey').removeClass('inputHighlight');
-        }
-        return $isError;
+        return false; // Handled by DateChronologyValidator
     }
 
     $(document).ready(function () {
@@ -347,22 +311,49 @@
 
         //        code by Pallavi to add customer survey 
 
-        $('.createCustomerSurvey').click(function () {
-            var svctype = $(this).attr('data-svc');
-            $('.survey-service-id').val($(this).attr('data-service'));
-            $('.survey-customer-id').val($(this).attr('data-customer'));
-            $('.cs-service-id').val($(this).attr('data-id'));
+        $(document).off('click', '.createCustomerSurvey').on('click', '.createCustomerSurvey', function (e) {
+            e.preventDefault();
+            var $btn = $(this);
+            if ($btn.css('pointer-events') === 'none' || $btn.data('loading')) {
+                return false;
+            }
+            $btn.data('loading', true);
+            var $icon = $btn.find('i');
+            var origClass = $icon.attr('class') || 'fa fa-plus-circle fa-lg';
+            $icon.attr('class', 'fa fa-spinner fa-spin fa-lg');
+            $btn.css('pointer-events', 'none');
+
+            var btnRestored = false;
+            function restoreBtn() {
+                if (!btnRestored) {
+                    btnRestored = true;
+                    $icon.attr('class', origClass);
+                    $btn.css('pointer-events', '');
+                    $btn.removeData('loading');
+                }
+            }
+
+            var svctype = $btn.attr('data-svc');
+            var custId = $btn.attr('data-customer');
+            var svcId = $btn.attr('data-service');
+            var svc1Id = $btn.attr('data-service1');
+            var dataId = $btn.attr('data-id');
+            $('.survey-service-type').val(svctype);
+            $('.survey-service-id').val(svcId);
+            $('.survey-customer-id').val(custId);
+            $('.cs-service-id').val(dataId);
             $.ajax({
                 url: "getClientInfo.php",
                 type: "GET",
                 dataType: "json",
                 data: {
-                    cdccustomer_ID: $(this).attr('data-customer'),
-                    cdcservice_ID: $(this).attr('data-service'),
-                    crsvc_id: $(this).attr('data-service1'),
+                    cdccustomer_ID: custId,
+                    cdcservice_ID: svcId,
+                    crsvc_id: svc1Id,
                 },
                 success: function (data)
                 {
+                    try {
 //                    alert(data[2]['audit_dates']+" -> "+data[4]['schedule_audit_date']);
                     $('.auditOrg').val(data[0]['customer_name']);
 //                    $('.survayAuditDates').val(moment(data[2]['audit_dates']).format('DD.MM.YYYY'));
@@ -486,27 +477,65 @@
                     $('input[type="text"]').trigger('change');
                     $('input[type="number"]').trigger('change');
                     $('#customerSurvey').modal('show');
+                    } catch (err) {
+                        console.error("Error populating customer survey data:", err);
+                    } finally {
+                        restoreBtn();
+                    }
                 },
                 error: function (data, status, err)
                 {
+                    restoreBtn();
                     alert(status);
+                },
+                complete: function ()
+                {
+                    restoreBtn();
                 }
             });
         });
 
-        $('.editCustomerSurvey').click(function () {
+        $(document).off('click', '.editCustomerSurvey').on('click', '.editCustomerSurvey', function (e) {
+            e.preventDefault();
+            var $btn = $(this);
+            if ($btn.css('pointer-events') === 'none' || $btn.data('loading')) {
+                return false;
+            }
+            $btn.data('loading', true);
+            var $icon = $btn.find('i');
+            var origClass = $icon.attr('class') || 'fa fa-pencil-square fa-lg';
+            $icon.attr('class', 'fa fa-spinner fa-spin fa-lg');
+            $btn.css('pointer-events', 'none');
+
+            var btnRestored = false;
+            function restoreBtn() {
+                if (!btnRestored) {
+                    btnRestored = true;
+                    $icon.attr('class', origClass);
+                    $btn.css('pointer-events', '');
+                    $btn.removeData('loading');
+                }
+            }
+
+            var svctype = $btn.attr('data-svc');
+            var rowId = $btn.attr('data-row-id');
+            var serviceId = $btn.attr('data-service');
+            var dataId = $btn.attr('data-id');
+            $('.survey-service-type').val(svctype);
+            $('.cs-service-id').val(dataId);
 //            alert($(this).attr('data-row-id'));
             $.ajax({
                 url: "contractDetails.php",
                 type: "GET",
                 dataType: "json",
                 data: {
-                    survay_id: $(this).attr('data-row-id'),
-                    survay_service: $(this).attr('data-service'),
+                    survay_id: rowId,
+                    survay_service: serviceId,
 //                    survay_customer: $(this).attr('data-customer'),
                 },
                 success: function (data)
                 {
+                    try {
 //                    alert(data[0]["initial_cert"]);
                     $('.auditorRating').empty();
 
@@ -582,10 +611,20 @@
 //                    $('.addCustomerSurveyPdf').hide();
 
                     $('#customerSurvey').modal('show');
+                    } catch (err) {
+                        console.error("Error populating edit customer survey data:", err);
+                    } finally {
+                        restoreBtn();
+                    }
                 },
                 error: function (data, status, err)
                 {
+                    restoreBtn();
                     alert(status);
+                },
+                complete: function ()
+                {
+                    restoreBtn();
                 }
             });
         });

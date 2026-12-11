@@ -2,7 +2,7 @@
 <html lang="en">
     <!-- Basic -->
     <head>
-        <?php include './headsource.php'; ?>
+        <?php include __DIR__ . '/headsource.php'; ?>
     </head>
 
     <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
@@ -46,7 +46,7 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <p class="mb-0 text-dark">This form needs to be filled before the next periodical/surveillance audit for changes made in your organization since the last certification by Varkly Global.</p>
+                                    <p class="mb-0 text-dark">This form needs to be filled before the next periodical/surveillance audit for changes made in your organization since the last certification by AITF.</p>
                                 </div>
                             </div>
                             

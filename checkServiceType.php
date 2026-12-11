@@ -1,8 +1,6 @@
 <?php
 /*
- * Helper API to check service type
- * Returns the service type for a given service ID
- * Used by Contract Review modal to determine if Rc-1 suffix should be applied
+ * Helper API to check service type and Contract Review RC suffix count
  */
 
 session_start();
@@ -24,23 +22,24 @@ function outputJSON($data) {
 if (isset($_GET['serviceid']) && !empty($_GET['serviceid'])) {
     try {
         $serviceId = $_GET['serviceid'];
-        
-        // Get service type from service table
-        $serviceTypeSql = "SELECT service_type FROM service WHERE service_id = :service_id";
-        $serviceTypeStmt = $db->prepare($serviceTypeSql);
-        $serviceTypeStmt->bindParam(':service_id', $serviceId);
-        $serviceTypeStmt->execute();
-        $serviceTypeResult = $serviceTypeStmt->fetch();
-        
-        if ($serviceTypeResult) {
-            error_log("checkServiceType.php - Service ID: $serviceId, Type: " . $serviceTypeResult['service_type']);
+        $customerId = isset($_GET['customerid']) ? $_GET['customerid'] : null;
+
+        $svcRecord = aitf_resolve_service_record($db, $serviceId, $customerId);
+        if ($svcRecord) {
+            $rcInfo = aitf_get_rc_info_for_service($db, $svcRecord['customer_id'], $serviceId);
             outputJSON(array(
                 'success' => true,
                 'service_id' => $serviceId,
-                'service_type' => $serviceTypeResult['service_type']
+                'universal_service_id' => $svcRecord['service_id'],
+                'customer_id' => $svcRecord['customer_id'],
+                'service_type' => $svcRecord['service_type'],
+                'cr_count' => $rcInfo['cr_count'],
+                'rc_count' => $rcInfo['rc_count'],
+                'is_rc_cycle' => $rcInfo['is_rc_cycle'],
+                'base_allotment' => $rcInfo['base_allotment'],
+                'agreement_no' => $rcInfo['agreement_no']
             ));
         } else {
-            error_log("checkServiceType.php - Service ID: $serviceId not found");
             outputJSON(array(
                 'success' => false,
                 'message' => 'Service not found',

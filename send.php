@@ -99,5 +99,3 @@ function checkmymail($mailadresse){
 
 
 ?>
-
-

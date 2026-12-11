@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Occupational Health & Safety Management System (ISO 45001:2018) | aitf global</title>
+    <title>Occupational Health & Safety Management System (ISO 45001:2018) | AITF</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -214,7 +214,7 @@
             animation: fadeInUp 0.6s ease-out forwards;
         }
     </style>
-    <?php include './headSource.php'; ?>
+    <?php include __DIR__ . '/headsource.php'; ?>
 </head>
 
     <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
@@ -353,6 +353,7 @@
                     <div class="col-md-6">
                         <h5 style="color: var(--primary-color);">Course Details</h5>
                         <p><strong>Duration:</strong> 1 Day Intensive Training</p>
+                        <p>The above duration training is customised as per organizational need. Please contact us in case of requirement.</p> 
                         <p><strong>Format:</strong> Interactive workshop with practical exercises</p>
                         <p><strong>Materials:</strong> Comprehensive course manual and handouts</p>
                         <p><strong>Assessment:</strong> End-of-course examination</p>
@@ -397,5 +398,3 @@
     <?php include './footerSource.php'; ?>
 </body>
 </html>
-
-

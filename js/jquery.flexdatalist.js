@@ -923,5 +923,3 @@
     }
     $('input.flexdatalist').flexdatalist();
 })(jQuery);
-
-

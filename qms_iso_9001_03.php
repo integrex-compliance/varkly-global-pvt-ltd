@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quality Management System (ISO 9001:2015) | aitf global</title>
+    <title>Quality Management System (ISO 9001:2015) | AITF</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -190,7 +190,7 @@
             font-weight: bold;
         }
     </style>
-    <?php include './headSource.php'; ?>
+    <?php include __DIR__ . '/headsource.php'; ?>
 </head>
 
     <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
@@ -232,6 +232,7 @@
                         <div class="info-content">
                             <p><strong>Awareness Course:</strong> ISO 9001:2015</p>
                             <p><strong>Duration:</strong> 1 Day Intensive Training</p>
+                            <p style="font-size: 0.90rem; color: #6c757d; font-style: italic; margin-top: 8px;">The above duration training is customised as per organizational need. Please contact us in case of requirement.</p>
                             <p><strong>Format:</strong> Interactive Workshop</p>
                         </div>
                     </div>
@@ -390,5 +391,3 @@
     <?php include './footerSource.php'; ?>
 </body>
 </html>
-
-

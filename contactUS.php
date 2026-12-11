@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $formData['about'] === '' ||
         empty($formData['services'])
     ) {
-        $errorMsg = 'Please fill in all required fields (name, email, mobile, company, about, certification).';
+        $errorMsg = 'Please fill in all required fields (name, email, mobile, company, about, services).';
     } elseif (!filter_var($formData['email'], FILTER_VALIDATE_EMAIL)) {
         $errorMsg = 'Please enter a valid email address.';
     } elseif (!preg_match('/^[0-9]{10,15}$/', preg_replace('/\D/', '', $formData['mobile']))) {
@@ -131,12 +131,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <strong>Email:</strong> {$formData['email']}<br>
                 <strong>Mobile:</strong> {$mobileClean}<br>
                 <strong>Company:</strong> {$formData['company']}<br>
-                <strong>Certification Interested:</strong> {$servicesText}</p>
+                <strong>Services Interested:</strong> {$servicesText}</p>
                 <p><strong>About the client / requirement:</strong><br>" . nl2br(htmlspecialchars($formData['about'], ENT_QUOTES, 'UTF-8')) . "</p>
             ";
             $mail->isHTML(true);
             $mail->Body = $body;
-            $mail->AltBody = "Name: {$formData['name']}\nEmail: {$formData['email']}\nMobile: {$mobileClean}\nCompany: {$formData['company']}\nCertification Interested: {$servicesText}\nAbout:\n{$formData['about']}";
+            $mail->AltBody = "Name: {$formData['name']}\nEmail: {$formData['email']}\nMobile: {$mobileClean}\nCompany: {$formData['company']}\nServices: {$servicesText}\nAbout:\n{$formData['about']}";
 
         $primaryOk = false;
         $primaryErrs = [];
@@ -346,13 +346,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             transition: all 0.3s ease;
             position: relative;
             z-index: 2;
-        }
-
-        .contact-icon i {
-            font-size: 34px !important;
-            color: #ffffff !important;
-            line-height: 1 !important;
-            display: inline-block;
         }
 
         .contact-card:hover .contact-icon {
@@ -1390,7 +1383,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <section class="hero-section">
         <div class="hero-content">
             <h1>Contact Us</h1>
-            <p>We're here to answer any questions you might have. Reach out and we'll respond as soon as possible.</p>
+            <p>We're here to help and answer any questions you might have. Reach out and we'll respond as soon as possible.</p>
         </div>
     </section>
 
@@ -1401,7 +1394,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <i class="fas fa-comments"></i>
             </div>
             <h3>Chat to our team </h3>
-            <p>Speak to our team about your certification needs and requirements.</p>
+            <p>Speak to our friendly team about your certification needs and requirements.</p>
             <a href="tel:8624942427" class="contact-link phone-link" data-phone="8624942427" data-wa="https://wa.me/918624942427">
                 <i class="fas fa-phone"></i>
                 8624942427
@@ -1413,7 +1406,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <i class="fas fa-headset"></i>
             </div>
             <h3>Chat for certification enquiry</h3>
-            <p>Get in touch for any queries.</p>
+            <p>Get help from our team for any technical assistance or queries.</p>
             <a href="mailto:varklyglobal@gmail.com" class="contact-link">
                 <i class="fas fa-envelope"></i>
                 varklyglobal@gmail.com
@@ -1437,7 +1430,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <i class="fas fa-phone-alt"></i>
             </div>
             <h3>Call Us</h3>
-            <p>Mon-Sat from 9am to 6pm. We're available to answer you with your queries.</p>
+            <p>Mon-Fri from 9am to 6pm. We're available to help you with your queries.</p>
             <a href="tel:8624942427" class="contact-link phone-link" data-phone="8624942427" data-wa="https://wa.me/918624942427">
                 <i class="fas fa-phone"></i>
                 8624942427
@@ -1482,7 +1475,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div class="form-group full-width">
-                    <label class="form-label"> Certification Interested *</label>
+                    <label class="form-label"> Services Interested In *</label>
                     <div class="services-grid">
                         <?php foreach ($serviceOptions as $service): ?>
                             <div class="service-item">

@@ -115,6 +115,3 @@ var MotionUI = {
 
 return MotionUI;
 }));
-
-
-

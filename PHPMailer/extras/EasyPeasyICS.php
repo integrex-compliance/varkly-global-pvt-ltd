@@ -146,6 +146,3 @@ END:VCALENDAR';
         return $ics;
     }
 }
-
-
-

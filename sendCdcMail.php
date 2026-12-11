@@ -13,7 +13,9 @@ try {
     }
 
     require_once './dbConnect.php';
-    require_once __DIR__ . '/PHPMailer/PHPMailerAutoload.php';
+    require_once __DIR__ . '/include/invoice_mail_helper.php';
+    aitfLoadPHPMailer();
+    require_once __DIR__ . '/include/env_helper.php';
 
     $customerId = isset($_POST['customer']) ? (int) $_POST['customer'] : 0;
     $serviceId  = isset($_POST['service']) ? (int) $_POST['service'] : 0;
@@ -143,19 +145,12 @@ try {
         exit;
     }
 
-    $adminEmail = 'varklyglobal@gmail.com';
+    $adminEmail = aitf_env('MAIL_ADMIN_EMAIL', aitf_env('MAIL_FROM_EMAIL', aitf_env('SMTP_USERNAME', ''))); // admin/office mailbox
 
-    
-    $mailConfig = [
-        'host'       => 'smtpout.secureserver.net',
-        'port'       => 587,
-        'secure'     => 'tls',
-        'smtp_auth'  => true,
-        'username'   => 'varklyglobal@gmail.com',
-        'password'   => 'CHANGE_ME',
-        'from_email' => 'varklyglobal@gmail.com',
-        'from_name'  => 'Varkly Global Certification Team'
-    ];
+    $mailConfig = aitf_get_mail_config([
+        'from_name' => aitf_env('MAIL_FROM_NAME', 'AITF Certification Team')
+    ]);
+    $mailConfig['smtp_auth'] = ($mailConfig['username'] ?? '') !== '' && ($mailConfig['password'] ?? '') !== '';
 
     $configureSmtp = function (PHPMailer $mailer, array $cfg) {
         $mailer->isSMTP();
@@ -196,12 +191,12 @@ try {
         }
         $clientMailer->Subject = 'Certificate Issued - ' . $customer['customer_name'];
         $clientMailer->Body    = '<p>Dear ' . htmlspecialchars($customer['customer_name']) . ',</p>'
-            . '<p>Greetings from Varkly Global.</p>'
+            . '<p>Greetings from AITF Management Certification Limited.</p>'
             . '<p>We are pleased to inform you that your ISO ' . htmlspecialchars($standardDisplay) . ' certificate has been successfully issued.</p>'
             . '<p>Please find the certificate attached for your reference. The certificate is valid as per the defined scope and validity dates mentioned therein.</p>'
             . '<p>Thank you for your cooperation.</p>'
-            . '<p>Warm regards,<br><strong>Varkly Global Certification Team</strong><br>Varkly Global<br>Office No. F, Stilt Floor, Building C-3,<br>Suryoday Complex, Kalbhornagar, Akurdi,<br>Tahsil-Haveli, Dist-Pune-411019, Maharashtra, India</p>'
-            . '<p>Website: <a href="https://www.varklyglobal.com">www.varklyglobal.com</a><br>Phone: 8624942427<br>Email: varklyglobal@gmail.com</p>';
+            . '<p>Warm regards,<br><strong>AITF Certification Team</strong><br>AITF Management Certification Limited<br>Devi Indrayani, Wing B-26,<br>Near IT Park, Talawade,<br>Pune – 411062, Maharashtra, India</p>'
+            . '<p>Website: <a href="http://www.aitf.co.in">www.aitf.co.in</a><br>Phone: +91 94220 11836 / +91 94220 11837</p>';
         foreach ($attachments as $att) {
             $clientMailer->addAttachment($att['path'], $att['name']);
         }
@@ -261,6 +256,3 @@ try {
     echo json_encode(['success' => false, 'message' => 'Unexpected error: ' . $ex->getMessage()]);
     exit;
 }
-
-
-

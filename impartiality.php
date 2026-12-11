@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <?php include './headsource.php'; ?>
+    <?php include __DIR__ . '/headsource.php'; ?>
     <style>
         :root {
             --primary-color: #0056b3;

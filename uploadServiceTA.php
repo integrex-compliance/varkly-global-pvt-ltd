@@ -12,7 +12,7 @@ date_default_timezone_set('Asia/Kolkata');
 class FileUploadsTA {
 
     static function uploadFileSignedNotification($file, $cid, $crid) {
-        $uploaddir = 'vgdocs/serviceTA/signednotification/' . $cid . '/' . $crid . '/';
+        $uploaddir = 'uploads/serviceTA/signednotification/' . $cid . '/' . $crid . '/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -27,7 +27,7 @@ class FileUploadsTA {
     }
     
     static function uploadFileSchedule($file, $cid, $crid) {
-        $uploaddir = 'vgdocs/serviceTA/schedule/' . $cid . '/' . $crid . '/';
+        $uploaddir = 'uploads/serviceTA/schedule/' . $cid . '/' . $crid . '/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -42,7 +42,7 @@ class FileUploadsTA {
     }
 
     static function uploadAuditReport($file, $cid, $crid) {
-        $uploaddir = 'vgdocs/serviceTA/auditReport/' . $cid . '/' . $crid . '/';
+        $uploaddir = 'uploads/serviceTA/auditReport/' . $cid . '/' . $crid . '/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -57,7 +57,7 @@ class FileUploadsTA {
     }
     
     static function uploadReviewReport($file, $cid, $crid) {
-        $uploaddir = 'vgdocs/serviceTA/reviewReport/' . $cid . '/' . $crid . '/';
+        $uploaddir = 'uploads/serviceTA/reviewReport/' . $cid . '/' . $crid . '/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -71,6 +71,3 @@ class FileUploadsTA {
         return $uploadfile;
     }
 }
-
-
-

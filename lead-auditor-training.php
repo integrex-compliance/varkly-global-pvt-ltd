@@ -25,7 +25,7 @@
         } 
     </style> 
     <head>
-        <?php include './headsource.php'; ?>
+        <?php include __DIR__ . '/headsource.php'; ?>
     </head>
     <body>
         <?php include './headerSource.php'; ?>
@@ -65,6 +65,3 @@
         <?php include './footerSource.php'; ?>
     </body>
 </html>
-
-
-

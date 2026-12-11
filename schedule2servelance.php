@@ -1170,5 +1170,3 @@ newRow.find('.schedule2AuditorSms').val('');
     });
 
 </script>
-
-

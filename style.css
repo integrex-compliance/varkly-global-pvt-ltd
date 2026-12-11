@@ -4413,7 +4413,7 @@ p {
     margin: 0 0 30px 0;
     font-family: 'Raleway', sans-serif;
     position: relative;
-    background-image: url(../aitf globalImages/heading_main_border.png);
+    background-image: url(../aitfImages/heading_main_border.png);
     background-position: left bottom;
     background-repeat: no-repeat;
 }
@@ -4425,7 +4425,7 @@ p {
     margin: 0 0 30px 0;
     font-family: 'Raleway', sans-serif;
     position: relative;
-    /*background-image: url(../aitf globalImages/heading_main_border.png);*/
+    /*background-image: url(../aitfImages/heading_main_border.png);*/
     background-position: left bottom;
     background-repeat: no-repeat;
 }
@@ -4993,6 +4993,3 @@ section.inner_banner h3 {
     padding-left: 4px;
  }
 }
-
-
-

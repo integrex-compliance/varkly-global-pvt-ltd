@@ -5,8 +5,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-session_start();
+header('Content-Type: application/json; charset=utf-8');
 include_once './dbConnect.php';
+require_once __DIR__ . '/include/agreement_sync_helper.php';
 date_default_timezone_set('Asia/Kolkata');
 
 if(isset($_GET['customerId']) && !empty($_GET['customerId']) && isset($_GET['contractId']) && !empty($_GET['contractId'])){
@@ -29,54 +30,24 @@ if(isset($_GET['customerId']) && !empty($_GET['customerId']) && isset($_GET['con
         $statement->execute();
         $contractInfo = $statement->fetch();
         
-        // Check if this is an RC service and apply RC-1 suffix to agreement number
+        // Resolve exact agreement number / Rc-{count} for this Contract Review service
         if ($contractInfo && isset($contractInfo['ca_service_id'])) {
-            $serviceTypeSql = "SELECT service_type FROM service WHERE service_id = :service_id";
-            $serviceTypeStmt = $db->prepare($serviceTypeSql);
-            $serviceTypeStmt->bindParam(':service_id', $contractInfo['ca_service_id']);
-            $serviceTypeStmt->execute();
-            $serviceTypeResult = $serviceTypeStmt->fetch();
-            
-            if ($serviceTypeResult && $serviceTypeResult['service_type'] == 'RC') {
-                error_log("contractDetails.php - RC Service detected, applying RC-1 suffix");
-                
-                // Get the original base allotment from CA contract review (without any RC suffix)
-                $originalAllotmentSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :cid AND aggrement_no NOT LIKE '% Rc-%' AND aggrement_no NOT LIKE '%-RC-%' ORDER BY id ASC LIMIT 1";
-                $origStmt = $db->prepare($originalAllotmentSql);
-                $origStmt->bindParam(':cid', $_GET['customerId']);
-                $origStmt->execute();
-                $origResult = $origStmt->fetch();
-                
-                if ($origResult && !empty($origResult['aggrement_no'])) {
-                    $baseAllotment = $origResult['aggrement_no'];
-                    
-                    // Remove any existing RC suffix to ensure clean base number
-                    $baseAllotment = preg_replace('/\s+Rc-\d+$/', '', $baseAllotment);
-                    $baseAllotment = preg_replace('/-RC-\d+$/', '', $baseAllotment);
-                    
-                    // Append RC suffix with format: "{agreement_number} Rc-1"
-                    $customerDetails['unique_id'] = $baseAllotment . ' Rc-1';
-                    error_log("contractDetails.php - Applied RC-1 suffix: " . $customerDetails['unique_id']);
-                } else {
-                    // Fallback: try to get the latest agreement for this customer
-                    $fallbackSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :customer_id AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1";
-                    $fallbackStmt = $db->prepare($fallbackSql);
-                    $fallbackStmt->bindParam(':customer_id', $_GET['customerId']);
-                    $fallbackStmt->execute();
-                    $fallbackResult = $fallbackStmt->fetch();
-                    
-                    if ($fallbackResult && !empty($fallbackResult['aggrement_no'])) {
-                        $baseAllotment = $fallbackResult['aggrement_no'];
-                        
-                        // Remove any existing RC suffix to ensure clean base number
-                        $baseAllotment = preg_replace('/\s+Rc-\d+$/', '', $baseAllotment);
-                        $baseAllotment = preg_replace('/-RC-\d+$/', '', $baseAllotment);
-                        
-                        // Append RC suffix with format: "{agreement_number} Rc-1"
-                        $customerDetails['unique_id'] = $baseAllotment . ' Rc-1';
-                        error_log("contractDetails.php - Applied RC-1 suffix (fallback): " . $customerDetails['unique_id']);
-                    }
-                }
+            $rcInfo = aitf_get_rc_info_for_service($db, $_GET['customerId'], $contractInfo['ca_service_id']);
+            $customerDetails['rc_count'] = $rcInfo['rc_count'];
+            $customerDetails['cr_count'] = $rcInfo['cr_count'];
+
+            $svcAgStmt = $db->prepare("SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :cid AND service = :sid AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1");
+            $svcAgStmt->execute([':cid' => $_GET['customerId'], ':sid' => $contractInfo['ca_service_id']]);
+            $svcAgRow = $svcAgStmt->fetch();
+
+            if ($svcAgRow && !empty($svcAgRow['aggrement_no']) && preg_match('/\/Rev\s*\d+\s*$/i', trim($svcAgRow['aggrement_no']))) {
+                $customerDetails['unique_id'] = trim($svcAgRow['aggrement_no']);
+            } else if ($rcInfo['is_rc_cycle'] && !empty($rcInfo['agreement_no'])) {
+                $customerDetails['unique_id'] = $rcInfo['agreement_no'];
+            } else if ($svcAgRow && !empty($svcAgRow['aggrement_no'])) {
+                $customerDetails['unique_id'] = trim($svcAgRow['aggrement_no']);
+            } else if (!empty($rcInfo['base_allotment'])) {
+                $customerDetails['unique_id'] = $rcInfo['base_allotment'];
             }
         }
         
@@ -93,7 +64,31 @@ if(isset($_GET['customerId']) && !empty($_GET['customerId']) && isset($_GET['con
         $statement->execute();
         $notificationDetails = $statement->fetch();
         
-        $notificationRows = "SELECT * FROM stage_audit_one WHERE audit_stage_id = :id";
+        if ($notificationDetails && !empty($notificationDetails['ca_customer_id'])) {
+            if (function_exists('aitf_sync_customer_agreement_numbers')) {
+                $syncedRef = aitf_sync_customer_agreement_numbers($db, $notificationDetails['ca_customer_id']);
+                if (!empty($syncedRef)) {
+                    $notificationDetails['audit_ref_no'] = $syncedRef;
+                }
+            } else {
+                $customerStmt = $db->prepare("SELECT unique_id FROM customer_info WHERE id = :id");
+                $customerStmt->bindParam(':id', $notificationDetails['ca_customer_id']);
+                $customerStmt->execute();
+                $customerRow = $customerStmt->fetch();
+                if ($customerRow && !empty($customerRow['unique_id'])) {
+                    $correctRef = $customerRow['unique_id'];
+                    if (empty($notificationDetails['audit_ref_no']) || trim((string)$notificationDetails['audit_ref_no']) !== trim((string)$correctRef)) {
+                        $updateStmt = $db->prepare("UPDATE stage_oneaudit_id SET audit_ref_no = :ref WHERE audit_stage_id = :id");
+                        $updateStmt->bindParam(':ref', $correctRef);
+                        $updateStmt->bindParam(':id', $_GET['notificationId']);
+                        $updateStmt->execute();
+                        $notificationDetails['audit_ref_no'] = $correctRef;
+                    }
+                }
+            }
+        }
+        
+        $notificationRows = "SELECT sao.*, a.auditor_email FROM stage_audit_one sao LEFT JOIN auditors a ON sao.auditor_id = a.auditors_id WHERE sao.audit_stage_id = :id";
         $statement = $db->prepare($notificationRows);
         $statement->bindParam(':id', $_GET['notificationId']);
         $statement->execute();
@@ -101,7 +96,7 @@ if(isset($_GET['customerId']) && !empty($_GET['customerId']) && isset($_GET['con
         
         echo json_encode(array($notificationDetails, $notificationInfo));
     } catch (Exception $ex) {
-        echo $ex;
+        echo json_encode(array(false, array(), 'error' => $ex->getMessage()));
     }
 } else if(isset ($_GET['scheduleId']) && !empty ($_GET['scheduleId']) && isset ($_GET['serviceID']) && !empty ($_GET['serviceID'])){
     try {
@@ -110,6 +105,30 @@ if(isset($_GET['customerId']) && !empty($_GET['customerId']) && isset($_GET['con
         $statement->bindParam(':id',$_GET['scheduleId']);
         $statement->execute();
         $scheduleDetails = $statement->fetch();
+        
+        if ($scheduleDetails && !empty($scheduleDetails['customer_ca_id'])) {
+            if (function_exists('aitf_sync_customer_agreement_numbers')) {
+                $syncedRef = aitf_sync_customer_agreement_numbers($db, $scheduleDetails['customer_ca_id']);
+                if (!empty($syncedRef)) {
+                    $scheduleDetails['ref_no'] = $syncedRef;
+                }
+            } else {
+                $customerStmt = $db->prepare("SELECT unique_id FROM customer_info WHERE id = :id");
+                $customerStmt->bindParam(':id', $scheduleDetails['customer_ca_id']);
+                $customerStmt->execute();
+                $customerRow = $customerStmt->fetch();
+                if ($customerRow && !empty($customerRow['unique_id'])) {
+                    $correctRef = $customerRow['unique_id'];
+                    if (empty($scheduleDetails['ref_no']) || trim((string)$scheduleDetails['ref_no']) !== trim((string)$correctRef)) {
+                        $updateStmt = $db->prepare("UPDATE audit_schedule_id SET ref_no = :ref WHERE audit_schedule_id = :id");
+                        $updateStmt->bindParam(':ref', $correctRef);
+                        $updateStmt->bindParam(':id', $_GET['scheduleId']);
+                        $updateStmt->execute();
+                        $scheduleDetails['ref_no'] = $correctRef;
+                    }
+                }
+            }
+        }
         
         $schedule = "SELECT * FROM audit_schedule WHERE audit_scheduleid = :schedule and schedule_service_id = :service";
         $statement = $db->prepare($schedule);
@@ -383,22 +402,6 @@ if(isset($_GET['customerId']) && !empty($_GET['customerId']) && isset($_GET['con
         $statement->bindParam(':serviceid',$_GET['serviceId']);
         $statement->execute();
         $controlid = $statement->fetch();
-
-        $fixQuestionsSql = "UPDATE control_formati
-            SET control_question = REPLACE(
-                REPLACE(
-                    REPLACE(
-                        REPLACE(control_question, 'AITF-MCL', 'Varkly Global'),
-                        'AITF''s', 'Varkly Global''s'
-                    ),
-                    'AITF’s', 'Varkly Global''s'
-                ),
-                'AITF', 'Varkly Global'
-            )
-            WHERE control_id = :id AND control_question LIKE '%AITF%'";
-        $statement = $db->prepare($fixQuestionsSql);
-        $statement->bindParam(':id', $_GET['control_Id']);
-        $statement->execute();
         
         $controlDetails = "SELECT * FROM control_formati WHERE control_id = :id";
         $statement = $db->prepare($controlDetails);
@@ -418,22 +421,6 @@ if(isset($_GET['customerId']) && !empty($_GET['customerId']) && isset($_GET['con
         $statement->bindParam(':serviceid',$_GET['service2_Id']);
         $statement->execute();
         $controlid = $statement->fetch();
-
-        $fixQuestionsSql = "UPDATE control_formatii
-            SET control2_question = REPLACE(
-                REPLACE(
-                    REPLACE(
-                        REPLACE(control2_question, 'AITF-MCL', 'Varkly Global'),
-                        'AITF''s', 'Varkly Global''s'
-                    ),
-                    'AITF’s', 'Varkly Global''s'
-                ),
-                'AITF', 'Varkly Global'
-            )
-            WHERE control2_id = :id AND control2_question LIKE '%AITF%'";
-        $statement = $db->prepare($fixQuestionsSql);
-        $statement->bindParam(':id', $_GET['control2_id']);
-        $statement->execute();
         
         $controlDetails = "SELECT * FROM control_formatii WHERE control2_id = :id";
         $statement = $db->prepare($controlDetails);
@@ -473,7 +460,16 @@ if(isset($_GET['customerId']) && !empty($_GET['customerId']) && isset($_GET['con
         $statement->execute();
         $stage2IdInfo = $statement->fetch();
         
-        $stage2Audit = "SELECT * FROM stage_audit_two WHERE audit_stageii_id = :id";
+        if ($stage2IdInfo && !empty($stage2IdInfo['customer_id'])) {
+            if (function_exists('aitf_sync_customer_agreement_numbers')) {
+                $syncedRef = aitf_sync_customer_agreement_numbers($db, $stage2IdInfo['customer_id']);
+                if (!empty($syncedRef)) {
+                    $stage2IdInfo['audit_ref_no'] = $syncedRef;
+                }
+            }
+        }
+        
+        $stage2Audit = "SELECT sat.*, a.auditor_email FROM stage_audit_two sat LEFT JOIN auditors a ON sat.auditor_id = a.auditors_id WHERE sat.audit_stageii_id = :id";
         $statement = $db->prepare($stage2Audit);
         $statement->bindParam(':id',$_GET['notificationiiId']);
         $statement->execute();
@@ -481,7 +477,7 @@ if(isset($_GET['customerId']) && !empty($_GET['customerId']) && isset($_GET['con
         
         echo json_encode(array($stage2IdInfo, $stage2AuditInfo));
     } catch (Exception $ex) {
-    echo $ex;    
+        echo json_encode(array(false, array(), 'error' => $ex->getMessage()));    
     }
 } else if(isset ($_GET['certificationId']) && !empty ($_GET['certificationId']) && isset ($_GET['serviceii_Id']) && !empty ($_GET['serviceii_Id']) && isset ($_GET["customerid"]) && !empty ($_GET["customerid"])){
     try {

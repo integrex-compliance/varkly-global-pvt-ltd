@@ -77,99 +77,73 @@ $auditor12 = $audit2_info[11]['auditor'];
 //print_r($audit2_info); die;
 
 // Extend the TCPDF class to create custom Header and Footer
-class MYPDF extends TCPDF {
+if (!class_exists('MYPDF_Servelance1', false)) {
+    class MYPDF_Servelance1 extends TCPDF {
 
-    protected $processId = 0;
-    protected $header = '';
-    protected $footer = '';
-    static $errorMsg = '';
+        protected $processId = 0;
+        protected $header = '';
+        protected $footer = '';
+        static $errorMsg = '';
 
-    protected $count = '1';
+        protected $count = '1';
 
-    public function setInfo($info) {
-        $this->count = $count;
-    }
-    //Page header
-    public function Header() {
-        $headerTop = 6;
-        $watermarkFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
-        if (@file_exists($watermarkFile)) {
-            $margins = $this->getMargins();
-            $pageW = $this->getPageWidth();
-            $pageH = $this->getPageHeight();
-            $usableW = $pageW - $margins['left'] - $margins['right'];
-            $usableH = $pageH - $margins['top'] - $margins['bottom'];
-            $targetW = $usableW * 0.72;
-            $targetH = $usableH * 0.72;
-            $imgInfo = @getimagesize($watermarkFile);
-            if ($imgInfo && !empty($imgInfo[0]) && !empty($imgInfo[1])) {
-                $ratio = $imgInfo[1] / $imgInfo[0];
-                $targetH = $targetW * $ratio;
-                if ($targetH > ($usableH * 0.72)) {
-                    $targetH = $usableH * 0.72;
-                    $targetW = $targetH / $ratio;
-                }
-            }
-            $x = $margins['left'] + (($usableW - $targetW) / 2);
-            $y = $margins['top'] + (($usableH - $targetH) / 2);
-            $this->SetAlpha(0.10);
-            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'PNG', '', '', false, 300, '', false, false, 0, false, false, false);
-            $this->SetAlpha(1);
+        public function setInfo($info) {
+            $this->count = $count;
+        }
+        //Page header
+        public function Header() {
+            // Logo
+             $image_file = K_PATH_IMAGES . 'aitf.jpg';
+            $this->Image($image_file, 17, 5, 43, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+            // Set font
+             $this->SetFont('helvetica', 'B', 17.5);
+            // Title
+            $this->SetXY(60, 10);
+            $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+
+            //SubTitle
+
+           $this->SetXY(60, 18);
+            $this->SetFont('helvetica', 'B', 12);
+            $this->Cell(0, 15, 'Audit Plan – 1st SURVEILLANCE ', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+            
+           $this->writeHTMLCell($w='', $h='', $x='', $y='', $this->header, $border=0, $ln=0, $fill=0, $reseth=true, $align='L', $autopadding=true);
+           $this->SetLineStyle( array( 'width' => 0.40, 'color' => array(0, 0, 0)));
+
+
         }
 
-        $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
-        $logoX = 17;
-        $logoY = $headerTop;
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        // Page footer
+       public function Footer() {
+
+            $html = '<table border="1"  cellpadding="4" cellspacing="0">';
+             $html .= '<tr><td colspan="6">Confidential when completed</td></tr>';
+            $html .= '<tr><td colspan="1">Form No. F 7.14</td>';
+            $html .= '<td colspan="2">Rev.:02, Date: 01.06.2017</td>';
+            $html .= '<td colspan="2">Issue.: 01, Date: 01.06.2017</td>';
+            $html .= '<td colspan="1">[P a g e ' . $this->count . ' of '. $this->getAliasNbPages() .']</td></tr>';
+            $html .= '</table>';
+            // Position at 15 mm from bottom
+            $this->SetY(-15);
+            // Set font
+            $this->SetFont('helvetica', '', 8);
+            // Page number
+    //        $this->Cell(0, 10, 'Page ' . $this->getAliasNumPage() . '/' . $this->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
+            $this->writeHTMLCell(0, 0, '', '', $html, 0, 0, false, "L", true);
+            $this->count = $this->count + 1;
         }
-        $this->SetFont('helvetica', 'B', 20);
-        $this->SetXY(20, $headerTop + 1);
-        $this->SetTextColor(16, 14, 63);
-        $this->Cell($this->getPageWidth() - 40, 9, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
-
-        $this->SetFont('helvetica', 'B', 13);
-        $this->SetXY(20, $headerTop + 10);
-        $this->SetTextColor(33, 184, 184);
-        $this->Cell($this->getPageWidth() - 40, 9, 'Audit Plan – 1st SURVEILLANCE ', 0, false, 'C', 0, '', 0, false, 'T', 'M');
-        $this->SetTextColor(0, 0, 0);
-        
-       $this->writeHTMLCell($w='', $h='', $x='', $y='', $this->header, $border=0, $ln=0, $fill=0, $reseth=true, $align='L', $autopadding=true);
-       $this->SetLineStyle( array( 'width' => 0.40, 'color' => array(0, 0, 0)));
-
-
-    }
-
-    // Page footer
-   public function Footer() {
-
-        $html = '<table border="1"  cellpadding="4" cellspacing="0">';
-         $html .= '<tr><td colspan="6">Confidential when completed</td></tr>';
-        $html .= '<tr><td colspan="1">Form No. F 7.14</td>';
-        $html .= '<td colspan="2">Rev. 00 dt.01.02.2025</td>';
-        $html .= '<td colspan="2">Issue.: 01, Date: 01.02.2025</td>';
-        $html .= '<td colspan="1">[P a g e ' . $this->count . ' of '. $this->getAliasNbPages() .']</td></tr>';
-        $html .= '</table>';
-        // Position at 15 mm from bottom
-        $this->SetY(-15);
-        // Set font
-        $this->SetFont('helvetica', '', 8);
-        // Page number
-//        $this->Cell(0, 10, 'Page ' . $this->getAliasNumPage() . '/' . $this->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
-        $this->writeHTMLCell(0, 0, '', '', $html, 0, 0, false, "L", true);
-        $this->count = $this->count + 1;
     }
 }
 
 // create new PDF document
-$pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
+$pdf = new MYPDF_Servelance1(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global Private Limited');
+$pdf->SetAuthor('AITF');
 $pdf->SetTitle('Schedule-1st Surveillance Audit');
-$pdf->SetSubject('Varkly Global Private Limited');
-$pdf->SetKeywords('Varkly Global Private Limited, PDF, surveillance audit');
+$pdf->SetSubject('AITF');
+$pdf->SetKeywords('AITF, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -182,7 +156,7 @@ $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
 $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
 
 // set margins
-$pdf->SetMargins(PDF_MARGIN_LEFT, 32, 5);
+$pdf->SetMargins(PDF_MARGIN_LEFT, 22, 5);
 $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
 $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
 
@@ -321,7 +295,7 @@ $html = '<br>
 <span align="right"><b>Prepared by : ' . $audit2info["prepared_by"] . '</b></span><br>
 <span align="right"><b>Date : ' . date('d.m.Y', strtotime($audit2info["prepared_date"])) . '</b></span>
 <br>
-<br><b>Distributed to: <img src="./images/checkboxChecked.png"  width="10" height="10"> Client &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="./images/checkboxChecked.png"  width="10" height="10"> Auditor / Technical Experts &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img src="./images/checkboxChecked.png"  width="10" height="10"> <span style="color:#100e3f;">Varkly Global Private Limited</span></b>
+<br><b>Distributed to: <img src="./images/checkboxChecked.png"  width="10" height="10"> Client &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="./images/checkboxChecked.png"  width="10" height="10"> Auditor / Technical Experts &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img src="./images/checkboxChecked.png"  width="10" height="10"> AITF-MCL</b>
 <br><b>Note:</b>
 <p style="text-align: justify; text-justify: inter-word;"><font size="9">&emsp;&emsp;&emsp;1. Auditors shall verify and report the capability of the client to meet all product requirements that forms the basis of the contract
 <br>&emsp;&emsp;&emsp;2. Internal communication, risk analysis, QMS awareness, QOs, documents & records control, to be verified as relevant in all depts. audited
@@ -353,4 +327,10 @@ if (ob_get_length()) {
 } else {
     @ob_end_clean();
 }
-$pdf->Output('Schedule_1stSurveillanceAudit.pdf', 'I');
+$outputMode = (isset($_POST['output_mode']) && $_POST['output_mode'] === 'S') ? 'S' : 'I';
+$pdfOutput = $pdf->Output('Schedule_1stSurveillanceAudit.pdf', $outputMode);
+
+if ($outputMode === 'S') {
+    return $pdfOutput;
+}
+

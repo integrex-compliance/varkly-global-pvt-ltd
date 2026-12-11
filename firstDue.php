@@ -40,15 +40,14 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 17, 5, 40, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
+        // Logo
+        $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -76,10 +75,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('AITF');
 $pdf->SetTitle('First Sureillance Audit Due');
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('AITF');
+$pdf->SetKeywords('AITF, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -294,15 +293,15 @@ $html = '<span style="text-align:justify;">'
              Validity is subject to continually maintaining the requirement of certified management system and successfully compliance 
              through periodical assessment. 
          </span>
-   <br><span>1) As per contractual agreement and procedural requirement of Varkly Global, 1st surveillance shall be conducted between10 to 12 
+   <br><span>1) As per contractual agreement and procedural requirement of AITF, 1st surveillance shall be conducted between10 to 12 
    month and 2nd surveillance between 22 to 24 month from the date of certification decision. Hence at present your ' . $servicedesc . ' is due on ' . $date . '</span> 
        <br><span>2) You are required to intimate to us in case of any correction or changes in the manpower, address, scope 
-       (reduction or extension sought), or any major changes in the organization since last audit conducted by Varkly Global. 
-       With submission of Information Updating form F 7.31. (Available on web download - www.varklyglobal.com)</span>
-   <br><span>3)<u>Following documents are already deliver to you by Varkly Global: </u><br>
-             a.    Copy of the contract signed by you and Varkly Global unanimously.
+       (reduction or extension sought), or any major changes in the organization since last audit conducted by AITF. 
+       With submission of Information Updating form F 7.31. (Available on web download - aitf.co.in)</span>
+   <br><span>3)<u>Following documents are already deliver to you by AITF: </u><br>
+             a.    Copy of the contract signed by you and AITF unanimously.
 b.    Report of Last audit along with the nonconformity reports (NCRs), if any, and other enclosures mentioned there in.
-c.    Guidelines on the use of logos (also available on website)<br>
+c.    Guidelines on the use of logos (also available on AITF website)<br>
              Please inform us in case you have not received any of the above documents.</span>
     <br><span>Please ensure that the above documents are retained by you for future reference.</span> 
     <br><span>4)Your organisation required to effectively maintain the management system requirements including required documented 
@@ -316,7 +315,7 @@ c.    Guidelines on the use of logos (also available on website)<br>
     <br>
      <br>
     <br><span>Thanks & regards,</span>
-    <br>Varkly Global
+    <br>AITF Management Certification Ltd.
     <br>(Technical Operational Staff)
     
 </font></p></span>';
@@ -337,3 +336,4 @@ $pdf->Output('SuspensionReminder.pdf', 'I');
 //$pdf->Output('firstDue.pdf', 'F');
 
 //$pdf->Output('firstDue.pdf', 'D');
+

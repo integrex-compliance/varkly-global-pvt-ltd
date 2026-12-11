@@ -102,6 +102,3 @@
     }
   };
 })(jQuery, window, window.document);
-
-
-

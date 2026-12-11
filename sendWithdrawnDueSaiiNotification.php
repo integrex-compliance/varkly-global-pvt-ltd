@@ -26,15 +26,14 @@ class MYPDF extends TCPDF {
 
      //Page header
     public function Header() {
-        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 17, 5, 40, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
+        // Logo
+         $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -63,10 +62,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('AITF');
 $pdf->SetTitle('withdrawn Of ISO 9001:2008');
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('AITF');
+$pdf->SetKeywords('AITF, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -182,7 +181,7 @@ $html = '<span style="text-align:justify;">'
     <span>- Certificate no.: ' . $customer['certification_no'] . ' Validity: From Dt. ' . $reg_date . ' To ' . $valid_until . '</span>
     <br>
     <br>
-    <span>In case you have already applied or recertification process has initiated by Varkly Global then Varkly Global can restore certification within 6 months provided that the outstanding recertification activities are completed, otherwise at least a stage 2 shall be conducted. If this is not the case then your organization needs to apply for new certification.</span>
+    <span>In case you have already applied or recertification process has initiated by AITF then AITF can restore certification within 6 months provided that the outstanding recertification activities are completed, otherwise at least a stage 2 shall be conducted. If this is not the case then your organization needs to apply for new certification.</span>
     <br>
     <br>
     <span>You are required to restrain from using the logos of certification on any of your promotional material, website, stationary etc.</span>
@@ -194,30 +193,43 @@ $html = '<span style="text-align:justify;">'
     <br><span>Thanks & regards,</span>
     <br><br><br><br><br>
     <br>Certification Manager
-    <br>(Varkly Global)
+    <br>(AITF Management Certification Ltd.)
 </font></p><span>';
 
 // output the HTML content
 $pdf->writeHTML($html, true, false, true, false, '');
-$contactEmail = split(',',$customer['email_id']);
+$contactEmail = explode(',', $customer['email_id'] ?? '');
 $otp = rand(100000, 999999);
 $pdf->Output(__DIR__ . '/notification/'.$otp.'withdrawn.pdf', 'F');
 //Close and output PDF document
 //$pdf->Output('withdrawn.pdf', 'I');
 
-$body = '<html><body><p>Dear Sir / Mam,</p>'
-        . '<p>Your expire Of ISO 9001 Certificate has been sent, please find an attachment.</p>'
-        . '<p>Thanks,</p>'
-        . '<p>Varkly Global</p>'
-        . '<body></html>';
+$body = '<html><body style="font-family: Arial, sans-serif; font-size: 14px; color: #333333; line-height: 1.6; padding: 15px;">'
+        . '<p>Dear <strong>' . htmlspecialchars($customer['customer_name']) . '</strong> Team,</p>'
+        . '<p>Please find attached the official communication regarding <strong>Expiry / Withdrawal Of ISO 9001 Certificate</strong> for your organization.</p>'
+        . '<div style="margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 18px;">'
+        . '<p style="margin: 0 0 6px; color: #475569;">Regards,</p>'
+        . '<p style="margin: 0; line-height: 1.45;">'
+        . '<strong>AITF Management Certification Limited.</strong><br>'
+        . '<strong>QCI-NABCB Accredited Certification Body.</strong><br><br>'
+        . '<strong>Authorised Signatory</strong>'
+        . '</p>'
+        . '</div>'
+        . '<div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px 20px; font-size: 12px; color: #64748b; line-height: 1.5; margin-top: 24px; border-radius: 4px;">'
+        . '<strong>AITF Management Certification Limited</strong><br>'
+        . 'Devi Indrayani, Wing B-26, Near IT Park, Talawade, Pune &ndash; 411062, Maharashtra, India<br>'
+        . 'Email: <a href="mailto:certification@aitf.co.in" style="color: #2563eb; text-decoration: none;">certification@aitf.co.in</a> | Website: <a href="https://www.aitf.co.in" target="_blank" style="color: #2563eb; text-decoration: none;">www.aitf.co.in</a>'
+        . '</div>'
+        . '</body></html>';
+
 
 $email = new PHPMailer();
-$email->From      = 'varklyglobal@gmail.com';
-$email->FromName  = 'Varkly Global';
+$email->From      = 'aitfmcl@gmail.com';
+$email->FromName  = 'AITF-MCL';
 $email->Subject   = 'Expire Of ISO 9001 Certificate - '. $customer['customer_name'];
 $email->Body      = $body;
 $email->IsHTML(true);
-$email->addCC('varklyglobal@gmail.com');
+$email->addCC('aitf.intimation@gmail.com');
 foreach($contactEmail as $e)
 {
     if($e != NULL)
@@ -252,5 +264,3 @@ header("Location: intimationLetter.php");
 //============================================================+
 // END OF FILE
 //============================================================+
-
-

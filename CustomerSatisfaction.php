@@ -125,25 +125,32 @@ class MYPDF extends TCPDF {
             $this->SetAlpha(1);
         }
 
-        // Logo on the right side
         $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
+        $logoX = 17;
+        $logoY = $headerTop;
         if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 180, 2.5, 15, 15, 'PNG', '', 'T', false, 500, '', false, false, 0, false, false, false);
+            $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         }
 
-        // Company Name - Centered, uppercase, serif bold, slate-blue (#6B82A6)
-        $this->SetFont('times', 'B', 18);
-        $this->SetTextColor(107, 130, 166);
-        $this->SetXY(0, 3.5);
-        $this->Cell($this->getPageWidth(), 7.5, 'VARKLY GLOBAL PRIVATE LIMITED', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetFont('helvetica', 'B', 20);
+        $this->SetXY(20, $headerTop + 1);
+        $this->SetTextColor(16, 14, 63);
+        $this->Cell($this->getPageWidth() - 40, 9, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
-        // Form Title in place of address - Centered, black
         $this->SetFont('helvetica', 'B', 13);
+        $this->SetXY(20, $headerTop + 10);
+        $this->SetTextColor(33, 184, 184);
+        $this->Cell($this->getPageWidth() - 40, 9, 'Review of feedback', 0, false, 'C', 0, '', 0, false, 'T', 'M');
         $this->SetTextColor(0, 0, 0);
-        $this->SetXY(0, 11.5);
-        $this->Cell($this->getPageWidth(), 6, 'Review of feedback', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
-        $this->SetTextColor(0, 0, 0);
+        $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
+        $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
+//
+//        $this->Line(5, 5, $this->getPageWidth() - 5, 5);
+//
+//        $this->Line($this->getPageWidth() - 5, 5, $this->getPageWidth() - 5, $this->getPageHeight() - 5);
+//        $this->Line(5, $this->getPageHeight() - 5, $this->getPageWidth() - 5, $this->getPageHeight() - 5);
+//        $this->Line(5, 5, 5, $this->getPageHeight() - 5);
     }
 
     // Page footer
@@ -188,7 +195,7 @@ $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
 $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
 
 // set margins
-$pdf->SetMargins(PDF_MARGIN_LEFT, 19, 5);
+$pdf->SetMargins(PDF_MARGIN_LEFT, 32, PDF_MARGIN_RIGHT);
 $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
 $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
 
@@ -289,7 +296,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="8.
 </tr> 
 
 <tr  bgcolor="#DCDCDC">
-     <td align="center" colspan="6"><b>3.Rating for VGPL (Including certification division staff &amp; committees)</b></td>
+     <td align="center" colspan="6"><b>3.Rating for Varkly Global (Including certification division staff &amp; committees)</b></td>
 </tr>
   <tr>
         <td colspan="6">
@@ -359,7 +366,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="8.
     - Between 69-60% = Partially Satisfied-Identification the dissatisfaction area &amp;<br>
       &ensp;&ensp;initiate a plan to eliminate them.<br>
     - Less Than 60% = Dissatisfied- Immediate action to be taken with communication <br>
-      &ensp;&ensp;to client &amp; VGPL M.D.
+      &ensp;&ensp;to client &amp; Varkly Global M.D.
      </td>
 </tr>
 </table><br><br><br>

@@ -7,6 +7,8 @@
  */
 session_start();
 include_once './dbConnect.php';
+include_once './include/certification_cycle_helper.php';
+include_once './include/cdc_legacy_iso_fallback.php';
 date_default_timezone_set('Asia/Kolkata');
 
 // Set proper JSON headers
@@ -16,49 +18,191 @@ header('Content-Type: application/json; charset=utf-8');
 ob_start();
 
 // Helper function to output clean JSON
-function outputJSON($data) {
+function outputJSON($data, $statusCode = 200) {
     ob_clean();
+    http_response_code($statusCode);
     echo json_encode($data);
     exit;
 }
 
-function extractAllotmentBaseCount($allotmentNo) {
-    if (!is_string($allotmentNo)) {
-        return null;
-    }
-    if (preg_match('~\/(\d+)\s*(?:Rc-\d+)?$~i', trim($allotmentNo), $m)) {
-        return (int)$m[1];
-    }
-    return null;
-}
+function getNextAllotmentSequence($db, $customerId, $year, $month) {
+    $month = str_pad((int)$month, 2, '0', STR_PAD_LEFT);
+    $year = (string)(int)$year;
+    $monthName = date('M', mktime(0, 0, 0, (int)$month, 1));
+    $yy = substr($year, -2);
+    $monthPrefix = 'AITF/' . $monthName . '-' . $yy . '/%';
 
-function getNextAvailableVgplBaseCount(PDO $db, $year, $month) {
-    $sql = "SELECT aggrement_no FROM certification_aggrement
-            WHERE aggrement_no LIKE 'VGPL/%'
-              AND aggrement_no NOT LIKE '% Rc-%'
-              AND YEAR(aggrement_date) = :year
-              AND MONTH(aggrement_date) = :month";
-    $stmt = $db->prepare($sql);
-    $stmt->bindParam(':year', $year);
-    $stmt->bindParam(':month', $month);
-    $stmt->execute();
-    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // 1. Get max client_count from allotment_count as a number.
+    $maxCountFromAllotment = 0;
+    $sql1 = "SELECT MAX(CAST(client_count AS UNSIGNED)) as max_count FROM allotment_count WHERE year = :year AND CAST(month AS UNSIGNED) = :month";
+    $stmt1 = $db->prepare($sql1);
+    $stmt1->bindParam(':year', $year);
+    $monthIntForCount = (int)$month;
+    $stmt1->bindParam(':month', $monthIntForCount, PDO::PARAM_INT);
+    $stmt1->execute();
+    $row1 = $stmt1->fetch(PDO::FETCH_ASSOC);
+    if ($row1 && $row1['max_count'] !== null) {
+        $maxCountFromAllotment = (int)$row1['max_count'];
+    }
 
-    $used = array();
-    foreach ($rows as $r) {
-        $n = extractAllotmentBaseCount($r['aggrement_no'] ?? '');
-        if ($n !== null && $n > 0) {
-            $used[$n] = true;
+    // 2. Get max sequence from certification_aggrement for the same Agreement month/year.
+    // Explicitly exclude RC agreements so RC recertifications never bump new client sequence
+    $maxCountFromAgreement = 0;
+    $sql2 = "SELECT aggrement_no FROM certification_aggrement WHERE YEAR(aggrement_date) = :year AND MONTH(aggrement_date) = :month AND aggrement_no LIKE :prefix AND aggrement_no NOT LIKE '%Rc-%' AND aggrement_no NOT LIKE '%-RC-%'";
+    $stmt2 = $db->prepare($sql2);
+    $monthInt = (int)$month;
+    $stmt2->bindParam(':year', $year);
+    $stmt2->bindParam(':month', $monthInt, PDO::PARAM_INT);
+    $stmt2->bindParam(':prefix', $monthPrefix);
+    $stmt2->execute();
+    $rows2 = $stmt2->fetchAll(PDO::FETCH_ASSOC);
+    foreach ($rows2 as $row2) {
+        $agNo = $row2['aggrement_no'];
+        if ($agNo && preg_match('/^AITF\/' . preg_quote($monthName, '/') . '-' . preg_quote($yy, '/') . '\/(\d+)$/i', $agNo, $matches)) {
+            $seq = (int)$matches[1];
+            if ($seq > $maxCountFromAgreement) {
+                $maxCountFromAgreement = $seq;
+            }
         }
     }
 
-    for ($i = 1; $i <= 30; $i++) {
-        if (!isset($used[$i])) {
-            return $i;
+    $candidate = max($maxCountFromAllotment, $maxCountFromAgreement) + 1;
+
+    // Loop to ensure candidate number doesn't match any existing allotment number
+    while (true) {
+        $candidateNo = 'AITF/' . $monthName . '-' . $yy . '/' . $candidate;
+        
+        $sqlCheck = "SELECT COUNT(*) as count FROM certification_aggrement WHERE aggrement_no = :no";
+        $stmtCheck = $db->prepare($sqlCheck);
+        $stmtCheck->bindParam(':no', $candidateNo);
+        $stmtCheck->execute();
+        $resCheck = $stmtCheck->fetch();
+        
+        if (!$resCheck || (int)$resCheck['count'] === 0) {
+            break; // Unique!
+        }
+        $candidate++;
+    }
+
+    return $candidate;
+}
+
+function aitfResolveCustomerAgreementUniqueId($db, &$customerDetails) {
+    if (!$customerDetails || empty($customerDetails['id'])) {
+        return;
+    }
+    try {
+        if (function_exists('aitf_sync_customer_agreement_numbers')) {
+            $synced = aitf_sync_customer_agreement_numbers($db, $customerDetails['id']);
+            if (!empty($synced)) {
+                $customerDetails['unique_id'] = $synced;
+                return;
+            }
+        }
+        $agStmt = $db->prepare("SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :cid AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1");
+        $agStmt->execute([':cid' => $customerDetails['id']]);
+        $agRow = $agStmt->fetch(PDO::FETCH_ASSOC);
+        if ($agRow && !empty($agRow['aggrement_no'])) {
+            $authAg = trim($agRow['aggrement_no']);
+            $customerDetails['unique_id'] = $authAg;
+        }
+    } catch (Throwable $e) {}
+}
+
+if (!function_exists('aitfParseAuditMandays')) {
+    function aitfParseAuditMandays($val) {
+        if ($val === null || $val === '') {
+            return 0.0;
+        }
+        if (is_numeric($val)) {
+            return (float)$val;
+        }
+        if (preg_match('/([0-9]+(?:\.[0-9]+)?)/', (string)$val, $matches)) {
+            return (float)$matches[1];
+        }
+        return 0.0;
+    }
+}
+
+function getRequestHeadersSafe() {
+    if (function_exists('getallheaders')) {
+        $headers = getallheaders();
+        if (is_array($headers)) {
+            return $headers;
         }
     }
-    return null;
+
+    $headers = array();
+    foreach ($_SERVER as $key => $value) {
+        if (strpos($key, 'HTTP_') === 0) {
+            $headerName = str_replace(' ', '-', ucwords(strtolower(str_replace('_', ' ', substr($key, 5)))));
+            $headers[$headerName] = $value;
+        }
+    }
+
+    return $headers;
 }
+
+function getHeaderValue($headerName) {
+    $headers = getRequestHeadersSafe();
+    $requestedHeader = strtolower($headerName);
+
+    foreach ($headers as $key => $value) {
+        if (strtolower($key) === $requestedHeader) {
+            return trim($value);
+        }
+    }
+
+    if ($requestedHeader === 'x-http-authorization' && isset($_SERVER['HTTP_X_HTTP_AUTHORIZATION'])) {
+        return trim($_SERVER['HTTP_X_HTTP_AUTHORIZATION']);
+    }
+
+    return '';
+}
+
+function getExpectedApiKey() {
+    $serverName = isset($_SERVER['SERVER_NAME']) ? strtolower($_SERVER['SERVER_NAME']) : '';
+    $isLocalhost = in_array($serverName, array('localhost', '127.0.0.1', '::1'), true);
+
+    $apiKeys = array(
+        'localhost' => 'local-dev-api-key-12345',
+        'live' => 'live-production-api-key-67890'
+    );
+
+    return $isLocalhost ? $apiKeys['localhost'] : $apiKeys['live'];
+}
+
+function isLoggedInSessionRequest() {
+    return (
+        isset($_SESSION['id']) && !empty($_SESSION['id']) &&
+        isset($_SESSION['username']) && $_SESSION['username'] !== ''
+    );
+}
+
+function isAuthorizedRequest() {
+    if (isLoggedInSessionRequest()) {
+        return true;
+    }
+
+    $receivedApiKey = getHeaderValue('x-http-authorization');
+    $expectedApiKey = getExpectedApiKey();
+
+    if ($receivedApiKey === '' || $expectedApiKey === '') {
+        return false;
+    }
+
+    return hash_equals($expectedApiKey, $receivedApiKey);
+}
+
+if (!isAuthorizedRequest()) {
+    outputJSON(array('error' => 'Unauthorized'), 401);
+}
+require_once __DIR__ . '/include/rbac_helper.php';
+if (isset($_GET['customerid']) && !empty($_GET['customerid']) && !aitf_can_access_customer($_GET['customerid'])) {
+    outputJSON(array('error' => true, 'message' => 'Access Denied: Client restricted'), 403);
+}
+session_write_close();
+
 if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
     try {
         // Get customer details
@@ -67,151 +211,38 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->bindParam(':id', $_GET['customerid']);
         $statement->execute();
         $customerDetails = $statement->fetch();
+        aitfResolveCustomerAgreementUniqueId($db, $customerDetails);
         
         // Check if customer was found
         if (!$customerDetails) {
             outputJSON(array('error' => true, 'message' => 'Customer not found'));
         }
         
-        // If serviceid is provided (for contract review), get the allotment number
+        // If serviceid is provided (for contract review), resolve agreement number using Contract Review count
         if (isset($_GET['serviceid']) && !empty($_GET['serviceid'])) {
             try {
-                // Log the query parameters
-                error_log("CONTRACT REVIEW - Customer ID: " . $_GET['customerid'] . ", Service ID: " . $_GET['serviceid']);
-                
-                // Check if this service is an RC type
-                $serviceTypeSql = "SELECT service_type FROM service WHERE service_id = :sid";
-                $serviceTypeStmt = $db->prepare($serviceTypeSql);
-                $serviceTypeStmt->bindParam(':sid', $_GET['serviceid']);
-                $serviceTypeStmt->execute();
-                $serviceTypeResult = $serviceTypeStmt->fetch();
-                $isRCService = ($serviceTypeResult && $serviceTypeResult['service_type'] == 'RC');
-                $isCRService = ($serviceTypeResult && $serviceTypeResult['service_type'] == 'CR');
-                
-                // Check if customer has previous CA/SA services (indicating this is NOT their first cycle)
-                $hasPreviousServices = false;
-                if ($isCRService) {
-                    $previousServiceSql = "SELECT COUNT(*) as service_count FROM service WHERE customer_id = :cid AND service_type IN ('CA', 'SA-I', 'SA-II') AND service_id < :current_sid";
-                    $prevStmt = $db->prepare($previousServiceSql);
-                    $prevStmt->bindParam(':cid', $_GET['customerid']);
-                    $prevStmt->bindParam(':current_sid', $_GET['serviceid']);
-                    $prevStmt->execute();
-                    $prevResult = $prevStmt->fetch();
-                    $hasPreviousServices = ($prevResult && $prevResult['service_count'] > 0);
-                    error_log("CONTRACT REVIEW - Has previous CA/SA services: " . ($hasPreviousServices ? 'YES' : 'NO'));
-                }
-                
-                // STRATEGY 1: Get aggrement_no from certification_aggrement table for THIS specific service
+                $rcInfo = aitf_get_rc_info_for_service($db, $_GET['customerid'], $_GET['serviceid']);
+                $customerDetails['rc_count'] = $rcInfo['rc_count'];
+                $customerDetails['cr_count'] = $rcInfo['cr_count'];
+
                 $allotmentSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :customer_id AND service = :service_id AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1";
                 $allotmentStmt = $db->prepare($allotmentSql);
                 $allotmentStmt->bindParam(':customer_id', $_GET['customerid']);
                 $allotmentStmt->bindParam(':service_id', $_GET['serviceid']);
                 $allotmentStmt->execute();
                 $allotmentResult = $allotmentStmt->fetch();
-                
-                // Log what we found
-                error_log("CONTRACT REVIEW - Service-specific query result: " . print_r($allotmentResult, true));
-                
-                // If found for specific service, use it
-                if ($allotmentResult && !empty($allotmentResult['aggrement_no'])) {
-                    $baseAllotment = $allotmentResult['aggrement_no'];
-                    
-                    // If this is an RC service OR a CR service after previous CA/SA, append RC suffix
-                    if ($isRCService || ($isCRService && $hasPreviousServices)) {
-                        // Get the original base allotment from CA contract review (without any RC suffix)
-                        // This should be the same agreement number generated in CA section
-                        $originalAllotmentSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :cid AND aggrement_no NOT LIKE '% Rc-%' AND aggrement_no NOT LIKE '%-RC-%' ORDER BY id ASC LIMIT 1";
-                        $origStmt = $db->prepare($originalAllotmentSql);
-                        $origStmt->bindParam(':cid', $_GET['customerid']);
-                        $origStmt->execute();
-                        $origResult = $origStmt->fetch();
-                        
-                        if ($origResult && !empty($origResult['aggrement_no'])) {
-                            $baseAllotment = $origResult['aggrement_no'];
-                        }
-                        
-                        // Remove any existing RC suffix to ensure clean base number
-                        $baseAllotment = preg_replace('/\s+Rc-\d+$/', '', $baseAllotment);
-                        $baseAllotment = preg_replace('/-RC-\d+$/', '', $baseAllotment);
-                        
-                        // Append RC suffix with format: "{agreement_number} Rc-1"
-                        $customerDetails['unique_id'] = $baseAllotment . ' Rc-1';
-                        error_log("CONTRACT REVIEW - ✓ Using RC allotment with suffix: " . $customerDetails['unique_id']);
-                    } else {
-                        $customerDetails['unique_id'] = $baseAllotment;
-                        error_log("CONTRACT REVIEW - ✓ Using service-specific allotment: " . $baseAllotment);
-                    }
-                } else {
-                    // STRATEGY 2: Fallback - get the MOST RECENT allotment number for this customer (any service)
-                    error_log("CONTRACT REVIEW - No allotment for this service, checking for any customer allotment...");
-                    $fallbackSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :customer_id AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1";
-                    $fallbackStmt = $db->prepare($fallbackSql);
-                    $fallbackStmt->bindParam(':customer_id', $_GET['customerid']);
-                    $fallbackStmt->execute();
-                    $fallbackResult = $fallbackStmt->fetch();
-                    
-                    if ($fallbackResult && !empty($fallbackResult['aggrement_no'])) {
-                        $baseAllotment = $fallbackResult['aggrement_no'];
-                        
-                        // If this is an RC service OR a CR service after previous CA/SA, append RC suffix
-                        if ($isRCService || ($isCRService && $hasPreviousServices)) {
-                            // Get the original base allotment from CA contract review (without any RC suffix)
-                            // This should be the same agreement number generated in CA section
-                            $originalAllotmentSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :cid AND aggrement_no NOT LIKE '% Rc-%' AND aggrement_no NOT LIKE '%-RC-%' ORDER BY id ASC LIMIT 1";
-                            $origStmt = $db->prepare($originalAllotmentSql);
-                            $origStmt->bindParam(':cid', $_GET['customerid']);
-                            $origStmt->execute();
-                            $origResult = $origStmt->fetch();
-                            
-                            if ($origResult && !empty($origResult['aggrement_no'])) {
-                                $baseAllotment = $origResult['aggrement_no'];
-                            }
-                            
-                            // Remove any existing RC suffix to ensure clean base number
-                            $baseAllotment = preg_replace('/\s+Rc-\d+$/', '', $baseAllotment);
-                            $baseAllotment = preg_replace('/-RC-\d+$/', '', $baseAllotment);
-                            
-                            // Append RC suffix with format: "{agreement_number} Rc-1"
-                            $customerDetails['unique_id'] = $baseAllotment . ' Rc-1';
-                            error_log("CONTRACT REVIEW - ✓ Using fallback RC allotment with suffix: " . $customerDetails['unique_id']);
-                        } else {
-                            $customerDetails['unique_id'] = $baseAllotment;
-                            error_log("CONTRACT REVIEW - ✓ Using fallback (latest) allotment: " . $baseAllotment);
-                        }
-                    } else {
-                        error_log("CONTRACT REVIEW - ✗ No allotment number found for customer at all");
-                        
-                        // STRATEGY 3: For NEW RC clients - use customer's base unique_id and add RC-1 suffix
-                        if ($isRCService || ($isCRService && $hasPreviousServices)) {
-                            // Get the customer's base unique_id and add RC-1 suffix
-                            $baseUniqueId = $customerDetails['unique_id'] ?? '';
-                            
-                            if (!empty($baseUniqueId)) {
-                                // Remove any existing RC suffix to ensure clean base number
-                                $baseUniqueId = preg_replace('/\s+Rc-\d+$/', '', $baseUniqueId);
-                                $baseUniqueId = preg_replace('/-RC-\d+$/', '', $baseUniqueId);
-                                
-                                // Append RC suffix with format: "{unique_id} Rc-1"
-                                $customerDetails['unique_id'] = $baseUniqueId . ' Rc-1';
-                                error_log("CONTRACT REVIEW - ✓ NEW RC CLIENT: Applied Rc-1 suffix to base unique_id: " . $customerDetails['unique_id']);
-                            } else {
-                                error_log("CONTRACT REVIEW - ✗ No base unique_id found in customer_info table");
-                            }
-                        }
-                    }
+
+                if ($allotmentResult && !empty($allotmentResult['aggrement_no']) && preg_match('/\/Rev\s*\d+\s*$/i', trim($allotmentResult['aggrement_no']))) {
+                    $customerDetails['unique_id'] = trim($allotmentResult['aggrement_no']);
+                } else if ($rcInfo['is_rc_cycle'] && !empty($rcInfo['agreement_no'])) {
+                    $customerDetails['unique_id'] = $rcInfo['agreement_no'];
+                } else if ($allotmentResult && !empty($allotmentResult['aggrement_no'])) {
+                    $customerDetails['unique_id'] = trim($allotmentResult['aggrement_no']);
+                } else if (!empty($rcInfo['base_allotment'])) {
+                    $customerDetails['unique_id'] = $rcInfo['base_allotment'];
                 }
-            } catch (Exception $allotmentEx) {
+            } catch (Throwable $allotmentEx) {
                 error_log("CONTRACT REVIEW - Exception: " . $allotmentEx->getMessage());
-                // Silent fail - but still apply RC suffix if needed
-                if ($isRCService || ($isCRService && $hasPreviousServices)) {
-                    $baseUniqueId = $customerDetails['unique_id'] ?? '';
-                    if (!empty($baseUniqueId)) {
-                        $baseUniqueId = preg_replace('/\s+Rc-\d+$/', '', $baseUniqueId);
-                        $baseUniqueId = preg_replace('/-RC-\d+$/', '', $baseUniqueId);
-                        $customerDetails['unique_id'] = $baseUniqueId . ' Rc-1';
-                        error_log("CONTRACT REVIEW - ✓ RC suffix applied after exception");
-                    }
-                }
             }
         }
         
@@ -219,7 +250,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         error_log("CONTRACT REVIEW - Final unique_id being returned: " . ($customerDetails['unique_id'] ?? 'NULL'));
 
         outputJSON($customerDetails);
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         http_response_code(500);
         outputJSON(array('error' => true, 'message' => $ex->getMessage()));
     }
@@ -230,6 +261,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->bindParam(':id', $_GET['customer_id']);
         $statement->execute();
         $customerDetails = $statement->fetch();
+        aitfResolveCustomerAgreementUniqueId($db, $customerDetails);
 
 //        $service = "SELECT * FROM service_type_ca WHERE ca_id = :id";
 //        $statement = $db->prepare($service);
@@ -272,6 +304,17 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         if ($rcCheckResult && $rcCheckResult['service_type'] == 'RC') {
             $rcId = $_GET['service_id'];
             $mainServiceId = $rcCheckResult['main_service_id'];
+
+            $rcAgSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :cid AND (service = :rc_id OR service = :main_id) AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1";
+            $rcAgStmt = $db->prepare($rcAgSql);
+            $rcAgStmt->bindParam(':cid', $_GET['customer_id']);
+            $rcAgStmt->bindParam(':rc_id', $rcId);
+            $rcAgStmt->bindParam(':main_id', $mainServiceId);
+            $rcAgStmt->execute();
+            $rcAgRow = $rcAgStmt->fetch();
+            if ($rcAgRow && !empty($rcAgRow['aggrement_no'])) {
+                $customerDetails['unique_id'] = trim($rcAgRow['aggrement_no']);
+            }
             
             // For RC: Fetch audit date from service_type_rc table if audit_dates is missing
             if (empty($auditDetails['audit_dates'])) {
@@ -376,10 +419,10 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
 
         $totalDays = 0;
         foreach ($mandaysCount as $days) {
-            $totalDays = $totalDays + $days['audit_wokrdays'];
+            $totalDays = $totalDays + aitfParseAuditMandays($days['audit_wokrdays'] ?? 0);
         }
 
-        $leadAuditorList = "SELECT * FROM stage_audit_one WHERE ca_service_id = :service and (`auditor_category` LIKE '%auditor%' OR `auditor_category` LIKE '%team leader%')";
+        $leadAuditorList = "SELECT * FROM stage_audit_one WHERE ca_service_id = :service";
         $statement = $db->prepare($leadAuditorList);
         $statement->bindParam(':service', $_GET['service_id']);
         $statement->execute();
@@ -398,7 +441,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
 
 
         outputJSON(array($customerDetails, $auditDetails, $lead_Auditor, $auditInfo, $auditAppInfo, $totalDays, $lead_Auditors, $iafinfo, $customerDetailsx, $customerDetailsy));
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         http_response_code(500);
         outputJSON(array('error' => true, 'message' => $ex->getMessage()));
     }
@@ -409,119 +452,31 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->bindParam(':id', $_GET['customerID']);
         $statement->execute();
         $customerDetails = $statement->fetch();
+        aitfResolveCustomerAgreementUniqueId($db, $customerDetails);
 
-        // Fetch agreement number for this service
+        // Fetch agreement number for this service using Contract Review count
         try {
-            error_log("AUDIT NOTIFICATION - Customer ID: " . $_GET['customerID'] . ", Service ID: " . $_GET['serviceID']);
-            
-            // Check if this service is an RC type
-            $serviceTypeSql = "SELECT service_type FROM service WHERE service_id = :sid";
-            $serviceTypeStmt = $db->prepare($serviceTypeSql);
-            $serviceTypeStmt->bindParam(':sid', $_GET['serviceID']);
-            $serviceTypeStmt->execute();
-            $serviceTypeResult = $serviceTypeStmt->fetch();
-            $isAuditNotiRCService = ($serviceTypeResult && $serviceTypeResult['service_type'] == 'RC');
-            error_log("AUDIT NOTIFICATION - Service type: " . ($serviceTypeResult ? $serviceTypeResult['service_type'] : 'NOT FOUND'));
-            
-            // Try to get agreement number for THIS specific service
+            $rcInfo = aitf_get_rc_info_for_service($db, $_GET['customerID'], $_GET['serviceID']);
+            $isAuditNotiRCService = ($rcInfo['service_type'] === 'RC' || $rcInfo['is_rc_cycle']);
+
             $agreementSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :customer_id AND service = :service_id AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1";
             $agreementStmt = $db->prepare($agreementSql);
             $agreementStmt->bindParam(':customer_id', $_GET['customerID']);
             $agreementStmt->bindParam(':service_id', $_GET['serviceID']);
             $agreementStmt->execute();
             $agreementResult = $agreementStmt->fetch();
-            
-            if ($agreementResult && !empty($agreementResult['aggrement_no'])) {
-                $baseAllotment = $agreementResult['aggrement_no'];
-                
-                // If RC service, apply Rc-1 suffix
-                if ($isAuditNotiRCService) {
-                    // Get the original base allotment from CA contract review (without any RC suffix)
-                    $originalAllotmentSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :cid AND aggrement_no NOT LIKE '% Rc-%' AND aggrement_no NOT LIKE '%-RC-%' ORDER BY id ASC LIMIT 1";
-                    $origStmt = $db->prepare($originalAllotmentSql);
-                    $origStmt->bindParam(':cid', $_GET['customerID']);
-                    $origStmt->execute();
-                    $origResult = $origStmt->fetch();
-                    
-                    if ($origResult && !empty($origResult['aggrement_no'])) {
-                        $baseAllotment = $origResult['aggrement_no'];
-                    }
-                    
-                    // Remove any existing RC suffix to ensure clean base number
-                    $baseAllotment = preg_replace('/\s+Rc-\d+$/', '', $baseAllotment);
-                    $baseAllotment = preg_replace('/-RC-\d+$/', '', $baseAllotment);
-                    
-                    // Append RC suffix
-                    $customerDetails['unique_id'] = $baseAllotment . ' Rc-1';
-                    error_log("AUDIT NOTIFICATION - ✓ RC Service: Using agreement with Rc-1 suffix: " . $customerDetails['unique_id']);
-                } else {
-                    $customerDetails['unique_id'] = $baseAllotment;
-                    error_log("AUDIT NOTIFICATION - ✓ Using service-specific agreement: " . $baseAllotment);
-                }
-            } else {
-                // Fallback: Get the most recent agreement number for this customer (any service)
-                error_log("AUDIT NOTIFICATION - No agreement for this service, checking for any customer agreement...");
-                $fallbackSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :customer_id AND aggrement_no IS NOT NULL AND aggrement_no != '' ORDER BY id DESC LIMIT 1";
-                $fallbackStmt = $db->prepare($fallbackSql);
-                $fallbackStmt->bindParam(':customer_id', $_GET['customerID']);
-                $fallbackStmt->execute();
-                $fallbackResult = $fallbackStmt->fetch();
-                
-                if ($fallbackResult && !empty($fallbackResult['aggrement_no'])) {
-                    $baseAllotment = $fallbackResult['aggrement_no'];
-                    
-                    // If RC service, apply Rc-1 suffix
-                    if ($isAuditNotiRCService) {
-                        // Get the original base allotment
-                        $originalAllotmentSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :cid AND aggrement_no NOT LIKE '% Rc-%' AND aggrement_no NOT LIKE '%-RC-%' ORDER BY id ASC LIMIT 1";
-                        $origStmt = $db->prepare($originalAllotmentSql);
-                        $origStmt->bindParam(':cid', $_GET['customerID']);
-                        $origStmt->execute();
-                        $origResult = $origStmt->fetch();
-                        
-                        if ($origResult && !empty($origResult['aggrement_no'])) {
-                            $baseAllotment = $origResult['aggrement_no'];
-                        }
-                        
-                        // Remove any existing RC suffix
-                        $baseAllotment = preg_replace('/\s+Rc-\d+$/', '', $baseAllotment);
-                        $baseAllotment = preg_replace('/-RC-\d+$/', '', $baseAllotment);
-                        
-                        $customerDetails['unique_id'] = $baseAllotment . ' Rc-1';
-                        error_log("AUDIT NOTIFICATION - ✓ RC Service: Using fallback agreement with Rc-1 suffix: " . $customerDetails['unique_id']);
-                    } else {
-                        $customerDetails['unique_id'] = $baseAllotment;
-                        error_log("AUDIT NOTIFICATION - ✓ Using fallback (latest) agreement: " . $baseAllotment);
-                    }
-                } else {
-                    error_log("AUDIT NOTIFICATION - ✗ No agreement number found for customer");
-                    
-                    // NEW RC CLIENT: Use customer's base unique_id and add RC-1 suffix
-                    if ($isAuditNotiRCService) {
-                        $baseUniqueId = $customerDetails['unique_id'] ?? '';
-                        if (!empty($baseUniqueId)) {
-                            // Remove any existing RC suffix
-                            $baseUniqueId = preg_replace('/\s+Rc-\d+$/', '', $baseUniqueId);
-                            $baseUniqueId = preg_replace('/-RC-\d+$/', '', $baseUniqueId);
-                            
-                            $customerDetails['unique_id'] = $baseUniqueId . ' Rc-1';
-                            error_log("AUDIT NOTIFICATION - ✓ NEW RC CLIENT: Applied Rc-1 suffix to base unique_id: " . $customerDetails['unique_id']);
-                        }
-                    }
-                }
+
+            if ($agreementResult && !empty($agreementResult['aggrement_no']) && preg_match('/\/Rev\s*\d+\s*$/i', trim($agreementResult['aggrement_no']))) {
+                $customerDetails['unique_id'] = trim($agreementResult['aggrement_no']);
+            } else if ($isAuditNotiRCService && !empty($rcInfo['agreement_no'])) {
+                $customerDetails['unique_id'] = $rcInfo['agreement_no'];
+            } else if ($agreementResult && !empty($agreementResult['aggrement_no'])) {
+                $customerDetails['unique_id'] = trim($agreementResult['aggrement_no']);
+            } else if (!empty($rcInfo['base_allotment'])) {
+                $customerDetails['unique_id'] = $rcInfo['base_allotment'];
             }
-        } catch (Exception $agreementEx) {
+        } catch (Throwable $agreementEx) {
             error_log("AUDIT NOTIFICATION - Exception: " . $agreementEx->getMessage());
-            // Silent fail - but still apply RC suffix if needed
-            if (isset($isAuditNotiRCService) && $isAuditNotiRCService) {
-                $baseUniqueId = $customerDetails['unique_id'] ?? '';
-                if (!empty($baseUniqueId)) {
-                    $baseUniqueId = preg_replace('/\s+Rc-\d+$/', '', $baseUniqueId);
-                    $baseUniqueId = preg_replace('/-RC-\d+$/', '', $baseUniqueId);
-                    $customerDetails['unique_id'] = $baseUniqueId . ' Rc-1';
-                    error_log("AUDIT NOTIFICATION - ✓ RC suffix applied after exception");
-                }
-            }
         }
 
         $auditNotificatoin = "SELECT * FROM stage_oneaudit_id WHERE ca_service_id = :service and ca_customer_id = :id";
@@ -546,7 +501,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         error_log("STAGE II NOTIFICATION - Final unique_id being returned: " . ($customerDetails['unique_id'] ?? 'NULL'));
 
         outputJSON(array($customerDetails, $auditDetails, $lead_Auditor, $stage_audit));
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         http_response_code(500);
         outputJSON(array('error' => true, 'message' => $ex->getMessage()));
     }
@@ -643,7 +598,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->execute();
         $lead_Auditor = $statement->fetch();
 
-        $leadAuditorList = "SELECT * FROM stage_audit_two WHERE service_id = :service and (`auditor_category` LIKE '%auditor%' OR `auditor_category` LIKE '%team leader%')";
+        $leadAuditorList = "SELECT * FROM stage_audit_two WHERE service_id = :service";
         $statement = $db->prepare($leadAuditorList);
         $statement->bindParam(':service', $_GET['service_ID']);
         $statement->execute();
@@ -656,7 +611,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
             $statement->execute();
             $lead_Auditor = $statement->fetch();
 
-            $leadAuditorList = "SELECT * FROM stage_audit_one WHERE ca_service_id = :service and (`auditor_category` LIKE '%auditor%' OR `auditor_category` LIKE '%team leader%')";
+            $leadAuditorList = "SELECT * FROM stage_audit_one WHERE ca_service_id = :service";
             $statement = $db->prepare($leadAuditorList);
             $statement->bindParam(':service', $_GET['service_ID']);
             $statement->execute();
@@ -807,11 +762,11 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $totalDays = 0;
         $totalDays1 = 0;
         foreach ($mandaysCount1 as $days) {
-            $totalDays1 = $totalDays1 + $days['audit_wokrdays'];
+            $totalDays1 = $totalDays1 + aitfParseAuditMandays($days['audit_wokrdays'] ?? 0);
         }
         $totalDays2 = 0;
         foreach ($mandaysCount2 as $days) {
-            $totalDays2 = $totalDays2 + $days['audit_wokrdays'];
+            $totalDays2 = $totalDays2 + aitfParseAuditMandays($days['audit_wokrdays'] ?? 0);
         }
 
         $sql1 = "SELECT max(id) as id FROM `certification_aggrement` WHERE `customer_id` = :cid order by id desc limit 1";
@@ -922,7 +877,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         http_response_code(500);
         error_log("PDO Error in getClientInfo.php (customer_ID/service_ID): " . $pdoEx->getMessage() . " | Line: " . $pdoEx->getLine());
         outputJSON(array('error' => true, 'message' => 'Database error: ' . $pdoEx->getMessage(), 'line' => $pdoEx->getLine(), 'file' => basename($pdoEx->getFile())));
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         ob_clean();
         http_response_code(500);
         error_log("Error in getClientInfo.php (customer_ID/service_ID): " . $ex->getMessage() . " | Line: " . $ex->getLine());
@@ -964,6 +919,28 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->bindParam(':id', $serviceIdToUse);
         $statement->execute();
         $auditInfo = $statement->fetch();
+
+        // A CDC accreditation change is the current operational value for the
+        // next CDC flow. Keep the original application value as a fallback.
+        $latestCdcAccreditationSql = "
+            SELECT crr.accreditation
+            FROM cdc_report_review crr
+            WHERE crr.customer_id = :customer_id
+              AND UPPER(TRIM(COALESCE(crr.accreditation, ''))) IN ('NABCB', 'SELF')
+            ORDER BY crr.crr_id DESC
+            LIMIT 1
+        ";
+        $latestCdcAccreditationStmt = $db->prepare($latestCdcAccreditationSql);
+        $latestCdcAccreditationStmt->bindValue(':customer_id', $_GET['cdccustomer_ID']);
+        $latestCdcAccreditationStmt->execute();
+        $latestCdcAccreditation = $latestCdcAccreditationStmt->fetchColumn();
+        if ($latestCdcAccreditation) {
+            if (!is_array($auditInfo)) {
+                $auditInfo = array();
+            }
+            $auditInfo['review_accredition'] = strtoupper(trim($latestCdcAccreditation));
+            $auditInfo['accereditation_requirement'] = strtoupper(trim($latestCdcAccreditation));
+        }
         
         // For RC services: Fetch ISO standards from ALL services for this customer/agreement
         // First, detect if this is an RC service by checking service_type_rc table
@@ -1272,7 +1249,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->execute();
         $auditDate = $statement->fetch();
 
-        $notificationRows = "SELECT * FROM stage_audit_one WHERE audit_stage_id = :id and (`auditor_category` LIKE '%auditor%' OR `auditor_category` LIKE '%team leader%')";
+        $notificationRows = "SELECT * FROM stage_audit_one WHERE audit_stage_id = :id";
         $statement = $db->prepare($notificationRows);
         $statement->bindParam(':id', $auditDate["audit_stage_id"]);
         $statement->execute();
@@ -1344,7 +1321,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
 //        print_r($auditdatelist);
 //        print_r($notiSchedul); echo "</br>";
         outputJSON(array($customerDetails, $auditInfo, $auditDetails, $lead_Auditor, $notiSchedul, $auditDate, $certDate, $no, $ca_cdcreport, $notificationInfo, $notiSchedulii, $auditdatelist, $maxcid, $rev1date, $rev2date, $rcSvcCount,$customerDetailsx, $customerDetailsy));
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         http_response_code(500);
         outputJSON(array('error' => true, 'message' => $ex->getMessage()));
     }
@@ -1383,7 +1360,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $cfRegDate = $statement->fetch();
 
         outputJSON(array($customerDetails, $auditDetails, $cdcDetail, $auditNoti2Info, $cfRegDate));
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         http_response_code(500);
         outputJSON(array('error' => true, 'message' => $ex->getMessage()));
     }
@@ -1438,7 +1415,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
             $customerDetailsy = $statement->fetchAll(PDO::FETCH_ASSOC);
 //        echo json_encode($lead_Auditor);
         outputJSON(array($customerDetails, $auditDetails, $lead_Auditor, $stage_audit, $maxcid, $customerDetailsx ,$customerDetailsy));
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         http_response_code(500);
         outputJSON(array('error' => true, 'message' => $ex->getMessage()));
     }
@@ -1482,7 +1459,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->execute();
         $ca_cdcreport = $statement->fetch();
         outputJSON(array($customerDetails, $auditInfo, $auditDetails, $lead_Auditor, $ca_cdcreport, $auditor_list));
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         http_response_code(500);
         outputJSON(array('error' => true, 'message' => $ex->getMessage()));
     }
@@ -1494,16 +1471,30 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->execute();
         $existingRow = $statement->fetch(PDO::FETCH_ASSOC);
 
+        $date = date("d-m-Y", strtotime($_GET["idval"]));
+        $orderdate = explode('-', $date);
+        $month = $orderdate[1];
+        $year = $orderdate[2];
+
         if ($existingRow && isset($existingRow['client_count'])) {
-            $hasAgreement = "SELECT COUNT(*) as cnt FROM certification_aggrement WHERE customer_id = :id";
-            $statement = $db->prepare($hasAgreement);
+            // Check if year and month are unchanged
+            $existingAllotmentQuery = "SELECT year, month FROM allotment_count WHERE client_id = :id LIMIT 1";
+            $statement = $db->prepare($existingAllotmentQuery);
             $statement->bindParam(":id", $_GET['customer']);
             $statement->execute();
-            $agreementRow = $statement->fetch(PDO::FETCH_ASSOC);
+            $existingAllotment = $statement->fetch(PDO::FETCH_ASSOC);
+            
+            if ($existingAllotment && $existingAllotment['year'] == $year && $existingAllotment['month'] == $month) {
+                $hasAgreement = "SELECT COUNT(*) as cnt FROM certification_aggrement WHERE customer_id = :id";
+                $statement = $db->prepare($hasAgreement);
+                $statement->bindParam(":id", $_GET['customer']);
+                $statement->execute();
+                $agreementRow = $statement->fetch(PDO::FETCH_ASSOC);
 
-            if (!empty($agreementRow) && (int)$agreementRow['cnt'] > 0) {
-                outputJSON((int)$existingRow['client_count']);
-                exit;
+                if (!empty($agreementRow) && (int)$agreementRow['cnt'] > 0) {
+                    outputJSON((int)$existingRow['client_count']);
+                    exit;
+                }
             }
 
             $cleanup = "DELETE FROM allotment_count WHERE client_id = :id";
@@ -1512,19 +1503,12 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
             $statement->execute();
         }
 
-        $date = date("d-m-Y", strtotime($_GET["idval"]));
-        $orderdate = explode('-', $date);
-        $month = $orderdate[1];
-        $year = $orderdate[2];
+        // Generate robust sequence number using helper function
+        $counter = getNextAllotmentSequence($db, $_GET['customer'], $year, $month);
 
-        $monthInt = (int)$month;
-        $counter = getNextAvailableVgplBaseCount($db, $year, $monthInt);
-        if ($counter === null) {
-            outputJSON(array('error' => true, 'message' => 'Allotment limit reached for this month'));
-        }
         outputJSON($counter);
 //        echo json_encode($counter);
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         http_response_code(500);
         outputJSON(array('error' => true, 'message' => $ex->getMessage()));
     }
@@ -1583,7 +1567,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
             outputJSON($_GET["idval1"]);
         }
 //        echo json_encode($counter);
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         http_response_code(500);
         outputJSON(array('error' => true, 'message' => $ex->getMessage()));
     }
@@ -1596,6 +1580,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->bindParam(':id', $_GET['customid']);
         $statement->execute();
         $customerDetails = $statement->fetch();
+        aitfResolveCustomerAgreementUniqueId($db, $customerDetails);
 
         // CRITICAL FIX: Check if this is an RC service - same issue as CDC form!
         // For RC: svcID is rc_id, but audit_application uses main service_id
@@ -1613,7 +1598,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $rcCheckStmt->execute();
         $rcCheckResult = $rcCheckStmt->fetch();
         
-        if ($rcCheckResult && $rcCheckResult['service_type'] == 'RC') {
+        if (is_array($rcCheckResult) && isset($rcCheckResult['service_type']) && $rcCheckResult['service_type'] == 'RC') {
             // This is an RC service - use main service_id, not rc_id!
             $serviceIdToUse = $rcCheckResult['main_service_id'];
             error_log("ASSESSMENT PLANNING ISO: RC service detected! Using main service_id=" . $serviceIdToUse . " instead of rc_id=" . $_GET['svcID']);
@@ -1723,9 +1708,10 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->execute();
         $iafinfo = $statement->fetch();
 
-        // Check if the current service is RC type for agreement number suffix
-        $isAuditNotiRCService = ($rcCheckResult && $rcCheckResult['service_type'] == 'RC');
-        
+        // Resolve dynamic Rc-{count} based on Contract Review count for RC / CR cycle 2+
+        $apRcInfo = aitf_get_rc_info_for_service($db, $_GET['customid'], $_GET['svcID']);
+        $isAuditNotiRCService = (($rcCheckResult && $rcCheckResult['service_type'] == 'RC') || $apRcInfo['is_rc_cycle']);
+
         $sql1 = "SELECT * FROM `certification_aggrement` WHERE `customer_id` = :cid order by id desc limit 1";
         $statement = $db->prepare($sql1);
         $statement->bindParam(":cid", $_GET['customid']);
@@ -1737,53 +1723,16 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->bindParam(":id", $maxid['id']);
         $statement->execute();
         $maxcid = $statement->fetch();
-        
-        // For RC services, append Rc-1 suffix to agreement number
-        if ($isAuditNotiRCService) {
-            if ($maxcid && !empty($maxcid['aggrement_no'])) {
-                // Get the original base allotment from CA contract review (without any RC suffix)
-                $originalAllotmentSql = "SELECT aggrement_no FROM certification_aggrement WHERE customer_id = :cid AND aggrement_no NOT LIKE '% Rc-%' AND aggrement_no NOT LIKE '%-RC-%' ORDER BY id ASC LIMIT 1";
-                $origStmt = $db->prepare($originalAllotmentSql);
-                $origStmt->bindParam(':cid', $_GET['customid']);
-                $origStmt->execute();
-                $origResult = $origStmt->fetch();
-                
-                $baseAllotment = $maxcid['aggrement_no'];
-                if ($origResult && !empty($origResult['aggrement_no'])) {
-                    $baseAllotment = $origResult['aggrement_no'];
-                }
-                
-                // Remove any existing RC suffix to ensure clean base number
-                $baseAllotment = preg_replace('/\s+Rc-\d+$/', '', $baseAllotment);
-                $baseAllotment = preg_replace('/-RC-\d+$/', '', $baseAllotment);
-                
-                // Append RC suffix with format: "{agreement_number} Rc-1"
-                $maxcid['aggrement_no'] = $baseAllotment . ' Rc-1';
-                error_log("ASSESSMENT PLANNING - ✓ Using RC allotment with suffix: " . $maxcid['aggrement_no']);
-            } else {
-                // NEW RC CLIENT: No agreement in database, use customer's base unique_id
-                $baseUniqueId = $customerDetails['unique_id'] ?? '';
-                if (!empty($baseUniqueId)) {
-                    // Remove any existing RC suffix to ensure clean base number
-                    $baseUniqueId = preg_replace('/\s+Rc-\d+$/', '', $baseUniqueId);
-                    $baseUniqueId = preg_replace('/-RC-\d+$/', '', $baseUniqueId);
-                    
-                    // Create maxcid array if it doesn't exist
-                    if (!$maxcid) {
-                        $maxcid = array();
-                    }
-                    
-                    // Append RC suffix with format: "{unique_id} Rc-1"
-                    $maxcid['aggrement_no'] = $baseUniqueId . ' Rc-1';
-                    error_log("ASSESSMENT PLANNING - ✓ NEW RC CLIENT: Applied Rc-1 suffix to base unique_id: " . $maxcid['aggrement_no']);
-                } else {
-                    error_log("ASSESSMENT PLANNING - ✗ NEW RC CLIENT: No base unique_id found");
-                }
+
+        if ($isAuditNotiRCService && !empty($apRcInfo['agreement_no'])) {
+            if (!$maxcid) {
+                $maxcid = array();
             }
+            $maxcid['aggrement_no'] = $apRcInfo['agreement_no'];
         }
 
         outputJSON(array($customerDetails, $auditInfo, $iafinfo, $maxcid));
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         error_log("ASSESSMENT PLANNING ISO ERROR: " . $ex->getMessage());
         http_response_code(500);
         outputJSON(array('error' => true, 'message' => $ex->getMessage()));
@@ -1802,6 +1751,25 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->execute();
         $cdcInfo = $statement->fetch();
 
+        if ($cdcInfo && is_array($cdcInfo)) {
+            $certificateDates = aitfBuildCertificatePrintDates(
+                $db,
+                $_GET['cust_id'],
+                $_GET['cdc_ID'],
+                null,
+                isset($cdcInfo['audit_type']) ? $cdcInfo['audit_type'] : '',
+                $cdcInfo
+            );
+
+            if (!empty($certificateDates)) {
+                $cdcInfo['certificate_registration_date'] = $certificateDates['registration_date'];
+                $cdcInfo['Date'] = $certificateDates['registration_date'];
+                $cdcInfo['expiredate'] = $certificateDates['valid_until'];
+                $cdcInfo['periodicalaudit'] = $certificateDates['before_date'];
+                $cdcInfo['certificate_service_type'] = $certificateDates['service_type'];
+            }
+        }
+
         $stage2 = "SELECT * FROM `audit_scheduleii_id` WHERE `ca_service` = :id";
         $statement = $db->prepare($stage2);
         $statement->bindParam(":id", $_GET['cdc_ID']);
@@ -1809,7 +1777,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $stage2info = $statement->fetch();
 
         outputJSON(array($customerDetails, $cdcInfo, $stage2info));
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         http_response_code(500);
         outputJSON(array('error' => true, 'message' => $ex->getMessage()));
     }
@@ -1820,7 +1788,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         $statement->execute();
         $taxationDetails = $statement->fetchAll();
         outputJSON($taxationDetails);
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         
     }
 } else if (
@@ -1831,10 +1799,53 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
         include_once __DIR__ . '/include/cdc_office_use.php';
 
         $crrId = (int) $_GET['crr_id'];
+        $contextStatement = $db->prepare(
+            "SELECT customer_id, ca_service_id
+             FROM cdc_report_review
+             WHERE crr_id = :crr_id
+             LIMIT 1"
+        );
+        $contextStatement->bindValue(':crr_id', $crrId, PDO::PARAM_INT);
+        $contextStatement->execute();
+        $cdcContext = $contextStatement->fetch(PDO::FETCH_ASSOC);
+
+        if ($cdcContext) {
+            $latestStatement = $db->prepare(
+                "SELECT source.crr_id
+                 FROM cdc_report_review source
+                 WHERE source.customer_id = :customer_id
+                   AND source.ca_service_id = :service_id
+                   AND EXISTS (
+                       SELECT 1
+                       FROM cdc_report_review_office_use office_use
+                       WHERE office_use.crr_id = source.crr_id
+                   )
+                 ORDER BY source.crr_id DESC
+                 LIMIT 1"
+            );
+            $latestStatement->bindValue(':customer_id', (int) $cdcContext['customer_id'], PDO::PARAM_INT);
+            $latestStatement->bindValue(':service_id', (int) $cdcContext['ca_service_id'], PDO::PARAM_INT);
+            $latestStatement->execute();
+            $latestCrrId = (int) $latestStatement->fetchColumn();
+            if ($latestCrrId > 0) {
+                $crrId = $latestCrrId;
+            }
+        }
+
         $officeEntries = getCdcOfficeUse($db, $crrId);
 
         if (!empty($officeEntries)) {
+            foreach ($officeEntries as &$officeEntry) {
+                $officeEntry['crr_id'] = $crrId;
+            }
+            unset($officeEntry);
             echo json_encode($officeEntries);
+            return;
+        }
+
+        $legacyEntries = aitfBuildLegacyCdcIsoEntries($db, $crrId);
+        if (!empty($legacyEntries)) {
+            echo json_encode($legacyEntries);
             return;
         }
 
@@ -1860,7 +1871,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
                 'rev_no' => $revNo
             ]
         ]);
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         echo json_encode([]);
     }
 } else if (isset($_GET['customer']) && !empty($_GET['customer']) && isset($_GET["consultingfirm"]) && !empty($_GET["consultingfirm"])) {
@@ -1970,7 +1981,7 @@ if (isset($_GET['customerid']) && !empty($_GET['customerid'])) {
                 ]);
             }
         }
-    } catch (Exception $ex) {
+    } catch (Throwable $ex) {
         
     }
 }

@@ -6,6 +6,8 @@ ob_start(); // Start output buffering to prevent header errors
 session_start();
 include_once './dbConnect.php';
 include_once './include/cdc_office_use.php';
+include_once './include/cdc_iso_metadata.php';
+include_once './include/certification_cycle_helper.php';
 date_default_timezone_set('Asia/Kolkata');
 
 function parseFormDate($key, &$dateObject = null) {
@@ -46,41 +48,6 @@ function parseFormDate($key, &$dateObject = null) {
     return 'null';
 }
 
-function normaliseAuditDateForDb($rawValue) {
-    $rawValue = trim((string) $rawValue);
-    if ($rawValue === '') {
-        return '';
-    }
-    if (strpos($rawValue, ',') !== false) {
-        return $rawValue;
-    }
-    $rawValue = preg_replace('/\s+/', '', $rawValue);
-
-    if (preg_match('/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})$/', $rawValue, $m)) {
-        $d = (int) $m[1];
-        $mo = (int) $m[2];
-        $yRaw = $m[3];
-        $y = (int) $yRaw;
-        if (strlen($yRaw) === 2) {
-            $y += 2000;
-        }
-        if (checkdate($mo, $d, $y)) {
-            return sprintf('%04d-%02d-%02d', $y, $mo, $d);
-        }
-    }
-
-    if (preg_match('/^(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})$/', $rawValue, $m)) {
-        $y = (int) $m[1];
-        $mo = (int) $m[2];
-        $d = (int) $m[3];
-        if (checkdate($mo, $d, $y)) {
-            return sprintf('%04d-%02d-%02d', $y, $mo, $d);
-        }
-    }
-
-    return $rawValue;
-}
-
 function validateCdcDates($applicationDateObj, $receivedDateObj, $reviewDateObj, $customerId) {
     if (!$applicationDateObj) {
         $_SESSION['cdc_error'] = 'Application Date is required.';
@@ -92,83 +59,106 @@ function validateCdcDates($applicationDateObj, $receivedDateObj, $reviewDateObj,
     // These fields were removed from the CDC form
 }
 
+function validateCdcAuditPerformance($customerId) {
+    $requiredFields = [
+        'ncval' => 'NC',
+        'ofival' => 'OFI',
+        'oplus' => 'O+ve',
+    ];
+
+    foreach ($requiredFields as $field => $label) {
+        if (!isset($_POST[$field]) || trim((string) $_POST[$field]) === '') {
+            $_SESSION['cdc_error'] = 'Please fill value in Audit Performance section (NC, OFI, O+ve).';
+            header("Location: customerAccount.php?customerid=" . $customerId);
+            exit;
+        }
+    }
+}
+
+function savePostedCdcIsoMetadata(PDO $db, $crrId) {
+    if (empty($crrId) || !isset($_POST['iso_metadata'])) {
+        return;
+    }
+
+    $metadata = json_decode((string) $_POST['iso_metadata'], true);
+    if (is_array($metadata)) {
+        upsertCdcIsoMetadata($db, (int) $crrId, $metadata);
+    }
+}
+
 function generateRcClientStatusDates($db, $serviceId, $customerId)
 {
-    if (empty($serviceId) || empty($customerId)) {
+    try {
+        aitfSyncClientStatusDates($db, $serviceId, $customerId);
+    } catch (Exception $ex) {
+        error_log("CLIENT STATUS DATES ERROR: " . $ex->getMessage());
+    }
+}
+
+function activateCustomerAfterGrantedCaCdc($db, $customerId, $caServiceId, $cdcStatus, $certificateNo = '')
+{
+    if (!$db || empty($customerId) || empty($caServiceId) || $cdcStatus !== 'Granted') {
         return;
     }
 
     try {
-        $sqla = "SELECT service_count, certification_stage_date FROM customer_info WHERE id = :customer";
-        $statement = $db->prepare($sqla);
-        $statement->bindParam(':customer', $customerId);
+        $caSql = "SELECT ca.service
+                  FROM service_type_ca ca
+                  INNER JOIN service svc ON ca.service = svc.service_id
+                  WHERE ca.ca_id = :ca_service_id
+                  AND ca.customer_id = :customer_id
+                  AND svc.service_type = 'CA'
+                  LIMIT 1";
+        $statement = $db->prepare($caSql);
+        $statement->bindParam(':ca_service_id', $caServiceId);
+        $statement->bindParam(':customer_id', $customerId);
         $statement->execute();
-        $customer = $statement->fetch();
+        $caService = $statement->fetch();
 
-        if (!$customer) {
+        if (!$caService || empty($caService['service'])) {
             return;
         }
 
-        $certDate = '';
+        $hasCertificate = trim((string) $certificateNo) !== '';
 
-        // Prefer the first CA CDC date as the master certification base date
-        $caCdcQuery = "SELECT MIN(crr.Date) AS first_date FROM cdc_report_review crr 
-                       INNER JOIN service_type_ca ca ON crr.ca_service_id = ca.ca_id 
-                       INNER JOIN service s ON ca.service = s.service_id 
-                       WHERE s.customer_id = :customer_id AND s.service_type = 'CA'";
-        $statement = $db->prepare($caCdcQuery);
+        if (!$hasCertificate) {
+            $certificateSql = "SELECT crr.crr_id
+                               FROM cdc_report_review crr
+                               LEFT JOIN cdc_report_review_office_use cou
+                                   ON cou.crr_id = crr.crr_id
+                                   AND TRIM(COALESCE(cou.certificate_no, '')) <> ''
+                               WHERE crr.ca_service_id = :ca_service_id
+                               AND crr.cdc_status = 'Granted'
+                               AND (
+                                   TRIM(COALESCE(crr.certificateNo, '')) <> ''
+                                   OR cou.crr_id IS NOT NULL
+                               )
+                               LIMIT 1";
+            $statement = $db->prepare($certificateSql);
+            $statement->bindParam(':ca_service_id', $caServiceId);
+            $statement->execute();
+            $hasCertificate = (bool) $statement->fetch();
+        }
+
+        if (!$hasCertificate) {
+            return;
+        }
+
+        $activeStatus = 'Active';
+        $updateSql = "UPDATE customer_info
+                      SET audit_status = :status
+                      WHERE id = :customer_id
+                      AND (
+                          audit_status IS NULL
+                          OR TRIM(audit_status) = ''
+                          OR LOWER(REPLACE(REPLACE(TRIM(audit_status), '-', ''), ' ', '')) IN ('inprocess', 'contractinprocess', 'valid', 'granted')
+                      )";
+        $statement = $db->prepare($updateSql);
+        $statement->bindParam(':status', $activeStatus);
         $statement->bindParam(':customer_id', $customerId);
         $statement->execute();
-        $caCdcResult = $statement->fetch();
-
-        if (isset($caCdcResult['first_date']) && !empty($caCdcResult['first_date'])) {
-            $certDate = $caCdcResult['first_date'];
-        } elseif (!empty($customer['certification_stage_date'])) {
-            $certDate = $customer['certification_stage_date'];
-        } else {
-            $certDate = date('Y-m-d');
-        }
-
-        $serviceCount = isset($customer['service_count']) ? (int) $customer['service_count'] : 0;
-        $svcCountSet = $serviceCount > 0 ? $serviceCount - 1 : 0;
-        $monthAdd = 36 * $svcCountSet;
-
-        $rc1 = $monthAdd + 47;
-        $rc2 = $monthAdd + 48;
-        $rc3 = $monthAdd + 50;
-        $rc4 = $monthAdd + 52;
-
-        $action1 = "Suspension Reminder";
-        $action2 = "Suspend Letter";
-        $action3 = "Withdrawal Reminder";
-        $action4 = "Withdraw Letter";
-
-        $deleteExisting = "DELETE FROM ca_service_dates WHERE service_id = :serviceid AND action IN ('Suspension Reminder', 'Suspend Letter', 'Withdrawal Reminder', 'Withdraw Letter')";
-        $statement = $db->prepare($deleteExisting);
-        $statement->bindParam(':serviceid', $serviceId);
-        $statement->execute();
-
-        $insertQuery = "INSERT INTO ca_service_dates(service_id, action, due_date) VALUES (:serviceid, :action, :dueDate)";
-
-        $dates = array(
-            array('action' => $action1, 'months' => $rc1),
-            array('action' => $action2, 'months' => $rc2),
-            array('action' => $action3, 'months' => $rc3),
-            array('action' => $action4, 'months' => $rc4),
-        );
-
-        foreach ($dates as $entry) {
-            $dateExpr = $certDate . ' + ' . $entry['months'] . ' MONTH';
-            $dueDate = date("Y-m-d", strtotime('-1 day', strtotime($dateExpr)));
-
-            $statement = $db->prepare($insertQuery);
-            $statement->bindParam(':serviceid', $serviceId);
-            $statement->bindParam(':action', $entry['action']);
-            $statement->bindParam(':dueDate', $dueDate);
-            $statement->execute();
-        }
     } catch (Exception $ex) {
-        error_log("RC DATES ERROR: " . $ex->getMessage());
+        error_log("CDC Active Status Update Error: " . $ex->getMessage());
     }
 }
 
@@ -176,11 +166,22 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
 
     unset($_SESSION['cdc_error']);
 
+    if (isset($_POST['save_cdc']) || isset($_POST['update_cdc'])) {
+        $customerIdForRedirect = isset($_POST['customer_Id']) ? $_POST['customer_Id'] : '';
+        validateCdcAuditPerformance($customerIdForRedirect);
+    }
+
     if (isset($_POST['save_cdc'])) {
         error_log("CDC Form submitted with save_cdc. crr_Id value: " . (isset($_POST['crr_Id']) ? $_POST['crr_Id'] : 'NOT SET'));
         if (isset($_POST['crr_Id']) && !empty($_POST['crr_Id'])) {
             error_log("=== ENTERING UPDATE BLOCK (crr_Id exists) === crr_Id: " . $_POST['crr_Id']);
             try {
+                ensureCdcOnlyColumn($db);
+
+                if (isset($_POST['iso_decisions'])) {
+                    ensureCdcIsoDecisionsTable($db);
+                }
+
                 $applicationDateObj = null;
                 $receivedDateObj = null;
                 $reviewDateObj = null;
@@ -189,7 +190,7 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                 $receivedDateObj = null;
                 $audit_date_raw = isset($_POST['audit_date_CDC']) ? trim($_POST['audit_date_CDC']) : '';
                 error_log("CDC UPDATE - audit_date_CDC field value: " . ($audit_date_raw !== '' ? $audit_date_raw : 'NOT SET'));
-                $audit_date_for_db = normaliseAuditDateForDb($audit_date_raw);
+                $audit_date_for_db = $audit_date_raw;
                 $revDate = parseFormDate('revDatecdc', $reviewDateObj);
                 $expiredate = parseFormDate('expiredate');
                 $periodicaldate = parseFormDate('periodicalaudit');
@@ -253,10 +254,15 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                     $No3 = 'null';
                 }
 
+                $is_cdc_only = isset($_POST['is_cdc_only']) ? (int)$_POST['is_cdc_only'] : 0;
                 $service = $_POST['service_Id'];
+                $officeUseUpdateSql = $is_cdc_only === 1
+                    ? ''
+                    : ',`certificateNo`=:certificateNo,`revCdc`=:revCdc,`revDatecdc`=:revDatecdc,`expiredate`=:expiredate,`periodicalaudit`=:periodicalaudit';
                 // echo $service;
-                $sql = "UPDATE `cdc_report_review` SET `file_no`=:file_no,`audit_organization`=:audit_organization,`address`=:address,`product_service`=:product_service,`iaf_nacf`=:iaf_nacf,`exclusion`=:exclusion,`audit_date`=:audit_date,`audit_type`=:audit_type,`covered_for`=:covered_for,`accreditation`=:accreditation,`lead_auditor`=:lead_auditor,`technical_expert`=:technical_expert,`assDate`=:assDate,`auditors`=:auditors,`reviewer_1`=:reviewer_1,`reviewer_2`=:reviewer_2,`granted_by`=:granted_by,`system_during`=:system_during,`system_complainte`=:system_complainte,`comments_if_any`=:comments_if_any,`review_1_granting`=:review_1_granting,`review_2_granting`=:review_2_granting,`cdc_status`=:cdc_status,`comments`=:comments,`Date`=:Date,`certificateNo`=:certificateNo,`revCdc`=:revCdc,`revDatecdc`=:revDatecdc,`expiredate`=:expiredate,`periodicalaudit`=:periodicalaudit,`ncval`=:ncval,`ofival`=:ofival,`oplusval`=:oplusval,`rev1_yes`=:rev1_yes,`rev2_yes`=:rev2_yes,`yes1`=:yes1,`yes2`=:yes2,`yes3`=:yes3,`rev3_yes`=:rev3_yes WHERE crr_id=:crr_Id and ca_service_id=:ca_service_id ";
+                $sql = "UPDATE `cdc_report_review` SET `is_cdc_only`=:is_cdc_only,`file_no`=:file_no,`audit_organization`=:audit_organization,`address`=:address,`product_service`=:product_service,`iaf_nacf`=:iaf_nacf,`exclusion`=:exclusion,`audit_date`=:audit_date,`audit_type`=:audit_type,`covered_for`=:covered_for,`accreditation`=:accreditation,`lead_auditor`=:lead_auditor,`technical_expert`=:technical_expert,`assDate`=:assDate,`auditors`=:auditors,`reviewer_1`=:reviewer_1,`reviewer_2`=:reviewer_2,`granted_by`=:granted_by,`system_during`=:system_during,`system_complainte`=:system_complainte,`comments_if_any`=:comments_if_any,`review_1_granting`=:review_1_granting,`review_2_granting`=:review_2_granting,`cdc_status`=:cdc_status,`comments`=:comments,`Date`=:Date" . $officeUseUpdateSql . ",`ncval`=:ncval,`ofival`=:ofival,`oplusval`=:oplusval,`rev1_yes`=:rev1_yes,`rev2_yes`=:rev2_yes,`yes1`=:yes1,`yes2`=:yes2,`yes3`=:yes3,`rev3_yes`=:rev3_yes WHERE crr_id=:crr_Id and ca_service_id=:ca_service_id ";
                 $statement = $db->prepare($sql);
+                $statement->bindParam(':is_cdc_only', $is_cdc_only);
                 $statement->bindParam(':ca_service_id', $service);
                 $statement->bindParam(':crr_Id', $_POST['crr_Id']);
                 $statement->bindParam(':file_no', $_POST['file_No']);
@@ -288,12 +294,13 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                 $statement->bindParam(':Date', $Date);
 
 
-                $statement->bindParam(':certificateNo', $_POST['certificateNo']);
-                $statement->bindParam(':revCdc', $_POST['revCdc']);
-
-                $statement->bindParam(':revDatecdc', $revDate);
-                $statement->bindParam(':expiredate', $expiredate);
-                $statement->bindParam(':periodicalaudit', $periodicaldate);
+                if ($is_cdc_only !== 1) {
+                    $statement->bindParam(':certificateNo', $_POST['certificateNo']);
+                    $statement->bindParam(':revCdc', $_POST['revCdc']);
+                    $statement->bindParam(':revDatecdc', $revDate);
+                    $statement->bindParam(':expiredate', $expiredate);
+                    $statement->bindParam(':periodicalaudit', $periodicaldate);
+                }
                 $statement->bindParam(':ncval', $_POST['ncval']);
                 $statement->bindParam(':ofival', $_POST['ofival']);
                 $statement->bindParam(':oplusval', $_POST['oplus']);
@@ -601,34 +608,29 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                     }
                 }
 
-                $officeUsePayload = isset($_POST['office_use']) && is_array($_POST['office_use']) ? $_POST['office_use'] : [];
-                $officeUseEntries = normaliseCdcOfficePayload($officeUsePayload);
-                replaceCdcOfficeUse($db, (int) $_POST['crr_Id'], $officeUseEntries);
-                
-                // Save ISO decisions for RC services
-                if (isset($_POST['iso_decisions']) && !empty($_POST['iso_decisions'])) {
+                if ($is_cdc_only !== 1) {
+                    $officeUsePayload = isset($_POST['office_use']) && is_array($_POST['office_use']) ? $_POST['office_use'] : [];
+                    $officeUseEntries = normaliseCdcOfficePayload($officeUsePayload);
+                    replaceCdcOfficeUse($db, (int) $_POST['crr_Id'], $officeUseEntries);
+                }
+                savePostedCdcIsoMetadata($db, (int) $_POST['crr_Id']);
+                activateCustomerAfterGrantedCaCdc($db, $_POST['customer_Id'], $service, $cdc_status, $_POST['certificateNo']);
+
+                // Save or clear ISO decisions for RC services.
+                if (isset($_POST['iso_decisions'])) {
                     $isoDecisions = json_decode($_POST['iso_decisions'], true);
-                    if (is_array($isoDecisions) && count($isoDecisions) > 0) {
-                        // Delete existing ISO decisions for this CDC report
-                        $deleteSql = "DELETE FROM cdc_iso_decisions WHERE crr_id = :crr_id";
-                        $deleteStmt = $db->prepare($deleteSql);
-                        $deleteStmt->bindParam(':crr_id', $_POST['crr_Id']);
-                        $deleteStmt->execute();
-                        
-                        // Insert new ISO decisions
-                        $insertSql = "INSERT INTO cdc_iso_decisions (crr_id, cdc_member, iso_standard, decision) VALUES (:crr_id, :cdc_member, :iso_standard, :decision)";
-                        $insertStmt = $db->prepare($insertSql);
-                        
-                        foreach ($isoDecisions as $decision) {
-                            $insertStmt->bindParam(':crr_id', $_POST['crr_Id']);
-                            $insertStmt->bindParam(':cdc_member', $decision['cdc_member']);
-                            $insertStmt->bindParam(':iso_standard', $decision['iso_standard']);
-                            $insertStmt->bindParam(':decision', $decision['decision']);
-                            $insertStmt->execute();
-                        }
-                        error_log("CDC UPDATE: Saved " . count($isoDecisions) . " ISO decisions for crr_id=" . $_POST['crr_Id']);
+                    if (is_array($isoDecisions)) {
+                        replaceCdcIsoDecisions($db, (int) $_POST['crr_Id'], $isoDecisions);
+                        error_log("CDC UPDATE: Saved " . count(normaliseCdcIsoDecisions($isoDecisions)) . " ISO decisions for crr_id=" . $_POST['crr_Id']);
+                    } else {
+                        error_log("CDC UPDATE: Ignored invalid ISO decisions JSON for crr_id=" . $_POST['crr_Id']);
                     }
                 }
+
+                if (isset($universalServiceId) && !empty($universalServiceId)) {
+                    aitfSyncClientStatusDates($db, $universalServiceId, $_POST['customer_Id'], $Date);
+                }
+                aitfSyncExistingClientStatusDatesForCustomer($db, $_POST['customer_Id'], $Date);
 
                 header("Location: customerAccount.php?customerid=" . $_POST['customer_Id']);
                 exit();
@@ -644,6 +646,12 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
             if (isset($_POST['service_Id']) && !empty($_POST['service_Id'])) {
                 error_log("=== service_Id is SET, proceeding with INSERT ===");
                 try {
+                    ensureCdcOnlyColumn($db);
+
+                    if (isset($_POST['iso_decisions'])) {
+                        ensureCdcIsoDecisionsTable($db);
+                    }
+
                     $applicationDateObj = null;
                     $receivedDateObj = null;
                     $reviewDateObj = null;
@@ -652,7 +660,7 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                     $receivedDateObj = null;
                     $audit_date_raw = isset($_POST['audit_date_CDC']) ? trim($_POST['audit_date_CDC']) : '';
                     error_log("CDC INSERT - audit_date_CDC field value: " . ($audit_date_raw !== '' ? $audit_date_raw : 'NOT SET'));
-                    $audit_date_for_db = normaliseAuditDateForDb($audit_date_raw);
+                    $audit_date_for_db = $audit_date_raw;
                     $revDate = parseFormDate('revDatecdc', $reviewDateObj);
                     $expiredate = parseFormDate('expiredate');
                     $periodicaldate = parseFormDate('periodicalaudit');
@@ -724,8 +732,10 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
 
                     // this code is validated by Gaurav Oli 
 
-                    $sql = "INSERT INTO `cdc_report_review`(`ca_service_id`, `customer_id`, `file_no`, `audit_organization`, `address`, `product_service`, `iaf_nacf`, `exclusion`, `audit_date`, `audit_type`, `covered_for`, `accreditation`,`lead_auditor`,`technical_expert`, `assDate`, `auditors`, `reviewer_1`, `reviewer_2`, `granted_by`, `system_during`, `system_complainte`, `comments_if_any`, `review_1_granting`, `review_2_granting`, `cdc_status`, `comments`, `Date`, `certificateNo`, `revCdc`, `revDatecdc`, `expiredate`, `periodicalaudit`, `ncval`, `ofival`, `oplusval`, `rev1_yes`, `rev2_yes`, `yes1`, `yes2`, `yes3`, `rev3_yes`) VALUES (:ca_service_id,:customer_id,:file_no,:audit_organization,:address,:product_service,:iaf_nacf,:exclusion,:audit_date,:audit_type,:covered_for,:accreditation,:lead_auditor,:technical_expert,:assDate,:auditors,:reviewer_1,:reviewer_2,:granted_by,:system_during,:system_complainte,:comments_if_any,:review_1_granting,:review_2_granting,:cdc_status,:comments,:Date,:certificateNo,:revCdc,:revDatecdc,:expiredate,:periodicalaudit,:ncval,:ofival,:oplusval,:rev1_yes,:rev2_yes,:yes1,:yes2,:yes3,:rev3_yes);";
+                    $is_cdc_only = isset($_POST['is_cdc_only']) ? (int)$_POST['is_cdc_only'] : 0;
+                    $sql = "INSERT INTO `cdc_report_review`(`is_cdc_only`, `ca_service_id`, `customer_id`, `file_no`, `audit_organization`, `address`, `product_service`, `iaf_nacf`, `exclusion`, `audit_date`, `audit_type`, `covered_for`, `accreditation`,`lead_auditor`,`technical_expert`, `assDate`, `auditors`, `reviewer_1`, `reviewer_2`, `granted_by`, `system_during`, `system_complainte`, `comments_if_any`, `review_1_granting`, `review_2_granting`, `cdc_status`, `comments`, `Date`, `certificateNo`, `revCdc`, `revDatecdc`, `expiredate`, `periodicalaudit`, `ncval`, `ofival`, `oplusval`, `rev1_yes`, `rev2_yes`, `yes1`, `yes2`, `yes3`, `rev3_yes`) VALUES (:is_cdc_only,:ca_service_id,:customer_id,:file_no,:audit_organization,:address,:product_service,:iaf_nacf,:exclusion,:audit_date,:audit_type,:covered_for,:accreditation,:lead_auditor,:technical_expert,:assDate,:auditors,:reviewer_1,:reviewer_2,:granted_by,:system_during,:system_complainte,:comments_if_any,:review_1_granting,:review_2_granting,:cdc_status,:comments,:Date,:certificateNo,:revCdc,:revDatecdc,:expiredate,:periodicalaudit,:ncval,:ofival,:oplusval,:rev1_yes,:rev2_yes,:yes1,:yes2,:yes3,:rev3_yes);";
                     $statement = $db->prepare($sql);
+                    $statement->bindParam(':is_cdc_only', $is_cdc_only);
                     $statement->bindParam(':ca_service_id', $service);
                     $statement->bindParam(':customer_id', $_POST['customer_Id']);
                     $statement->bindParam(':file_no', $_POST['file_No']);
@@ -802,28 +812,24 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                     $joinResult = $joinStmt->fetch();
                     error_log("CDC JOIN TEST: ca_id=" . $joinResult['ca_id'] . ", crr_id from JOIN=" . $joinResult['crr_id']);
 
-                    $officeUsePayload = isset($_POST['office_use']) && is_array($_POST['office_use']) ? $_POST['office_use'] : [];
-                    $officeUseEntries = normaliseCdcOfficePayload($officeUsePayload);
-                    if ($newCrrId > 0) {
-                        replaceCdcOfficeUse($db, $newCrrId, $officeUseEntries);
+                    if ($is_cdc_only !== 1) {
+                        $officeUsePayload = isset($_POST['office_use']) && is_array($_POST['office_use']) ? $_POST['office_use'] : [];
+                        $officeUseEntries = normaliseCdcOfficePayload($officeUsePayload);
+                        if ($newCrrId > 0) {
+                            replaceCdcOfficeUse($db, $newCrrId, $officeUseEntries);
+                        }
                     }
+                    savePostedCdcIsoMetadata($db, $newCrrId);
+                    activateCustomerAfterGrantedCaCdc($db, $_POST['customer_Id'], $service, $cdc_status, $_POST['certificateNo']);
                     
-                    // Save ISO decisions for RC services
-                    if ($newCrrId > 0 && isset($_POST['iso_decisions']) && !empty($_POST['iso_decisions'])) {
+                    // Save ISO decisions for RC services.
+                    if ($newCrrId > 0 && isset($_POST['iso_decisions'])) {
                         $isoDecisions = json_decode($_POST['iso_decisions'], true);
-                        if (is_array($isoDecisions) && count($isoDecisions) > 0) {
-                            // Insert new ISO decisions
-                            $insertSql = "INSERT INTO cdc_iso_decisions (crr_id, cdc_member, iso_standard, decision) VALUES (:crr_id, :cdc_member, :iso_standard, :decision)";
-                            $insertStmt = $db->prepare($insertSql);
-                            
-                            foreach ($isoDecisions as $decision) {
-                                $insertStmt->bindParam(':crr_id', $newCrrId);
-                                $insertStmt->bindParam(':cdc_member', $decision['cdc_member']);
-                                $insertStmt->bindParam(':iso_standard', $decision['iso_standard']);
-                                $insertStmt->bindParam(':decision', $decision['decision']);
-                                $insertStmt->execute();
-                            }
-                            error_log("CDC INSERT: Saved " . count($isoDecisions) . " ISO decisions for crr_id=" . $newCrrId);
+                        if (is_array($isoDecisions)) {
+                            replaceCdcIsoDecisions($db, $newCrrId, $isoDecisions);
+                            error_log("CDC INSERT: Saved " . count(normaliseCdcIsoDecisions($isoDecisions)) . " ISO decisions for crr_id=" . $newCrrId);
+                        } else {
+                            error_log("CDC INSERT: Ignored invalid ISO decisions JSON for crr_id=" . $newCrrId);
                         }
                     }
 
@@ -1205,6 +1211,13 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                         }
                     }
 
+                    if (isset($universalServiceId) && !empty($universalServiceId)) {
+                        aitfSyncClientStatusDates($db, $universalServiceId, $_POST['customer_Id'], $Date);
+                    } elseif (!empty($_POST['uni_serviceid'])) {
+                        aitfSyncClientStatusDates($db, $_POST['uni_serviceid'], $_POST['customer_Id'], $Date);
+                    }
+                    aitfSyncExistingClientStatusDatesForCustomer($db, $_POST['customer_Id'], $Date);
+
                     header("Location: customerAccount.php?customerid=" . $_POST['customer_Id']);
                     exit();
                 } catch (Exception $ex) {
@@ -1357,6 +1370,14 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                 $officeUsePayload = isset($_POST['office_use']) && is_array($_POST['office_use']) ? $_POST['office_use'] : [];
                 $officeUseEntries = normaliseCdcOfficePayload($officeUsePayload);
                 replaceCdcOfficeUse($db, (int) $_POST['crr_Id'], $officeUseEntries);
+                savePostedCdcIsoMetadata($db, (int) $_POST['crr_Id']);
+                activateCustomerAfterGrantedCaCdc($db, $_POST['customer_Id'], $service, $cdc_status, $_POST['certificateNo']);
+
+                $resolvedServiceId = aitfResolveUniversalServiceId($db, isset($_POST['uni_serviceid']) ? $_POST['uni_serviceid'] : '', $service, isset($_POST['audit_type']) ? $_POST['audit_type'] : '');
+                if (!empty($resolvedServiceId)) {
+                    aitfSyncClientStatusDates($db, $resolvedServiceId, $_POST['customer_Id'], $Date);
+                }
+                aitfSyncExistingClientStatusDatesForCustomer($db, $_POST['customer_Id'], $Date);
 
                 header("Location: customerAccount.php?customerid=" . $_POST['customer_Id']);
                 exit();
@@ -1490,6 +1511,8 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                     if ($newCrrId > 0) {
                         replaceCdcOfficeUse($db, $newCrrId, $officeUseEntries);
                     }
+                    savePostedCdcIsoMetadata($db, $newCrrId);
+                    activateCustomerAfterGrantedCaCdc($db, $_POST['customer_Id'], $service, $cdc_status, $_POST['certificateNo']);
 
                     if ($cdc_status === 'Granted') {
                         $sqlRcService = "SELECT service FROM service_type_rc WHERE rc_id = :id";
@@ -1501,6 +1524,13 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
                             generateRcClientStatusDates($db, $rcRow['service'], $_POST['customer_Id']);
                         }
                     }
+
+                    if (isset($universalServiceId) && !empty($universalServiceId)) {
+                        aitfSyncClientStatusDates($db, $universalServiceId, $_POST['customer_Id'], $Date);
+                    } elseif (!empty($_POST['uni_serviceid'])) {
+                        aitfSyncClientStatusDates($db, $_POST['uni_serviceid'], $_POST['customer_Id'], $Date);
+                    }
+                    aitfSyncExistingClientStatusDatesForCustomer($db, $_POST['customer_Id'], $Date);
 
                     header("Location: customerAccount.php?customerid=" . $_POST['customer_Id']);
                     exit();

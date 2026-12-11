@@ -41,15 +41,14 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        $logoFile = __DIR__ . '/../imageused/varkley-logo.png';
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 17, 5, 40, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
+        // Logo
+        $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -262,10 +261,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('AITF');
 $pdf->SetTitle($pdfTitle);
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('AITF');
+$pdf->SetKeywords('AITF, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -319,19 +318,19 @@ else if($PageAction == "SendMail"){
 	$mailBody = '<html><body><p>Dear Sir / Maam,</p>'
 		. '<p>Your Surveillance Audit has been due, please find herewith an attachment of reminder letter.</p><br>'
 		. '<p>Thanks,</p>'
-		. '<br>Varkly Global'
+		. '<br>AITF-MCL'
 		. '<body></html>';
 	$subject = $servicedesc .' for '. $customer['customer_name'];
 	
 	$email = new PHPMailer();
-	$email->From      = 'varklyglobal@gmail.com';
-	$email->FromName  = 'Varkly Global';
+	$email->From      = 'aitfmcl@gmail.com';
+	$email->FromName  = 'AITF-MCL';
 	$email->Subject   = 'test';
 	$email->Body      = 'test';
 	$email->isSMTP();
 	$email->IsHTML(true);
 	
-	//$email->addCC('varklyglobal@gmail.com');
+	//$email->addCC('aitf.intimation@gmail.com');
 	//foreach($contactEmail as $e)
 	//{
 	//	if($e != NULL) $email->AddAddress($e);

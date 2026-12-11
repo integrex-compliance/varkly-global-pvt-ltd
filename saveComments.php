@@ -18,5 +18,3 @@ if (isset($_GET['rowId']) && !empty($_GET['rowId']) && isset($_GET['column']) &&
         echo $ex;
     }
 }
-
-

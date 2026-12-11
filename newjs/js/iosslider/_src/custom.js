@@ -89,5 +89,3 @@
 				slideChange(args);
 				
 			}
-
-

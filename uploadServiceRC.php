@@ -12,7 +12,7 @@ date_default_timezone_set('Asia/Kolkata');
 class FileUploadsRC {
     
     static function uploadFileInfoUpdateRCForm($file, $cid, $rcid) {
-        $uploaddir = 'vgdocs/serviceRC/infoUpdateRC/'.$cid.'/'.$rcid.'/';
+        $uploaddir = 'uploads/serviceRC/infoUpdateRC/'.$cid.'/'.$rcid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -27,7 +27,7 @@ class FileUploadsRC {
     }
     
     static function uploadFileApplicationFormrc($file, $cid, $rcid) {
-        $uploaddir = 'vgdocs/serviceRC/applicationFormrc/'.$cid.'/'.$rcid.'/';
+        $uploaddir = 'uploads/serviceRC/applicationFormrc/'.$cid.'/'.$rcid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -42,7 +42,7 @@ class FileUploadsRC {
     }
     
     static function uploadFileCertifyAggrementrc($file, $cid, $rcid) {
-        $uploaddir = 'vgdocs/serviceRC/certifyAggrementrc/'.$cid.'/'.$rcid.'/';
+        $uploaddir = 'uploads/serviceRC/certifyAggrementrc/'.$cid.'/'.$rcid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -57,7 +57,7 @@ class FileUploadsRC {
     }
     
     static function uploadFileSignedNotiRC($file, $cid, $rcid) {
-        $uploaddir = 'vgdocs/serviceRC/signedNotiRC/'.$cid.'/'.$rcid.'/';
+        $uploaddir = 'uploads/serviceRC/signedNotiRC/'.$cid.'/'.$rcid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -72,7 +72,7 @@ class FileUploadsRC {
     }
     
     static function uploadFileSignedCopyRC($file, $cid, $rcid) {
-        $uploaddir = 'vgdocs/serviceRC/signedNotiRC/'.$cid.'/'.$rcid.'/';
+        $uploaddir = 'uploads/serviceRC/signedNotiRC/'.$cid.'/'.$rcid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -87,7 +87,7 @@ class FileUploadsRC {
     }
     
     static function uploadFileAuditReportRC($file, $cid, $rcid) {
-        $uploaddir = 'vgdocs/serviceRC/auditReportRC/'.$cid.'/'.$rcid.'/';
+        $uploaddir = 'uploads/serviceRC/auditReportRC/'.$cid.'/'.$rcid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -102,7 +102,7 @@ class FileUploadsRC {
     }
     
     static function uploadFileAuditorNotesRC($file, $cid, $rcid) {
-        $uploaddir = 'vgdocs/serviceRC/auditorNotesRC/'.$cid.'/'.$rcid.'/';
+        $uploaddir = 'uploads/serviceRC/auditorNotesRC/'.$cid.'/'.$rcid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -117,7 +117,7 @@ class FileUploadsRC {
     }
     
     static function uploadFileAuditEvidenceRC($file, $cid, $rcid) {
-        $uploaddir = 'vgdocs/serviceRC/auditEvidenceRC/'.$cid.'/'.$rcid.'/';
+        $uploaddir = 'uploads/serviceRC/auditEvidenceRC/'.$cid.'/'.$rcid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -132,7 +132,7 @@ class FileUploadsRC {
     }
     
     static function uploadFileCustomerReviewRC($file, $cid, $rcid) {
-        $uploaddir = 'vgdocs/serviceRC/customerReviewRC/'.$cid.'/'.$rcid.'/';
+        $uploaddir = 'uploads/serviceRC/customerReviewRC/'.$cid.'/'.$rcid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -147,7 +147,7 @@ class FileUploadsRC {
     }
     
     static function uploadFileCertificateUploadRC($file, $cid, $rcid) {
-        $uploaddir = 'vgdocs/serviceRC/certificateUploadRC/'.$cid.'/'.$rcid.'/';
+        $uploaddir = 'uploads/serviceRC/certificateUploadRC/'.$cid.'/'.$rcid.'/';
 
         $uploadfile = $uploaddir . basename($_FILES['file']['name']);
         if (!file_exists($uploaddir)) {
@@ -161,5 +161,3 @@ class FileUploadsRC {
         return $uploadfile;
     }
 }
-
-

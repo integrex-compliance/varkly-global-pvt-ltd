@@ -730,6 +730,3 @@
   };
 
 }(jQuery, window, window.document));
-
-
-

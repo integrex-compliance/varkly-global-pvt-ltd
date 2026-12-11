@@ -1,7 +1,6 @@
 <?php
 
-
-
+/**
  * @package com.tecnick.tcpdf
  * @abstract TCPDF - Example: Custom Header and Footer
  * @author Nicola Asuni
@@ -25,15 +24,14 @@ class MYPDF extends TCPDF {
     //Page header
    //Page header
     public function Header() {
-        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 17, 5, 40, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
+        // Logo
+        $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         // Set font
         $this->SetFont('helvetica', 'B', 17.5);
         // Title
         $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'Varkly Global', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -62,10 +60,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('AITF');
 $pdf->SetTitle('First Sureillance Audit Due');
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('AITF');
+$pdf->SetKeywords('AITF, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -266,10 +264,10 @@ $html = '<span style="text-align:justify;">'
     <br><br><span>Kindly send the application form with required details to conduct the recertification audit. </span>
     <br><br><br><br><br><br><br><span>Thanks & regards,</span>
     <br><br><br><br><br><br>(STO)
-    <br>(Varkly Global)
+    <br>(AITF Management Certification Ltd.)
     
 </font></p></span>';
-$contactEmail = split(',',$customer['email_id']);
+$contactEmail = explode(',', $customer['email_id'] ?? '');
 $otp = rand(100000, 999999);
 
 // output the HTML content
@@ -277,20 +275,33 @@ $pdf->writeHTML($html, true, false, true, false, '');
 
 $pdf->Output(__DIR__ . '/notification/'.$otp.'firstDue.pdf', 'F');
 
-$body = '<html><body><p>Dear Sir / Mam,</p>'
-        . '<p>Your First Surveillance Audit  has been due, please find herewith an attachment of reminder letter.</p>'
-        . '<p>Thanks,</p>'
-        . '<br>Varkly Global'
-        . '<body></html>';
+$body = '<html><body style="font-family: Arial, sans-serif; font-size: 14px; color: #333333; line-height: 1.6; padding: 15px;">'
+        . '<p>Dear <strong>' . htmlspecialchars($customer['customer_name']) . '</strong> Team,</p>'
+        . '<p>Your Second Surveillance Audit is due. Please find attached the reminder letter for your reference.</p>'
+        . '<div style="margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 18px;">'
+        . '<p style="margin: 0 0 6px; color: #475569;">Regards,</p>'
+        . '<p style="margin: 0; line-height: 1.45;">'
+        . '<strong>AITF Management Certification Limited.</strong><br>'
+        . '<strong>QCI-NABCB Accredited Certification Body.</strong><br><br>'
+        . '<strong>Authorised Signatory</strong>'
+        . '</p>'
+        . '</div>'
+        . '<div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px 20px; font-size: 12px; color: #64748b; line-height: 1.5; margin-top: 24px; border-radius: 4px;">'
+        . '<strong>AITF Management Certification Limited</strong><br>'
+        . 'Devi Indrayani, Wing B-26, Near IT Park, Talawade, Pune &ndash; 411062, Maharashtra, India<br>'
+        . 'Email: <a href="mailto:certification@aitf.co.in" style="color: #2563eb; text-decoration: none;">certification@aitf.co.in</a> | Website: <a href="https://www.aitf.co.in" target="_blank" style="color: #2563eb; text-decoration: none;">www.aitf.co.in</a>'
+        . '</div>'
+        . '</body></html>';
+
 
 $email = new PHPMailer();
-$email->From      = 'varklyglobal@gmail.com';
-$email->FromName  = 'Varkly Global';
+$email->From      = 'aitfmcl@gmail.com';
+$email->FromName  = 'AITF-MCL';
 $email->Subject   = $servicedesc .' for '. $customer['customer_name'];
 $email->Body      = $body;
 $email->IsHTML(true);
-$email->addCC('varklyglobal@gmail.com');
-//$email->addAddress('varklyglobal@gmail.com');
+$email->addCC('aitf.intimation@gmail.com');
+//$email->addAddress('aitfmcl@gmail.com');
 foreach($contactEmail as $e)
 {
     if($e != NULL)
@@ -303,7 +314,7 @@ $email->AddAttachment( $file_to_attach , 'First_reminder.pdf' );
 
 $email->Send();
 
-//$mail = new VarklyGlobalServiceEmailSender();
+//$mail = new AITFServiceEmailSender();
 //$mail->sendAttachEmail($customer['email_id'], $customer['customer_name'], "Your First Surveillance Audit  has been due, please find herewith an attachment of reminder letter.", $servicedesc .' for '. $customer['customer_name'], $file_to_attach);
 
 $mailSend = "UPDATE ca_service_dates SET sent_date = :date, status = 'sent' WHERE  action_id  = :id";
@@ -317,5 +328,3 @@ if(isset($_POST["redirect"]) && !empty($_POST["redirect"])){
 } else {
 header("Location: intimationLetter.php");
 }
-
-

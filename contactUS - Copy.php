@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <?php include './headsource.php'; ?>
+    <?php include __DIR__ . '/headsource.php'; ?>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -1827,8 +1827,8 @@
                         </div>
                         <div class="contact-text">
                             <h4>Our Location</h4>
-                            <p>Office No. F, Stilt Floor,<br>Building C-3, Suryoday Complex,<br>Kalbhornagar, Akurdi,<br>Tahsil-Haveli, Dist-Pune-411019<br>Maharashtra, India</p>
-                            <a href="https://www.google.com/maps?q=Office+No.+F,+Stilt+Floor,+Building+C-3,+Suryoday+Complex,+Kalbhornagar,+Akurdi,+Pune+411019" target="_blank" class="text-primary">
+                            <p>Devi Indrayani Wing B 26,<br>Gat No. 382+3+4/1, Near IT Park,<br>Talwade, Pune - 411 062<br>Maharashtra, India</p>
+                            <a href="https://www.google.com/maps?q=Devi+Indrayani+Wing+B+26,+Gat+No.+382%2B3%2B4%2F1,+Near+IT+Park,+Talwade,+Pune,+Maharashtra+411062" target="_blank" class="text-primary">
                                 <i class="fas fa-map-marker-alt"></i> View on Google Maps
                             </a>
                         </div>
@@ -1840,7 +1840,7 @@
                         </div>
                         <div class="contact-text">
                             <h4>Phone Number</h4>
-                            <p><a href="tel:8624942427">8624942427</a></p>
+                            <p><a href="tel:+919881691012">+91 9881691012</a></p>
                         </div>
                     </div>
                     
@@ -1850,8 +1850,8 @@
                         </div>
                         <div class="contact-text">
                             <h4>Email Address</h4>
-                            <p><a href="mailto:varklyglobal@gmail.com">varklyglobal@gmail.com</a></p>
-                            <p><a href="https://www.varklyglobal.com" target="_blank">www.varklyglobal.com</a></p>
+                            <p><a href="mailto:aitfindia@gmail.com">aitfindia@gmail.com</a></p>
+                            <p><a href="index.html" target="_blank">www.aitf.co.in</a></p>
                         </div>
                     </div>
                     

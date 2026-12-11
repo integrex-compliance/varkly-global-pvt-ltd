@@ -8,12 +8,11 @@
  * @since 2008-03-04
  */
 // Include the main TCPDF library (search for installation path).
-require_once 'testemail.php';
 require_once('tcpdf_include.php');
 include_once './dbConnect.php';
+require_once __DIR__ . '/include/invoice_mail_helper.php';
+aitfLoadPHPMailer();
 date_default_timezone_set('Asia/Kolkata');
-$issuerCfg = @include __DIR__ . '/invoiceIssuerConfig.php';
-$issuerCfg = is_array($issuerCfg) ? $issuerCfg : [];
 
 $invoiceid = "";
 $total_amt = "";
@@ -26,7 +25,6 @@ $swachBharat = "";
 $krushiKalyan = "";
 $gsts = "";
 $firmSign = "";
-$signaturePath = '';
 
 $customer = "SELECT * FROM customer_info WHERE id = :id";
 $statement = $db->prepare($customer);
@@ -39,26 +37,6 @@ $statement = $db->prepare($consultingFirm);
 $statement->execute();
 $firmInfo = $statement->fetch();
 $firmSign = $firmInfo["signature"];
-$issuerGstin = $issuerCfg['gstin_no'] ?? '27AAJCA6651K1ZB';
-$issuerPan = $issuerCfg['pan_no'] ?? ($firmInfo['pan_no'] ?? '');
-$issuerBank = $issuerCfg['bank_name'] ?? ($firmInfo['firm_bank'] ?? '');
-$issuerBankAddress = $issuerCfg['bank_address'] ?? ($firmInfo['bank_address'] ?? '');
-$issuerAcNo = $issuerCfg['bank_ac_no'] ?? ($firmInfo['bank_ac_no'] ?? '');
-$issuerIfsc = $issuerCfg['bank_ifsc_code'] ?? ($firmInfo['bank_ifsc_code'] ?? '');
-$issuerMicr = $issuerCfg['bank_micr_no'] ?? ($firmInfo['bank_micr_no'] ?? '');
-
-$defaultSignatureFile = __DIR__ . '/aitfImages/ksign.png';
-if (@file_exists($defaultSignatureFile)) {
-    $signaturePath = str_replace('\\', '/', $defaultSignatureFile);
-} elseif (!empty($firmSign)) {
-    $candidate = $firmSign;
-    if (!file_exists($candidate)) {
-        $candidate = __DIR__ . '/' . ltrim($firmSign, '/\\');
-    }
-    if (file_exists($candidate)) {
-        $signaturePath = str_replace('\\', '/', $candidate);
-    }
-}
 
 if (isset($_POST['invoiceid']) && !empty($_POST['invoiceid'])) {
     $invoiceInfo = "SELECT * FROM invoice_details WHERE invoice_id = :id";
@@ -75,17 +53,7 @@ if (isset($_POST['invoiceid']) && !empty($_POST['invoiceid'])) {
 
     $invno = $innvoice['final_invoice_no'];
     $invDate = $innvoice['invoice_date'];
-    $netPriceCalc = is_numeric($innvoice['net_price']) ? (float) $innvoice['net_price'] : 0.0;
-    $svcSum = 0.0;
-    foreach ($invoiceSvc as $svc) {
-        if (isset($svc['service_amount']) && is_numeric($svc['service_amount'])) {
-            $svcSum += (float) $svc['service_amount'];
-        }
-    }
-    if ($svcSum > 0) {
-        $netPriceCalc = $svcSum;
-    }
-    $netPrice = number_format($netPriceCalc, 2, '.', '');
+    $netPrice = $innvoice['net_price'];
     $sgst = $innvoice['sgst'];
     $cgst = $innvoice["cgst"];
     $igst = $innvoice['igst'];
@@ -95,21 +63,10 @@ if (isset($_POST['invoiceid']) && !empty($_POST['invoiceid'])) {
     $finalprefix = $innvoice['final_prefix'];
 
     if ($innvoice["tax_type"] == "CGST & SGST") {
-        $igst = 'NA';
-        $cgstAmt = round($netPriceCalc * 0.09, 2);
-        $sgstAmt = round($netPriceCalc * 0.09, 2);
-        $cgst = number_format($cgstAmt, 2, '.', '');
-        $sgst = number_format($sgstAmt, 2, '.', '');
-        $total_amt = round($netPriceCalc + $cgstAmt + $sgstAmt, 2);
-        $gsts = '<tr><td colspan="2" style="text-align:right">CGST@9%</td><td> ' . formatIndianMoney($cgstAmt) . ' </td></tr>
-                <tr><td colspan="2" style="text-align:right">SGST@9%</td><td> ' . formatIndianMoney($sgstAmt) . ' </td></tr>';
+        $gsts = '<tr><td colspan="2" style="text-align:right">CGST@9%</td><td> ' . $cgst . ' </td></tr>
+                <tr><td colspan="2" style="text-align:right">SGST@9%</td><td> ' . $sgst . ' </td></tr>';
     } else if ($innvoice["tax_type"] == "IGST") {
-        $cgst = "NA";
-        $sgst = "NA";
-        $igstAmt = round($netPriceCalc * 0.18, 2);
-        $igst = number_format($igstAmt, 2, '.', '');
-        $total_amt = round($netPriceCalc + $igstAmt, 2);
-        $gsts = '<tr><td colspan="2" style="text-align:right">IGST@18%</td><td> ' . formatIndianMoney($igstAmt) . ' </td></tr>';
+        $gsts = '<tr><td colspan="2" style="text-align:right">IGST@18%</td><td> ' . $igst . ' </td></tr>';
     }
 }
 
@@ -123,64 +80,23 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        $watermarkFile = __DIR__ . '/imageused/varkley-logo.png';
-        if (@file_exists($watermarkFile)) {
-            $pageW = $this->getPageWidth();
-            $pageH = $this->getPageHeight();
-            $margins = $this->getMargins();
-            $usableW = $pageW - ($margins['left'] + $margins['right']);
-            $usableH = $pageH - ($margins['top'] + $margins['bottom']);
-
-            $imgW = $usableW * 0.72;
-            $imgRatio = 1.0;
-            $imgInfo = @getimagesize($watermarkFile);
-            if (is_array($imgInfo) && !empty($imgInfo[0]) && !empty($imgInfo[1])) {
-                $imgRatio = $imgInfo[1] / $imgInfo[0];
-            }
-            $imgH = $imgW * $imgRatio;
-            if ($imgH > ($usableH * 0.72)) {
-                $imgH = $usableH * 0.72;
-                $imgW = $imgH / $imgRatio;
-            }
-            $x = ($pageW - $imgW) / 2;
-            $y = ($pageH - $imgH) / 2;
-
-            $this->SetAlpha(0.10);
-            $this->Image($watermarkFile, $x, $y, $imgW, $imgH, 'PNG', '', '', false, 300, '', false, false, 0, false, false, false);
-            $this->SetAlpha(1);
-        }
-        $logoFile = __DIR__ . '/imageused/varkley-logo.png';
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, 17, 5, 40, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
-        $this->SetTextColor(0, 0, 128);
-        $this->SetFont('times', 'B', 22);
-        $this->SetXY(0, 6);
-        $this->Cell(0, 30, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'M', 'M');
-
-        $this->SetTextColor(0, 0, 0);
-        $this->SetFont('times', '', 10.5);
-        $this->SetXY(0, 15);
-        $this->MultiCell(0, 0, 'Registered Office: Office No. F, Stilt Floor, Building C-3, Suryoday Complex, Kalbhornagar, Akurdi.' . "\n"
-            . 'Tahsil-Haveli, Dist-Pune - 411019, Maharashtra, India. Ph: 8624942427' . "\n"
-            . 'Web: www.varklyglobal.com    Mail: varklyglobal@gmail.com', 0, 'C', false, 1, '', '', true, 0, false, true, 0, 'M', false);
-
-        $this->SetFont('times', 'B', 14);
-        $this->SetTextColor(128, 184, 224);
-        $this->SetXY(0, 28);
-        $this->Cell(0, 15, 'An ISO Certification Body', 0, false, 'C', 0, '', 0, false, 'M', 'M');
-        $this->SetDrawColor(128, 184, 224);
-        $this->SetLineWidth(0.6);
-        $this->Line(20, 36, $this->getPageWidth() - 20, 36);
-
-//        $this->SetFont('times', 'B', 12);
-//        $this->Ln(7);
-//        $this->SetXY(60, 15);
-//        $this->SetTextColor(128, 184, 224);
-//        $this->Cell(0, 15, '(NABCB ACCREDITED CERTIFICATION REGISTRAR FOR QMS)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        // Set font
+        $this->SetFont('helvetica', 'B', 17.5);
+        // Title
+        $this->SetXY(60, 10);
+        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
         $this->SetFont('times', 'B', 12);
-        $this->SetXY(60, 34);
+        $this->Ln(7);
+        $this->SetXY(60, 15);
+        $this->SetTextColor(128, 184, 224);
+        $this->Cell(0, 15, '(NABCB ACCREDITED CERTIFICATION REGISTRAR FOR QMS)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+
+        $this->SetFont('times', 'B', 12);
+        $this->Ln(7);
+        $this->SetXY(60, 20);
         $this->SetTextColor(128, 128, 128);
         $this->Cell(0, 15, '(TAX INVOICE)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
@@ -207,10 +123,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global');
+$pdf->SetAuthor('AITF');
 $pdf->SetTitle('Final Invoice');
-$pdf->SetSubject('Varkly Global');
-$pdf->SetKeywords('Varkly Global, PDF, example, test, guide');
+$pdf->SetSubject('AITF');
+$pdf->SetKeywords('AITF, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -253,38 +169,15 @@ if (isset($_POST['invoiceService']) && isset($_POST['invoiceServiceAmt'])) {
     $serviceAmtArray = $_POST['invoiceServiceAmt'];
     $count = 0;
     foreach ($serviceArray as $service) {
-        $rowHeight = '260px';
-        $serviceRow .= '<tr>'
-            . '<td width="5%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top">' . ($count + 1) . '</td>'
-            . '<td width="' . ($taxIsCgstSgst ? '27' : '32') . '%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top">' . ($serviceArray[$count] ?? '') . '</td>'
-            . '<td width="8%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top" align="center">998311</td>'
-            . '<td width="14%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top" align="right">' . formatIndianMoney($serviceAmtArray[$count] ?? 0) . '</td>'
-            . '<td width="12%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top" align="right"></td>'
-            . '<td width="' . ($taxIsCgstSgst ? '11' : '11') . '%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top" align="right"></td>'
-            . ($taxIsCgstSgst
-                ? '<td width="11%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top" align="right"></td>'
-                : '')
-            . '<td width="' . ($taxIsCgstSgst ? '12' : '18') . '%" style="border-bottom:0; height:' . $rowHeight . ';" valign="top" align="right"></td>'
-            . '</tr>';
-        $count++;
+        $serviceRow = $serviceRow . '<tr><td>' . ($count + 1) . '</td><td>' . $serviceArray[$count] . '</td><td>' . $serviceAmtArray[$count] . '</td></tr>';
+        $count = $count + 1;
     }
 } else {
     $count = 0;
+//    print_r($invoiceSvc);
     foreach ($invoiceSvc as $svc) {
-        $rowHeight = '260px';
-        $serviceRow .= '<tr>'
-            . '<td width="5%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top">' . ($count + 1) . '</td>'
-            . '<td width="' . ($taxIsCgstSgst ? '27' : '32') . '%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top">' . $svc['service_desc'] . '</td>'
-            . '<td width="8%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top" align="center">998311</td>'
-            . '<td width="14%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top" align="right">' . formatIndianMoney($svc['service_amount']) . '</td>'
-            . '<td width="12%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top" align="right"></td>'
-            . '<td width="' . ($taxIsCgstSgst ? '11' : '11') . '%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top" align="right"></td>'
-            . ($taxIsCgstSgst
-                ? '<td width="11%" style="border-right:1px solid #000; border-bottom:0; height:' . $rowHeight . ';" valign="top" align="right"></td>'
-                : '')
-            . '<td width="' . ($taxIsCgstSgst ? '12' : '18') . '%" style="border-bottom:0; height:' . $rowHeight . ';" valign="top" align="right"></td>'
-            . '</tr>';
-        $count++;
+        $serviceRow = $serviceRow . '<tr><td>' . ($count + 1) . '</td><td>' . $svc['service_desc'] . '</td><td>' . $svc['service_amount'] . '</td></tr>';
+        $count = $count + 1;
     }
 }
 
@@ -307,39 +200,14 @@ function convertcash($num, $currency) {
     return $currency . $thecash . ".00"; // writes the final format where $currency is the currency symbol. 
 }
 
-function formatIndianMoney($value, $decimals = 2) {
-    if (!is_numeric($value)) {
-        return (string) $value;
-    }
-    $negative = ((float) $value) < 0;
-    $value = abs((float) $value);
-    $formatted = number_format($value, $decimals, '.', '');
-    $parts = explode('.', $formatted, 2);
-    $intPart = $parts[0];
-    $decPart = $parts[1] ?? '';
-    if (strlen($intPart) > 3) {
-        $last3 = substr($intPart, -3);
-        $rest = substr($intPart, 0, -3);
-        $rest = preg_replace('/\B(?=(\d{2})+(?!\d))/', ',', $rest);
-        $intPart = $rest . ',' . $last3;
-    }
-    $out = $intPart;
-    if ($decimals > 0) {
-        $out .= '.' . str_pad($decPart, $decimals, '0');
-    }
-    return $negative ? '-' . $out : $out;
-}
-
 function convertToWord($number) {
-    $amountStr = number_format((float) $number, 2, '.', '');
-    [$rupeesStr, $paiseStr] = array_pad(explode('.', $amountStr, 2), 2, '00');
-    $no = (int) $rupeesStr;
-    $paise = (int) $paiseStr;
+    $no = round($number);
+    $point = round($number - $no, 2) * 100;
     $hundred = null;
-    $digits_1 = strlen((string) $no);
+    $digits_1 = strlen($no);
     $i = 0;
     $str = array();
-    $words = array('0' => 'Zero', '1' => 'One', '2' => 'Two',
+    $words = array('0' => '', '1' => 'One', '2' => 'Two',
         '3' => 'Three', '4' => 'Four', '5' => 'Five', '6' => 'Six',
         '7' => 'Seven', '8' => 'Eight', '9' => 'Nine',
         '10' => 'Ten', '11' => 'Eleven', '12' => 'Twelve',
@@ -356,99 +224,23 @@ function convertToWord($number) {
         $no = floor($no / $divider);
         $i += ($divider == 10) ? 1 : 2;
         if ($number) {
-            $counter = count($str);
+            $plural = (($counter = count($str)) && $number > 9) ? 's' : null;
             $hundred = ($counter == 1 && $str[0]) ? ' and ' : null;
             $str [] = ($number < 21) ? $words[$number] .
-                    " " . $digits[$counter] . " " . $hundred :
+                    " " . $digits[$counter] . $plural . " " . $hundred :
                     $words[floor($number / 10) * 10]
                     . " " . $words[$number % 10] . " "
-                    . $digits[$counter] . " " . $hundred;
+                    . $digits[$counter] . $plural . " " . $hundred;
         } else
             $str[] = null;
     }
     $str = array_reverse($str);
-    $rupeesWords = trim(implode('', $str));
-    if ($rupeesWords === '') {
-        $rupeesWords = 'Zero';
-    }
-
-    $result = $rupeesWords . ' Rupees';
-    if ($paise > 0) {
-        $paiseWords = ($paise < 21)
-            ? $words[(string) $paise]
-            : trim($words[(string) (floor($paise / 10) * 10)] . ' ' . ($words[(string) ($paise % 10)] ?? ''));
-        $result .= ' and ' . trim($paiseWords) . ' Paise';
-    }
-    return $result . ' Only';
+    $result = implode('', $str);
+    $points = ($point) ?
+            "." . $words[$point / 10] . " " .
+            $words[$point = $point % 10] : '';
+    return $result . " " . $points . " Only";
 }
-
-$taxTypeVal = '';
-if (isset($_POST['finalTaxtype'])) {
-    $taxTypeVal = $_POST['finalTaxtype'];
-} elseif (isset($innvoice['tax_type'])) {
-    $taxTypeVal = $innvoice['tax_type'];
-} else {
-    $taxTypeVal = 'CGST & SGST';
-}
-$taxIsCgstSgst = ($taxTypeVal === 'CGST & SGST');
-$cgstNum = is_numeric($cgst) ? (float) $cgst : 0.0;
-$sgstNum = is_numeric($sgst) ? (float) $sgst : 0.0;
-$igstNum = is_numeric($igst) ? (float) $igst : 0.0;
-
-$taxSummaryTable = '';
-if ($taxTypeVal === 'CGST & SGST') {
-    $taxSummaryTable = '<table border="1" cellspacing="0" cellpadding="4" width="100%" style="table-layout:fixed;">
-        <tr>
-            <th width="18%">HSN/SAC</th>
-            <th width="18%" align="right">Taxable Value</th>
-            <th width="10%" align="right">CGST %</th>
-            <th width="14%" align="right">CGST Amt</th>
-            <th width="10%" align="right">SGST %</th>
-            <th width="14%" align="right">SGST Amt</th>
-            <th width="16%" align="right">Total Tax</th>
-        </tr>
-        <tr>
-            <td width="18%">998311</td>
-            <td width="18%" align="right">' . formatIndianMoney($netPrice) . '</td>
-            <td width="10%" align="right">9%</td>
-            <td width="14%" align="right">' . formatIndianMoney($cgstNum) . '</td>
-            <td width="10%" align="right">9%</td>
-            <td width="14%" align="right">' . formatIndianMoney($sgstNum) . '</td>
-            <td width="16%" align="right">' . formatIndianMoney($cgstNum + $sgstNum) . '</td>
-        </tr>
-    </table>';
-} else {
-    $taxSummaryTable = '<table border="1" cellspacing="0" cellpadding="4" width="100%" style="table-layout:fixed;">
-        <tr>
-            <th width="25%">HSN/SAC</th>
-            <th width="25%" align="right">Taxable Value</th>
-            <th width="15%" align="right">IGST %</th>
-            <th width="20%" align="right">IGST Amt</th>
-            <th width="15%" align="right">Total Tax</th>
-        </tr>
-        <tr>
-            <td width="25%">998311</td>
-            <td width="25%" align="right">' . formatIndianMoney($netPrice) . '</td>
-            <td width="15%" align="right">18%</td>
-            <td width="20%" align="right">' . formatIndianMoney($igstNum) . '</td>
-            <td width="15%" align="right">' . formatIndianMoney($igstNum) . '</td>
-        </tr>
-    </table>';
-}
-
-$summaryTop = 'border-top:1px solid #000;';
-$totalsRows = '<tr>'
-    . '<td width="5%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="center"></td>'
-    . '<td width="' . ($taxIsCgstSgst ? '27' : '32') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="left"><b>Summary</b></td>'
-    . '<td width="8%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="center"></td>'
-    . '<td width="14%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right"></td>'
-    . '<td width="12%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right">' . formatIndianMoney($netPrice) . '</td>'
-    . '<td width="' . ($taxIsCgstSgst ? '11' : '11') . '%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right">' . formatIndianMoney($taxIsCgstSgst ? $cgstNum : $igstNum) . '</td>'
-    . ($taxIsCgstSgst
-        ? '<td width="11%" style="' . $summaryTop . ' border-right:1px solid #000;" valign="middle" align="right">' . formatIndianMoney($sgstNum) . '</td>'
-        : '')
-    . '<td width="' . ($taxIsCgstSgst ? '12' : '18') . '%" style="' . $summaryTop . '" valign="middle" align="right"><b>' . formatIndianMoney($total_amt) . '</b></td>'
-    . '</tr>';
 
 
 
@@ -461,60 +253,40 @@ $html = '<br><br>
     </td>
     <td ><br><b> INVOICE NO:' . $finalprefix . '-' . $invno . '</b><br><br><br><b>DATE:</b> ' . date("d.m.Y", strtotime($invDate)) . ' </td>
     </tr>
-    <tr><td colspan="2"><b>SAC code : </b> 998311</td></tr>
-    </table>
-    <br/>
-    <table border="1" cellspacing="0" cellpadding="4" width="100%" style="table-layout:fixed;">
-        <tr>
-            <th width="5%" style="border-right:1px solid #000; border-bottom:1px solid #000;">S.<br/>N.</th>
-            <th width="' . ($taxIsCgstSgst ? '27' : '32') . '%" style="border-right:1px solid #000; border-bottom:1px solid #000;">Particulars</th>
-            <th width="8%" style="border-right:1px solid #000; border-bottom:1px solid #000;">HSN/SA<br/>C</th>
-            <th width="14%" style="border-right:1px solid #000; border-bottom:1px solid #000;" align="right">Amount<br/>(INR)</th>
-            <th width="12%" style="border-right:1px solid #000; border-bottom:1px solid #000;" align="right">Taxable<br/>Basic</th>
-            <th width="' . ($taxIsCgstSgst ? '11' : '11') . '%" style="border-right:1px solid #000; border-bottom:1px solid #000;" align="right">' . ($taxIsCgstSgst ? 'CGST' : 'IGST') . '</th>'
-            . ($taxIsCgstSgst ? '<th width="11%" style="border-right:1px solid #000; border-bottom:1px solid #000;" align="right">SGST</th>' : '')
-            . '<th width="' . ($taxIsCgstSgst ? '12' : '18') . '%" style="border-bottom:1px solid #000;" align="right">Total</th>' . '
-        </tr>
-        ' . $serviceRow . '
-        ' . $totalsRows . '
-    </table>
-    <br/>
-    ' . $taxSummaryTable . '
-    <table border="1" cellspacing="0" cellpadding="4">
-        <tr>
-            <td><b>Amount Chargeable (in words):</b> INR ' . convertToWord($total_amt) . '</td>
-        </tr>
+    <tr><td colspan="3"><b>SAC code : </b> Other Technical And Scientific Services N.e.c – 998349</td></tr>
     </table>
     <table border="1" cellspacing="1" cellpadding="4">
-    <tr><td colspan="3"><b>NOTE-</b>
+    <tr><th width="5%">Sr.</th><th width="60%">Description</th><th width="35%">Amount in Rs. </th></tr> 
+    ' . $serviceRow . '
+    <tr><td colspan="2" style="text-align:right">Taxable Basic Amount</td><td> ' . $netPrice . '/- </td></tr>
+    ' . $gsts . '
+    <tr><td colspan="2" style="text-align:right">TOTAL INVOICE VALUE WITH TAX</td><td><b>' . $total_amt . '/-</b></td></tr>
+    <tr><td colspan="3"><b>Total Amount in words: ' . convertToWord($total_amt) . '</b></td></tr>
+    <tr><td colspan="3"><b>
+    NOTE-</b>
     <ul style= "list-style-type:none; ">
-    <li>* Please issue a payment in favor of Varkly Global. Cash Payment is not acceptable.</li>
-    <li>* <b>GSTIN No.: ' . $issuerGstin . ',</b></li>
-    <li>* PAN Number : ' . $issuerPan . '</li>
-    <li>* Bank details: ' . $issuerBank . ' Address - ' . $issuerBankAddress . '</li>
-    <li>* Current Account No.- ' . $issuerAcNo . ',IFSC Code - ' . $issuerIfsc . ', MICR No.- ' . $issuerMicr . '</li>
+    <li>* Please issue cheque in favor of AITF Management Certification Limited. Cash Payment is not acceptable</li>
+    <li>* <b>GSTIN No.: 27AAJCA6651K1ZB,</b></li>
+    <li>* PAN Number : ' . $firmInfo['pan_no'] . '</li>
+    <li>* Bank details: ' . $firmInfo['firm_bank'] . ' Address - ' . $firmInfo['bank_address'] . '</li>
+    <li>* Current Account No.- ' . $firmInfo['bank_ac_no'] . ',IFSC Code - ' . $firmInfo['bank_ifsc_code'] . ', MICR No.- ' . $firmInfo['bank_micr_no'] . '</li>
     <li>* For late payment interest will be charged at a rate of 10 % per month.</li>
-    <li>* Signature not required if invoice is computer generated and send by registered A/c mail ID i.e. "varklyglobal@gmail.com".</li>
+    <li>* Signature not required if invoice is computer generated and send by AITF registered A/c mail ID i.e. "aitfacct@gmail.com".</li>
     </ul>
     </td></tr>
     </table>
     <table border="1" cellspacing="1" cellpadding="4">
     <tr><td style="text-align:left;border-top:0.1px solid white"><b>Registered office Address -</b><br/>
-    Office No. F, Stilt Floor, Building C-3, Suryoday Complex, Kalbhornagar, Akurdi,<br/>
-    Tahsil-Haveli, Dist-Pune-411019, Maharashtra, India<br/>
-    (PH) 8624942427<br/>
-    Mail : varklyglobal@gmail.com <br/> 
-    Web – www.varklyglobal.com <br/> 
+    ' . $firmInfo['firm_address'] . '<br/>
+    (PH) ' . $firmInfo['firm_contact'] . '<br/>
+    E mail : ' . $firmInfo['firm_email'] . ' <br/> 
+    Web – www.aitf.co.in <br/> 
     </td>
-    <td style="text-align:right;border-bottom:0.1px solid white"><b>Varkly Global</b><br/>
-    ' . ($signaturePath !== '' ? '<img src="' . $signaturePath . '" alt="logo" height="50" width="90"><br/>' : '') . '
+    <td style="text-align:right;border-bottom:0.1px solid white"><b>AITF MANAGEMENT CERTIFICATION LIMITED</b><br/>
+    <img src="' . $firmSign . '" alt="logo" height="50" width="90"><br/>
     Administrator
     </td>
     </tr>
-    </table>
-    <br/>
-    <table border="0" cellspacing="0" cellpadding="6">
-        <tr><td align="center"><b>This is a Computer Generated Invoice</b></td></tr>
     </table>';
 
 
@@ -523,31 +295,55 @@ $otp = rand(100000, 999999);
 
 $pdf->Output(__DIR__ . '/notification/' . $otp . 'invoice.pdf', 'F');
 
-$body = '<html><body><p>Dear Sir / Mam,</p>'
-        . '<p>'.$_POST["msgforClientFinalInvoice"].'</p>'
-        . '<p>Thanks,</p>'
-        . '<p>Varkly Global</p>'
-        . '<body></html>';
+$body = aitfBuildFinalInvoiceMailBody($customerInfo, $innvoice, $invoiceSvc, isset($_POST["msgforClientFinalInvoice"]) ? $_POST["msgforClientFinalInvoice"] : '');
+$mailConfig = aitfGetInvoiceMailConfig();
+$attachmentPath = __DIR__ . '/notification/' . $otp . 'invoice.pdf';
+$attachmentName = 'Final-Invoice-' . $finalprefix . '-' . $invno . '.pdf';
 
 $email = new PHPMailer();
-$email->From = 'varklyglobal@gmail.com';
-$email->FromName = 'Varkly Global';
-$email->Subject = 'Final invoice';
+$email->isHTML(true);
+$email->Subject = 'Final Invoice - ' . $customerInfo['customer_name'];
 $email->Body = $body;
-$email->IsHTML(true);
-$email->AddAddress($customerInfo['email_id']);
-$email->addCC('varklyglobal@gmail.com');
+$email->AltBody = strip_tags(str_replace(array('<br>', '<br/>', '<br />', '</p>', '</li>'), array("\n", "\n", "\n", "\n", "\n"), $body));
+aitfAddEmailRecipients($email, $customerInfo['email_id']);
+if (!empty($mailConfig['office_copy'])) {
+    $email->addBCC($mailConfig['office_copy']);
+}
+$email->AddAttachment($attachmentPath, $attachmentName);
 
-$file_to_attach = __DIR__ . '/notification/' . $otp . 'invoice.pdf';
+list($mailSent, $mailError) = aitfSendInvoiceMailer($email);
 
-$email->AddAttachment($file_to_attach, 'NameOfFile.pdf');
+if ($mailSent) {
+    $invoicesent = "UPDATE invoice_details SET final_inv_sent_count= final_inv_sent_count + 1 WHERE invoice_id = :id";
+    $statement = $db->prepare($invoicesent);
+    $statement->bindParam(':id', $_POST['invoiceid']);
+    $statement->execute();
 
-$email->Send();
-$invoice = "1";
+    if (!empty($mailConfig['office_copy'])) {
+        $confirmation = new PHPMailer();
+        $confirmation->isHTML(true);
+        $confirmation->Subject = 'Invoice Sent Confirmation - Final Invoice - ' . $customerInfo['customer_name'];
+        $confirmation->Body = '<html><body>'
+            . '<p>Following email and document have been sent to the client.</p>'
+            . '<p><strong>Invoice Type:</strong> Final Invoice<br>'
+            . '<strong>Client:</strong> ' . aitfInvoiceEscape($customerInfo['customer_name']) . '<br>'
+            . '<strong>Recipients:</strong> ' . aitfInvoiceEscape($customerInfo['email_id']) . '<br>'
+            . '<strong>Subject:</strong> ' . aitfInvoiceEscape($email->Subject) . '<br>'
+            . '<strong>Attachment:</strong> ' . aitfInvoiceEscape($attachmentName) . '</p>'
+            . '<hr>'
+            . '<p><strong>Message sent to client:</strong></p>'
+            . $body
+            . '</body></html>';
+        $confirmation->AltBody = 'Following email and document have been sent to the client.' . "\n"
+            . 'Invoice Type: Final Invoice' . "\n"
+            . 'Client: ' . $customerInfo['customer_name'] . "\n"
+            . 'Recipients: ' . $customerInfo['email_id'] . "\n"
+            . 'Subject: ' . $email->Subject . "\n"
+            . 'Attachment: ' . $attachmentName;
+        $confirmation->addAddress($mailConfig['office_copy']);
+        $confirmation->AddAttachment($attachmentPath, $attachmentName);
+        aitfSendInvoiceMailer($confirmation);
+    }
+}
 
-$invoicesent = "UPDATE invoice_details SET final_inv_sent_count= final_inv_sent_count + 1 WHERE invoice_id = :id";
-$statement = $db->prepare($invoicesent);
-$statement->bindParam(':id', $_POST['invoiceid']);
-$statement->execute();
-
-header("Location: invoicePage.php?mailsend=" . $invoice);
+header("Location: " . aitfBuildInvoiceRedirectUrl($mailSent, $mailError));

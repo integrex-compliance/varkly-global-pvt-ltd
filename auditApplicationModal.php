@@ -13,7 +13,7 @@ $legalStatus = "SELECT * FROM legal_ststus";
 $statement = $db->prepare($legalStatus);
 $statement->execute();
 $legalStatusList = $statement->fetchAll();
-
+ 
 //  Standards 
 $standards = "SELECT * FROM standards";
 $statement = $db->prepare($standards);
@@ -37,7 +37,12 @@ $accreditation = "SELECT * FROM accreditation";
 $statement = $db->prepare($accreditation);
 $statement->execute();
 $accreditationList = $statement->fetchAll();
+
+// Reviewers (auditors configured as reviewers in Master Creator)
+require_once __DIR__ . '/include/reviewer_conflict_helper.php';
+$reviewersList = aitf_get_all_reviewers($db);
 ?>
+<script src="js/date-chronology-validation.js?v=2"></script>
 <script src="js/form-fancy-control.js"></script>
 <link rel="stylesheet" href="css/float-label.css">
 
@@ -91,6 +96,13 @@ $accreditationList = $statement->fetchAll();
                                     <div class="col-sm-12 form-group float-label-control">
                                         <label>Application Received Date</label>
                                         <input type="text" class="applicationRcvDate appDate" id="applicationRcvDate" name="applicationRcvDate" placeholder="Application Received Date" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12 form-group float-label-control">
+                                        <div id="rcvDateError" style="display: none">
+                                            <small><span id="rcvDateErrorMsg" style="color: #c9513c; font-style: italic;" ></span></small>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -456,7 +468,7 @@ $accreditationList = $statement->fetchAll();
                     </div>
 
                 <!-- OHSMS Closed -->
-
+ 
 
                 <!-- Others -->
                 <div class="row" style="">
@@ -545,7 +557,7 @@ $accreditationList = $statement->fetchAll();
                                 <span >1.</span>
                             </div>
                             <div class="col-xs-9  ">
-                                <span >Is Varkly Global having adequate capacity for providing assessment & certification service.</span>
+                                <span >Is AITF having adequate capacity for providing assessment & certification service.</span>
                             </div>
                             <div class="col-sm-2 form-group float-label-control">
                                 <label></label>
@@ -561,7 +573,7 @@ $accreditationList = $statement->fetchAll();
                                 <span >2.</span>
                             </div>
                             <div class="col-xs-9  ">
-                                <span >Does Varkly Global having adequate resources to render the service.</span>
+                                <span >Does AITF having adequate resources to render the service.</span>
                             </div>
                             <div class="col-sm-2 form-group float-label-control">
                                 <label></label>
@@ -609,7 +621,7 @@ $accreditationList = $statement->fetchAll();
                                 <span>5.</span>
                             </div>
                             <div class="col-xs-9  ">
-                                <span >Varkly Global having scope auditor including competent team for the certification decision.</span>
+                                <span >AITF having scope auditor including competent team for the certification decision.</span>
                             </div>
                             <div class="col-sm-2 form-group float-label-control">
                                 <label></label>
@@ -634,7 +646,7 @@ $accreditationList = $statement->fetchAll();
                                     <option value="yes">Yes</option>
                                     <option value="no">No</option>
                                 </select>
-                            </div>
+                            </div> 
                         </div>
                         <div class="row" style="">
                             <div class="col-xs-1">
@@ -652,12 +664,14 @@ $accreditationList = $statement->fetchAll();
                                 </select>
                             </div>
                         </div>
+
+                    
                         <div class="row" style="">
                             <div class="col-xs-1">
                                 <span >8.</span>
                             </div>
                             <div class="col-xs-9  ">
-                                <span >Verified that there is no risk involved regarding conflict of interest or any  breach of Varkly Global policies.</span>
+                                <span >Verified that there is no risk involved regarding conflict of interest or any  breach of AITF policies.</span>
                             </div>
                             <div class="col-sm-2 form-group float-label-control">
                                 <label></label>
@@ -687,7 +701,7 @@ $accreditationList = $statement->fetchAll();
                         </div>
                         <div class="row" style="">
                             <div class="col-xs-12  ">
-                                <span >C. Not Feasible Varkly Global refuse to application.</span>
+                                <span >C. Not Feasible AITF refuse to application.</span>
                             </div>
                         </div>
                         <div class="row" style="">
@@ -897,8 +911,20 @@ $accreditationList = $statement->fetchAll();
                         </div>
                         <div class="row" style="padding-top: 10px">
                             <div class="col-sm-6 form-group float-label-control">
-                                <label>Reviewer Name:</label>
-                                <input type="text" class="reviewer_name" id="reviewer_name" name="reviewer_name" placeholder="Reviewer Name" required>
+                                <label style="font-weight: 600;">Reviewer Name:</label>
+                                <select class="form-control reviewer_name" id="reviewer_name" name="reviewer_name" required style="border-radius: 4px; height: 38px; font-size: 13.5px; background: #fff;">
+                                    <option value="">-- Select Reviewer --</option>
+                                    <?php if (!empty($reviewersList)) {
+                                        foreach ($reviewersList as $rev) { ?>
+                                            <option value="<?php echo htmlspecialchars($rev['auditor_name'], ENT_QUOTES, 'UTF-8'); ?>" data-auditor-id="<?php echo (int)$rev['auditors_id']; ?>">
+                                                <?php echo htmlspecialchars($rev['auditor_name'], ENT_QUOTES, 'UTF-8'); ?>
+                                            </option>
+                                    <?php }
+                                    } ?>
+                                </select>
+                                <div id="revConflictError" style="display: none; margin-top: 4px;">
+                                    <small><span id="revConflictErrorMsg" style="color: #c9513c; font-style: italic; font-weight: bold;"></span></small>
+                                </div>
                             </div>
                             <div class="col-sm-6 form-group float-label-control">
                                 <div class="row">
@@ -1032,21 +1058,7 @@ document.getElementById('SitesPublicPresent').addEventListener('focus', function
         });
     });
 
-    function validateReviewDate() {
-        $isError = false;
-        if ($('.review_date').val() != "" && moment($('#applicationDate').val(), "DD/MM/YYYY") > (moment($('.review_date').val(), "DD/MM/YYYY"))) {
-            $('#invDateErrorMsg').text("Audit application date should be less than review date");
-            $('#invDateError').show();
-            $('#review_date').addClass('inputHighlight');
-            $("#revDateErrorMsg").text("Review date should be greter than audit application date");
-            $("#revDateError").show();
-            $isError = true;
-        } else {
-            $('#invDateError').hide();
-            $('.review_date').removeClass('inputHighlight');
-        }
-        return $isError;
-    }
+
 
     $(document).ready(function () {
         function updateTextArea() {
@@ -1250,7 +1262,75 @@ $(document).on('change', '.nace-code', function() {
 //            alert($(this).val());
 //        });
 
+        var aitfAssignedAuditors = [];
+
+        function loadAssignedAuditorsForConflictCheck(customerId, serviceId) {
+            aitfAssignedAuditors = [];
+            if (!customerId && !serviceId) return;
+            $.ajax({
+                url: "checkReviewerConflict.php",
+                type: "GET",
+                dataType: "json",
+                data: {
+                    action: 'get_assigned_auditors',
+                    customerId: customerId,
+                    serviceId: serviceId
+                },
+                success: function(resp) {
+                    if (resp && resp.success && resp.auditors) {
+                        aitfAssignedAuditors = resp.auditors;
+                    }
+                }
+            });
+        }
+
+        function checkConflictBetweenReviewerAndAuditors(reviewerName) {
+            // Temporarily disabled
+            return false;
+        }
+
+        function showReviewerConflictDialogue(conflictingAuditor, reviewerName) {
+            var nameToDisplay = conflictingAuditor || reviewerName || "This user";
+            var msg = nameToDisplay + " is already assigned as an Auditor for this client, cannot set as Reviewer.\n\nPlease select another Reviewer.";
+            if (typeof Swal !== 'undefined' && Swal.fire) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Conflict Detected',
+                    html: '<div class="aitf-conflict-card">' +
+                              '<div class="aitf-conflict-card-title">' +
+                                  '<span class="aitf-conflict-card-name">' + nameToDisplay + '</span> is already assigned as Auditor of this client, cannot set as Reviewer.' +
+                              '</div>' +
+                              '<div class="aitf-conflict-card-sub">' +
+                                  'Please select another Reviewer.' +
+                              '</div>' +
+                          '</div>',
+                    confirmButtonText: 'OK, I Understood',
+                    confirmButtonColor: '#0F2742',
+                    customClass: {
+                        popup: 'aitf-conflict-swal',
+                        confirmButton: 'aitf-conflict-btn'
+                    }
+                });
+            } else {
+                alert(msg);
+            }
+            $('#revConflictErrorMsg').text(nameToDisplay + ' is already assigned as Auditor of this client, cannot set as Reviewer. Please select another Reviewer.');
+            $('#revConflictError').show();
+        }
+
+        $('#reviewer_name').on('change', function () {
+            $('#revConflictError').hide();
+        });
+
 $('.addApplication').click(function (e) {
+    var reviewerVal = ($('#reviewer_name').val() || '').trim();
+    if (!reviewerVal) {
+        e.preventDefault();
+        alert('Please select a Reviewer Name.');
+        $('#reviewer_name').focus();
+        return false;
+    }
+
     selectedSectors = $('.iaf_code').map(function() {
         return $(this).val();
     }).get();
@@ -1292,6 +1372,23 @@ $('.addApplication').click(function (e) {
                     $('.aif-code').val(data['aif_nace']);
                     $('input[type="text"]').trigger('change');
 //                    $('textarea').trigger('change');
+
+                    // Initialize Date Chronology Validation
+                    DateChronologyValidator.init({
+                        customerId: $('.customerId').val(),
+                        typedServiceId: $('.serviceId').val() || $('.unisvcId').val(),
+                        fields: {
+                            'application_date': { input: '.applicationDate', errorDiv: '#invDateError', errorMsg: '#invDateErrorMsg' },
+                            'application_rcv_date': { input: '.applicationRcvDate', errorDiv: '#rcvDateError', errorMsg: '#rcvDateErrorMsg' },
+                            'contract_review_date': { input: '.review_date', errorDiv: '#revDateError', errorMsg: '#revDateErrorMsg' }
+                        },
+                        submitBtn: '.addApplication'
+                    });
+
+                    $('.reviewer_name').val('');
+                    $('#revConflictError').hide();
+                    loadAssignedAuditorsForConflictCheck($('.customerId').val(), $('.serviceId').val() || $('.unisvcId').val());
+
                     $('#auditApplication').modal('show');
                 },
                 error: function (data, status, err)
@@ -1301,21 +1398,42 @@ $('.addApplication').click(function (e) {
             });
         });
 
-        $('.editAuditApp').click(function () {
-            var page = $(this).attr("data-page");
-            var customerid = $(this).attr('data-customer');
+        $(document).on('click', '.editAuditApp', function (e) {
+            e.preventDefault();
+            var $btn = $(this);
+            var $icon = $btn.find('i');
+            var origClass = $icon.attr('class') || 'fa fa-pencil-square fa-lg';
+            $icon.attr('class', 'fa fa-spinner fa-spin fa-lg');
+            $btn.css('pointer-events', 'none');
+
+            function restoreAppBtn() {
+                $icon.attr('class', origClass);
+                $btn.css('pointer-events', '');
+            }
+
+            var page = $btn.attr("data-page");
+            var customerid = $btn.attr('data-customer');
             $.ajax({
                 url: "getAuditApplication.php",
                 type: "GET",
                 dataType: "json",
                 data: {
-                    auditAppId: $(this).attr('data-audit'),
+                    auditAppId: $btn.attr('data-audit'),
                 },
                 success: function (data)
                 {
-//                    alert(data); 
-                    $('.customerId').val(customerid);
-                    $('.auditId').val(data[0]['audit_id']);
+                    restoreAppBtn();
+                    if (!data || !data[0]) {
+                        alert("Could not load application details.");
+                        return;
+                    }
+                    try {
+                        $('.customerId').val(customerid);
+                        $('.auditId').val(data[0]['audit_id']);
+                        $('.serviceId').val(data[0]['service_id'] || '');
+                    $('.unisvcId').val(data[0]['uni_svc_id'] || '');
+                    $('#revConflictError').hide();
+                    loadAssignedAuditorsForConflictCheck(customerid, data[0]['service_id'] || data[0]['uni_svc_id']);
                     $('.applicationfor[value = "' + data[0]["application_for"] + '"]').prop('checked', true);
                     var review_date;
                     if (data[0]['review_date'] == "" || data[0]['review_date'] == null)
@@ -1438,12 +1556,22 @@ if (data[0]['applicationfor4'] === 'Yes') {
                     $('.maintenanceCertification').val(data[0]['certification_maintenance']);
                     $('.maintenanceCertificationDesc').val(data[0]['maintenance_certification_desc']);
                     $('.allotmentAgreement').val(data[0]['aggrement_allotment']);
-                    $('.reviewer_name').val(data[0]["reviewer_name"]);
+                    var currentReviewer = (data[0]["reviewer_name"] || "").trim();
+                    if (currentReviewer) {
+                        if ($('.reviewer_name option[value="' + currentReviewer + '"]').length === 0) {
+                            $('.reviewer_name').append(new Option(currentReviewer, currentReviewer, true, true));
+                        }
+                        $('.reviewer_name').val(currentReviewer);
+                    } else {
+                        $('.reviewer_name').val("");
+                    }
                     $('.anyComment').val("");
-                    var a = data[0]['certification'].split(',');
-                    var b = data[0]['accereditation_requirement'].split(',');
-                    $('.certificationStandard').val(a[0]).trigger('change');
-                    $('.accreditation').val(b[0]);
+                    var rawCert = data[0]['certification'] || '';
+                    var rawAcc = data[0]['accereditation_requirement'] || '';
+                    var a = rawCert ? rawCert.split(',') : [];
+                    var b = rawAcc ? rawAcc.split(',') : [];
+                    $('.certificationStandard').val(a[0] || '').trigger('change');
+                    $('.accreditation').val(b[0] || '');
                     if (a.length > 1) {
                         for (let i = 1; i < a.length; i++) {
                             const newSection1 = $('.basiccert').first().clone();
@@ -1455,48 +1583,49 @@ if (data[0]['applicationfor4'] === 'Yes') {
                         }
                     }
 
-                    if (data[1]["iaf_type"] == "customize") {
+                    if (data[1] && data[1]["iaf_type"] == "customize") {
                         $(".customizeiafnace").val("customizecodes");
                         $('.iaf_code').attr("disabled", true);
                         $('.nace-code').attr("disabled", true);
                         $(".customizeiaf_code").val(data[1]["iaf_code"]);
                         $(".customize_nace").val(data[1]["nace_codes"]);
                         $(".newIafToApplication").show();
-                    } else if (data[1]["iaf_type"] == "basic") {
+                    } else if (data[1] && data[1]["iaf_type"] == "basic") {
                         //alert("hi");
                         $('.newNaceCoderow').empty();
-var x = data[1]['iaf_code'].split(',');
-var y = data[1]['nace_codes'].split(',');
-var z = data[1]['nace_class'].split(',');
-$('.iaf_code').val(x[0]).trigger('change');
-setTimeout(function() {
-  $('.nace-code').val(y[0]).trigger('change');
-    setTimeout(function() {
-    $('.nace-class').val(z[0]).trigger('change');
-  }, 2000);
-}, 2000);
-if (x.length > 1) {
-    for (let i = 1; i < x.length; i++) {
-        // Clone the existing section
-        const newSection = $('.basicIaf').first().clone();
-        newSection.append('<a class="removeAddNewSection" style="" title="Remove"><i class="fa fa-remove"></i></a>');
+                        var x = (data[1]['iaf_code'] || '').split(',');
+                        var y = (data[1]['nace_codes'] || '').split(',');
+                        var z = (data[1]['nace_class'] || '').split(',');
+                        $('.iaf_code').val(x[0] || '').trigger('change');
+                        setTimeout(function() {
+                          $('.nace-code').val(y[0] || '').trigger('change');
+                            setTimeout(function() {
+                            $('.nace-class').val(z[0] || '').trigger('change');
+                          }, 2000);
+                        }, 2000);
+                        if (x.length > 1) {
+                            for (let i = 1; i < x.length; i++) {
+                                // Clone the existing section
+                                const newSection = $('.basicIaf').first().clone();
+                                newSection.append('<a class="removeAddNewSection" style="" title="Remove"><i class="fa fa-remove"></i></a>');
 
-        // Remove any existing values from cloned section
-        newSection.find('select').val('');
+                                // Remove any existing values from cloned section
+                                newSection.find('select').val('');
 
-        // Append the cloned section to the parent container
-        $('.addNewSection').parent().append(newSection);
+                                // Append the cloned section to the parent container
+                                $('.addNewSection').parent().append(newSection);
 
-        // Populate the values in the cloned section
-        newSection.find('.iaf_code').val(x[i]).trigger('change');
-        setTimeout(function() {
-            newSection.find('.nace-code').val(y[i]).trigger('change');
-            setTimeout(function() {
-                newSection.find('.nace-class').val(z[i]).trigger('change');;
-            }, 2500);
-        }, 2500);
-    }
-}}
+                                // Populate the values in the cloned section
+                                newSection.find('.iaf_code').val(x[i]).trigger('change');
+                                setTimeout(function() {
+                                    newSection.find('.nace-code').val(y[i]).trigger('change');
+                                    setTimeout(function() {
+                                        newSection.find('.nace-class').val(z[i]).trigger('change');;
+                                    }, 2500);
+                                }, 2500);
+                            }
+                        }
+                    }
                     $(".pageview").val(page);
                     $(".nacecode").trigger('change');
                     $(".proposed-scope").trigger('change');
@@ -1505,10 +1634,15 @@ if (x.length > 1) {
 //                    $('textarea').trigger('change');
 //                    $('.Generate').hide();
                     $('#auditApplication').modal('show');
+                    } catch (e) {
+                        console.error("Error setting edit Audit Application fields:", e);
+                        $('#auditApplication').modal('show');
+                    }
                 },
                 error: function (data, status, err)
                 {
-//                    alert(status);
+                    restoreAppBtn();
+                    alert("Error loading application: " + (status || err));
                 }
             });
         });

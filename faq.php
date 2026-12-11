@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <?php include './headsource.php'; ?>
-    <title>Frequently Asked Questions - Varkly Global</title>
+    <?php include __DIR__ . '/headsource.php'; ?>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -50,7 +50,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: 
+            background:
                 radial-gradient(circle at 20% 50%, rgba(66, 153, 225, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 80% 50%, rgba(49, 130, 206, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 50% 100%, rgba(118, 75, 162, 0.08) 0%, transparent 50%);
@@ -304,29 +304,7 @@
 
         .faq-item.active .faq-answer {
             padding: 0 30px 25px 30px;
-            max-height: 1500px;
-        }
-
-        .faq-answer p {
-            margin-bottom: 12px;
-        }
-
-        .faq-answer p:last-child {
-            margin-bottom: 0;
-        }
-
-        .faq-answer ul, .faq-answer ol {
-            padding-left: 22px;
-            margin: 10px 0 14px;
-        }
-
-        .faq-answer li {
-            margin-bottom: 8px;
-            line-height: 1.6;
-        }
-
-        .faq-answer strong {
-            color: #ffffff;
+            max-height: 500px;
         }
 
         .highlight {
@@ -373,6 +351,7 @@
                 opacity: 0;
                 transform: translateY(-30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -384,6 +363,7 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -395,36 +375,36 @@
             .faq-container {
                 padding: 80px 15px 60px;
             }
-            
+
             .page-title {
                 font-size: 2.5rem;
             }
-            
+
             .page-subtitle {
                 font-size: 1.1rem;
             }
-            
+
             .section-title {
                 font-size: 1.5rem;
                 flex-direction: column;
                 text-align: center;
                 gap: 15px;
             }
-            
+
             .section-title::after {
                 display: none;
             }
-            
+
             .section-title i {
                 width: 45px;
                 height: 45px;
             }
-            
+
             .faq-question {
                 padding: 20px 25px;
                 font-size: 1rem;
             }
-            
+
             .search-input {
                 padding: 15px 50px 15px 20px;
                 font-size: 15px;
@@ -577,12 +557,13 @@
         }
     </style>
 </head>
+
 <body>
     <?php include './headerSource.php'; ?>
     <div class="faq-container">
         <div class="page-header">
             <h1 class="page-title">Frequently Asked Questions</h1>
-            <p class="page-subtitle">Find answers to common questions about ISO certification and services</p>
+            <p class="page-subtitle">Find answers to common questions about AITF certification and services</p>
         </div>
 
         <!-- Search Section -->
@@ -597,106 +578,10 @@
         <!-- Category Pills -->
         <div class="category-pills">
             <button class="category-pill active" data-category="all">All Categories</button>
-            <button class="category-pill" data-category="iso">ISO Certification</button>
             <button class="category-pill" data-category="certification">Certification Process</button>
+            <button class="category-pill" data-category="iso">ISO Certification</button>
             <button class="category-pill" data-category="audit">Audit & Assessment</button>
             <button class="category-pill" data-category="general">General</button>
-        </div>
-
-        <!-- ISO Certification FAQs -->
-        <div class="faq-section" data-section="iso">
-            <h2 class="section-title">
-                <i class="fas fa-globe"></i>
-                ISO Certification
-            </h2>
-            
-            <div class="faq-item" data-category="iso">
-                <div class="faq-question">
-                    <span>What is ISO and what is ISO certification?</span>
-                    <i class="fas fa-chevron-down faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    <p><strong>ISO</strong> stands for the <strong>International Organization for Standardization</strong>, an independent, non-governmental international organization that develops worldwide standards for quality, safety, security, and efficiency across businesses and industries.</p>
-                    <p><strong>ISO certification</strong> is an official seal of approval from an accredited third-party certification body certifying that an organization conforms to one of the published international ISO standards (such as ISO 9001, ISO 14001, or ISO 27001). It validates that your management systems and operational workflows adhere to globally recognized benchmarks, giving customers and business partners confidence in your reliability.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-category="iso">
-                <div class="faq-question">
-                    <span>What are the key benefits of getting ISO certified?</span>
-                    <i class="fas fa-chevron-down faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    <p>Achieving ISO certification provides tangible strategic, operational, and commercial advantages:</p>
-                    <ul>
-                        <li><strong>Enhanced Credibility & Brand Trust:</strong> Builds international reputation, instilling strong confidence among clients, partners, and financial institutions.</li>
-                        <li><strong>Eligibility for Tenders & Corporate Bids:</strong> Enables eligibility for government contracts, global supply chains, and tenders that strictly mandate ISO compliance.</li>
-                        <li><strong>Operational Efficiency & Cost Reduction:</strong> Identifies bottlenecks, streamlines workflows, eliminates process redundancies, and reduces operational waste and error rates.</li>
-                        <li><strong>Improved Customer Satisfaction:</strong> Establishes consistent quality benchmarks, resulting in fewer customer complaints and higher client retention.</li>
-                        <li><strong>Proactive Risk Management:</strong> Helps organizations systematically detect, evaluate, and mitigate regulatory, legal, and operational risks.</li>
-                        <li><strong>Global Market Access:</strong> Breaks geographical barriers, facilitating trade with international clients who require standardized quality protocols.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="faq-item" data-category="iso">
-                <div class="faq-question">
-                    <span>How much does it cost to get an ISO certificate?</span>
-                    <i class="fas fa-chevron-down faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    <p>The cost of obtaining an ISO certificate is not a flat or fixed fee. Instead, it is calculated transparently based on key factors specific to your organization:</p>
-                    <ul>
-                        <li><strong>Organization Size & Headcount:</strong> The total number of employees, working shifts, and personnel involved in the certified processes.</li>
-                        <li><strong>Scope of Certification:</strong> The breadth of services, product categories, business units, and operational functions included under the certificate.</li>
-                        <li><strong>Number of Sites / Locations:</strong> Whether the certification covers a single facility or multi-site branch locations requiring separate audits.</li>
-                        <li><strong>Complexity of Operations & Risk Category:</strong> High-risk or heavily regulated industries (such as healthcare, aerospace, food, or chemical sectors) require specialized audit days compared to standard office services.</li>
-                        <li><strong>Selected ISO Standard(s):</strong> Single standard certification (e.g., ISO 9001) versus an Integrated Management System (IMS combining ISO 9001, ISO 14001, and ISO 45001).</li>
-                        <li><strong>Accreditation & Audit Mandays:</strong> The number of auditor days required by international accreditation bodies (such as IAF members) to conduct Stage 1, Stage 2, and annual surveillance audits.</li>
-                    </ul>
-                    <p>Contact our team today to get a customized, transparent quotation tailored precisely to your organization's scope and size.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-category="iso">
-                <div class="faq-question">
-                    <span>Which ISO standards are most popular and which one is right for my business?</span>
-                    <i class="fas fa-chevron-down faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    <p>The choice of ISO standard depends on your industry, operational requirements, and organizational goals:</p>
-                    <ul>
-                        <li><strong>ISO 9001 (Quality Management System - QMS):</strong> The world's most widely adopted standard across all sectors to ensure consistent service and product quality.</li>
-                        <li><strong>ISO 14001 (Environmental Management System - EMS):</strong> For companies aiming to minimize their environmental footprint, reduce waste, and comply with environmental laws.</li>
-                        <li><strong>ISO 45001 (Occupational Health & Safety - OHSMS):</strong> Focuses on workplace safety, minimizing workplace injury risks, and safeguarding employee health.</li>
-                        <li><strong>ISO 27001 (Information Security Management System - ISMS):</strong> Essential for IT, fintech, SaaS, BPOs, and organizations handling sensitive proprietary or client data.</li>
-                        <li><strong>ISO 22000 (Food Safety Management System - FSMS):</strong> Designed for organizations throughout the food manufacturing, processing, packaging, and distribution chain.</li>
-                    </ul>
-                    <p>Our advisors can evaluate your business operations and recommend the ideal certification roadmap.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-category="iso">
-                <div class="faq-question">
-                    <span>Who is eligible to apply for ISO certification?</span>
-                    <i class="fas fa-chevron-down faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    <p>Any organization, regardless of its size, age, industry, or turnover, is eligible to apply for ISO certification. Startups, micro and small enterprises (MSMEs), mid-sized companies, non-profit institutions, and multinational corporations are all eligible.</p>
-                    <p>The primary prerequisite is that your organization must establish documented operational procedures, implement standard management practices according to the chosen standard, and maintain demonstrable records of active operations.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-category="iso">
-                <div class="faq-question">
-                    <span>Can we get certified for multiple ISO standards together (Integrated Management System - IMS)?</span>
-                    <i class="fas fa-chevron-down faq-icon"></i>
-                </div>
-                <div class="faq-answer">
-                    <p><strong>Yes, absolutely.</strong> Organizations commonly implement an <strong>Integrated Management System (IMS)</strong> that combines two or more standards—most frequently ISO 9001 (Quality), ISO 14001 (Environment), and ISO 45001 (Occupational Health & Safety).</p>
-                    <p>Because modern ISO standards are structured under the universal Annex SL framework, they share identical core clauses (such as Leadership, Planning, Support, and Continual Improvement). Integrating them reduces duplicate paperwork, allows combined audits, lowers auditor mandays, and significantly cuts certification costs.</p>
-                </div>
-            </div>
         </div>
 
         <!-- Certification Process FAQs -->
@@ -705,108 +590,143 @@
                 <i class="fas fa-certificate"></i>
                 Certification Process
             </h2>
-            
-            <div class="faq-item" data-category="certification">
+
+            <!-- <div class="faq-item" data-category="certification">
                 <div class="faq-question">
-                    <span>What is the complete step-by-step process for obtaining ISO certification?</span>
+                    <span>What is the first step to get certification from AITF?</span>
                     <i class="fas fa-chevron-down faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>The ISO certification journey follows a structured 7-step process:</p>
-                    <ol>
-                        <li><strong>Application & Scope Definition:</strong> Submit company details, specify the certification scope, and receive a formal quotation.</li>
-                        <li><strong>Gap Analysis:</strong> Compare your existing operating procedures against the clauses and requirements of the target standard.</li>
-                        <li><strong>Documentation & Implementation:</strong> Formulate quality policies, standard operating procedures (SOPs), manuals, and embed them into daily operations.</li>
-                        <li><strong>Internal Audit & Management Review:</strong> Conduct an internal audit to detect any compliance gaps and review system performance with leadership.</li>
-                        <li><strong>Stage 1 Audit (Readiness & Documentation Review):</strong> External auditor reviews your documentation, readiness, and scope applicability.</li>
-                        <li><strong>Stage 2 Audit (On-Site Certification Assessment):</strong> Auditor assesses actual implementation, staff awareness, and operational compliance.</li>
-                        <li><strong>Certificate Issuance & Annual Surveillance:</strong> Upon recommendation and verification of any necessary corrective actions, the official ISO certificate is granted.</li>
-                    </ol>
+                    The first step is to fill out the application form available on our website. Once submitted, our
+                    team will review your application and contact you for the next steps, including document
+                    verification and audit planning.
                 </div>
-            </div>
+            </div> -->
+
+
 
             <div class="faq-item" data-category="certification">
                 <div class="faq-question">
-                    <span>How long does the ISO certification process typically take?</span>
+                    <span>Which documents are required for certification?</span>
                     <i class="fas fa-chevron-down faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>The complete ISO certification lifecycle typically takes between <strong>30 to 90 days</strong>, depending on:</p>
-                    <ul>
-                        <li>Your organization’s readiness and maturity of existing processes.</li>
-                        <li>Total workforce size and the number of operational sites to be audited.</li>
-                        <li>The complexity of products, services, and regulatory requirements.</li>
-                        <li>How promptly internal corrective actions are resolved following internal and Stage 1 audits.</li>
-                    </ul>
-                    <p>For businesses with existing structured documentation, accelerated audit schedules can be arranged.</p>
+                    Required documents include: company registration proof, quality manual, process documentation,
+                    internal audit reports, management review, and other relevant compliance documents based on the
+                    certification type.
+                </div>
+            </div>
+        </div>
+
+        <!-- ISO Certification FAQs -->
+        <div class="faq-section" data-section="iso">
+            <h2 class="section-title">
+                <i class="fas fa-globe"></i>
+                ISO Certification
+            </h2>
+
+            <div class="faq-item" data-category="iso">
+                <div class="faq-question">
+                    <span>What is ISO 9001:2015 certification?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    ISO 9001:2015 is the international standard for Quality Management Systems (QMS). It helps
+                    organizations demonstrate their ability to consistently provide products and services that meet
+                    customer and regulatory requirements.
                 </div>
             </div>
 
-            <div class="faq-item" data-category="certification">
+            <div class="faq-item" data-category="iso">
                 <div class="faq-question">
-                    <span>Which documents and records are required for ISO certification?</span>
+                    <span>What are the benefits of ISO certification?</span>
                     <i class="fas fa-chevron-down faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>While modern ISO standards emphasize practical implementation over paperwork, core required documentation includes:</p>
-                    <ul>
-                        <li>Company incorporation / registration proof, business profile, and organizational chart.</li>
-                        <li>Quality / Environmental / Information Security Policy and measurable objectives.</li>
-                        <li>Certification Scope document detailing business activities and site boundaries.</li>
-                        <li>Standard Operating Procedures (SOPs), work instructions, process flowcharts, and risk assessment registers.</li>
-                        <li>Internal audit reports, non-conformity corrective action records, and Management Review Meeting (MRM) minutes.</li>
-                        <li>Statutory, regulatory, and legal compliance licenses and certificates relevant to your business sector.</li>
-                    </ul>
+                    Benefits include: enhanced credibility, improved operational efficiency, better customer
+                    satisfaction, increased market access, competitive advantage, and compliance with international
+                    standards.
                 </div>
             </div>
 
-            <div class="faq-item" data-category="certification">
+            <div class="faq-item" data-category="iso">
                 <div class="faq-question">
-                    <span>What is the difference between Stage 1 and Stage 2 certification audits?</span>
+                    <span>Which ISO standards does AITF provide certification for?</span>
                     <i class="fas fa-chevron-down faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    <p><strong>Stage 1 Audit (Readiness Review):</strong> The auditor examines your management system documentation, verifies your certification scope, checks internal audit & MRM records, and confirms whether your organization is prepared for the main audit.</p>
-                    <p><strong>Stage 2 Audit (Certification Assessment):</strong> The auditor evaluates practical implementation on-site (or remotely, where allowed), interviews staff, samples records, and inspects operational processes to verify full conformance to the ISO standard.</p>
+                    AITF provides certification for ISO 9001 (Quality Management), ISO 14001 (Environmental Management),
+                    ISO 45001 (Occupational Health & Safety), , and other relevant standards.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="iso">
+                <div class="faq-question">
+                    <span>What is the difference between ISO 9001:2015 and previous versions?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    ISO 9001:2015 introduces risk-based thinking, greater emphasis on leadership commitment, and a more
+                    flexible structure. It focuses on organizational context and stakeholder needs compared to the 2008
+                    version.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="iso">
+                <div class="faq-question">
+                    <span>How long does ISO certification take?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Once the application form is submitted and the certification agreement is signed, the organization
+                    can schedule the Stage 1 audit (readiness review). This is followed by the Stage 2 audit. After
+                    successfully closing any identified discrepancies (non-conformities), the organization can achieve
+                    certification within 15 days.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="iso">
+                <div class="faq-question">
+                    <span>What is the cost of ISO certification?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Certification costs vary based on organization size, complexity, scope, and chosen ISO standard.
+                    Contact AITF for a customized quote based on your specific requirements and organizational needs.
                 </div>
             </div>
         </div>
 
         <!-- Audit & Compliance FAQs -->
-        <div class="faq-section" data-section="audit">
+        <div class="faq-section">
             <h2 class="section-title">
                 <i class="fas fa-clipboard-check"></i>
                 Audit & Assessment
             </h2>
-            
+
             <div class="faq-item" data-category="audit">
                 <div class="faq-question">
-                    <span>How should an organization prepare for an ISO audit?</span>
+                    <span>How should I prepare for an audit?</span>
                     <i class="fas fa-chevron-down faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>Preparing for an audit ensures a smooth evaluation process:</p>
-                    <ul>
-                        <li>Review all standard operating procedures and verify that records are up to date.</li>
-                        <li>Ensure at least one full cycle of internal audits and a Management Review Meeting (MRM) have been executed.</li>
-                        <li>Brief team members and process owners about the audit schedule, objectives, and standard requirements.</li>
-                        <li>Arrange a quiet workspace and appoint guides / process coordinators for the audit team.</li>
-                    </ul>
+                    Prepare by: reviewing all documentation, conducting internal audits, ensuring records are
+                    up-to-date, training staff on quality procedures, and preparing to fulfill requirements of audit in
+                    place of
+                    arrange ISO awareness session and Internal Auditor's training to Process Owners for better
+                    preparation.
                 </div>
             </div>
 
             <div class="faq-item" data-category="audit">
                 <div class="faq-question">
-                    <span>What happens if non-conformities (NCs) are found during an ISO audit?</span>
+                    <span>What is NC Report & Closure process?</span>
                     <i class="fas fa-chevron-down faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>Non-conformities (NCs) are deviations where a practice does not fully meet standard clauses or your own internal procedures. Finding an NC is standard in audits and is treated as an avenue for continuous improvement:</p>
-                    <ul>
-                        <li><strong>Minor Non-Conformity:</strong> A slight inconsistency that does not cause systemic failure. You are typically given 30 to 60 days to submit a Root Cause Analysis and Corrective Action Plan (CAP) along with proof of correction.</li>
-                        <li><strong>Major Non-Conformity:</strong> An absence or total breakdown of a mandatory requirement. The auditor provides guidance, and a follow-up assessment is scheduled after corrective measures are implemented.</li>
-                    </ul>
-                    <p>Upon verification and approval of corrective actions by the lead auditor, your recommendation for certificate issuance proceeds smoothly.</p>
+                    Non-Conformity (NC) Report identifies deviations from standards. The closure process involves: root
+                    cause analysis, corrective action implementation, effectiveness verification, and documentation of
+                    the resolution.
                 </div>
             </div>
 
@@ -816,56 +736,98 @@
                     <i class="fas fa-chevron-down faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>Surveillance audits are conducted annually during the 3-year certification cycle:</p>
-                    <ul>
-                        <li><strong>Surveillance 1:</strong> Conducted within 12 months of initial certification.</li>
-                        <li><strong>Surveillance 2:</strong> Conducted within 24 months of initial certification.</li>
-                        <li><strong>Recertification:</strong> Conducted prior to the 3-year certificate expiry to renew the certificate.</li>
-                    </ul>
+                    Surveillance audits are typically conducted annually after initial certification. They ensure
+                    continued compliance and effectiveness of the management system.
                 </div>
             </div>
         </div>
 
         <!-- General FAQs -->
-        <div class="faq-section" data-section="general">
+        <div class="faq-section">
             <h2 class="section-title">
                 <i class="fas fa-info-circle"></i>
                 General Information
             </h2>
-            
+
             <div class="faq-item" data-category="general">
                 <div class="faq-question">
-                    <span>Can our company use the ISO logo and certification mark after certification?</span>
+                    <span>How can I use the AITF logo after certification?</span>
                     <i class="fas fa-chevron-down faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>Yes, once your organization is successfully certified, you will receive accredited certification marks along with comprehensive Logo Usage Guidelines:</p>
-                    <ul>
-                        <li><strong>Permitted Uses:</strong> You can prominently display the certification mark on your official website, marketing brochures, company stationery, email footers, letterheads, social media, and exhibition booths.</li>
-                        <li><strong>Important Restriction:</strong> Under international accreditation rules, ISO certification marks cannot be stamped directly onto physical retail products or packaging in a manner that implies the product itself has been lab-tested or certified. Instead, statements such as <em>"Manufactured under an ISO 9001 certified quality management system"</em> may be used.</li>
-                    </ul>
+                    After successful certification, you can use the AITF logo on marketing materials, products, and
+                    website as per the Logo Usage Guidelines. Download the official logo package from our resources
+                    section.
+                </div>
+            </div>
+
+
+            <div class="faq-item" data-category="general">
+                <div class="faq-question">
+                    <span>How can I use the AITF logo after certification?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    After successful certification, you can use the AITF logo on marketing materials, products, and
+                    website as per the Logo Usage Guidelines. Download the official logo package from our resources
+                    section.
                 </div>
             </div>
 
             <div class="faq-item" data-category="general">
                 <div class="faq-question">
-                    <span>What is the validity period of an ISO certificate?</span>
+                    <span>What is the validity period of certification?</span>
                     <i class="fas fa-chevron-down faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>An ISO certificate is valid for <strong>3 years</strong> from the date of issue, provided the organization successfully clears mandatory annual surveillance audits in Year 1 and Year 2. A recertification audit is conducted at the end of the 3-year cycle to issue a renewed certificate.</p>
+                    AITF certifications are typically valid for 3 years, subject to annual surveillance audits and
+                    compliance. Renewal requires a recertification audit before expiry.
                 </div>
             </div>
 
             <div class="faq-item" data-category="general">
                 <div class="faq-question">
-                    <span>How do I update company details or extend the scope of our ISO certificate?</span>
+                    <span>How do I update my company information?</span>
                     <i class="fas fa-chevron-down faq-icon"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>If your company changes its legal name, office address, or wishes to expand its certified business scope to cover new products or services, you can submit an Information Updation / Scope Extension request. Our technical team reviews the modifications and conducts a scope extension audit (often aligned with your next scheduled surveillance audit) to issue an updated certificate.</p>
+                    Use the Information Update Form available in our download section. Information that needs to be
+                    modified should be duly filled in Update Form given on web site and submitted online. Post
+                    submission, AITF will carry out required changes in client profile.
                 </div>
             </div>
+
+            <div class="faq-item" data-category="general">
+                <div class="faq-question">
+                    <span>What is the validity period of certification?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    AITF certifications are typically valid for 3 years, subject to annual surveillance audits and
+                    compliance. Renewal requires a recertification audit before expiry.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="general">
+                <div class="faq-question">
+                    <span>How do I update my company information?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Use the Information Update Form available in our download section. Submit changes in company
+                    details, contact information, or scope modifications for record updates.
+                </div>
+            </div>
+        </div>
+
+
+        <!-- General FAQs -->
+        <div class="faq-section">
+            <h2 class="section-title">
+                <i class="fas fa-info-circle"></i>
+                General Information
+            </h2>
+
         </div>
 
         <div class="back-to-home">
@@ -879,17 +841,17 @@
     <?php include './footerSource.php'; ?>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const faqItems = document.querySelectorAll('.faq-item');
             const searchInput = document.getElementById('searchInput');
             const searchResults = document.getElementById('searchResults');
             const categoryPills = document.querySelectorAll('.category-pill');
             const faqSections = document.querySelectorAll('.faq-section');
-            
+
             // FAQ Accordion functionality
             faqItems.forEach(item => {
                 const question = item.querySelector('.faq-question');
-                
+
                 question.addEventListener('click', () => {
                     // Close other items
                     faqItems.forEach(otherItem => {
@@ -897,34 +859,98 @@
                             otherItem.classList.remove('active');
                         }
                     });
-                    
+
                     // Toggle current item
                     item.classList.toggle('active');
                 });
             });
-            
+
             // Category filtering
             categoryPills.forEach(pill => {
                 pill.addEventListener('click', () => {
                     // Update active pill
                     categoryPills.forEach(p => p.classList.remove('active'));
                     pill.classList.add('active');
-                    
+
                     const category = pill.dataset.category;
                     filterByCategory(category);
                 });
             });
-            
+
+            // Remove the complex category assignment and use direct filtering
+            function filterByCategory(category) {
+                console.log('Filtering by category:', category);
+                let visibleCount = 0;
+
+                // Direct filtering by data-category attribute
+                const allItems = document.querySelectorAll('.faq-item');
+                const allSections = document.querySelectorAll('.faq-section');
+
+                console.log('Total items found:', allItems.length);
+                console.log('Total sections found:', allSections.length);
+
+                allItems.forEach(item => {
+                    const itemCategory = item.dataset.category;
+                    console.log('Item category:', itemCategory, 'Looking for:', category);
+
+                    if (category === 'all' || itemCategory === category) {
+                        item.style.display = 'block';
+                        visibleCount++;
+                        console.log('Showing item');
+                    } else {
+                        item.style.display = 'none';
+                        console.log('Hiding item');
+                    }
+                });
+
+                // Show/hide sections based on visible items
+                allSections.forEach(section => {
+                    const visibleItemsInSection = section.querySelectorAll('.faq-item[style*="block"], .faq-item:not([style*="none"])');
+                    if (visibleItemsInSection.length > 0 || category === 'all') {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+
+                // Update search results
+                if (category === 'all') {
+                    searchResults.textContent = '';
+                } else {
+                    searchResults.textContent = `Showing ${visibleCount} questions in ${getCategoryName(category)}`;
+                    searchResults.classList.remove('no-results');
+                }
+                console.log('Visible count:', visibleCount);
+            }
+
+            // Search functionality
+            let searchTimeout;
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(searchTimeout);
+                const searchTerm = e.target.value.toLowerCase().trim();
+
+                searchTimeout = setTimeout(() => {
+                    performSearch(searchTerm);
+                }, 300);
+            });
+
+            // Clear search when clicking on category pills
+            categoryPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    searchInput.value = '';
+                    searchResults.textContent = '';
+                });
+            });
+
             function filterByCategory(category) {
                 let visibleCount = 0;
-                
+
                 faqSections.forEach(section => {
                     const sectionItems = section.querySelectorAll('.faq-item');
                     let sectionHasVisibleItems = false;
-                    
+
                     sectionItems.forEach(item => {
-                        const itemCategory = item.dataset.category;
-                        if (category === 'all' || itemCategory === category) {
+                        if (category === 'all' || item.dataset.category === category) {
                             item.style.display = 'block';
                             sectionHasVisibleItems = true;
                             visibleCount++;
@@ -932,11 +958,11 @@
                             item.style.display = 'none';
                         }
                     });
-                    
+
                     // Show/hide section based on whether it has visible items
                     section.style.display = sectionHasVisibleItems ? 'block' : 'none';
                 });
-                
+
                 // Update search results
                 if (category === 'all') {
                     searchResults.textContent = '';
@@ -945,31 +971,7 @@
                     searchResults.classList.remove('no-results');
                 }
             }
-            
-            // Search functionality
-            let searchTimeout;
-            searchInput.addEventListener('input', (e) => {
-                clearTimeout(searchTimeout);
-                const searchTerm = e.target.value.toLowerCase().trim();
-                
-                searchTimeout = setTimeout(() => {
-                    performSearch(searchTerm);
-                }, 300);
-            });
-            
-            // Clear search when clicking on category pills
-            categoryPills.forEach(pill => {
-                pill.addEventListener('click', () => {
-                    searchInput.value = '';
-                    faqItems.forEach(item => {
-                        const questionSpan = item.querySelector('.faq-question span');
-                        if (questionSpan && questionSpan.hasAttribute('data-original')) {
-                            questionSpan.innerHTML = questionSpan.getAttribute('data-original');
-                        }
-                    });
-                });
-            });
-            
+
             function performSearch(searchTerm) {
                 if (!searchTerm) {
                     // Reset to show all items
@@ -983,25 +985,17 @@
                     searchResults.textContent = '';
                     return;
                 }
-                
+
                 let matchCount = 0;
                 const sectionsToShow = new Set();
-                const searchTerms = searchTerm.split(' ').filter(t => t.trim().length > 0);
-                
+
                 faqItems.forEach(item => {
-                    const questionSpan = item.querySelector('.faq-question span');
-                    if (!questionSpan.hasAttribute('data-original')) {
-                        questionSpan.setAttribute('data-original', questionSpan.textContent);
-                    }
-                    const originalQuestion = questionSpan.getAttribute('data-original');
-                    const questionText = originalQuestion.toLowerCase();
-                    const answerText = item.querySelector('.faq-answer').textContent.toLowerCase();
-                    
-                    const isMatch = searchTerms.some(term => questionText.includes(term) || answerText.includes(term));
-                    
-                    if (isMatch) {
+                    const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                    const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+
+                    if (question.includes(searchTerm) || answer.includes(searchTerm)) {
                         item.style.display = 'block';
-                        highlightText(item, searchTerms);
+                        highlightText(item, searchTerm);
                         matchCount++;
                         sectionsToShow.add(item.closest('.faq-section'));
                     } else {
@@ -1009,7 +1003,7 @@
                         removeHighlight(item);
                     }
                 });
-                
+
                 // Show only sections with matching items
                 faqSections.forEach(section => {
                     if (sectionsToShow.has(section)) {
@@ -1018,7 +1012,7 @@
                         section.style.display = 'none';
                     }
                 });
-                
+
                 // Update search results
                 if (matchCount > 0) {
                     searchResults.textContent = `Found ${matchCount} question${matchCount !== 1 ? 's' : ''} matching "${searchTerm}"`;
@@ -1028,31 +1022,37 @@
                     searchResults.classList.add('no-results');
                 }
             }
-            
-            function highlightText(item, searchTerms) {
+
+            function highlightText(item, searchTerm) {
                 const questionSpan = item.querySelector('.faq-question span');
-                if (!questionSpan.hasAttribute('data-original')) {
-                    questionSpan.setAttribute('data-original', questionSpan.textContent);
+                const answerDiv = item.querySelector('.faq-answer');
+                const originalQuestion = questionSpan.textContent;
+                const originalAnswer = answerDiv.textContent;
+
+                // Highlight in question
+                if (originalQuestion.toLowerCase().includes(searchTerm)) {
+                    const regex = new RegExp(`(${searchTerm})`, 'gi');
+                    questionSpan.innerHTML = originalQuestion.replace(regex, '<span class="highlight">$1</span>');
                 }
-                let highlightedQuestion = questionSpan.getAttribute('data-original');
-                
-                searchTerms.forEach(term => {
-                    if (term.length > 2) {
-                        const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                        const regex = new RegExp(`(${escapedTerm})`, 'gi');
-                        highlightedQuestion = highlightedQuestion.replace(regex, '<span class="highlight">$1</span>');
-                    }
-                });
-                questionSpan.innerHTML = highlightedQuestion;
+
+                // Highlight in answer
+                if (originalAnswer.toLowerCase().includes(searchTerm)) {
+                    const regex = new RegExp(`(${searchTerm})`, 'gi');
+                    answerDiv.innerHTML = originalAnswer.replace(regex, '<span class="highlight">$1</span>');
+                }
             }
-            
+
             function removeHighlight(item) {
                 const questionSpan = item.querySelector('.faq-question span');
-                if (questionSpan && questionSpan.hasAttribute('data-original')) {
-                    questionSpan.innerHTML = questionSpan.getAttribute('data-original');
-                }
+                const answerDiv = item.querySelector('.faq-answer');
+
+                // Remove highlights from question
+                questionSpan.innerHTML = questionSpan.textContent;
+
+                // Remove highlights from answer
+                answerDiv.innerHTML = answerDiv.textContent;
             }
-            
+
             function getCategoryName(category) {
                 const names = {
                     'certification': 'Certification Process',
@@ -1062,10 +1062,11 @@
                 };
                 return names[category] || category;
             }
-            
+
             // Initialize with "All Categories" selected
             filterByCategory('all');
         });
     </script>
 </body>
+
 </html>

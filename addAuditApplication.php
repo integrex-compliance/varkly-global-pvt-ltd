@@ -71,7 +71,7 @@ if (strtoupper($_SERVER['REQUEST_METHOD']) == 'POST') {
 
         $_POST['applicationDate'] = $applicationDateObj->format('Y-m-d');
         $_POST['applicationRcvDate'] = $receivedDateObj->format('Y-m-d');
-
+        
         if (isset($_POST['auditId']) && !empty($_POST['auditId'])) {
             try {
 

@@ -19,12 +19,12 @@ var deltaX=event.wheelDeltaX||0;var deltaY=event.wheelDeltaY||0;if(!deltaX&&!del
 if(!options.touchpadSupport&&isTouchpad(deltaY)){return true;}
 if(Math.abs(deltaX)>1.2){deltaX*=options.stepSize/120;}
 if(Math.abs(deltaY)>1.2){deltaY*=options.stepSize/120;}
-scrollArray(overflowing,-deltaX,-deltaY);if(event.cancelable){event.preventDefault();}}
+scrollArray(overflowing,-deltaX,-deltaY);event.preventDefault();}
 function keydown(event){var target=event.target;var modifier=event.ctrlKey||event.altKey||event.metaKey||(event.shiftKey&&event.keyCode!==key.spacebar);if(/input|textarea|select|embed/i.test(target.nodeName)||target.isContentEditable||event.defaultPrevented||modifier){return true;}
 if(isNodeName(target,"button")&&event.keyCode===key.spacebar){return true;}
 var shift,x=0,y=0;var elem=overflowingAncestor(activeElement);var clientHeight=elem.clientHeight;if(elem==document.body){clientHeight=window.innerHeight;}
 switch(event.keyCode){case key.up:y=-options.arrowScroll;break;case key.down:y=options.arrowScroll;break;case key.spacebar:shift=event.shiftKey?1:-1;y=-shift*clientHeight*0.9;break;case key.pageup:y=-clientHeight*0.9;break;case key.pagedown:y=clientHeight*0.9;break;case key.home:y=-elem.scrollTop;break;case key.end:var damt=elem.scrollHeight- elem.scrollTop- clientHeight;y=(damt>0)?damt+ 10:0;break;case key.left:x=-options.arrowScroll;break;case key.right:x=options.arrowScroll;break;default:return true;}
-scrollArray(elem,x,y);if(event.cancelable){event.preventDefault();}}
+scrollArray(elem,x,y);event.preventDefault();}
 function mousedown(event){activeElement=event.target;}
 var cache={};setInterval(function(){cache={};},10*1000);var uniqueID=(function(){var i=0;return function(el){return el.uniqueID||(el.uniqueID=i++);};})();function setCache(elems,overflowing){for(var i=elems.length;i--;)
 cache[uniqueID(elems[i])]=overflowing;return overflowing;}
@@ -44,5 +44,3 @@ return pulse_(x);}
 var isChrome=/chrome/i.test(window.navigator.userAgent);var wheelEvent=null;if("onwheel"in document.createElement("div"))
 wheelEvent="wheel";else if("onmousewheel"in document.createElement("div"))
 wheelEvent="mousewheel";if(wheelEvent&&isChrome){addEvent(wheelEvent,wheel);addEvent("mousedown",mousedown);addEvent("load",init);}})();
-
-

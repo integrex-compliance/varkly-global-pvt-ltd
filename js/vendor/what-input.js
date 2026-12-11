@@ -293,6 +293,3 @@ window.whatInput = (function() {
   };
 
 }());
-
-
-

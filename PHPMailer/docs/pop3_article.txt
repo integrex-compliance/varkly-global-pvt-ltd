@@ -48,6 +48,3 @@ Final Comments + the Download
 Download
 
 My thanks to Chris Ryan for the inspiration (even if indirectly, via his SMTP class)
-
-
-

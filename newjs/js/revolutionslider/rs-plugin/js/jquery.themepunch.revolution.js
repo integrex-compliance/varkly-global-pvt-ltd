@@ -244,7 +244,7 @@
 									container.find('ul').css({'display':'none'});
 
 									// IF IMAGES HAS BEEN LOADED
-									container.waitf globalorImages(function() {
+									container.waitForImages(function() {
 											// PREPARE THE SLIDES
 											container.find('ul').css({'display':'block'});
 											prepareSlides(container,opt);
@@ -276,7 +276,7 @@
 											if (opt.hideThumbs>0) hideThumbs(container,opt);
 
 
-											container.waitf globalorImages(function() {
+											container.waitForImages(function() {
 												// START THE FIRST SLIDE
 
 												container.find('.tp-loader').fadeOut(600);
@@ -3573,9 +3573,6 @@
 
 
 })(jQuery);
-
-
-
 
 
 
