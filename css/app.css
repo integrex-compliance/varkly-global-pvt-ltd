@@ -11,7 +11,7 @@
             left: 50px;
             top: 0;
             width: 180px;
-            background: linear-gradient(180deg, #0d4d8b 0%, #083b6a 100%);
+            background: linear-gradient(180deg, #0b303b 0%, #0b4039 100%);
             position: fixed;
             height: 100vh;
             z-index: 10000;
@@ -19,7 +19,7 @@
             overflow-x: hidden;
             overflow-y: auto;
             border-right: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 3px 0 16px rgba(13, 77, 139, 0.15);
+            box-shadow: 3px 0 16px rgba(6, 78, 59, 0.22);
             scrollbar-width: thin;
             scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
         }

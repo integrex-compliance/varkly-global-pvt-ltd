@@ -146,7 +146,7 @@ echo '<script>
         font-size: 9.5px !important;
         font-weight: 700 !important;
         letter-spacing: 1.2px !important;
-        color: #93c5fd !important;
+        color: #6ee7b7 !important;
         text-transform: uppercase !important;
         display: flex !important;
         align-items: center !important;
@@ -211,14 +211,14 @@ echo '<script>
         margin: 1.5px 0 !important;
     }
     .sidebar-nav li:not(.sidebar-dropdown-group):not(.sidebar-section-divider):not(.sidebar-brand) > a {
-        background: transparent !important;
+        background: rgba(16, 185, 129, 0.055) !important;
         border-left: 3.5px solid transparent !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+        border-bottom: 1px solid rgba(110, 231, 183, 0.1) !important;
         transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
     }
     .sidebar-nav li:not(.sidebar-dropdown-group):not(.sidebar-section-divider):not(.sidebar-brand) > a:hover {
-        background: rgba(255, 255, 255, 0.1) !important;
-        border-left-color: rgba(255, 255, 255, 0.35) !important;
+        background: rgba(16, 185, 129, 0.2) !important;
+        border-left-color: #34d399 !important;
         color: #ffffff !important;
     }
     .sidebar-nav li:not(.sidebar-dropdown-group):not(.sidebar-section-divider):not(.sidebar-brand) > a .sub_icon {
@@ -824,6 +824,31 @@ echo '<script>
     .sidebar-flyout-menu .flyout-item a.flyout-link.active .flyout-item-arrow {
         color: #38bdf8 !important;
     }
+
+    /* Green-tinted active state shared across dashboard and department links */
+    .sidebar-nav li.sidebar-dropdown-group.active > a.active,
+    .sidebar-nav li.sidebar-dropdown-group > a.active,
+    .sidebar-nav li:not(.sidebar-dropdown-group):not(.sidebar-section-divider):not(.sidebar-brand) > a.active {
+        color: #a7f3d0 !important;
+        background: #064e3b !important;
+        border-left-color: #34d399 !important;
+    }
+    .sidebar-nav li.sidebar-dropdown-group.active > a.active .dropdown-group-text,
+    .sidebar-nav li.sidebar-dropdown-group.active > a.active .mgmt-group-text,
+    .sidebar-nav li.sidebar-dropdown-group > a.active .dropdown-group-text,
+    .sidebar-nav li.sidebar-dropdown-group > a.active .mgmt-group-text,
+    .sidebar-nav li:not(.sidebar-dropdown-group):not(.sidebar-section-divider):not(.sidebar-brand) > a.active span,
+    .sidebar-nav li.sidebar-dropdown-group.active > a.active .sub_icon,
+    .sidebar-nav li.sidebar-dropdown-group > a.active .sub_icon,
+    .sidebar-nav li:not(.sidebar-dropdown-group):not(.sidebar-section-divider):not(.sidebar-brand) > a.active .sub_icon {
+        color: #a7f3d0 !important;
+    }
+    .sidebar-nav li.sidebar-dropdown-group.active > a.active .group-arrow-icon,
+    .sidebar-nav li.sidebar-dropdown-group > a.active .group-arrow-icon {
+        color: #a7f3d0 !important;
+        border-color: rgba(110, 231, 183, 0.5) !important;
+        background: rgba(110, 231, 183, 0.16) !important;
+    }
 </style>
 
 <!--<div id="wrapper" class="active">-->
@@ -1081,13 +1106,12 @@ $hideSidebar = Utitlity::isLimitedAccessUser() && $isLimitedAccessPage;
 <div id="sidebar-wrapper" class="hidden-xs">
     <ul id="sidebar_menu" class="sidebar-nav">
         <li class="sidebar-brand" style="height: 65px; overflow: hidden;"><a class="" id="menu-toggle" href="#"
-                style="display: block; height: 65px; background: linear-gradient(180deg, #081524 0%, #053c6d 100%); padding: 5px 10px; text-decoration: none; box-sizing: border-box;">
+                style="display: block; height: 65px; background: linear-gradient(180deg, #092b35 0%, #075043 100%); padding: 5px 10px; text-decoration: none; box-sizing: border-box;">
                 <div
                     style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 120px; vertical-align: middle; height: 100%;">
                     <span
-                        style="font-family: 'Poppins', 'Inter', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: 1px; line-height: 1;">
-                        <span style="color: #CF2120;">A</span><span style="color: #ffffff;">IT</span><span
-                            style="color: #CF2120;">F</span>
+                        style="font-family: 'Poppins', 'Inter', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 0.3px; line-height: 1; color: #6ee7b7;">
+                        VARKLY
                     </span>
                     <span
                         style="font-family: 'Poppins', 'Inter', sans-serif; font-weight: 600; font-size: 11px; color: #ffffff; letter-spacing: 2px; margin-top: 2px; line-height: 1;">ERP</span>
