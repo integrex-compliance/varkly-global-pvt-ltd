@@ -6,6 +6,9 @@
 
 require_once __DIR__ . '/session_helper.php';
 require_once __DIR__ . '/rbac_helper.php';
+if (file_exists(__DIR__ . '/task_media_helper.php')) {
+    require_once __DIR__ . '/task_media_helper.php';
+}
 
 if (!function_exists('aitf_can_manage_tasks')) {
     /**
@@ -105,8 +108,8 @@ if (!function_exists('aitf_ensure_tasks_schema')) {
         try {
             $sql = "CREATE TABLE IF NOT EXISTS `aitf_tasks` (
                 `id` INT AUTO_INCREMENT PRIMARY KEY,
-                `title` VARCHAR(500) NOT NULL,
-                `description` TEXT NULL,
+                `title` LONGTEXT NOT NULL,
+                `description` LONGTEXT NULL,
                 `assigned_to_user_id` INT NOT NULL,
                 `assigned_to_user_type` VARCHAR(20) DEFAULT 'user',
                 `assigned_to_user_key` VARCHAR(50) DEFAULT NULL,
@@ -130,6 +133,10 @@ if (!function_exists('aitf_ensure_tasks_schema')) {
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
             
             $db->exec($sql);
+
+            if (function_exists('aitf_ensure_task_media_schema')) {
+                aitf_ensure_task_media_schema($db);
+            }
 
             // Self-healing check: Ensure `id` is PRIMARY KEY and AUTO_INCREMENT
             try {
@@ -229,10 +236,22 @@ if (!function_exists('aitf_get_user_tasks')) {
             $stmt->execute($params);
             $tasks = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+            $mediaMap = function_exists('aitf_get_media_for_tasks')
+                ? aitf_get_media_for_tasks($db, array_column($tasks, 'id'), false, 'task_media.php')
+                : [];
+
             foreach ($tasks as &$t) {
+                $tid = (int)$t['id'];
                 $t['due_date_formatted'] = aitf_format_task_date($t['due_date']);
                 $t['is_overdue'] = (!empty($t['due_date']) && $t['due_date'] !== '0000-00-00' && $t['status'] === 'pending' && strtotime($t['due_date']) < strtotime(date('Y-m-d')));
                 $t['created_formatted'] = aitf_format_task_date($t['created_at']);
+                $t['voice_note'] = $mediaMap[$tid]['voice_note'] ?? null;
+                $t['attachments'] = $mediaMap[$tid]['attachments'] ?? [];
+                $t['is_edited'] = !empty($t['is_edited']);
+                $t['edited_by_user_id'] = !empty($t['edited_by_user_id']) ? (int)$t['edited_by_user_id'] : null;
+                $t['edited_by_name'] = !empty($t['edited_by_name']) ? (string)$t['edited_by_name'] : null;
+                $t['edited_at'] = !empty($t['edited_at']) && $t['edited_at'] !== '0000-00-00 00:00:00' ? (string)$t['edited_at'] : null;
+                $t['edited_at_formatted'] = function_exists('aitf_format_edited_at') ? aitf_format_edited_at($t['edited_at']) : null;
             }
             unset($t);
 
@@ -263,10 +282,21 @@ if (!function_exists('aitf_get_tasks_assigned_by_user')) {
             $stmt = $db->prepare($sql);
             $stmt->execute([':mid' => $managerId]);
             $tasks = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            $mediaMap = function_exists('aitf_get_media_for_tasks')
+                ? aitf_get_media_for_tasks($db, array_column($tasks, 'id'), false, 'task_media.php')
+                : [];
             foreach ($tasks as &$t) {
+                $tid = (int)$t['id'];
                 $t['due_date_formatted'] = aitf_format_task_date($t['due_date']);
                 $t['is_overdue'] = (!empty($t['due_date']) && $t['due_date'] !== '0000-00-00' && $t['status'] === 'pending' && strtotime($t['due_date']) < strtotime(date('Y-m-d')));
                 $t['created_formatted'] = aitf_format_task_date($t['created_at']);
+                $t['voice_note'] = $mediaMap[$tid]['voice_note'] ?? null;
+                $t['attachments'] = $mediaMap[$tid]['attachments'] ?? [];
+                $t['is_edited'] = !empty($t['is_edited']);
+                $t['edited_by_user_id'] = !empty($t['edited_by_user_id']) ? (int)$t['edited_by_user_id'] : null;
+                $t['edited_by_name'] = !empty($t['edited_by_name']) ? (string)$t['edited_by_name'] : null;
+                $t['edited_at'] = !empty($t['edited_at']) && $t['edited_at'] !== '0000-00-00 00:00:00' ? (string)$t['edited_at'] : null;
+                $t['edited_at_formatted'] = function_exists('aitf_format_edited_at') ? aitf_format_edited_at($t['edited_at']) : null;
             }
             unset($t);
             return $tasks;
@@ -286,8 +316,9 @@ if (!function_exists('aitf_create_task')) {
         aitf_ensure_tasks_schema($db);
 
         $title = trim((string)($data['title'] ?? ''));
-        if ($title === '') {
-            return ['success' => false, 'error' => 'Task title cannot be empty.'];
+        $hasMedia = !empty($data['voice_note_meta']) || !empty($data['attachments_meta']);
+        if ($title === '' && !$hasMedia) {
+            return ['success' => false, 'error' => 'Task title, voice note, or attachment is required.'];
         }
 
         $assignedToId = (int)($data['assigned_to_user_id'] ?? 0);
@@ -355,8 +386,8 @@ if (!function_exists('aitf_create_task')) {
             $newId = (int)$db->lastInsertId();
 
             if ($newId <= 0) {
-                $fetchStmt = $db->prepare("SELECT * FROM `aitf_tasks` WHERE `title` = :title AND `assigned_to_user_id` = :to_id ORDER BY `id` DESC LIMIT 1");
-                $fetchStmt->execute([':title' => $title, ':to_id' => $assignedToId]);
+                $fetchStmt = $db->prepare("SELECT * FROM `aitf_tasks` WHERE `assigned_to_user_id` = :to_id ORDER BY `id` DESC LIMIT 1");
+                $fetchStmt->execute([':to_id' => $assignedToId]);
             } else {
                 $fetchStmt = $db->prepare("SELECT * FROM `aitf_tasks` WHERE `id` = :id LIMIT 1");
                 $fetchStmt->execute([':id' => $newId]);
@@ -364,6 +395,28 @@ if (!function_exists('aitf_create_task')) {
             $task = $fetchStmt->fetch(PDO::FETCH_ASSOC);
 
             if ($task) {
+                $createdTaskId = (int)($task['id'] ?? $newId);
+                if ($createdTaskId > 0 && function_exists('aitf_record_task_media')) {
+                    if (!empty($data['voice_note_meta']) && is_array($data['voice_note_meta'])) {
+                        aitf_record_task_media($db, $createdTaskId, null, $data['voice_note_meta'], $assignedById);
+                    }
+                    if (!empty($data['attachments_meta']) && is_array($data['attachments_meta'])) {
+                        foreach ($data['attachments_meta'] as $attMeta) {
+                            if (is_array($attMeta)) {
+                                aitf_record_task_media($db, $createdTaskId, null, $attMeta, $assignedById);
+                            }
+                        }
+                    }
+                    if (function_exists('aitf_get_media_for_tasks')) {
+                        $m = aitf_get_media_for_tasks($db, [$createdTaskId], false, 'task_media.php');
+                        $task['voice_note'] = $m[$createdTaskId]['voice_note'] ?? null;
+                        $task['attachments'] = $m[$createdTaskId]['attachments'] ?? [];
+                    }
+                } else {
+                    $task['voice_note'] = null;
+                    $task['attachments'] = [];
+                }
+
                 $task['due_date_formatted'] = aitf_format_task_date($task['due_date']);
                 $task['is_overdue'] = false;
                 $task['created_formatted'] = aitf_format_task_date($task['created_at']);
@@ -371,9 +424,19 @@ if (!function_exists('aitf_create_task')) {
                 // Notify assignee if assigned to another user
                 if ($assignedToId > 0 && $assignedToId !== (int)$assignedById) {
                     $dueText = (!empty($task['due_date']) && $task['due_date'] !== '0000-00-00') ? " | Due: " . date('d M Y', strtotime($task['due_date'])) : "";
+                    $mediaHint = '';
+                    if (!empty($task['voice_note'])) {
+                        $mediaHint .= ' [Voice Note]';
+                    }
+                    if (!empty($task['attachments'])) {
+                        $mediaHint .= ' [' . count($task['attachments']) . ' Attachment(s)]';
+                    }
                     $descText = !empty($task['description']) ? "\n\"" . trim($task['description']) . "\"" : "";
-                    $notifTitle = "New Task: {$title}";
-                    $notifBody = "Assigned by {$assignedByName}{$dueText}{$descText}";
+                    $displayTitle = $title !== ''
+                        ? (mb_strlen($title) > 120 ? mb_substr($title, 0, 117) . '...' : $title)
+                        : (!empty($task['voice_note']) ? 'Voice Note' : 'Attachment');
+                    $notifTitle = "New Task: " . $displayTitle;
+                    $notifBody = "Assigned by {$assignedByName}{$dueText}{$mediaHint}{$descText}";
 
                     $pushHelper = __DIR__ . '/../api/v1/helpers/push_helper.php';
                     if (file_exists($pushHelper)) {
@@ -391,7 +454,7 @@ if (!function_exists('aitf_create_task')) {
                                     'title' => $title,
                                     'assigned_by' => $assignedByName
                                 ],
-                                $task['system_code'] ?? 'AITF_MAIN'
+                                $task['system_code'] ?? 'VARKLY'
                             );
                         }
                     } else {
@@ -504,7 +567,7 @@ if (!function_exists('aitf_toggle_task_status')) {
                                     'task_id' => $taskId,
                                     'title' => $task['title']
                                 ],
-                                $task['system_code'] ?? 'AITF_MAIN'
+                                $task['system_code'] ?? 'VARKLY'
                             );
                         }
                     } else {
@@ -618,6 +681,113 @@ if (!function_exists('aitf_delete_task')) {
             return ['success' => true];
         } catch (Throwable $e) {
             return ['success' => false, 'error' => $e->getMessage()];
+        }
+    }
+}
+
+if (!function_exists('aitf_edit_task')) {
+    /**
+     * Edits a task message (title and optional description).
+     * Allowed ONLY for Main Admin / Top Management (any task) or the user who assigned the task.
+     */
+    function aitf_edit_task($db, int $taskId, string $newTitle, ?string $newDescription, int $currentUserId, string $currentUserRole = '', string $currentUsername = '')
+    {
+        aitf_ensure_tasks_schema($db);
+        if ($taskId <= 0) {
+            return ['success' => false, 'error' => 'Invalid task ID.'];
+        }
+
+        try {
+            $stmt = $db->prepare("SELECT * FROM `aitf_tasks` WHERE `id` = :id AND `is_deleted` = 0 LIMIT 1");
+            $stmt->execute([':id' => $taskId]);
+            $task = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!$task) {
+                return ['success' => false, 'error' => 'Task not found or has been removed.'];
+            }
+
+            $canEdit = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task(
+                    $task,
+                    $currentUserId,
+                    $currentUserRole,
+                    (int)($_SESSION['id'] ?? 0),
+                    (int)($_SESSION['auditor_id'] ?? 0)
+                )
+                : false;
+            if (!$canEdit) {
+                return ['success' => false, 'error' => 'Permission denied. Only the task creator or Top Management can edit this task.'];
+            }
+
+            $title = trim($newTitle);
+            $desc = ($newDescription === null) ? (string)($task['description'] ?? '') : trim($newDescription);
+
+            $hasMedia = !empty($task['voice_note_path']) || !empty($task['attachment_path']);
+            if (!$hasMedia) {
+                try {
+                    $mStmt = $db->prepare("SELECT 1 FROM `aitf_task_attachments` WHERE `task_id` = :tid LIMIT 1");
+                    $mStmt->execute([':tid' => $taskId]);
+                    $hasMedia = (bool)$mStmt->fetchColumn();
+                } catch (Throwable $e) {}
+            }
+
+            if ($title === '' && $desc === '' && !$hasMedia) {
+                return ['success' => false, 'error' => 'Task message cannot be empty.'];
+            }
+
+            $editorName = trim($currentUsername);
+            if ($editorName === '' && $currentUserId > 0) {
+                try {
+                    $uStmt = $db->prepare("SELECT user_name FROM `user` WHERE `user_id` = :uid LIMIT 1");
+                    $uStmt->execute([':uid' => $currentUserId]);
+                    $editorName = trim((string)$uStmt->fetchColumn());
+                } catch (Throwable $e) {}
+            }
+            if ($editorName === '') {
+                $editorName = 'Management';
+            }
+
+            $editedAt = date('Y-m-d H:i:s');
+            $upd = $db->prepare("
+                UPDATE `aitf_tasks` SET
+                    `title` = :title,
+                    `description` = :desc,
+                    `is_edited` = 1,
+                    `edited_by_user_id` = :eby_id,
+                    `edited_by_name` = :eby_name,
+                    `edited_at` = :eat,
+                    `updated_at` = NOW()
+                WHERE `id` = :id
+            ");
+            $upd->execute([
+                ':title' => $title,
+                ':desc' => $desc !== '' ? $desc : null,
+                ':eby_id' => $currentUserId > 0 ? $currentUserId : null,
+                ':eby_name' => $editorName,
+                ':eat' => $editedAt,
+                ':id' => $taskId
+            ]);
+
+            $stmt->execute([':id' => $taskId]);
+            $updated = $stmt->fetch(PDO::FETCH_ASSOC);
+            $mediaMap = function_exists('aitf_get_media_for_tasks')
+                ? aitf_get_media_for_tasks($db, [$taskId], false, 'task_media.php')
+                : [];
+            if ($updated) {
+                $updated['due_date_formatted'] = aitf_format_task_date($updated['due_date']);
+                $updated['is_overdue'] = (!empty($updated['due_date']) && $updated['due_date'] !== '0000-00-00' && $updated['status'] === 'pending' && strtotime($updated['due_date']) < strtotime(date('Y-m-d')));
+                $updated['created_formatted'] = aitf_format_task_date($updated['created_at']);
+                $updated['voice_note'] = $mediaMap[$taskId]['voice_note'] ?? null;
+                $updated['attachments'] = $mediaMap[$taskId]['attachments'] ?? [];
+                $updated['is_edited'] = true;
+                $updated['edited_by_user_id'] = $currentUserId > 0 ? $currentUserId : null;
+                $updated['edited_by_name'] = $editorName;
+                $updated['edited_at'] = $editedAt;
+                $updated['edited_at_formatted'] = function_exists('aitf_format_edited_at') ? aitf_format_edited_at($editedAt) : date('D, j M Y, h:i A', strtotime($editedAt));
+            }
+
+            return ['success' => true, 'task' => $updated];
+        } catch (Throwable $e) {
+            return ['success' => false, 'error' => 'Database error: ' . $e->getMessage()];
         }
     }
 }

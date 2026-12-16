@@ -64,7 +64,7 @@ function aitf_get_fcm_access_token(array $sa): ?string {
 /**
  * Dispatches notification to a user and logs in aitf_notifications
  */
-function aitf_send_fcm_notification($db, $targetUserId, $title, $body, $dataPayload = [], $systemCode = 'AITF_MAIN') {
+function aitf_send_fcm_notification($db, $targetUserId, $title, $body, $dataPayload = [], $systemCode = 'VARKLY') {
     if (!$db instanceof PDO) return false;
 
     // 1. Insert into notifications history table

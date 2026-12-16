@@ -5,6 +5,10 @@
  * and modern `aitf_tasks` (used by mobile app & new task engine).
  */
 
+if (file_exists(__DIR__ . '/task_media_helper.php')) {
+    require_once __DIR__ . '/task_media_helper.php';
+}
+
 if (!function_exists('aitf_sync_qms_task_tables')) {
     /**
      * Synchronizes all rows from `task_manager` to `aitf_tasks`.
@@ -17,6 +21,9 @@ if (!function_exists('aitf_sync_qms_task_tables')) {
         $lastSync = $now;
 
         try {
+            if (function_exists('aitf_ensure_task_media_schema')) {
+                aitf_ensure_task_media_schema($db);
+            }
             // 1. Ensure `legacy_task_id` column exists in aitf_tasks
             $colCheck = $db->query("SHOW COLUMNS FROM `aitf_tasks` LIKE 'legacy_task_id'")->fetch(PDO::FETCH_ASSOC);
             if (!$colCheck) {
@@ -41,7 +48,7 @@ if (!function_exists('aitf_sync_qms_task_tables')) {
             if (empty($tmTasks)) return;
 
             // 4. Map existing aitf_tasks by legacy_task_id and by (title + assigned_to_user_id)
-            $aitfStmt = $db->query("SELECT id, legacy_task_id, title, assigned_to_user_id, status, is_important, is_deleted, due_date FROM `aitf_tasks`");
+            $aitfStmt = $db->query("SELECT id, legacy_task_id, title, description, assigned_to_user_id, status, is_important, is_deleted, due_date, voice_note_path, attachment_path, is_edited, edited_by_user_id, edited_by_name, edited_at FROM `aitf_tasks`");
             $byLegacyId = [];
             $byTitleAndUser = [];
             while ($row = $aitfStmt->fetch(PDO::FETCH_ASSOC)) {
@@ -60,6 +67,9 @@ if (!function_exists('aitf_sync_qms_task_tables')) {
                     assigned_to_name, assigned_to_role,
                     assigned_by_user_id, assigned_by_name, assigned_by_role,
                     status, is_important, due_date, reminder_time,
+                    voice_note_path, voice_note_duration,
+                    attachment_path, attachment_name, attachment_mime, attachment_size,
+                    is_edited, edited_by_user_id, edited_by_name, edited_at,
                     completed_at, created_at, updated_at, is_deleted, legacy_task_id
                 ) VALUES (
                     :title, :desc, :sys,
@@ -67,6 +77,9 @@ if (!function_exists('aitf_sync_qms_task_tables')) {
                     :to_name, :to_role,
                     :by_id, :by_name, :by_role,
                     :status, :imp, :due, :reminder,
+                    :vn_path, :vn_dur,
+                    :att_path, :att_name, :att_mime, :att_size,
+                    :is_edited, :edited_by_uid, :edited_by_name, :edited_at,
                     :completed_at, :created_at, :updated_at, :is_del, :legacy_id
                 )
             ");
@@ -78,6 +91,16 @@ if (!function_exists('aitf_sync_qms_task_tables')) {
                     status = :status,
                     is_important = :imp,
                     due_date = :due,
+                    voice_note_path = COALESCE(:vn_path, voice_note_path),
+                    voice_note_duration = COALESCE(:vn_dur, voice_note_duration),
+                    attachment_path = COALESCE(:att_path, attachment_path),
+                    attachment_name = COALESCE(:att_name, attachment_name),
+                    attachment_mime = COALESCE(:att_mime, attachment_mime),
+                    attachment_size = COALESCE(:att_size, attachment_size),
+                    is_edited = :is_edited,
+                    edited_by_user_id = :edited_by_uid,
+                    edited_by_name = :edited_by_name,
+                    edited_at = :edited_at,
                     completed_at = :completed_at,
                     is_deleted = :is_del,
                     updated_at = NOW()
@@ -92,7 +115,8 @@ if (!function_exists('aitf_sync_qms_task_tables')) {
                 $tmId = (int)$tm['id'];
                 $targetUid = (int)$tm['userid'];
                 $title = trim($tm['task'] ?? '');
-                if ($title === '') continue;
+                $hasMedia = !empty($tm['voice_note_path']) || !empty($tm['attachment_path']);
+                if ($title === '' && !$hasMedia) continue;
 
                 $desc = $tm['comment'] ?? '';
                 $isCompleted = (strtolower(trim($tm['status'] ?? '')) === 'completed');
@@ -113,6 +137,17 @@ if (!function_exists('aitf_sync_qms_task_tables')) {
                 $assignerName = trim($tm['assigned_by_name'] ?? ($tm['assigner_name'] ?? 'Admin'));
                 $assignerRole = trim($tm['assigner_role'] ?? 'Admin');
 
+                $vnPath = !empty($tm['voice_note_path']) ? $tm['voice_note_path'] : null;
+                $vnDur = isset($tm['voice_note_duration']) && $tm['voice_note_duration'] !== null ? (int)$tm['voice_note_duration'] : null;
+                $attPath = !empty($tm['attachment_path']) ? $tm['attachment_path'] : null;
+                $attName = !empty($tm['attachment_name']) ? $tm['attachment_name'] : null;
+                $attMime = !empty($tm['attachment_mime']) ? $tm['attachment_mime'] : null;
+                $attSize = isset($tm['attachment_size']) && $tm['attachment_size'] !== null ? (int)$tm['attachment_size'] : null;
+                $isEdited = !empty($tm['is_edited']) ? 1 : 0;
+                $editedByUid = !empty($tm['edited_by_user_id']) ? (int)$tm['edited_by_user_id'] : null;
+                $editedByName = !empty($tm['edited_by_name']) ? trim((string)$tm['edited_by_name']) : null;
+                $editedAt = !empty($tm['edited_at']) && $tm['edited_at'] !== '0000-00-00 00:00:00' ? $tm['edited_at'] : null;
+
                 // Case 1: Already mapped by legacy_task_id
                 if (isset($byLegacyId[$tmId])) {
                     $existing = $byLegacyId[$tmId];
@@ -120,29 +155,50 @@ if (!function_exists('aitf_sync_qms_task_tables')) {
                         (int)$existing['is_important'] !== $isImportant ||
                         (int)$existing['is_deleted'] !== $isDeleted ||
                         $existing['due_date'] !== $dueDate ||
-                        $existing['title'] !== $title) {
+                        $existing['title'] !== $title ||
+                        (string)($existing['description'] ?? '') !== (string)$desc ||
+                        (int)($existing['is_edited'] ?? 0) !== $isEdited ||
+                        (string)($existing['edited_at'] ?? '') !== (string)($editedAt ?? '') ||
+                        ($vnPath !== null && ($existing['voice_note_path'] ?? null) !== $vnPath) ||
+                        ($attPath !== null && ($existing['attachment_path'] ?? null) !== $attPath)) {
                         $updateAitf->execute([
                             ':title' => $title,
                             ':desc' => $desc,
                             ':status' => $status,
                             ':imp' => $isImportant,
                             ':due' => $dueDate,
+                            ':vn_path' => $vnPath,
+                            ':vn_dur' => $vnDur,
+                            ':att_path' => $attPath,
+                            ':att_name' => $attName,
+                            ':att_mime' => $attMime,
+                            ':att_size' => $attSize,
+                            ':is_edited' => $isEdited,
+                            ':edited_by_uid' => $editedByUid,
+                            ':edited_by_name' => $editedByName,
+                            ':edited_at' => $editedAt,
                             ':completed_at' => $completedAt,
                             ':is_del' => $isDeleted,
                             ':id' => $existing['id']
                         ]);
+                    }
+                    if (function_exists('aitf_link_media_ids')) {
+                        aitf_link_media_ids($db, (int)$existing['id'], $tmId);
                     }
                     continue;
                 }
 
                 // Case 2: Matching title and assignee exists but legacy_task_id is null
                 $matchKey = $title . '||' . $targetUid;
-                if (isset($byTitleAndUser[$matchKey]) && empty($byTitleAndUser[$matchKey]['legacy_task_id'])) {
+                if ($title !== '' && isset($byTitleAndUser[$matchKey]) && empty($byTitleAndUser[$matchKey]['legacy_task_id'])) {
                     $existingId = (int)$byTitleAndUser[$matchKey]['id'];
                     $linkLegacyId->execute([
                         ':legacy_id' => $tmId,
                         ':id' => $existingId
                     ]);
+                    if (function_exists('aitf_link_media_ids')) {
+                        aitf_link_media_ids($db, $existingId, $tmId);
+                    }
                     $byLegacyId[$tmId] = ['id' => $existingId];
                     continue;
                 }
@@ -163,12 +219,26 @@ if (!function_exists('aitf_sync_qms_task_tables')) {
                     ':imp' => $isImportant,
                     ':due' => $dueDate,
                     ':reminder' => $reminder,
+                    ':vn_path' => $vnPath,
+                    ':vn_dur' => $vnDur,
+                    ':att_path' => $attPath,
+                    ':att_name' => $attName,
+                    ':att_mime' => $attMime,
+                    ':att_size' => $attSize,
+                    ':is_edited' => $isEdited,
+                    ':edited_by_uid' => $editedByUid,
+                    ':edited_by_name' => $editedByName,
+                    ':edited_at' => $editedAt,
                     ':completed_at' => $completedAt,
                     ':created_at' => $createdAt,
                     ':updated_at' => $updatedAt,
                     ':is_del' => $isDeleted,
                     ':legacy_id' => $tmId
                 ]);
+                $newAitfId = (int)$db->lastInsertId();
+                if ($newAitfId > 0 && function_exists('aitf_link_media_ids')) {
+                    aitf_link_media_ids($db, $newAitfId, $tmId);
+                }
             }
         } catch (Throwable $e) {
             error_log("Task sync error: " . $e->getMessage());
@@ -182,6 +252,9 @@ if (!function_exists('aitf_sync_web_task_to_app')) {
      */
     function aitf_sync_web_task_to_app(PDO $db, int $tmId, string $systemCode = 'QMS_CARE'): ?int {
         try {
+            if (function_exists('aitf_ensure_task_media_schema')) {
+                aitf_ensure_task_media_schema($db);
+            }
             $stmt = $db->prepare("
                 SELECT tm.*, 
                        u.user_name as assignee_name, u.role as assignee_role,
@@ -198,7 +271,8 @@ if (!function_exists('aitf_sync_web_task_to_app')) {
 
             $targetUid = (int)$tm['userid'];
             $title = trim($tm['task'] ?? '');
-            if ($title === '') return null;
+            $hasMedia = !empty($tm['voice_note_path']) || !empty($tm['attachment_path']);
+            if ($title === '' && !$hasMedia) return null;
 
             $desc = $tm['comment'] ?? '';
             $isCompleted = (strtolower(trim($tm['status'] ?? '')) === 'completed');
@@ -219,6 +293,17 @@ if (!function_exists('aitf_sync_web_task_to_app')) {
             $assignerName = trim($tm['assigned_by_name'] ?? ($tm['assigner_name'] ?? 'Admin'));
             $assignerRole = trim($tm['assigner_role'] ?? 'Admin');
 
+            $vnPath = !empty($tm['voice_note_path']) ? $tm['voice_note_path'] : null;
+            $vnDur = isset($tm['voice_note_duration']) && $tm['voice_note_duration'] !== null ? (int)$tm['voice_note_duration'] : null;
+            $attPath = !empty($tm['attachment_path']) ? $tm['attachment_path'] : null;
+            $attName = !empty($tm['attachment_name']) ? $tm['attachment_name'] : null;
+            $attMime = !empty($tm['attachment_mime']) ? $tm['attachment_mime'] : null;
+            $attSize = isset($tm['attachment_size']) && $tm['attachment_size'] !== null ? (int)$tm['attachment_size'] : null;
+            $isEdited = !empty($tm['is_edited']) ? 1 : 0;
+            $editedByUid = !empty($tm['edited_by_user_id']) ? (int)$tm['edited_by_user_id'] : null;
+            $editedByName = !empty($tm['edited_by_name']) ? trim((string)$tm['edited_by_name']) : null;
+            $editedAt = !empty($tm['edited_at']) && $tm['edited_at'] !== '0000-00-00 00:00:00' ? $tm['edited_at'] : null;
+
             $check = $db->prepare("SELECT id FROM `aitf_tasks` WHERE legacy_task_id = :lid LIMIT 1");
             $check->execute([':lid' => $tmId]);
             $existing = $check->fetch(PDO::FETCH_ASSOC);
@@ -233,6 +318,16 @@ if (!function_exists('aitf_sync_web_task_to_app')) {
                         is_important = :imp,
                         due_date = :due,
                         reminder_time = :reminder,
+                        voice_note_path = COALESCE(:vn_path, voice_note_path),
+                        voice_note_duration = COALESCE(:vn_dur, voice_note_duration),
+                        attachment_path = COALESCE(:att_path, attachment_path),
+                        attachment_name = COALESCE(:att_name, attachment_name),
+                        attachment_mime = COALESCE(:att_mime, attachment_mime),
+                        attachment_size = COALESCE(:att_size, attachment_size),
+                        is_edited = :is_edited,
+                        edited_by_user_id = :edited_by_uid,
+                        edited_by_name = :edited_by_name,
+                        edited_at = :edited_at,
                         completed_at = :completed_at,
                         is_deleted = :is_del,
                         updated_at = NOW()
@@ -244,10 +339,23 @@ if (!function_exists('aitf_sync_web_task_to_app')) {
                     ':imp' => $isImportant,
                     ':due' => $dueDate,
                     ':reminder' => $reminder,
+                    ':vn_path' => $vnPath,
+                    ':vn_dur' => $vnDur,
+                    ':att_path' => $attPath,
+                    ':att_name' => $attName,
+                    ':att_mime' => $attMime,
+                    ':att_size' => $attSize,
+                    ':is_edited' => $isEdited,
+                    ':edited_by_uid' => $editedByUid,
+                    ':edited_by_name' => $editedByName,
+                    ':edited_at' => $editedAt,
                     ':completed_at' => $completedAt,
                     ':is_del' => $isDeleted,
                     ':id' => $aitfId
                 ]);
+                if (function_exists('aitf_link_media_ids')) {
+                    aitf_link_media_ids($db, $aitfId, $tmId);
+                }
                 return $aitfId;
             } else {
                 $ins = $db->prepare("
@@ -257,6 +365,9 @@ if (!function_exists('aitf_sync_web_task_to_app')) {
                         assigned_to_name, assigned_to_role,
                         assigned_by_user_id, assigned_by_name, assigned_by_role,
                         status, is_important, due_date, reminder_time,
+                        voice_note_path, voice_note_duration,
+                        attachment_path, attachment_name, attachment_mime, attachment_size,
+                        is_edited, edited_by_user_id, edited_by_name, edited_at,
                         completed_at, created_at, updated_at, is_deleted, legacy_task_id
                     ) VALUES (
                         :title, :desc, :sys,
@@ -264,6 +375,9 @@ if (!function_exists('aitf_sync_web_task_to_app')) {
                         :to_name, :to_role,
                         :by_id, :by_name, :by_role,
                         :status, :imp, :due, :reminder,
+                        :vn_path, :vn_dur,
+                        :att_path, :att_name, :att_mime, :att_size,
+                        :is_edited, :edited_by_uid, :edited_by_name, :edited_at,
                         :completed_at, :created_at, :updated_at, :is_del, :legacy_id
                     )
                 ");
@@ -282,13 +396,27 @@ if (!function_exists('aitf_sync_web_task_to_app')) {
                     ':imp' => $isImportant,
                     ':due' => $dueDate,
                     ':reminder' => $reminder,
+                    ':vn_path' => $vnPath,
+                    ':vn_dur' => $vnDur,
+                    ':att_path' => $attPath,
+                    ':att_name' => $attName,
+                    ':att_mime' => $attMime,
+                    ':att_size' => $attSize,
+                    ':is_edited' => $isEdited,
+                    ':edited_by_uid' => $editedByUid,
+                    ':edited_by_name' => $editedByName,
+                    ':edited_at' => $editedAt,
                     ':completed_at' => $completedAt,
                     ':created_at' => $createdAt,
                     ':updated_at' => $updatedAt,
                     ':is_del' => $isDeleted,
                     ':legacy_id' => $tmId
                 ]);
-                return (int)$db->lastInsertId();
+                $newAitfId = (int)$db->lastInsertId();
+                if ($newAitfId > 0 && function_exists('aitf_link_media_ids')) {
+                    aitf_link_media_ids($db, $newAitfId, $tmId);
+                }
+                return $newAitfId;
             }
         } catch (Throwable $e) {
             error_log("Sync web to app error: " . $e->getMessage());
@@ -303,6 +431,9 @@ if (!function_exists('aitf_sync_app_task_to_web')) {
      */
     function aitf_sync_app_task_to_web(PDO $db, int $aitfTaskId): ?int {
         try {
+            if (function_exists('aitf_ensure_task_media_schema')) {
+                aitf_ensure_task_media_schema($db);
+            }
             $stmt = $db->prepare("SELECT * FROM `aitf_tasks` WHERE id = :id LIMIT 1");
             $stmt->execute([':id' => $aitfTaskId]);
             $task = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -320,6 +451,17 @@ if (!function_exists('aitf_sync_app_task_to_web')) {
 
             // Check if legacy_task_id already exists in task_manager
             $legacyId = !empty($task['legacy_task_id']) ? (int)$task['legacy_task_id'] : 0;
+            $vnPath = !empty($task['voice_note_path']) ? $task['voice_note_path'] : null;
+            $vnDur = isset($task['voice_note_duration']) && $task['voice_note_duration'] !== null ? (int)$task['voice_note_duration'] : null;
+            $attPath = !empty($task['attachment_path']) ? $task['attachment_path'] : null;
+            $attName = !empty($task['attachment_name']) ? $task['attachment_name'] : null;
+            $attMime = !empty($task['attachment_mime']) ? $task['attachment_mime'] : null;
+            $attSize = isset($task['attachment_size']) && $task['attachment_size'] !== null ? (int)$task['attachment_size'] : null;
+            $isEdited = !empty($task['is_edited']) ? 1 : 0;
+            $editedByUid = !empty($task['edited_by_user_id']) ? (int)$task['edited_by_user_id'] : null;
+            $editedByName = !empty($task['edited_by_name']) ? trim((string)$task['edited_by_name']) : null;
+            $editedAt = !empty($task['edited_at']) && $task['edited_at'] !== '0000-00-00 00:00:00' ? $task['edited_at'] : null;
+
             if ($legacyId > 0) {
                 $check = $db->prepare("SELECT id FROM `task_manager` WHERE id = :id LIMIT 1");
                 $check->execute([':id' => $legacyId]);
@@ -332,6 +474,16 @@ if (!function_exists('aitf_sync_app_task_to_web')) {
                             priority = :priority,
                             is_important = :imp,
                             due_date = :due,
+                            voice_note_path = COALESCE(:vn_path, voice_note_path),
+                            voice_note_duration = COALESCE(:vn_dur, voice_note_duration),
+                            attachment_path = COALESCE(:att_path, attachment_path),
+                            attachment_name = COALESCE(:att_name, attachment_name),
+                            attachment_mime = COALESCE(:att_mime, attachment_mime),
+                            attachment_size = COALESCE(:att_size, attachment_size),
+                            is_edited = :is_edited,
+                            edited_by_user_id = :edited_by_uid,
+                            edited_by_name = :edited_by_name,
+                            edited_at = :edited_at,
                             complete_date = :cdate,
                             completed_at = :cat,
                             is_deleted = :is_del,
@@ -345,11 +497,24 @@ if (!function_exists('aitf_sync_app_task_to_web')) {
                         ':priority' => $priority,
                         ':imp' => $isImportant,
                         ':due' => $task['due_date'],
+                        ':vn_path' => $vnPath,
+                        ':vn_dur' => $vnDur,
+                        ':att_path' => $attPath,
+                        ':att_name' => $attName,
+                        ':att_mime' => $attMime,
+                        ':att_size' => $attSize,
+                        ':is_edited' => $isEdited,
+                        ':edited_by_uid' => $editedByUid,
+                        ':edited_by_name' => $editedByName,
+                        ':edited_at' => $editedAt,
                         ':cdate' => $completeDate,
                         ':cat' => $completedAt,
                         ':is_del' => $isDel,
                         ':id' => $legacyId
                     ]);
+                    if (function_exists('aitf_link_media_ids')) {
+                        aitf_link_media_ids($db, $aitfTaskId, $legacyId);
+                    }
                     return $legacyId;
                 }
             }
@@ -360,11 +525,17 @@ if (!function_exists('aitf_sync_app_task_to_web')) {
                     userid, task, comment, date, update_date,
                     status, priority, due_date, reminder_time,
                     is_important, assigned_by, assigned_by_name,
+                    voice_note_path, voice_note_duration,
+                    attachment_path, attachment_name, attachment_mime, attachment_size,
+                    is_edited, edited_by_user_id, edited_by_name, edited_at,
                     complete_date, completed_at, is_deleted
                 ) VALUES (
                     :uid, :title, :desc, :created_at, CURDATE(),
                     :st, :priority, :due, :reminder,
                     :imp, :by_id, :by_name,
+                    :vn_path, :vn_dur,
+                    :att_path, :att_name, :att_mime, :att_size,
+                    :is_edited, :edited_by_uid, :edited_by_name, :edited_at,
                     :cdate, :cat, :is_del
                 )
             ");
@@ -380,6 +551,16 @@ if (!function_exists('aitf_sync_app_task_to_web')) {
                 ':imp' => $isImportant,
                 ':by_id' => $task['assigned_by_user_id'],
                 ':by_name' => $task['assigned_by_name'],
+                ':vn_path' => $vnPath,
+                ':vn_dur' => $vnDur,
+                ':att_path' => $attPath,
+                ':att_name' => $attName,
+                ':att_mime' => $attMime,
+                ':att_size' => $attSize,
+                ':is_edited' => $isEdited,
+                ':edited_by_uid' => $editedByUid,
+                ':edited_by_name' => $editedByName,
+                ':edited_at' => $editedAt,
                 ':cdate' => $completeDate,
                 ':cat' => $completedAt,
                 ':is_del' => $isDel
@@ -389,6 +570,9 @@ if (!function_exists('aitf_sync_app_task_to_web')) {
                 ':lid' => $newLegacyId,
                 ':id' => $aitfTaskId
             ]);
+            if ($newLegacyId > 0 && function_exists('aitf_link_media_ids')) {
+                aitf_link_media_ids($db, $aitfTaskId, $newLegacyId);
+            }
             return $newLegacyId;
         } catch (Throwable $e) {
             error_log("Sync app to web error: " . $e->getMessage());

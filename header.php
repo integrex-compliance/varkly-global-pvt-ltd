@@ -1157,12 +1157,16 @@ $hideSidebar = Utitlity::isLimitedAccessUser() && $isLimitedAccessPage;
             || (function_exists('aitf_is_top_management_role') && aitf_is_top_management_role())
             || (isset($_SESSION['role']) && strtolower(trim((string)$_SESSION['role'])) === 'finance');
         ?>
+        <?php
+        $isHrmsActive = (isset($pageIdentifier) && $pageIdentifier === 'HRMS') || $currentScript === 'hrms.php';
+        ?>
         <li class="sidebar-section-divider"><span class="section-title">DASHBOARDS</span></li>
         <li><a href="myDashboard.php" class="animate <?php echo $isMyDashboardActive ? 'active' : ''; ?>"><span>MY DASHBOARD</span><i class="sub_icon fa fa-tachometer"></i></a></li>
+        <li><a href="hrms.php" class="animate <?php echo $isHrmsActive ? 'active' : ''; ?>" title="HRMS & Salary"><span>HRMS &amp; SALARY</span><i class="sub_icon fa fa-users"></i></a></li>
         <?php if ($canAccessTaskManager) { ?>
         <li>
-            <a href="taskManager.php" class="animate <?php echo $isTaskManagerActive ? 'active' : ''; ?>" title="HRMS">
-                <span>HRMS</span><i class="sub_icon fa fa-tasks"></i>
+            <a href="taskManager.php" class="animate <?php echo $isTaskManagerActive ? 'active' : ''; ?>" title="Task Dashboard">
+                <span>TASK DASHBOARD</span><i class="sub_icon fa fa-tasks"></i>
             </a>
         </li>
         <?php } ?>
@@ -1698,6 +1702,7 @@ $hideSidebar = Utitlity::isLimitedAccessUser() && $isLimitedAccessPage;
             <?php } else { ?>
             <ul class="nav navbar-nav visible-xs">
                 <li><a href="myDashboard.php">MY DASHBOARD</a></li>
+                <li><a href="hrms.php">HRMS &amp; SALARY</a></li>
                 <?php if ($canAccessTopMgmt || (function_exists('aitf_is_top_mgmt_task_user') && aitf_is_top_mgmt_task_user()) || (isset($_SESSION['role']) && strtolower(trim((string)$_SESSION['role'])) === 'finance')) { ?>
                 <li><a href="taskManager.php">TASK DASHBOARD</a></li>
                 <?php } ?>

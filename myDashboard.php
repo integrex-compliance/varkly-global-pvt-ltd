@@ -54,18 +54,24 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'Auditor') {
     $actualLoggedInRole = (string)($_SESSION['role'] ?? '');
     $actualLoggedInUsername = (string)($_SESSION['username'] ?? '');
 
-    // 2. Check if logged-in user has Management / Admin / Finance privileges (for View Other Dashboard & Task Assignment)
+    // 2. Check if logged-in user has Management / Admin / Finance / HRMS privileges
     require_once __DIR__ . '/include/task_lib.php';
+    require_once __DIR__ . '/include/hrms.php';
+    require_once __DIR__ . '/include/payroll.php';
     $canManageTasks = aitf_can_manage_tasks($actualLoggedInRole);
     $isManagementUser = $canManageTasks
         || (function_exists('aitf_is_top_management_role') && aitf_is_top_management_role($actualLoggedInRole))
         || (class_exists('Utitlity') && (Utitlity::checkForDirector() || Utitlity::checkForUserMainAdmin()))
         || in_array(strtolower(trim($actualLoggedInRole)), ['director', 'top mgmt', 'mgmt', 'main admin', 'admin', 'finance', 'bdm'], true);
+    $canViewPayrollSections = payroll_is_authorized_role($actualLoggedInRole);
+    $hrmsAllowedTargetIds = (isset($db) && $db && $actualLoggedInUserId > 0) ? hrms_dashboard_targets($db, $actualLoggedInUserId) : [];
+    $canViewOthers = $isManagementUser || !empty($hrmsAllowedTargetIds);
 
     // Strictly check if actual logged-in user has 'Top Mgmt' role
     $isTopMgmt = (strcasecmp(trim($actualLoggedInRole), 'Top Mgmt') === 0)
         || (function_exists('aitf_is_top_management_role') && aitf_is_top_management_role($actualLoggedInRole))
         || (class_exists('Utitlity') && (Utitlity::checkForDirector() || Utitlity::checkForUserMainAdmin()));
+    $canViewOthers = $canViewOthers || $isTopMgmt;
 
     // Helper to check if a user role is Top Management
     if (!function_exists('aitf_is_role_top_mgmt')) {
@@ -83,7 +89,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'Auditor') {
     // 3. Fetch all system users for Management Switcher & Task Assignment (Strictly only users created via Add User / 'user' table)
     $allSystemUsers = [];
     $switcherUsers = [];
-    if (($isManagementUser || $isTopMgmt) && function_exists('aitf_get_all_system_users') && isset($db) && $db) {
+    if ($canViewOthers && function_exists('aitf_get_all_system_users') && isset($db) && $db) {
         $allSystemUsers = aitf_get_all_system_users($db, false);
 
         // Build clean deduplicated user list showing ONLY unique names, excluding self
@@ -92,8 +98,12 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'Auditor') {
             if ($su['user_type'] === 'user' && (int)$su['user_id'] === $actualLoggedInUserId) {
                 continue;
             }
-            // Admin, Finance, and BDM can see everyone EXCEPT Top Management
-            if (!$isTopMgmt && aitf_is_role_top_mgmt($su['role'] ?? '')) {
+            if (!$isManagementUser && !$isTopMgmt) {
+                if (!in_array((int)$su['user_id'], $hrmsAllowedTargetIds, true)) {
+                    continue;
+                }
+            } elseif (!$isTopMgmt && aitf_is_role_top_mgmt($su['role'] ?? '')) {
+                // Admin, Finance, and BDM can see everyone EXCEPT Top Management
                 continue;
             }
             $cleanName = trim($su['name']);
@@ -175,7 +185,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'Auditor') {
     $currentViewKey = '';
     $viewingTargetName = '';
 
-    if ($isManagementUser && !empty($_GET['view_user'])) {
+    if ($canViewOthers && !empty($_GET['view_user'])) {
         $reqUserKey = trim((string)$_GET['view_user']);
         if ($reqUserKey !== '' && $reqUserKey !== 'self') {
             $targetUserRow = null;
@@ -229,10 +239,17 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'Auditor') {
             }
 
             if ($targetUserRow) {
-                // Admin, Finance, and BDM can see everyone EXCEPT Top Management
-                $targetRole = trim((string)($targetUserRow['role'] ?? ''));
-                if (!$isTopMgmt && aitf_is_role_top_mgmt($targetRole)) {
-                    $targetUserRow = null;
+                $targetUidCheck = (int)($targetUserRow['user_id'] ?? 0);
+                if (!$isManagementUser && !$isTopMgmt) {
+                    if ($targetUidCheck <= 0 || !in_array($targetUidCheck, $hrmsAllowedTargetIds, true)) {
+                        $targetUserRow = null;
+                    }
+                } else {
+                    // Admin, Finance, and BDM can see everyone EXCEPT Top Management
+                    $targetRole = trim((string)($targetUserRow['role'] ?? ''));
+                    if (!$isTopMgmt && aitf_is_role_top_mgmt($targetRole)) {
+                        $targetUserRow = null;
+                    }
                 }
             }
 
@@ -3641,13 +3658,13 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'Auditor') {
                             <i class="fa fa-book"></i> Work Guidelines
                         </button>
                         <?php if ($isAuditorUser && !$isViewingOther): ?>
-                        <a href="auditorDashboard.php" class="dash-tab-btn" style="<?php echo (!$isManagementUser && !$isTopMgmt) ? 'margin-left: auto;' : ''; ?> background: linear-gradient(135deg, #0d4d8b 0%, #2563eb 100%); color: #ffffff !important; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(13, 77, 139, 0.25);">
+                        <a href="auditorDashboard.php" class="dash-tab-btn" style="<?php echo (!$canViewOthers) ? 'margin-left: auto;' : ''; ?> background: linear-gradient(135deg, #0d4d8b 0%, #2563eb 100%); color: #ffffff !important; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(13, 77, 139, 0.25);">
                             <i class="fa fa-clipboard-check"></i> Auditor Dashboard <i class="fa fa-external-link" style="font-size: 10.5px;"></i>
                         </a>
                         <?php endif; ?>
                     </div>
 
-                    <?php if ($isManagementUser): ?>
+                    <?php if ($canViewOthers): ?>
                     <!-- View Other Dashboard Section (For Management Role) -->
                     <div class="dash-user-switcher-container" style="margin-left: auto; display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; padding: 2px 4px 2px 14px;">
                         
@@ -4137,6 +4154,9 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'Auditor') {
                                     </div>
                                 </div>
                             </div>
+                            <?php if (!empty($canViewPayrollSections)): ?>
+                                <?php include __DIR__ . '/include/profile_payroll_component.php'; ?>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <!-- 2. Attendance Tab Pane -->

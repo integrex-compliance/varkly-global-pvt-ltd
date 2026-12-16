@@ -71,6 +71,11 @@ if (!function_exists('aitf_auto_sync_schema')) {
             aitf_ensure_guidelines_schema($db);
         }
 
+        // Ensure Mobile, Attendance, Biometrics, Tasks & HRMS Schema
+        if (function_exists('aitf_ensure_mobile_and_hrms_schema')) {
+            aitf_ensure_mobile_and_hrms_schema($db);
+        }
+
         // Also ensure tasks schema
         require_once __DIR__ . '/task_lib.php';
         if (function_exists('aitf_ensure_tasks_schema')) {
@@ -124,7 +129,7 @@ if (!function_exists('aitf_auto_sync_schema')) {
             $dbNeedsSync = true;
         }
 
-        $flagFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'aitf_schema_synced.flag';
+        $flagFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'aitf_schema_synced_' . md5(__FILE__) . '.flag';
         if (!$dbNeedsSync && file_exists($flagFile) && filemtime($flagFile) >= filemtime(__FILE__) && (time() - filemtime($flagFile) < 43200)) {
             $alreadySynced = true;
             return;
@@ -839,7 +844,20 @@ if (!function_exists('aitf_migrate_legacy_tds_to_payment_columns')) {
                     ]);
                 }
             }
+        } catch (Throwable $e) {
+            error_log("aitf_migrate_legacy_tds_to_payment_columns error: " . $e->getMessage());
+        }
+    }
+}
 
+if (!function_exists('aitf_ensure_mobile_and_hrms_schema')) {
+    function aitf_ensure_mobile_and_hrms_schema($db) {
+        if (!$db) return;
+        static $mobileEnsured = [];
+        $dbKey = function_exists('spl_object_id') ? (string)spl_object_id($db) : 'default';
+        if (isset($mobileEnsured[$dbKey])) return;
+        $mobileEnsured[$dbKey] = true;
+        try {
             // Ensure payment_block_comments table for independent payment service comments
             $db->exec("CREATE TABLE IF NOT EXISTS `payment_block_comments` (
                 `id` INT AUTO_INCREMENT PRIMARY KEY,
@@ -902,62 +920,39 @@ if (!function_exists('aitf_migrate_legacy_tds_to_payment_columns')) {
             if (!isset($sysCols['db_password'])) $db->exec("ALTER TABLE `aitf_systems` ADD COLUMN `db_password` VARCHAR(255) NULL");
             if (!isset($sysCols['created_by_user_id'])) $db->exec("ALTER TABLE `aitf_systems` ADD COLUMN `created_by_user_id` INT NULL");
 
-            $db->exec("INSERT INTO `aitf_systems` (`system_code`, `system_name`, `secret_key`, `is_active`)
-                       VALUES ('AITF_MAIN', 'AITF-Management Certification Limited', SHA2('AITF_SECURE_2026', 256), 1)
-                       ON DUPLICATE KEY UPDATE `system_name` = 'AITF-Management Certification Limited'");
-
-            try {
-                $db->exec("UPDATE `aitf_systems` SET `system_code` = 'QMS_CARE', `system_name` = 'QMS Care', `db_name` = NULL, `db_user` = NULL, `db_password` = NULL WHERE `system_code` = '01' OR `system_name` LIKE '%QMS%'");
-            } catch (Throwable $ignore) {}
-
-            // Ensure QMS Care users exist in main tenant database for seamless mobile attendance
-            try {
-                $qmsUsers = [
-                    ['Gaurav Oli', 'GO', 'gaurav@qmscare.com', '$2y$10$6ScAizpe.w2/BzsQZzN7t.lqWOwS9D0Lc/zJJsKHuBdG9ytqEUpYC', 'Main Admin'],
-                    ['Kajal', 'KJ', 'ks@qmscare.com', '$2y$10$ExNRd7x7v1aUp6WeYu6Ixuoai3Bz.U8GSWv2WQrR7GDAvSG8FsDSW', 'Main Admin'],
-                    ['Bhagyashree', 'BH', 'bh@qmscare.com', '$2y$10$Gm8WaOeRSIpkzwkW43gTjOYtTYdttR8sqRibjSdF7hOlHytDYoNay', 'Office Staff']
-                ];
-                $chkStmt = $db->prepare("SELECT user_id FROM user WHERE email_id = :email LIMIT 1");
-                $insStmt = $db->prepare("
-                    INSERT INTO user (user_name, abbreviation, email_id, password, role, is_deleted, account_status)
-                    VALUES (:name, :abbr, :email, :pwd, :role, '0', 'active')
-                ");
-                foreach ($qmsUsers as $u) {
-                    $chkStmt->execute([':email' => $u[2]]);
-                    if (!$chkStmt->fetch()) {
-                        $insStmt->execute([
-                            ':name'  => $u[0],
-                            ':abbr'  => $u[1],
-                            ':email' => $u[2],
-                            ':pwd'   => $u[3],
-                            ':role'  => $u[4]
-                        ]);
-                    }
-                }
-            } catch (Throwable $ignore) {}
+            $db->exec("INSERT INTO `aitf_systems` (`system_code`, `system_name`, `api_base_url`, `secret_key`, `is_active`)
+                       VALUES ('VARKLY', 'Varkly Global Private Limited', 'https://varklyglobal.com/api/v1', SHA2('VARKLY_SECURE_2026', 256), 1)
+                       ON DUPLICATE KEY UPDATE `system_name` = 'Varkly Global Private Limited', `api_base_url` = COALESCE(NULLIF(`api_base_url`, ''), 'https://varklyglobal.com/api/v1')");
 
             $db->exec("CREATE TABLE IF NOT EXISTS `aitf_mobile_tokens` (
                 `id` INT AUTO_INCREMENT PRIMARY KEY,
                 `user_id` INT NOT NULL,
                 `token` VARCHAR(64) NOT NULL UNIQUE,
-                `system_code` VARCHAR(50) DEFAULT 'AITF_MAIN',
+                `system_code` VARCHAR(50) DEFAULT 'VARKLY',
                 `device_id` VARCHAR(150) NULL,
                 `device_model` VARCHAR(100) NULL,
                 `os_version` VARCHAR(50) NULL,
                 `last_used_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
                 `expires_at` DATETIME NOT NULL,
                 `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+                `principal_type` VARCHAR(16) NOT NULL DEFAULT 'user',
                 INDEX `idx_token_lookup` (`token`, `expires_at`),
                 INDEX `idx_token_user` (`user_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+            try {
+                $mtCols = $db->query("SHOW COLUMNS FROM `aitf_mobile_tokens`")->fetchAll(PDO::FETCH_COLUMN);
+                if (!in_array('principal_type', $mtCols, true)) {
+                    $db->exec("ALTER TABLE `aitf_mobile_tokens` ADD COLUMN `principal_type` VARCHAR(16) NOT NULL DEFAULT 'user'");
+                }
+            } catch (Throwable $ignore) {}
 
             $db->exec("CREATE TABLE IF NOT EXISTS `aitf_user_biometrics` (
                 `id` INT AUTO_INCREMENT PRIMARY KEY,
                 `user_id` INT NOT NULL,
-                `system_code` VARCHAR(50) DEFAULT 'AITF_MAIN',
+                `system_code` VARCHAR(50) DEFAULT 'VARKLY',
                 `enrollment_photo_url` VARCHAR(500) NOT NULL,
                 `face_embedding` MEDIUMTEXT NOT NULL,
-                `embedding_dimension` INT DEFAULT 192,
+                `embedding_dimension` INT DEFAULT 128,
                 `enrollment_device_info` VARCHAR(255) NULL,
                 `is_verified` TINYINT(1) DEFAULT 1,
                 `enrolled_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -969,12 +964,12 @@ if (!function_exists('aitf_migrate_legacy_tds_to_payment_columns')) {
             $db->exec("CREATE TABLE IF NOT EXISTS `aitf_attendance` (
                 `id` INT AUTO_INCREMENT PRIMARY KEY,
                 `user_id` INT NOT NULL,
-                `system_code` VARCHAR(50) DEFAULT 'AITF_MAIN',
+                `system_code` VARCHAR(50) DEFAULT 'VARKLY',
                 `attendance_date` DATE NOT NULL,
                 `in_time` TIME NULL,
                 `out_time` TIME NULL,
                 `total_working_hours` DECIMAL(4,2) DEFAULT 0.00,
-                `status` ENUM('present', 'late', 'halfday', 'leave', 'holiday', 'absent') DEFAULT 'present',
+                `status` VARCHAR(50) NOT NULL DEFAULT 'present',
                 `punch_in_selfie_url` VARCHAR(500) NULL,
                 `punch_out_selfie_url` VARCHAR(500) NULL,
                 `face_match_score` DECIMAL(5,4) NULL,
@@ -985,20 +980,62 @@ if (!function_exists('aitf_migrate_legacy_tds_to_payment_columns')) {
                 `out_longitude` DECIMAL(11,8) NULL,
                 `out_address` VARCHAR(255) NULL,
                 `device_id` VARCHAR(150) NULL,
-                `remarks` VARCHAR(255) NULL,
-                `is_manual_override` TINYINT(1) DEFAULT 0,
+                `remarks` TEXT NULL,
+                `is_manual_override` TINYINT(1) NOT NULL DEFAULT 0,
+                `override_reason` VARCHAR(255) NULL,
+                `override_by_user_id` INT NULL,
+                `override_by_name` VARCHAR(150) NULL,
+                `override_by_role` VARCHAR(100) NULL,
+                `override_at` DATETIME NULL,
                 `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
                 `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-                UNIQUE KEY `uk_user_date` (`user_id`, `attendance_date`, `system_code`),
+                UNIQUE KEY `uk_user_date` (`user_id`, `attendance_date`),
                 INDEX `idx_att_user_date` (`user_id`, `attendance_date`),
-                INDEX `idx_att_date` (`attendance_date`),
-                INDEX `idx_att_status` (`status`)
+                INDEX `idx_att_date` (`attendance_date`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+            $db->exec("CREATE TABLE IF NOT EXISTS `aitf_attendance_challenges` (
+                `challenge_hash` CHAR(64) NOT NULL PRIMARY KEY,
+                `user_id` INT NOT NULL,
+                `system_code` VARCHAR(50) NOT NULL,
+                `token_id` INT NOT NULL,
+                `purpose` VARCHAR(16) NOT NULL,
+                `direction` VARCHAR(5) NOT NULL,
+                `created_at` DATETIME NOT NULL,
+                `expires_at` DATETIME NOT NULL,
+                `consumed_at` DATETIME NULL,
+                INDEX `idx_challenge_session` (`token_id`, `created_at`),
+                INDEX `idx_challenge_expiry` (`expires_at`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+            $db->exec("CREATE TABLE IF NOT EXISTS `aitf_attendance_evidence` (
+                `id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                `user_id` INT NOT NULL,
+                `system_code` VARCHAR(50) NOT NULL,
+                `purpose` VARCHAR(16) NOT NULL,
+                `challenge_hash` CHAR(64) NOT NULL UNIQUE,
+                `latitude` DECIMAL(10,8) NULL,
+                `longitude` DECIMAL(11,8) NULL,
+                `accuracy_m` DECIMAL(8,3) NULL,
+                `location_captured_at` DATETIME NULL,
+                `selfie_captured_at` DATETIME NOT NULL,
+                `photo_path` VARCHAR(255) NOT NULL,
+                `face_score` DECIMAL(6,5) NULL,
+                `verification_model` VARCHAR(50) NOT NULL,
+                `created_at` DATETIME NOT NULL,
+                INDEX `idx_evidence_user` (`user_id`, `system_code`, `created_at`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+            $db->exec("CREATE TABLE IF NOT EXISTS `aitf_selfie_hashes` (
+                `image_hash` VARCHAR(128) NOT NULL PRIMARY KEY,
+                `evidence_id` BIGINT NULL,
+                `created_at` DATETIME NOT NULL
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
             $db->exec("CREATE TABLE IF NOT EXISTS `aitf_user_devices` (
                 `id` INT AUTO_INCREMENT PRIMARY KEY,
                 `user_id` INT NOT NULL,
-                `system_code` VARCHAR(50) DEFAULT 'AITF_MAIN',
+                `system_code` VARCHAR(50) DEFAULT 'VARKLY',
                 `fcm_token` VARCHAR(500) NOT NULL,
                 `device_model` VARCHAR(100) NULL,
                 `os_version` VARCHAR(50) NULL,
@@ -1017,8 +1054,15 @@ if (!function_exists('aitf_migrate_legacy_tds_to_payment_columns')) {
                 `reference_id` INT NULL,
                 `is_read` TINYINT(1) DEFAULT 0,
                 `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+                `system_code` VARCHAR(50) NOT NULL DEFAULT 'VARKLY',
                 INDEX `idx_notif_user` (`user_id`, `is_read`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+            try {
+                $nCols = $db->query("SHOW COLUMNS FROM `aitf_notifications`")->fetchAll(PDO::FETCH_COLUMN);
+                if (!in_array('system_code', $nCols, true)) {
+                    $db->exec("ALTER TABLE `aitf_notifications` ADD COLUMN `system_code` VARCHAR(50) NOT NULL DEFAULT 'VARKLY'");
+                }
+            } catch (Throwable $ignore) {}
         } catch (Throwable $e) {}
     }
 }

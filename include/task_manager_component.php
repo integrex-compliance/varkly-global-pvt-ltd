@@ -196,8 +196,7 @@ $totalCount = $pendingCount + $completedCount;
     align-items: center;
     gap: 12px;
     box-shadow: 0 1px 2px rgba(0,0,0,0.02);
-    cursor: pointer;
-    user-select: none;
+    cursor: default;
     transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -305,14 +304,221 @@ $totalCount = $pendingCount + $completedCount;
     min-width: 0;
 }
 
+.todo-task-title-wrap {
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
 .todo-task-title {
     font-size: 13.5px;
     font-weight: 600;
     color: #0f172a;
-    line-height: 1.35;
+    line-height: 1.4;
     word-break: break-word;
+    white-space: pre-wrap;
     margin: 0;
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
     transition: color 0.15s ease, text-decoration 0.15s ease;
+}
+
+.todo-task-title.is-clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.todo-task-title-wrap.is-text-expanded .todo-task-title.is-clamped {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+}
+
+.todo-task-desc {
+    margin: 4px 0 0 0;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
+}
+html.theme-dark .todo-task-desc {
+    color: #94a3b8 !important;
+}
+
+.todo-edited-info {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #92400e;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    user-select: text;
+}
+.todo-edited-info i {
+    font-size: 10px;
+    color: #d97706;
+}
+html.theme-dark .todo-edited-info {
+    background: rgba(245, 158, 11, 0.14) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    color: #fcd34d !important;
+}
+
+.todo-read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 3px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.3;
+}
+.todo-read-more-btn:hover {
+    text-decoration: underline;
+    color: #1d4ed8;
+}
+html.theme-dark .todo-read-more-btn {
+    color: #60a5fa !important;
+}
+
+/* Task Media: Voice Note Player & Attachment Chips inside Cards */
+.todo-task-media-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-top: 7px;
+}
+.todo-task-media-row.is-first {
+    margin-top: 0;
+}
+
+.todo-voice-player {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 20px;
+    padding: 4px 10px 4px 6px;
+    max-width: 100%;
+}
+.todo-voice-play-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: #2563eb;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+    transition: background 0.15s ease;
+}
+.todo-voice-play-btn:hover {
+    background: #1d4ed8;
+}
+.todo-voice-progress-wrap {
+    width: 90px;
+    height: 4px;
+    background: #cbd5e1;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+.todo-voice-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #2563eb;
+    border-radius: 4px;
+    transition: width 0.1s linear;
+}
+.todo-voice-time {
+    font-size: 11px;
+    font-weight: 600;
+    color: #1e40af;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.todo-voice-dl {
+    color: #64748b;
+    font-size: 11px;
+    text-decoration: none;
+    padding: 2px;
+}
+.todo-voice-dl:hover {
+    color: #1d4ed8;
+}
+html.theme-dark .todo-voice-player {
+    background: #172554 !important;
+    border-color: #1e40af !important;
+}
+html.theme-dark .todo-voice-time {
+    color: #bfdbfe !important;
+}
+
+.todo-att-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #1e293b;
+    text-decoration: none;
+    max-width: 240px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+.todo-att-chip:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+    text-decoration: none;
+}
+.todo-att-chip .todo-att-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.todo-att-chip .todo-att-size {
+    font-size: 10px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+html.theme-dark .todo-att-chip {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+html.theme-dark .todo-att-chip:hover {
+    background: #334155 !important;
+    border-color: #60a5fa !important;
 }
 
 .todo-card.is-completed .todo-task-title {
@@ -485,13 +691,46 @@ $totalCount = $pendingCount + $completedCount;
 .todo-actions-right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-left: 8px;
     flex-shrink: 0;
+    user-select: none;
 }
 
 .todo-card.is-expanded .todo-actions-right {
     margin-top: 1px;
+}
+
+.todo-copy-btn,
+.todo-edit-btn {
+    font-size: 13px;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    padding: 3px 5px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.todo-copy-btn:hover,
+.todo-edit-btn:hover {
+    color: #2563eb;
+    background: #eff6ff;
+    transform: scale(1.1);
+}
+html.theme-dark .todo-copy-btn,
+html.theme-dark .todo-edit-btn {
+    color: #64748b !important;
+}
+html.theme-dark .todo-copy-btn:hover,
+html.theme-dark .todo-edit-btn:hover {
+    color: #60a5fa !important;
+    background: rgba(59, 130, 246, 0.2) !important;
+}
+
+.todo-expand-chevron {
+    cursor: pointer;
 }
 
 .todo-star-icon {
@@ -619,13 +858,125 @@ html.theme-dark .todo-delete-btn:hover {
     border-radius: 6px;
     padding: 7px 14px;
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
     min-height: 48px;
     box-sizing: border-box;
     position: relative;
+}
+
+.todo-ms-add-main-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.todo-ms-draft-media-bar {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding-top: 6px;
+    border-top: 1px dashed #e2e8f0;
+}
+.todo-ms-draft-media-bar.show {
+    display: flex;
+}
+
+.todo-ms-voice-rec-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    border-radius: 16px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.todo-rec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #dc2626;
+    animation: todoRecPulse 1s infinite;
+}
+@keyframes todoRecPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+}
+.todo-rec-action-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.todo-rec-stop-btn {
+    background: #10b981;
+    color: #ffffff;
+}
+.todo-rec-cancel-btn {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.todo-ms-draft-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+    border-radius: 14px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    max-width: 260px;
+}
+.todo-ms-draft-chip.is-voice {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+.todo-ms-draft-chip-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.todo-ms-draft-chip-remove {
+    cursor: pointer;
+    color: #64748b;
+    font-size: 11px;
+}
+.todo-ms-draft-chip-remove:hover {
+    color: #dc2626;
+}
+.todo-ms-icon-btn.voice-btn.recording {
+    color: #dc2626 !important;
+    background: #fef2f2 !important;
+}
+.todo-ms-icon-btn.voice-btn.active {
+    color: #2563eb !important;
+    background: #eff6ff !important;
+}
+.todo-ms-icon-btn.attach-btn.active {
+    color: #059669 !important;
+    background: #ecfdf5 !important;
+}
+html.theme-dark .todo-ms-draft-media-bar {
+    border-top-color: #334155 !important;
+}
+html.theme-dark .todo-ms-draft-chip {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
 }
 
 .todo-ms-add-box:focus-within {
@@ -743,9 +1094,11 @@ html.theme-dark .todo-delete-btn:hover {
 
 /* Input field - completely borderless and seamless (Overriding all global styles) */
 .todo-ms-add-box input.todo-ms-add-input,
+.todo-ms-add-box textarea.todo-ms-add-input,
 .todo-ms-add-box input[type="text"].todo-ms-add-input,
 .todo-ms-add-box input[type="text"],
 input.todo-ms-add-input,
+textarea.todo-ms-add-input,
 #todoNewTaskTitle {
     flex: 1 !important;
     border: none !important;
@@ -761,11 +1114,12 @@ input.todo-ms-add-input,
     font-size: 13.5px !important;
     color: #0f172a !important;
     font-weight: 500 !important;
-    padding: 0 4px !important;
+    padding: 4px 4px !important;
     margin: 0 !important;
     margin-bottom: 0 !important;
     height: auto !important;
     min-height: 24px !important;
+    max-height: 130px !important;
     min-width: 0 !important;
     width: 100% !important;
     font-family: inherit !important;
@@ -773,12 +1127,16 @@ input.todo-ms-add-input,
     border-radius: 0 !important;
     -webkit-appearance: none !important;
     box-sizing: border-box !important;
+    resize: none !important;
+    overflow-y: auto !important;
 }
 
 .todo-ms-add-box input.todo-ms-add-input:focus,
+.todo-ms-add-box textarea.todo-ms-add-input:focus,
 .todo-ms-add-box input[type="text"].todo-ms-add-input:focus,
 .todo-ms-add-box input[type="text"]:focus,
 input.todo-ms-add-input:focus,
+textarea.todo-ms-add-input:focus,
 #todoNewTaskTitle:focus {
     border: none !important;
     border-top: none !important;
@@ -1334,6 +1692,130 @@ html.theme-dark .todo-forward-footer {
 .todo-toast-alert.toast-error {
     background: #dc2626;
 }
+
+/* Edit Task Modal */
+.todo-edit-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    z-index: 99998;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.todo-edit-modal-backdrop.open {
+    display: flex;
+}
+.todo-edit-modal {
+    width: 100%;
+    max-width: 540px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
+    overflow: hidden;
+}
+.todo-edit-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+.todo-edit-modal-close {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+}
+.todo-edit-modal-body {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.todo-edit-field-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+    display: block;
+}
+.todo-edit-textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    color: #0f172a;
+    background: #ffffff;
+    resize: vertical;
+    box-sizing: border-box;
+    font-family: inherit;
+    line-height: 1.45;
+}
+.todo-edit-textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.todo-edit-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 11px 16px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+.todo-edit-btn-cancel {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    border-radius: 7px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.todo-edit-btn-save {
+    border: none;
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 7px;
+    padding: 7px 16px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.todo-edit-btn-save:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+html.theme-dark .todo-edit-modal {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+}
+html.theme-dark .todo-edit-modal-header,
+html.theme-dark .todo-edit-modal-footer {
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+    background: #1e293b !important;
+}
+html.theme-dark .todo-edit-field-label {
+    color: #cbd5e1 !important;
+}
+html.theme-dark .todo-edit-textarea {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #f1f5f9 !important;
+}
 </style>
 
 <div class="todo-app-wrapper">
@@ -1353,6 +1835,84 @@ html.theme-dark .todo-forward-footer {
             <div style="font-size: 13.5px; font-weight: 600; color: #475569;">All tasks completed!</div>
             <div style="font-size: 12px; color: #94a3b8;">Add a new task below to stay organized.</div>
         </div>
+        <?php
+        if (!function_exists('aitf_render_task_card_media_html')) {
+            function aitf_render_task_card_media_html(array $task, bool $isFirst = false, bool $showSelfTagInline = false): string {
+                $vn = $task['voice_note'] ?? null;
+                $atts = $task['attachments'] ?? [];
+                if (empty($vn) && empty($atts)) {
+                    return '';
+                }
+                $html = '<div class="todo-task-media-row' . ($isFirst ? ' is-first' : '') . '">';
+                if (!empty($vn)) {
+                    $dur = isset($vn['duration_seconds']) && $vn['duration_seconds'] !== null ? (int)$vn['duration_seconds'] : 0;
+                    $durText = $dur > 0 ? gmdate('i:s', $dur) : '00:00';
+                    $vnUrl = htmlspecialchars($vn['url']);
+                    $vnId = (int)$vn['id'];
+                    $html .= '<div class="todo-voice-player" data-audio-url="' . $vnUrl . '" data-duration="' . $dur . '" data-media-id="' . $vnId . '">';
+                    $html .= '<button type="button" class="todo-voice-play-btn" title="Play voice note"><i class="fa fa-play"></i></button>';
+                    $html .= '<div class="todo-voice-progress-wrap" title="Seek"><div class="todo-voice-progress-bar"></div></div>';
+                    $html .= '<span class="todo-voice-time">' . $durText . '</span>';
+                    $html .= '<a class="todo-voice-dl" href="' . $vnUrl . '&download=1" target="_blank" title="Download voice note"><i class="fa fa-download"></i></a>';
+                    $html .= '</div>';
+                }
+                foreach ($atts as $att) {
+                    $aUrl = htmlspecialchars($att['url']);
+                    $aName = htmlspecialchars($att['original_name'] ?? 'Attachment');
+                    $sz = (int)($att['file_size'] ?? 0);
+                    $szLabel = $sz >= 1048576 ? round($sz / 1048576, 1) . ' MB' : ($sz >= 1024 ? round($sz / 1024) . ' KB' : $sz . ' B');
+                    $ext = strtolower((string)pathinfo($att['original_name'] ?? '', PATHINFO_EXTENSION));
+                    $iconCls = 'fa-paperclip';
+                    if ($ext === 'pdf') $iconCls = 'fa-file-pdf-o';
+                    elseif (in_array($ext, ['jpg','jpeg','png','gif','webp','bmp'], true)) $iconCls = 'fa-file-image-o';
+                    elseif (in_array($ext, ['xls','xlsx','csv'], true)) $iconCls = 'fa-file-excel-o';
+                    elseif (in_array($ext, ['doc','docx','txt','rtf'], true)) $iconCls = 'fa-file-word-o';
+                    elseif (in_array($ext, ['zip','rar','7z'], true)) $iconCls = 'fa-file-archive-o';
+                    $html .= '<a class="todo-att-chip" href="' . $aUrl . '" target="_blank" title="' . $aName . '">';
+                    $html .= '<i class="fa ' . $iconCls . '"></i>';
+                    $html .= '<span class="todo-att-name">' . $aName . '</span>';
+                    $html .= '<span class="todo-att-size">' . $szLabel . '</span>';
+                    $html .= '</a>';
+                }
+                if ($showSelfTagInline) {
+                    $html .= '<span class="todo-self-tag" title="Self Assigned Task">Self</span>';
+                }
+                $html .= '</div>';
+                return $html;
+            }
+        }
+        if (!function_exists('aitf_effective_task_title')) {
+            function aitf_effective_task_title(array $task): string {
+                $t = trim((string)($task['title'] ?? ''));
+                if (!empty($task['voice_note']) && preg_match('/^Voice Note(\s*\(\d{1,2}:\d{2}\))?$/i', $t)) {
+                    return '';
+                }
+                return $t;
+            }
+        }
+        if (!function_exists('aitf_render_task_edited_html')) {
+            function aitf_render_task_edited_html(array $task): string {
+                if (empty($task['is_edited'])) {
+                    return '';
+                }
+                $byName = trim((string)($task['edited_by_name'] ?? ''));
+                if ($byName === '') {
+                    $byName = trim((string)($task['assigned_by_name'] ?? 'Management'));
+                }
+                $dt = function_exists('aitf_format_edited_at')
+                    ? aitf_format_edited_at($task['edited_at'] ?? null)
+                    : (!empty($task['edited_at']) ? date('D, j M Y, h:i A', strtotime($task['edited_at'])) : '');
+                $html = '<div class="todo-edited-info">';
+                $html .= '<i class="fa fa-pencil"></i> ';
+                $html .= '<strong>Edited</strong> &bull; Edited by <strong>' . htmlspecialchars($byName) . '</strong>';
+                if (!empty($dt)) {
+                    $html .= ' &bull; ' . htmlspecialchars($dt);
+                }
+                $html .= '</div>';
+                return $html;
+            }
+        }
+        ?>
         <?php foreach ($pendingTasks as $task): 
             $isOverdue = (!empty($task['due_date']) && $task['due_date'] !== '0000-00-00' && strtotime($task['due_date']) < strtotime(date('Y-m-d')));
             $assignedDateStr = !empty($task['created_at']) && $task['created_at'] !== '0000-00-00 00:00:00' 
@@ -1365,14 +1925,27 @@ html.theme-dark .todo-forward-footer {
                 (!empty($task['assigned_by_user_id']) && !empty($task['assigned_to_user_id']) && (int)$task['assigned_by_user_id'] === (int)$task['assigned_to_user_id'])
                 || (!empty($task['assigned_by_name']) && !empty($task['assigned_to_name']) && strcasecmp(trim($task['assigned_by_name']), trim($task['assigned_to_name'])) === 0)
             );
+            $rawDesc = trim((string)($task['description'] ?? ''));
+            $showDesc = ($rawDesc !== '' && stripos($rawDesc, 'Reminder:') !== 0);
+            $effectiveTitle = aitf_effective_task_title($task);
+            $hasTitleBlock = ($effectiveTitle !== '' || $showDesc);
+            $hasMediaItems = !empty($task['voice_note']) || !empty($task['attachments']);
+            $canEditThis = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($task, $currentLoggedInUid, $actualRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
         ?>
-        <div class="todo-card <?php echo $isSelfTask ? 'is-self-task' : ''; ?>" data-task-id="<?php echo (int)$task['id']; ?>" data-status="pending" data-important="<?php echo !empty($task['is_important']) ? '1' : '0'; ?>" data-self="<?php echo $isSelfTask ? '1' : '0'; ?>">
+        <div class="todo-card <?php echo $isSelfTask ? 'is-self-task' : ''; ?>" data-task-id="<?php echo (int)$task['id']; ?>" data-status="pending" data-important="<?php echo !empty($task['is_important']) ? '1' : '0'; ?>" data-self="<?php echo $isSelfTask ? '1' : '0'; ?>" data-raw-title="<?php echo htmlspecialchars($effectiveTitle, ENT_QUOTES, 'UTF-8'); ?>" data-raw-desc="<?php echo htmlspecialchars($showDesc ? $rawDesc : '', ENT_QUOTES, 'UTF-8'); ?>" data-has-media="<?php echo $hasMediaItems ? '1' : '0'; ?>" data-can-edit="<?php echo $canEditThis ? '1' : '0'; ?>">
             <span class="todo-check-circle" data-task-id="<?php echo (int)$task['id']; ?>" title="Mark as completed"></span>
             <div class="todo-content">
-                <p class="todo-task-title">
-                    <?php echo htmlspecialchars($task['title']); ?>
-                    <?php if ($isSelfTask): ?><span class="todo-self-tag" title="Self Assigned Task">Self</span><?php endif; ?>
-                </p>
+                <?php if ($hasTitleBlock): ?>
+                <div class="todo-task-title-wrap">
+                    <p class="todo-task-title is-clamped"><?php echo htmlspecialchars($effectiveTitle); ?><?php if ($isSelfTask): ?><span class="todo-self-tag" title="Self Assigned Task">Self</span><?php endif; ?></p>
+                    <?php if ($showDesc): ?><p class="todo-task-desc"><?php echo htmlspecialchars($rawDesc); ?></p><?php endif; ?>
+                    <button type="button" class="todo-read-more-btn" style="display:none;">Read more</button>
+                </div>
+                <?php endif; ?>
+                <?php echo aitf_render_task_card_media_html($task, !$hasTitleBlock, !$hasTitleBlock && $isSelfTask); ?>
+                <?php echo aitf_render_task_edited_html($task); ?>
                 <div class="todo-meta-row">
                     <span class="todo-meta-pill pill-assigned-date" title="Task Assigned Date">
                         <i class="fa fa-calendar-check-o"></i> Assigned Date: <strong><?php echo htmlspecialchars($assignedDateStr); ?></strong>
@@ -1407,6 +1980,14 @@ html.theme-dark .todo-forward-footer {
                 </div>
             </div>
             <div class="todo-actions-right">
+                <span class="todo-copy-btn" data-task-id="<?php echo (int)$task['id']; ?>" title="Copy task message" style="<?php echo $hasTitleBlock ? '' : 'display:none;'; ?>">
+                    <i class="fa fa-copy"></i>
+                </span>
+                <?php if ($canEditThis): ?>
+                <span class="todo-edit-btn" data-task-id="<?php echo (int)$task['id']; ?>" title="Edit task message">
+                    <i class="fa fa-pencil"></i>
+                </span>
+                <?php endif; ?>
                 <span class="todo-star-icon <?php echo !empty($task['is_important']) ? 'active' : ''; ?>" data-task-id="<?php echo (int)$task['id']; ?>" title="Star task">
                     <i class="fa fa-star"></i>
                 </span>
@@ -1445,16 +2026,29 @@ html.theme-dark .todo-forward-footer {
                     (!empty($task['assigned_by_user_id']) && !empty($task['assigned_to_user_id']) && (int)$task['assigned_by_user_id'] === (int)$task['assigned_to_user_id'])
                     || (!empty($task['assigned_by_name']) && !empty($task['assigned_to_name']) && strcasecmp(trim($task['assigned_by_name']), trim($task['assigned_to_name'])) === 0)
                 );
+                $rawDesc = trim((string)($task['description'] ?? ''));
+                $showDesc = ($rawDesc !== '' && stripos($rawDesc, 'Reminder:') !== 0);
+                $effectiveTitle = aitf_effective_task_title($task);
+                $hasTitleBlock = ($effectiveTitle !== '' || $showDesc);
+                $hasMediaItems = !empty($task['voice_note']) || !empty($task['attachments']);
+                $canEditThis = function_exists('aitf_can_user_edit_task')
+                    ? aitf_can_user_edit_task($task, $currentLoggedInUid, $actualRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                    : false;
             ?>
-            <div class="todo-card is-completed <?php echo $isSelfTask ? 'is-self-task' : ''; ?>" data-task-id="<?php echo (int)$task['id']; ?>" data-status="completed" data-important="<?php echo !empty($task['is_important']) ? '1' : '0'; ?>" data-self="<?php echo $isSelfTask ? '1' : '0'; ?>">
+            <div class="todo-card is-completed <?php echo $isSelfTask ? 'is-self-task' : ''; ?>" data-task-id="<?php echo (int)$task['id']; ?>" data-status="completed" data-important="<?php echo !empty($task['is_important']) ? '1' : '0'; ?>" data-self="<?php echo $isSelfTask ? '1' : '0'; ?>" data-raw-title="<?php echo htmlspecialchars($effectiveTitle, ENT_QUOTES, 'UTF-8'); ?>" data-raw-desc="<?php echo htmlspecialchars($showDesc ? $rawDesc : '', ENT_QUOTES, 'UTF-8'); ?>" data-has-media="<?php echo $hasMediaItems ? '1' : '0'; ?>" data-can-edit="<?php echo $canEditThis ? '1' : '0'; ?>">
                 <span class="todo-check-circle" data-task-id="<?php echo (int)$task['id']; ?>" title="Mark as incomplete">
                     <i class="fa fa-check" style="font-size: 10px;"></i>
                 </span>
                 <div class="todo-content">
-                    <p class="todo-task-title">
-                        <?php echo htmlspecialchars($task['title']); ?>
-                        <?php if ($isSelfTask): ?><span class="todo-self-tag" title="Self Assigned Task">Self</span><?php endif; ?>
-                    </p>
+                    <?php if ($hasTitleBlock): ?>
+                    <div class="todo-task-title-wrap">
+                        <p class="todo-task-title is-clamped"><?php echo htmlspecialchars($effectiveTitle); ?><?php if ($isSelfTask): ?><span class="todo-self-tag" title="Self Assigned Task">Self</span><?php endif; ?></p>
+                        <?php if ($showDesc): ?><p class="todo-task-desc"><?php echo htmlspecialchars($rawDesc); ?></p><?php endif; ?>
+                        <button type="button" class="todo-read-more-btn" style="display:none;">Read more</button>
+                    </div>
+                    <?php endif; ?>
+                    <?php echo aitf_render_task_card_media_html($task, !$hasTitleBlock, !$hasTitleBlock && $isSelfTask); ?>
+                    <?php echo aitf_render_task_edited_html($task); ?>
                     <div class="todo-meta-row">
                         <span class="todo-meta-pill pill-assigned-date" title="Task Assigned Date">
                             <i class="fa fa-calendar-check-o"></i> Assigned Date: <strong><?php echo htmlspecialchars($assignedDateStr); ?></strong>
@@ -1482,6 +2076,14 @@ html.theme-dark .todo-forward-footer {
                     </div>
                 </div>
                 <div class="todo-actions-right">
+                    <span class="todo-copy-btn" data-task-id="<?php echo (int)$task['id']; ?>" title="Copy task message" style="<?php echo $hasTitleBlock ? '' : 'display:none;'; ?>">
+                        <i class="fa fa-copy"></i>
+                    </span>
+                    <?php if ($canEditThis): ?>
+                    <span class="todo-edit-btn" data-task-id="<?php echo (int)$task['id']; ?>" title="Edit task message">
+                        <i class="fa fa-pencil"></i>
+                    </span>
+                    <?php endif; ?>
                     <span class="todo-star-icon <?php echo !empty($task['is_important']) ? 'active' : ''; ?>" data-task-id="<?php echo (int)$task['id']; ?>" title="Star task">
                         <i class="fa fa-star"></i>
                     </span>
@@ -1507,39 +2109,51 @@ html.theme-dark .todo-forward-footer {
     <!-- Microsoft To-Do Style Bottom "Add a task" Bar (Clean White, Borderless Input) -->
     <div class="todo-bottom-add-container">
         <div class="todo-ms-add-box" id="todoAddBox">
-            <!-- Left Highly Visible Green "Add Task" Button -->
-            <button type="button" class="todo-ms-plus-btn" id="todoMsCircleAdd" title="Click or press Enter to add task">
-                <i class="fa fa-plus"></i>
-                <span>Add Task</span>
-            </button>
+            <div class="todo-ms-add-main-row">
+                <!-- Left Highly Visible Green "Add Task" Button -->
+                <button type="button" class="todo-ms-plus-btn" id="todoMsCircleAdd" title="Click or press Enter to add task">
+                    <i class="fa fa-plus"></i>
+                    <span>Add Task</span>
+                </button>
 
-            <!-- Main Input Field (Completely borderless) -->
-            <input type="text" id="todoNewTaskTitle" class="todo-ms-add-input" placeholder="Type a task here... (e.g. 'Pay utilities bill by Friday 6pm')" autocomplete="off" maxlength="350" style="border:none !important; outline:none !important; box-shadow:none !important; background:transparent !important; margin:0 !important; padding:0 8px !important; height:auto !important; min-height:26px !important; width:100% !important; flex:1 !important; font-size:13.5px;" />
+                <!-- Main Input Field (Unlimited length, auto-expanding multiline textarea) -->
+                <textarea id="todoNewTaskTitle" class="todo-ms-add-input" rows="1" placeholder="Type a task here... (Shift+Enter for new line, Enter to add)" autocomplete="off" style="border:none !important; outline:none !important; box-shadow:none !important; background:transparent !important; margin:0 !important; padding:4px 8px !important; height:auto !important; min-height:26px !important; width:100% !important; flex:1 !important; font-size:13.5px;"></textarea>
 
-            <!-- Right Toolbar Icons (Calendar, Alarm, Star, Add Button) -->
-            <div class="todo-ms-toolbar" id="todoMsToolbar">
-                <!-- Date badge (visible when date picked) -->
-                <span class="todo-ms-date-badge" id="todoMsDateBadge" title="Selected deadline">
-                    <i class="fa fa-calendar-check-o"></i>
-                    <span id="todoMsDateText"></span>
-                    <i class="fa fa-times todo-ms-date-clear" id="todoMsDateClear" title="Clear deadline"></i>
-                </span>
+                <!-- Right Toolbar Icons (Voice Note, Attachment, Calendar, Reminder, Star, Add Button) -->
+                <div class="todo-ms-toolbar" id="todoMsToolbar">
+                    <!-- Date badge (visible when date picked) -->
+                    <span class="todo-ms-date-badge" id="todoMsDateBadge" title="Selected deadline">
+                        <i class="fa fa-calendar-check-o"></i>
+                        <span id="todoMsDateText"></span>
+                        <i class="fa fa-times todo-ms-date-clear" id="todoMsDateClear" title="Clear deadline"></i>
+                    </span>
 
-                <!-- Reminder badge (visible when reminder picked) -->
-                <span class="todo-ms-remind-badge" id="todoMsRemindBadge" title="Selected reminder">
-                    <i class="fa fa-clock-o"></i>
-                    <span id="todoMsRemindText"></span>
-                    <i class="fa fa-times todo-ms-remind-clear" id="todoMsRemindClear" title="Clear reminder"></i>
-                </span>
+                    <!-- Reminder badge (visible when reminder picked) -->
+                    <span class="todo-ms-remind-badge" id="todoMsRemindBadge" title="Selected reminder">
+                        <i class="fa fa-clock-o"></i>
+                        <span id="todoMsRemindText"></span>
+                        <i class="fa fa-times todo-ms-remind-clear" id="todoMsRemindClear" title="Clear reminder"></i>
+                    </span>
 
-                <!-- Also assign badge (visible when other users selected) -->
-                <span class="todo-ms-forward-badge" id="todoMsForwardBadge" title="Selected additional assignees">
-                    <i class="fa fa-share"></i>
-                    <span id="todoMsForwardText"></span>
-                    <i class="fa fa-times todo-ms-forward-clear" id="todoMsForwardClear" title="Clear additional assignees"></i>
-                </span>
+                    <!-- Also assign badge (visible when other users selected) -->
+                    <span class="todo-ms-forward-badge" id="todoMsForwardBadge" title="Selected additional assignees">
+                        <i class="fa fa-share"></i>
+                        <span id="todoMsForwardText"></span>
+                        <i class="fa fa-times todo-ms-forward-clear" id="todoMsForwardClear" title="Clear additional assignees"></i>
+                    </span>
 
-                <!-- 1. Due Date Calendar Icon -->
+                    <!-- Voice Note Mic Button -->
+                    <button type="button" class="todo-ms-icon-btn voice-btn" id="todoNewTaskVoiceBtn" title="Record voice note">
+                        <i class="fa fa-microphone"></i>
+                    </button>
+
+                    <!-- Attachment Paperclip Button -->
+                    <button type="button" class="todo-ms-icon-btn attach-btn" id="todoNewTaskAttachBtn" title="Attach file(s)">
+                        <i class="fa fa-paperclip"></i>
+                    </button>
+                    <input type="file" id="todoNewTaskFileInput" multiple style="display:none;" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.ppt,.pptx,.jpg,.jpeg,.png,.gif,.webp,.zip,.rar,.m4a,.mp3,.wav,.ogg,.webm" />
+
+                    <!-- 1. Due Date Calendar Icon -->
                 <button type="button" class="todo-ms-icon-btn" id="todoNewTaskCalBtn" title="Add due date">
                     <i class="fa fa-calendar-o"></i>
                 </button>
@@ -1664,7 +2278,38 @@ html.theme-dark .todo-forward-footer {
                 <button type="button" class="todo-ms-right-add-btn" id="todoSubmitNewTaskBtn" title="Click to add task">
                     <i class="fa fa-plus"></i> <span>Add</span>
                 </button>
+                </div>
             </div>
+
+            <!-- Draft Voice Note & Attachments Preview Bar -->
+            <div class="todo-ms-draft-media-bar" id="todoDraftMediaBar"></div>
+        </div>
+    </div>
+
+    <!-- Edit Task Message Modal -->
+    <div class="todo-edit-modal-backdrop" id="todoEditTaskModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="todoEditModalTitle">
+        <div class="todo-edit-modal">
+            <div class="todo-edit-modal-header">
+                <span id="todoEditModalTitle"><i class="fa fa-pencil"></i> Edit Task Message</span>
+                <button type="button" class="todo-edit-modal-close" id="todoEditModalCloseBtn" title="Close">&times;</button>
+            </div>
+            <form id="todoEditTaskForm">
+                <input type="hidden" id="todoEditTaskId" value="" />
+                <div class="todo-edit-modal-body">
+                    <div>
+                        <label class="todo-edit-field-label" for="todoEditTitleInput">Task Message</label>
+                        <textarea id="todoEditTitleInput" class="todo-edit-textarea" rows="4" placeholder="Enter task message..."></textarea>
+                    </div>
+                    <div id="todoEditDescGroup">
+                        <label class="todo-edit-field-label" for="todoEditDescInput">Description / Notes (Optional)</label>
+                        <textarea id="todoEditDescInput" class="todo-edit-textarea" rows="2" placeholder="Optional description..."></textarea>
+                    </div>
+                </div>
+                <div class="todo-edit-modal-footer">
+                    <button type="button" class="todo-edit-btn-cancel" id="todoEditCancelBtn">Cancel</button>
+                    <button type="submit" class="todo-edit-btn-save" id="todoEditSaveBtn">Save Changes</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1678,8 +2323,112 @@ html.theme-dark .todo-forward-footer {
     var todoCurrentUid = <?php echo (int)$currentLoggedInUid; ?>;
     var isViewingSelf = <?php echo $isViewingSelf ? 'true' : 'false'; ?>;
     var isTopMgmt = <?php echo $isTopMgmtUser ? 'true' : 'false'; ?>;
+    var todoIsMainTopMgmt = <?php echo (function_exists('aitf_is_task_top_management') && aitf_is_task_top_management($actualRole)) ? 'true' : 'false'; ?>;
     var todoCanDelete = <?php echo $canDeleteTasks ? 'true' : 'false'; ?>;
     var currentReminderValue = '';
+    var draftVoiceBlob = null;
+    var draftVoiceMime = 'audio/webm';
+    var draftVoiceDuration = 0;
+    var draftAttachments = [];
+    var mediaRecorder = null;
+    var mediaStream = null;
+    var recordChunks = [];
+    var recordTimer = null;
+    var recordStartedAt = 0;
+    var isRecordingCanceled = false;
+    var activeAudioEl = null;
+    var activeAudioPlayerWrap = null;
+
+    function formatDuration(sec) {
+        sec = Math.max(0, parseInt(sec || 0, 10));
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function formatBytes(bytes) {
+        bytes = parseInt(bytes || 0, 10);
+        if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
+        if (bytes >= 1024) return Math.round(bytes / 1024) + ' KB';
+        return bytes + ' B';
+    }
+
+    function autoResizeTaskInput() {
+        var el = document.getElementById('todoNewTaskTitle');
+        if (!el) return;
+        el.style.height = 'auto';
+        el.style.height = Math.min(130, Math.max(26, el.scrollHeight)) + 'px';
+    }
+
+    function refreshReadMoreButtons($container) {
+        var $targets = ($container || $(document)).find('.todo-task-title-wrap');
+        $targets.each(function() {
+            var $wrap = $(this);
+            var $titleEl = $wrap.find('.todo-task-title');
+            var $btn = $wrap.find('.todo-read-more-btn');
+            if ($titleEl.length === 0 || $btn.length === 0) return;
+            var wasExpanded = $wrap.hasClass('is-text-expanded');
+            if (wasExpanded) {
+                $btn.show().text('Show less');
+                return;
+            }
+            var rawEl = $titleEl[0];
+            if (rawEl.scrollHeight > rawEl.clientHeight + 2) {
+                $btn.show().text('Read more');
+            } else {
+                $btn.hide();
+            }
+        });
+    }
+
+    function renderDraftMediaBar() {
+        var $bar = $('#todoDraftMediaBar');
+        $bar.empty();
+        var hasContent = false;
+
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+            hasContent = true;
+            var elapsed = Math.floor((Date.now() - recordStartedAt) / 1000);
+            $bar.append(
+                '<div class="todo-ms-voice-rec-bar">' +
+                    '<span class="todo-rec-dot"></span>' +
+                    '<span>Recording <strong id="todoRecElapsed">' + formatDuration(elapsed) + '</strong></span>' +
+                    '<button type="button" class="todo-rec-action-btn todo-rec-stop-btn" id="todoRecStopBtn"><i class="fa fa-stop"></i> Done</button>' +
+                    '<button type="button" class="todo-rec-action-btn todo-rec-cancel-btn" id="todoRecCancelBtn">Cancel</button>' +
+                '</div>'
+            );
+        } else if (draftVoiceBlob) {
+            hasContent = true;
+            var previewUrl = URL.createObjectURL(draftVoiceBlob);
+            $bar.append(
+                '<div class="todo-ms-draft-chip is-voice">' +
+                    '<i class="fa fa-microphone"></i>' +
+                    '<span class="todo-ms-draft-chip-name">Voice Note (' + formatDuration(draftVoiceDuration) + ')</span>' +
+                    '<audio controls src="' + previewUrl + '" style="height:24px; max-width:170px;"></audio>' +
+                    '<i class="fa fa-times todo-ms-draft-chip-remove" id="todoRemoveVoiceDraft" title="Remove voice note"></i>' +
+                '</div>'
+            );
+        }
+
+        if (draftAttachments.length > 0) {
+            hasContent = true;
+            for (var i = 0; i < draftAttachments.length; i++) {
+                var f = draftAttachments[i];
+                var escName = $('<div>').text(f.name).html();
+                $bar.append(
+                    '<div class="todo-ms-draft-chip">' +
+                        '<i class="fa fa-paperclip"></i>' +
+                        '<span class="todo-ms-draft-chip-name" title="' + escName + '">' + escName + ' (' + formatBytes(f.size) + ')</span>' +
+                        '<i class="fa fa-times todo-ms-draft-chip-remove todo-remove-att-draft" data-idx="' + i + '" title="Remove attachment"></i>' +
+                    '</div>'
+                );
+            }
+        }
+
+        $bar.toggleClass('show', hasContent);
+        $('#todoNewTaskVoiceBtn').toggleClass('active', !!draftVoiceBlob).toggleClass('recording', !!(mediaRecorder && mediaRecorder.state === 'recording'));
+        $('#todoNewTaskAttachBtn').toggleClass('active', draftAttachments.length > 0);
+    }
 
     // Toast alert helper
     function showTodoToast(msg, isError) {
@@ -1809,12 +2558,95 @@ html.theme-dark .todo-forward-footer {
                 '</span>';
         }
 
+        var canEditCard = (typeof t.can_edit !== 'undefined')
+            ? !!t.can_edit
+            : (todoIsMainTopMgmt || (parseInt(t.assigned_by_user_id, 10) || 0) === todoCurrentUid);
+
+        var rawTitle = $.trim(t.title || '');
+        if (t.voice_note && /^Voice Note(\s*\(\d{1,2}:\d{2}\))?$/i.test(rawTitle)) {
+            rawTitle = '';
+        }
+        var title = $('<div>').text(rawTitle).html();
+        var rawDesc = $.trim(t.description || t.comment || '');
+        var descText = (rawDesc && rawDesc.toLowerCase().indexOf('reminder:') !== 0) ? rawDesc : '';
+        var descHtml = descText
+            ? '<p class="todo-task-desc">' + $('<div>').text(descText).html() + '</p>'
+            : '';
+        var hasTitleBlock = !!(rawTitle || descHtml);
+        var hasMediaItems = !!(t.voice_note || (t.attachments && t.attachments.length > 0));
+
+        var copyBtnHtml = '<span class="todo-copy-btn" data-task-id="' + taskId + '" title="Copy task message" style="' + (hasTitleBlock ? '' : 'display:none;') + '">' +
+            '<i class="fa fa-copy"></i>' +
+            '</span>';
+        var editBtnHtml = canEditCard
+            ? '<span class="todo-edit-btn" data-task-id="' + taskId + '" title="Edit task message"><i class="fa fa-pencil"></i></span>'
+            : '';
+
+        var editedHtml = '';
+        if (t.is_edited) {
+            var eName = $('<div>').text(t.edited_by_name || t.assigned_by_name || 'Management').html();
+            var eDt = t.edited_at_formatted ? $('<div>').text(t.edited_at_formatted).html() : '';
+            editedHtml = '<div class="todo-edited-info"><i class="fa fa-pencil"></i> <strong>Edited</strong> &bull; Edited by <strong>' + eName + '</strong>' + (eDt ? ' &bull; ' + eDt : '') + '</div>';
+        }
+
+        var escAttr = function(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        };
+
+        var mediaHtml = '';
+        if (t.voice_note || (t.attachments && t.attachments.length > 0)) {
+            mediaHtml += '<div class="todo-task-media-row' + (!hasTitleBlock ? ' is-first' : '') + '">';
+            if (t.voice_note) {
+                var vn = t.voice_note;
+                var vnDur = parseInt(vn.duration_seconds || 0, 10);
+                var vnUrl = $('<div>').text(vn.url || ('task_media.php?id=' + vn.id)).html();
+                mediaHtml += '<div class="todo-voice-player" data-audio-url="' + vnUrl + '" data-duration="' + vnDur + '" data-media-id="' + parseInt(vn.id, 10) + '">' +
+                    '<button type="button" class="todo-voice-play-btn" title="Play voice note"><i class="fa fa-play"></i></button>' +
+                    '<div class="todo-voice-progress-wrap" title="Seek"><div class="todo-voice-progress-bar"></div></div>' +
+                    '<span class="todo-voice-time">' + formatDuration(vnDur) + '</span>' +
+                    '<a class="todo-voice-dl" href="' + vnUrl + '&download=1" target="_blank" title="Download voice note"><i class="fa fa-download"></i></a>' +
+                '</div>';
+            }
+            if (t.attachments && t.attachments.length > 0) {
+                for (var ai = 0; ai < t.attachments.length; ai++) {
+                    var att = t.attachments[ai];
+                    var aUrl = $('<div>').text(att.url || ('task_media.php?id=' + att.id)).html();
+                    var aName = $('<div>').text(att.original_name || 'Attachment').html();
+                    var aExt = (att.original_name || '').split('.').pop().toLowerCase();
+                    var iconCls = 'fa-paperclip';
+                    if (aExt === 'pdf') iconCls = 'fa-file-pdf-o';
+                    else if (['jpg','jpeg','png','gif','webp','bmp'].indexOf(aExt) !== -1) iconCls = 'fa-file-image-o';
+                    else if (['xls','xlsx','csv'].indexOf(aExt) !== -1) iconCls = 'fa-file-excel-o';
+                    else if (['doc','docx','txt','rtf'].indexOf(aExt) !== -1) iconCls = 'fa-file-word-o';
+                    else if (['zip','rar','7z'].indexOf(aExt) !== -1) iconCls = 'fa-file-archive-o';
+                    mediaHtml += '<a class="todo-att-chip" href="' + aUrl + '" target="_blank" title="' + aName + '">' +
+                        '<i class="fa ' + iconCls + '"></i>' +
+                        '<span class="todo-att-name">' + aName + '</span>' +
+                        '<span class="todo-att-size">' + formatBytes(att.file_size) + '</span>' +
+                    '</a>';
+                }
+            }
+            if (!hasTitleBlock && selfTagHtml) {
+                mediaHtml += selfTagHtml;
+            }
+            mediaHtml += '</div>';
+        }
+
+        var titleWrapHtml = hasTitleBlock
+            ? '<div class="todo-task-title-wrap">' +
+                '<p class="todo-task-title is-clamped">' + title + selfTagHtml + '</p>' +
+                descHtml +
+                '<button type="button" class="todo-read-more-btn" style="display:none;">Read more</button>' +
+              '</div>'
+            : '';
+
         return '<div class="todo-card ' + (isDone ? 'is-completed ' : '') + (isSelfTask ? 'is-self-task ' : '') + '" data-task-id="' + taskId + '" data-status="' + (isDone ? 'completed' : 'pending') + '" data-important="' + (isStar ? '1' : '0') + '" data-self="' + (isSelfTask ? '1' : '0') + '">' +
             '<span class="todo-check-circle" data-task-id="' + taskId + '" title="' + (isDone ? 'Mark incomplete' : 'Mark completed') + '">' +
                 (isDone ? '<i class="fa fa-check" style="font-size: 10px;"></i>' : '') +
             '</span>' +
             '<div class="todo-content">' +
-                '<p class="todo-task-title">' + title + selfTagHtml + '</p>' +
+                titleWrapHtml +
+                mediaHtml +
                 '<div class="todo-meta-row">' +
                     '<span class="todo-meta-pill pill-assigned-date" title="Task Assigned Date">' +
                         '<i class="fa fa-calendar-check-o"></i> Assigned Date: <strong>' + assignedDateStr + '</strong>' +
@@ -1862,25 +2694,46 @@ html.theme-dark .todo-forward-footer {
         }
     }
 
-    // Submit new task
+    // Submit new task (supports unlimited text, voice note, and attachments)
     function submitNewTask() {
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+            showTodoToast('Please stop the active voice recording first.', true);
+            return;
+        }
         var $titleInput = $('#todoNewTaskTitle');
         var title = $.trim($titleInput.val());
-        if (!title) {
+        if (!title && !draftVoiceBlob && draftAttachments.length === 0) {
             $titleInput.focus();
-            showTodoToast('Please type a task title first.', true);
+            showTodoToast('Please type a task, record a voice note, or attach a file.', true);
             return;
         }
 
-        var dueDate = $('#todoNewTaskDueDate').val();
+        var dueDate = $('#todoNewTaskDueDate').val() || '';
         var isImportant = $('#todoNewTaskStarBtn').hasClass('active') ? 1 : 0;
-        var reminderTime = currentReminderValue;
+        var reminderTime = currentReminderValue || '';
         var $addBtns = $('#todoMsCircleAdd, #todoSubmitNewTaskBtn');
 
-        var alsoAssignUids = [];
+        var fd = new FormData();
+        fd.append('title', title);
+        fd.append('assigned_to_user_id', todoTargetUid);
+        fd.append('assigned_to_name', todoTargetName);
+        fd.append('assigned_to_role', todoTargetRole);
+        fd.append('due_date', dueDate);
+        fd.append('is_important', isImportant);
+        fd.append('reminder_time', reminderTime);
+
         $('.todo-forward-checkbox:checked').not(':disabled').each(function() {
-            alsoAssignUids.push($(this).val());
+            fd.append('also_assign_to_uids[]', $(this).val());
         });
+
+        if (draftVoiceBlob) {
+            var ext = (draftVoiceMime.indexOf('mp4') !== -1) ? 'm4a' : ((draftVoiceMime.indexOf('ogg') !== -1) ? 'ogg' : 'webm');
+            fd.append('voice_note', draftVoiceBlob, 'voice_note_' + Date.now() + '.' + ext);
+            fd.append('voice_note_duration', String(draftVoiceDuration || 0));
+        }
+        for (var i = 0; i < draftAttachments.length; i++) {
+            fd.append('attachments[]', draftAttachments[i], draftAttachments[i].name);
+        }
 
         $addBtns.css('opacity', '0.5').prop('disabled', true);
 
@@ -1888,26 +2741,22 @@ html.theme-dark .todo-forward-footer {
             url: 'task_actions.php?action=create_task',
             type: 'POST',
             dataType: 'json',
-            data: {
-                title: title,
-                assigned_to_user_id: todoTargetUid,
-                assigned_to_name: todoTargetName,
-                assigned_to_role: todoTargetRole,
-                due_date: dueDate,
-                is_important: isImportant,
-                reminder_time: reminderTime,
-                also_assign_to_uids: alsoAssignUids
-            },
+            data: fd,
+            processData: false,
+            contentType: false,
             success: function(resp) {
                 $addBtns.css('opacity', '1').prop('disabled', false);
                 if (resp && resp.success && resp.task) {
                     var newCardHtml = buildTaskCardHtml(resp.task);
                     var $newCard = $(newCardHtml).hide();
                     $('#todoPendingList').prepend($newCard);
-                    $newCard.slideDown(180);
+                    $newCard.slideDown(180, function() {
+                        refreshReadMoreButtons($newCard);
+                    });
 
                     // Reset form fields
                     $titleInput.val('').focus();
+                    autoResizeTaskInput();
                     $('#todoNewTaskDueDate').val('');
                     $('#todoMsDateBadge').removeClass('show');
                     $('#todoNewTaskCalBtn').removeClass('active');
@@ -1931,6 +2780,13 @@ html.theme-dark .todo-forward-footer {
                     // Reset star
                     $('#todoNewTaskStarBtn').removeClass('active');
                     $('#todoNewTaskStarIcon').removeClass('fa-star').addClass('fa-star-o');
+
+                    // Reset voice note & attachments
+                    draftVoiceBlob = null;
+                    draftVoiceDuration = 0;
+                    draftAttachments = [];
+                    $('#todoNewTaskFileInput').val('');
+                    renderDraftMediaBar();
 
                     updateTaskCounts();
                     if (resp.also_assigned_count && resp.also_assigned_count > 0) {
@@ -1994,12 +2850,192 @@ html.theme-dark .todo-forward-footer {
     }
 
     $(document).ready(function() {
-        // 1. Enter key & click on Add Task buttons to submit task
-        $('#todoNewTaskTitle').on('keydown', function(e) {
-            if (e.key === 'Enter' || e.keyCode === 13) {
+        refreshReadMoreButtons();
+        $(window).on('resize', function() { refreshReadMoreButtons(); });
+
+        // 1. Auto-grow task textarea & Enter key to submit task (Shift+Enter adds newline)
+        $('#todoNewTaskTitle').on('input', function() {
+            autoResizeTaskInput();
+        }).on('keydown', function(e) {
+            if ((e.key === 'Enter' || e.keyCode === 13) && !e.shiftKey) {
                 e.preventDefault();
                 submitNewTask();
             }
+        });
+
+        // Read more / Show less toggle on long task cards
+        $(document).on('click', '.todo-read-more-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $btn = $(this);
+            var $wrap = $btn.closest('.todo-task-title-wrap');
+            var willExpand = !$wrap.hasClass('is-text-expanded');
+            $wrap.toggleClass('is-text-expanded', willExpand);
+            $btn.text(willExpand ? 'Show less' : 'Read more');
+        });
+
+        // Voice note recording controls
+        $('#todoNewTaskVoiceBtn').on('click', function(e) {
+            e.preventDefault();
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                isRecordingCanceled = false;
+                mediaRecorder.stop();
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                showTodoToast('Voice recording is not supported in this browser.', true);
+                return;
+            }
+            navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+                mediaStream = stream;
+                recordChunks = [];
+                isRecordingCanceled = false;
+                var candidates = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+                var chosen = '';
+                for (var c = 0; c < candidates.length; c++) {
+                    if (MediaRecorder.isTypeSupported(candidates[c])) { chosen = candidates[c]; break; }
+                }
+                draftVoiceMime = chosen || 'audio/webm';
+                mediaRecorder = chosen ? new MediaRecorder(stream, { mimeType: chosen }) : new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = function(ev) {
+                    if (ev.data && ev.data.size > 0) recordChunks.push(ev.data);
+                };
+                mediaRecorder.onstop = function() {
+                    clearInterval(recordTimer);
+                    if (mediaStream) {
+                        mediaStream.getTracks().forEach(function(tr) { tr.stop(); });
+                        mediaStream = null;
+                    }
+                    if (!isRecordingCanceled && recordChunks.length > 0) {
+                        draftVoiceDuration = Math.max(1, Math.round((Date.now() - recordStartedAt) / 1000));
+                        draftVoiceBlob = new Blob(recordChunks, { type: draftVoiceMime });
+                    }
+                    mediaRecorder = null;
+                    renderDraftMediaBar();
+                };
+                recordStartedAt = Date.now();
+                mediaRecorder.start(250);
+                renderDraftMediaBar();
+                clearInterval(recordTimer);
+                recordTimer = setInterval(function() {
+                    var secs = Math.floor((Date.now() - recordStartedAt) / 1000);
+                    $('#todoRecElapsed').text(formatDuration(secs));
+                }, 500);
+            }).catch(function() {
+                showTodoToast('Microphone permission denied or unavailable.', true);
+            });
+        });
+
+        $(document).on('click', '#todoRecStopBtn', function(e) {
+            e.preventDefault();
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                isRecordingCanceled = false;
+                mediaRecorder.stop();
+            }
+        });
+        $(document).on('click', '#todoRecCancelBtn', function(e) {
+            e.preventDefault();
+            isRecordingCanceled = true;
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+            } else {
+                renderDraftMediaBar();
+            }
+        });
+        $(document).on('click', '#todoRemoveVoiceDraft', function(e) {
+            e.stopPropagation();
+            draftVoiceBlob = null;
+            draftVoiceDuration = 0;
+            renderDraftMediaBar();
+        });
+
+        // Attachment picker controls
+        $('#todoNewTaskAttachBtn').on('click', function(e) {
+            e.preventDefault();
+            $('#todoNewTaskFileInput').click();
+        });
+        $('#todoNewTaskFileInput').on('change', function() {
+            var files = this.files;
+            if (files && files.length > 0) {
+                for (var i = 0; i < files.length; i++) {
+                    draftAttachments.push(files[i]);
+                }
+                renderDraftMediaBar();
+            }
+            $(this).val('');
+        });
+        $(document).on('click', '.todo-remove-att-draft', function(e) {
+            e.stopPropagation();
+            var idx = parseInt($(this).data('idx'), 10);
+            if (!isNaN(idx)) {
+                draftAttachments.splice(idx, 1);
+                renderDraftMediaBar();
+            }
+        });
+
+        // Inline Voice Note Player inside Task Cards
+        $(document).on('click', '.todo-voice-play-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $wrap = $(this).closest('.todo-voice-player');
+            var url = $wrap.data('audio-url');
+            if (!url) return;
+
+            if (activeAudioEl && activeAudioPlayerWrap && activeAudioPlayerWrap[0] === $wrap[0]) {
+                if (activeAudioEl.paused) {
+                    activeAudioEl.play();
+                    $(this).html('<i class="fa fa-pause"></i>');
+                } else {
+                    activeAudioEl.pause();
+                    $(this).html('<i class="fa fa-play"></i>');
+                }
+                return;
+            }
+
+            if (activeAudioEl) {
+                activeAudioEl.pause();
+                if (activeAudioPlayerWrap) {
+                    activeAudioPlayerWrap.find('.todo-voice-play-btn').html('<i class="fa fa-play"></i>');
+                }
+            }
+
+            var audio = new Audio(url);
+            activeAudioEl = audio;
+            activeAudioPlayerWrap = $wrap;
+            $(this).html('<i class="fa fa-pause"></i>');
+
+            audio.addEventListener('timeupdate', function() {
+                var dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (parseFloat($wrap.data('duration')) || 1);
+                var pct = Math.min(100, (audio.currentTime / dur) * 100);
+                $wrap.find('.todo-voice-progress-bar').css('width', pct + '%');
+                $wrap.find('.todo-voice-time').text(formatDuration(Math.floor(audio.currentTime)) + ' / ' + formatDuration(Math.round(dur)));
+            });
+            audio.addEventListener('ended', function() {
+                $wrap.find('.todo-voice-play-btn').html('<i class="fa fa-play"></i>');
+                $wrap.find('.todo-voice-progress-bar').css('width', '0%');
+                var dur = parseInt($wrap.data('duration') || 0, 10);
+                $wrap.find('.todo-voice-time').text(formatDuration(dur));
+            });
+            audio.play().catch(function() {
+                $wrap.find('.todo-voice-play-btn').html('<i class="fa fa-play"></i>');
+                showTodoToast('Unable to play this voice note.', true);
+            });
+        });
+
+        $(document).on('click', '.todo-voice-progress-wrap', function(e) {
+            e.stopPropagation();
+            var $wrap = $(this).closest('.todo-voice-player');
+            if (!activeAudioEl || !activeAudioPlayerWrap || activeAudioPlayerWrap[0] !== $wrap[0]) return;
+            var dur = isFinite(activeAudioEl.duration) && activeAudioEl.duration > 0 ? activeAudioEl.duration : 0;
+            if (dur > 0) {
+                var rect = this.getBoundingClientRect();
+                var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                activeAudioEl.currentTime = ratio * dur;
+            }
+        });
+
+        $(document).on('click', '.todo-voice-player, .todo-att-chip', function(e) {
+            e.stopPropagation();
         });
 
         $('#todoMsCircleAdd, #todoSubmitNewTaskBtn').on('click', function(e) {
@@ -2281,7 +3317,145 @@ html.theme-dark .todo-forward-footer {
             });
         });
 
-        // 6b. Delete Task (Top Mgmt, Admin, Finance only)
+        // 6b. Copy Task Message
+        $(document).on('click', '.todo-copy-btn', function(e) {
+            e.stopPropagation();
+            e.preventDefault();
+            var $card = $(this).closest('.todo-card');
+            var rawTitle = $.trim($card.attr('data-raw-title') || '');
+            var rawDesc = $.trim($card.attr('data-raw-desc') || '');
+            var copyText = rawTitle;
+            if (rawDesc) {
+                copyText = copyText ? (copyText + '\n' + rawDesc) : rawDesc;
+            }
+            if (!copyText) {
+                showTodoToast('Nothing to copy.', true);
+                return;
+            }
+            var finishCopy = function() { showTodoToast('Task message copied!', false); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(copyText).then(finishCopy).catch(function() {
+                    var $tmp = $('<textarea>').val(copyText).css({position:'fixed', left:'-9999px'}).appendTo('body');
+                    $tmp[0].select();
+                    document.execCommand('copy');
+                    $tmp.remove();
+                    finishCopy();
+                });
+            } else {
+                var $tmp = $('<textarea>').val(copyText).css({position:'fixed', left:'-9999px'}).appendTo('body');
+                $tmp[0].select();
+                document.execCommand('copy');
+                $tmp.remove();
+                finishCopy();
+            }
+        });
+
+        // 6c. Edit Task Message
+        var $editingCard = null;
+        function closeEditModal() {
+            $('#todoEditTaskModalBackdrop').removeClass('open');
+            $editingCard = null;
+        }
+        $(document).on('click', '.todo-edit-btn', function(e) {
+            e.stopPropagation();
+            e.preventDefault();
+            var $btn = $(this);
+            $editingCard = $btn.closest('.todo-card');
+            var taskId = $btn.data('task-id') || $editingCard.data('task-id');
+            if (!taskId) return;
+            var curTitle = $editingCard.attr('data-raw-title') || '';
+            var curDesc = $editingCard.attr('data-raw-desc') || '';
+            $('#todoEditTaskId').val(taskId);
+            $('#todoEditTitleInput').val(curTitle);
+            $('#todoEditDescInput').val(curDesc);
+            $('#todoEditTaskModalBackdrop').addClass('open');
+            setTimeout(function() { $('#todoEditTitleInput').focus(); }, 40);
+        });
+        $('#todoEditModalCloseBtn, #todoEditCancelBtn').on('click', closeEditModal);
+        $('#todoEditTaskModalBackdrop').on('click', function(e) {
+            if (e.target === this) closeEditModal();
+        });
+        $('#todoEditTaskForm').on('submit', function(e) {
+            e.preventDefault();
+            var taskId = $('#todoEditTaskId').val();
+            var newTitle = $.trim($('#todoEditTitleInput').val());
+            var newDesc = $.trim($('#todoEditDescInput').val());
+            var hasMedia = $editingCard && $editingCard.attr('data-has-media') === '1';
+            if (!newTitle && !newDesc && !hasMedia) {
+                showTodoToast('Task message cannot be empty.', true);
+                return;
+            }
+            var $saveBtn = $('#todoEditSaveBtn').prop('disabled', true).text('Saving...');
+            $.ajax({
+                url: 'task_actions.php?action=edit_task',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    action: 'edit_task',
+                    task_id: taskId,
+                    title: newTitle,
+                    description: newDesc
+                },
+                success: function(resp) {
+                    $saveBtn.prop('disabled', false).text('Save Changes');
+                    if (resp && resp.success && resp.task) {
+                        var t = resp.task;
+                        if ($editingCard && $editingCard.length) {
+                            var updatedTitle = $.trim(t.title || '');
+                            var updatedDesc = $.trim(t.description || '');
+                            $editingCard.attr('data-raw-title', updatedTitle);
+                            $editingCard.attr('data-raw-desc', updatedDesc);
+                            var isSelf = ($editingCard.attr('data-self') === '1');
+                            var selfTag = isSelf ? '<span class="todo-self-tag" title="Self Assigned Task">Self</span>' : '';
+                            var $content = $editingCard.find('.todo-content');
+                            var $mediaRow = $content.find('.todo-task-media-row');
+                            var $wrap = $content.find('.todo-task-title-wrap');
+                            if (updatedTitle || updatedDesc) {
+                                if ($wrap.length === 0) {
+                                    $wrap = $('<div class="todo-task-title-wrap"><p class="todo-task-title is-clamped"></p><button type="button" class="todo-read-more-btn" style="display:none;">Read more</button></div>');
+                                    $content.prepend($wrap);
+                                }
+                                $wrap.find('.todo-task-title').html($('<div>').text(updatedTitle).html() + selfTag);
+                                $wrap.find('.todo-task-desc').remove();
+                                if (updatedDesc) {
+                                    $wrap.find('.todo-task-title').after('<p class="todo-task-desc">' + $('<div>').text(updatedDesc).html() + '</p>');
+                                }
+                                $mediaRow.removeClass('is-first');
+                                $mediaRow.find('.todo-self-tag').remove();
+                                $editingCard.find('.todo-copy-btn').show();
+                                refreshReadMoreButtons($editingCard);
+                            } else {
+                                $wrap.remove();
+                                $mediaRow.addClass('is-first');
+                                if (isSelf && $mediaRow.find('.todo-self-tag').length === 0) {
+                                    $mediaRow.append(selfTag);
+                                }
+                                $editingCard.find('.todo-copy-btn').hide();
+                            }
+                            var eName = $('<div>').text(t.edited_by_name || 'Management').html();
+                            var eDt = t.edited_at_formatted ? $('<div>').text(t.edited_at_formatted).html() : '';
+                            var editedHtml = '<div class="todo-edited-info"><i class="fa fa-pencil"></i> <strong>Edited</strong> &bull; Edited by <strong>' + eName + '</strong>' + (eDt ? ' &bull; ' + eDt : '') + '</div>';
+                            $content.find('.todo-edited-info').remove();
+                            if ($mediaRow.length) {
+                                $mediaRow.after(editedHtml);
+                            } else {
+                                $content.find('.todo-meta-row').before(editedHtml);
+                            }
+                        }
+                        closeEditModal();
+                        showTodoToast('Task updated successfully.', false);
+                    } else {
+                        showTodoToast((resp && resp.error) ? resp.error : 'Failed to update task.', true);
+                    }
+                },
+                error: function() {
+                    $saveBtn.prop('disabled', false).text('Save Changes');
+                    showTodoToast('Error communicating with server.', true);
+                }
+            });
+        });
+
+        // 6d. Delete Task (Top Mgmt, Admin, Finance only)
         $(document).on('click', '.todo-delete-btn', function(e) {
             e.stopPropagation();
             e.preventDefault();
@@ -2324,7 +3498,10 @@ html.theme-dark .todo-forward-footer {
 
         // 7. Single Accordion Behavior (Click on card)
         $(document).on('click', '.todo-card', function(e) {
-            if ($(e.target).closest('.todo-check-circle, .todo-star-icon, .todo-delete-btn, button, input, label').length > 0) {
+            if (window.getSelection && $.trim(window.getSelection().toString()).length > 0) {
+                return;
+            }
+            if ($(e.target).closest('.todo-check-circle, .todo-star-icon, .todo-copy-btn, .todo-edit-btn, .todo-delete-btn, .todo-read-more-btn, .todo-voice-player, .todo-att-chip, a, button, input, label').length > 0) {
                 return;
             }
 

@@ -5,7 +5,7 @@ require_once __DIR__ . '/../helpers/auth_middleware.php';
 
 $user = requireAuth($db);
 $userId = (int)$user['user_id'];
-$systemCode = $user['system_code'] ?? 'AITF_MAIN';
+$systemCode = $user['system_code'] ?? 'VARKLY';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonResponse(false, "Method not allowed", [], 405);
@@ -27,7 +27,7 @@ try {
     $db->exec("CREATE TABLE IF NOT EXISTS `aitf_user_devices` (
         `id` INT AUTO_INCREMENT PRIMARY KEY,
         `user_id` INT NOT NULL,
-        `system_code` VARCHAR(50) DEFAULT 'AITF_MAIN',
+        `system_code` VARCHAR(50) DEFAULT 'VARKLY',
         `fcm_token` VARCHAR(500) NOT NULL,
         `device_model` VARCHAR(100) NULL,
         `os_version` VARCHAR(50) NULL,

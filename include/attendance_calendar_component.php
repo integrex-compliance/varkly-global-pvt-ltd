@@ -17,9 +17,19 @@ if (!isset($targetAttendanceRole)) {
 }
 
 require_once __DIR__ . '/attendance_deviation_lib.php';
+require_once __DIR__ . '/hrms.php';
+require_once __DIR__ . '/../api/v1/helpers/incomplete_attendance.php';
 $dbDeviationsMap = [];
-if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
-    $dbDeviationsMap = aitf_get_user_deviations_map($db, $targetAttendanceUid);
+$attendanceWeekoffDay = 0;
+$attendanceDayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+$canResolveIncompleteWeb = canResolveIncompleteAttendance($_SESSION['role'] ?? '');
+$initialMonthHolidays = [];
+if (isset($db) && $db instanceof PDO) {
+    $attendanceWeekoffDay = hrms_weekoff_day($db);
+    $initialMonthHolidays = hrms_month_holidays($db, (int)date('Y'), (int)date('n'));
+    if (!empty($targetAttendanceUid)) {
+        $dbDeviationsMap = aitf_get_user_deviations_map($db, $targetAttendanceUid);
+    }
 }
 ?>
  
@@ -175,6 +185,8 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
 .att-dot-late { background: #d97706; }
 .att-dot-halfday { background: #ea580c; }
 .att-dot-leave { background: #7c3aed; }
+.att-dot-incomplete { background: #e11d48; }
+.att-dot-absent { background: #991b1b; }
 .att-dot-weekend { background: #94a3b8; }
 .att-dot-today { background: #2563eb; }
 
@@ -372,6 +384,40 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
     border: 1px solid #e9d5ff;
 }
 
+.att-pill-incomplete {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+}
+
+.att-pill-absent {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.att-incomplete-subline {
+    display: block;
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 500;
+    color: #be123c;
+    line-height: 1.15;
+}
+
+.att-approval-subline {
+    display: block;
+    margin-top: 3px;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #1d4ed8;
+    text-decoration: underline;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 /* Deviation Badges on Calendar */
 .att-dev-pill {
     font-size: 9.5px;
@@ -521,6 +567,12 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
 .att-summary-item-line.line-leave {
     border-left-color: #7c3aed;
 }
+.att-summary-item-line.line-incomplete {
+    border-left-color: #e11d48;
+}
+.att-summary-item-line.line-absent {
+    border-left-color: #991b1b;
+}
 .att-summary-item-line.line-present {
     border-left-color: #10b981;
 }
@@ -572,6 +624,8 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
 .icon-late { background: #fef3c7; color: #b45309; }
 .icon-halfday { background: #ffedd5; color: #c2410c; }
 .icon-leave { background: #f3e8ff; color: #7c3aed; }
+.icon-incomplete { background: #ffe4e6; color: #be123c; }
+.icon-absent { background: #fee2e2; color: #991b1b; }
 .icon-present { background: #dcfce7; color: #15803d; }
 .icon-working { background: #eff6ff; color: #2563eb; }
 .icon-deviation { background: #eef2ff; color: #4f46e5; }
@@ -593,6 +647,8 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
 .badge-late { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
 .badge-halfday { background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
 .badge-leave { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+.badge-incomplete { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
+.badge-absent { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 .badge-present { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
 .badge-working { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
 .badge-deviation { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
@@ -1038,7 +1094,13 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
             <span class="att-dot att-dot-leave"></span> Leave
         </div>
         <div class="att-legend-item">
-            <span class="att-dot att-dot-weekend"></span> Weekend (Sunday)
+            <span class="att-dot att-dot-incomplete"></span> Incomplete Day
+        </div>
+        <div class="att-legend-item">
+            <span class="att-dot att-dot-absent"></span> Absent
+        </div>
+        <div class="att-legend-item">
+            <span class="att-dot att-dot-weekend"></span> Weekoff (<span id="attLegendWeekoff"><?php echo htmlspecialchars($attendanceDayNames[$attendanceWeekoffDay]); ?></span>)
         </div>
         <div class="att-legend-item">
             <span class="att-dot att-dot-today"></span> Today
@@ -1049,13 +1111,9 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
     <div class="att-calendar-grid-wrap">
         <!-- Weekday Headers (Sun to Sat) -->
         <div class="att-weekdays-row">
-            <div class="att-weekday-cell is-sun">Sun</div>
-            <div class="att-weekday-cell">Mon</div>
-            <div class="att-weekday-cell">Tue</div>
-            <div class="att-weekday-cell">Wed</div>
-            <div class="att-weekday-cell">Thu</div>
-            <div class="att-weekday-cell">Fri</div>
-            <div class="att-weekday-cell">Sat</div>
+            <?php foreach ($attendanceDayNames as $dayIndex => $dayName): ?>
+                <div class="att-weekday-cell <?php echo $dayIndex === $attendanceWeekoffDay ? 'is-sun is-weekoff' : ''; ?>" data-weekday-idx="<?php echo $dayIndex; ?>"><?php echo substr($dayName, 0, 3); ?></div>
+            <?php endforeach; ?>
         </div>
 
         <!-- Dynamic Days Grid (Rendered by JS) -->
@@ -1136,6 +1194,38 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
                 <div class="att-card-body" id="sumLeaveDetails" style="display: none;">
                     <!-- Expanded breakdown rendered by JS -->
                 </div>
+            </div>
+
+            <!-- 3b. Incomplete Day Line / Card -->
+            <div class="att-summary-item-line line-incomplete" id="attCardIncomplete">
+                <div class="att-card-header" role="button" tabindex="0" title="Click to view/hide Incomplete Day breakdown">
+                    <div class="att-line-head">
+                        <span class="att-row-icon-wrap icon-incomplete"><i class="fa fa-exclamation-triangle"></i></span>
+                        <span class="att-line-label">Incomplete Day</span>
+                        <span class="att-count-badge badge-incomplete" id="sumIncompleteCount">0</span>
+                    </div>
+                    <div class="att-card-action">
+                        <span class="att-action-hint" id="sumIncompleteActionHint">0 recorded</span>
+                        <i class="fa fa-chevron-down att-chevron"></i>
+                    </div>
+                </div>
+                <div class="att-card-body" id="sumIncompleteDetails" style="display: none;"></div>
+            </div>
+
+            <!-- 3c. Absent Line / Card -->
+            <div class="att-summary-item-line line-absent" id="attCardAbsent">
+                <div class="att-card-header" role="button" tabindex="0" title="Click to view/hide Absent breakdown">
+                    <div class="att-line-head">
+                        <span class="att-row-icon-wrap icon-absent"><i class="fa fa-times-circle"></i></span>
+                        <span class="att-line-label">Absent</span>
+                        <span class="att-count-badge badge-absent" id="sumAbsentCount">0</span>
+                    </div>
+                    <div class="att-card-action">
+                        <span class="att-action-hint" id="sumAbsentActionHint">0 recorded</span>
+                        <i class="fa fa-chevron-down att-chevron"></i>
+                    </div>
+                </div>
+                <div class="att-card-body" id="sumAbsentDetails" style="display: none;"></div>
             </div>
 
             <!-- 4. Present Line / Card -->
@@ -1275,10 +1365,32 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
                         </div>
                     </div>
 
-                    <!-- Sign Out Pending Notice -->
-                    <div id="modalOutPendingBox" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; display: none; align-items: center; gap: 8px; font-size: 12px; color: #64748b;">
+                <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; display: none; align-items: center; gap: 8px; font-size: 12px; color: #64748b;" id="modalOutPendingBox">
                         <i class="fa fa-hourglass-half" style="color: #d97706; font-size: 14px;"></i>
                         <span><strong>Sign Out Pending:</strong> Not signed out yet for this shift.</span>
+                    </div>
+
+                    <!-- Incomplete Day & Management Resolution Controls -->
+                    <div id="modalIncompleteAlert" style="display: none; margin-top: 8px; margin-bottom: 12px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 8px; padding: 12px;">
+                        <div style="font-size: 12.5px; font-weight: 700; color: #be123c;">
+                            <i class="fa fa-exclamation-triangle"></i> Incomplete day (due to no punch out of the day)
+                        </div>
+                        <?php if ($canResolveIncompleteWeb): ?>
+                        <div id="modalIncompleteActions" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #fda4af;">
+                            <div style="font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 6px;">Update status (Management / Finance):</div>
+                            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                <button type="button" class="btn btn-xs att-resolve-incomplete-btn" data-status="halfday" style="background: #ea580c; color: #fff; font-weight: 700; padding: 5px 10px; border-radius: 6px;">Mark Half Day</button>
+                                <button type="button" class="btn btn-xs att-resolve-incomplete-btn" data-status="absent" style="background: #dc2626; color: #fff; font-weight: 700; padding: 5px 10px; border-radius: 6px;">Mark Absent</button>
+                                <button type="button" class="btn btn-xs att-resolve-incomplete-btn" data-status="present" style="background: #10b981; color: #fff; font-weight: 700; padding: 5px 10px; border-radius: 6px;">Mark Present</button>
+                            </div>
+                            <div id="modalIncompleteActionMsg" style="margin-top: 6px; font-size: 11.5px; display: none;"></div>
+                        </div>
+                        <?php endif; ?>
+                    </div>
+
+                    <div id="modalManagementResolutionBox" style="display: none; margin-top: 8px; margin-bottom: 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px;">
+                        <div id="modalManagementResolutionText" style="font-size: 12.5px; font-weight: 700; color: #1e3a8a;"></div>
+                        <div id="modalManagementApprovalSub" style="margin-top: 4px; font-size: 11px; font-weight: 600; color: #2563eb; text-decoration: underline;">with management approval</div>
                     </div>
 
                     <!-- Empty Day Notice -->
@@ -1374,11 +1486,9 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
     $dbAttendanceMap = [];
     if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
         try {
+            $todayStrInit = date('Y-m-d');
             $attStmt = $db->prepare("
-                SELECT attendance_date, status, in_time, out_time, total_working_hours, remarks, 
-                       punch_in_selfie_url, punch_out_selfie_url, 
-                       in_address, in_latitude, in_longitude, 
-                       out_address, out_latitude, out_longitude 
+                SELECT *
                 FROM aitf_attendance 
                 WHERE user_id = :uid 
                   AND attendance_date >= DATE_SUB(CURDATE(), INTERVAL 120 DAY)
@@ -1388,41 +1498,91 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
             $rawRecords = $attStmt->fetchAll(PDO::FETCH_ASSOC);
             foreach ($rawRecords as $r) {
                 $d = $r['attendance_date'];
-                // Robust location address fallbacks
-                $inAddr = trim($r['in_address'] ?? '');
-                if ($inAddr === '' && !empty($r['in_latitude']) && !empty($r['in_longitude'])) {
-                    $inAddr = $r['in_latitude'] . ', ' . $r['in_longitude'];
-                }
-                $outAddr = trim($r['out_address'] ?? '');
-                if ($outAddr === '' && !empty($r['out_latitude']) && !empty($r['out_longitude'])) {
-                    $outAddr = $r['out_latitude'] . ', ' . $r['out_longitude'];
-                }
-                $dbAttendanceMap[$d] = [
-                    'status' => $r['status'],
-                    'label' => ($r['status'] === 'late') ? 'Late Login' : (($r['status'] === 'halfday') ? 'Half Day' : ucfirst($r['status'])),
-                    'inTime' => !empty($r['in_time']) ? date('h:i A', strtotime($r['in_time'])) : '--:--',
-                    'outTime' => !empty($r['out_time']) ? date('h:i A', strtotime($r['out_time'])) : '--:--',
-                    'workingHours' => !empty($r['total_working_hours']) ? (float)$r['total_working_hours'] : 0,
-                    'note' => $r['remarks'] ?? '',
-                    'selfieUrl' => $r['punch_in_selfie_url'] ?? '',
-                    'punchInSelfieUrl' => $r['punch_in_selfie_url'] ?? '',
-                    'punchOutSelfieUrl' => $r['punch_out_selfie_url'] ?? '',
-                    'inAddress' => $inAddr,
-                    'inLat' => $r['in_latitude'] !== null ? (float)$r['in_latitude'] : null,
-                    'inLng' => $r['in_longitude'] !== null ? (float)$r['in_longitude'] : null,
-                    'outAddress' => $outAddr,
-                    'outLat' => $r['out_latitude'] !== null ? (float)$r['out_latitude'] : null,
-                    'outLng' => $r['out_longitude'] !== null ? (float)$r['out_longitude'] : null
-                ];
+                $dbAttendanceMap[$d] = formatAttendanceCalendarRecord($r, $todayStrInit, $targetAttendanceName ?? '');
             }
         } catch (Exception $e) {
             error_log("Error loading attendance map: " . $e->getMessage());
+        }
+    }
+    foreach ($initialMonthHolidays as $hDate => $hName) {
+        if (!isset($dbAttendanceMap[$hDate])) {
+            $dbAttendanceMap[$hDate] = [
+                'status' => 'holiday',
+                'label' => 'Holiday',
+                'inTime' => '--:--',
+                'outTime' => '--:--',
+                'workingHours' => 0,
+                'note' => 'Paid Holiday: ' . $hName,
+                'holidayName' => $hName,
+                'inAddress' => '',
+                'inLat' => null,
+                'inLng' => null,
+                'outAddress' => '',
+                'outLat' => null,
+                'outLng' => null,
+                'selfieUrl' => '',
+                'punchInSelfieUrl' => '',
+                'punchOutSelfieUrl' => '',
+                'isIncomplete' => false,
+                'incompleteNote' => '',
+                'withManagementApproval' => false,
+                'resolutionMessage' => '',
+                'resolvedByName' => '',
+                'resolvedAt' => '',
+            ];
         }
     }
 ?>
     window.AITF_ATTENDANCE_CACHE = <?php echo json_encode($dbAttendanceMap, JSON_UNESCAPED_SLASHES); ?> || {};
     window.AITF_DEVIATIONS_CACHE = <?php echo json_encode($dbDeviationsMap, JSON_UNESCAPED_SLASHES); ?> || {};
     var targetAttendanceUid = <?php echo (int)$targetAttendanceUid; ?>;
+    var weekoffDay = <?php echo (int)$attendanceWeekoffDay; ?>;
+
+    function syncWeekoffHeaderUi() {
+        $('#attLegendWeekoff').text(dayNames[weekoffDay] || 'Sunday');
+        $('.att-weekday-cell').each(function() {
+            var idx = parseInt($(this).attr('data-weekday-idx'), 10);
+            $(this).toggleClass('is-sun is-weekoff', idx === weekoffDay);
+        });
+    }
+
+    function fetchMonthAttendance(year, month) {
+        if (!targetAttendanceUid) {
+            renderCalendar(year, month);
+            return;
+        }
+        $.ajax({
+            url: 'attendance_action.php',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                action: 'fetch_month',
+                user_id: targetAttendanceUid,
+                year: year,
+                month: month + 1
+            },
+            success: function(resp) {
+                if (resp && resp.success) {
+                    if (typeof resp.weekoff_day !== 'undefined') {
+                        weekoffDay = parseInt(resp.weekoff_day, 10) || 0;
+                        syncWeekoffHeaderUi();
+                    }
+                    if (resp.records && typeof resp.records === 'object') {
+                        Object.keys(resp.records).forEach(function(k) {
+                            window.AITF_ATTENDANCE_CACHE[k] = resp.records[k];
+                        });
+                    }
+                    if (resp.deviations && typeof resp.deviations === 'object') {
+                        window.AITF_DEVIATIONS_CACHE = resp.deviations;
+                    }
+                }
+                renderCalendar(year, month);
+            },
+            error: function() {
+                renderCalendar(year, month);
+            }
+        });
+    }
 
     // Render Calendar Grid
     function renderCalendar(year, month) {
@@ -1457,7 +1617,7 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
         for (var day = 1; day <= daysInCurrentMonth; day++) {
             var dateObj = new Date(year, month, day);
             var dayOfWeek = dateObj.getDay();
-            var isSunday = (dayOfWeek === 0);
+            var isSunday = (dayOfWeek === weekoffDay);
             var isToday = (year === today.getFullYear() && month === today.getMonth() && day === today.getDate());
 
             var dateStr = year + '-' + padZero(month + 1) + '-' + padZero(day);
@@ -1470,7 +1630,7 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
             if (isToday) {
                 badgeTag = '<span class="att-day-badge-tag att-tag-today">Today</span>';
             } else if (isSunday) {
-                badgeTag = '<span class="att-day-badge-tag att-tag-weekend">Weekend</span>';
+                badgeTag = '<span class="att-day-badge-tag att-tag-weekend">Weekoff</span>';
             }
 
             // Attendance pill status
@@ -1486,9 +1646,19 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
                     statusHtml = '<span class="att-pill-status att-pill-halfday"><i class="fa fa-hourglass-half"></i> Half Day</span>';
                 } else if (record.status === 'leave') {
                     statusHtml = '<span class="att-pill-status att-pill-leave"><i class="fa fa-calendar-minus-o"></i> Leave</span>';
+                } else if (record.status === 'holiday') {
+                    statusHtml = '<span class="att-pill-status att-pill-off"><i class="fa fa-star"></i> ' + escapeHtml(record.holidayName || 'Holiday') + '</span>';
+                } else if (record.status === 'incomplete') {
+                    statusHtml = '<span class="att-pill-status att-pill-incomplete"><i class="fa fa-exclamation-triangle"></i> Incomplete Day</span>' +
+                        '<span class="att-incomplete-subline">due to no punch out</span>';
+                } else if (record.status === 'absent') {
+                    statusHtml = '<span class="att-pill-status att-pill-absent"><i class="fa fa-times-circle"></i> Absent</span>';
+                }
+                if (record.withManagementApproval) {
+                    statusHtml += '<span class="att-approval-subline">with management approval</span>';
                 }
             } else if (isSunday) {
-                statusHtml = '<span class="att-pill-status att-pill-off"><i class="fa fa-coffee"></i> Off</span>';
+                statusHtml = '<span class="att-pill-status att-pill-off"><i class="fa fa-coffee"></i> Weekoff</span>';
             } else {
                 statusHtml = '<span class="att-pill-status att-pill-empty"><i class="fa fa-circle-o"></i> Not Marked</span>';
             }
@@ -1579,27 +1749,29 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
         var d = parseInt(dParts[2], 10);
         var dObj = new Date(y, m, d);
         var dayName = dayNames[dObj.getDay()];
-        var isSun = (dObj.getDay() === 0);
+        var isSun = (dObj.getDay() === weekoffDay);
 
         $('#attDayDetailModal').data('active-date', dateStr);
         var formattedDate = dayName + ', ' + d + ' ' + monthNames[m] + ' ' + y;
         $('#modalAttFullDate').text(formattedDate);
 
         if (isSun) {
-            $('#modalAttDayType').text('Weekend (Sunday - Official Off)');
+            $('#modalAttDayType').text('Weekly Off (' + dayName + ' - Official Off)');
             var rec = window.AITF_ATTENDANCE_CACHE[dateStr] || null;
             if (rec) {
                 updateModalStatusBadge(dateStr);
             } else {
-                $('#modalAttStatusBadge').html('<span class="att-pill-status att-pill-off" style="font-size: 12px; padding: 4px 10px;"><i class="fa fa-coffee"></i> Weekend / Off</span>');
+                $('#modalAttStatusBadge').html('<span class="att-pill-status att-pill-off" style="font-size: 12px; padding: 4px 10px;"><i class="fa fa-coffee"></i> Weekoff</span>');
                 $('#modalPunchInVal').text('--:--');
                 $('#modalPunchOutVal').text('--:--');
-                $('#modalPunchNoteVal').text('Weekly Off (Sunday)');
+                $('#modalPunchNoteVal').text('Weekly Off (' + dayName + ')');
                 $('#modalAttHoursRow').hide();
                 $('#modalInLocationBox').hide();
                 $('#modalOutLocationBox').hide();
                 $('#modalOutPendingBox').hide();
-                $('#modalNoPunchText').text('Weekly Off (Sunday) - Official holiday.');
+                $('#modalIncompleteAlert').hide();
+                $('#modalManagementResolutionBox').hide();
+                $('#modalNoPunchText').text('Weekly Off (' + dayName + ') - Official holiday.');
                 $('#modalNoPunchBox').show();
             }
         } else {
@@ -1699,6 +1871,8 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
         var lateList = [];
         var halfDayList = [];
         var leaveList = [];
+        var incompleteList = [];
+        var absentList = [];
         var presentList = [];
         var deviationUsedList = [];
         var totalSundays = 0;
@@ -1706,7 +1880,7 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
 
         for (var d = 1; d <= daysInCurrentMonth; d++) {
             var dateObj = new Date(year, month, d);
-            var isSun = (dateObj.getDay() === 0);
+            var isSun = (dateObj.getDay() === weekoffDay);
             var dateStr = year + '-' + padZero(month + 1) + '-' + padZero(d);
 
             if (isSun) {
@@ -1714,7 +1888,7 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
                 sundayList.push({
                     dateStr: dateStr,
                     dayNum: d,
-                    dayLabel: 'Sun, ' + d + ' ' + monthNames[month].substring(0, 3)
+                    dayLabel: dayNames[dateObj.getDay()].substring(0, 3) + ', ' + d + ' ' + monthNames[month].substring(0, 3)
                 });
             }
 
@@ -1759,6 +1933,7 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
                         inTime: rec.inTime || '--:--',
                         outTime: rec.outTime || '--:--',
                         note: rec.note || 'Half day shift',
+                        withApproval: !!rec.withManagementApproval,
                         inAddress: rec.inAddress || '',
                         outAddress: rec.outAddress || '',
                         selfieUrl: rec.selfieUrl || ''
@@ -1770,6 +1945,22 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
                         shortLabel: shortLabel,
                         note: rec.note || 'Leave'
                     });
+                } else if (rec.status === 'incomplete') {
+                    incompleteList.push({
+                        dateStr: dateStr,
+                        dayLabel: dayLabel,
+                        shortLabel: shortLabel,
+                        inTime: rec.inTime || '--:--',
+                        note: rec.incompleteNote || 'Incomplete day (due to no punch out of the day)'
+                    });
+                } else if (rec.status === 'absent') {
+                    absentList.push({
+                        dateStr: dateStr,
+                        dayLabel: dayLabel,
+                        shortLabel: shortLabel,
+                        note: rec.note || 'Absent',
+                        withApproval: !!rec.withManagementApproval
+                    });
                 } else if (rec.status === 'present') {
                     presentList.push({
                         dateStr: dateStr,
@@ -1778,6 +1969,7 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
                         inTime: rec.inTime || '--:--',
                         outTime: rec.outTime || '--:--',
                         note: rec.note || 'Full day attendance',
+                        withApproval: !!rec.withManagementApproval,
                         inAddress: rec.inAddress || '',
                         outAddress: rec.outAddress || ''
                     });
@@ -1907,6 +2099,38 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
             $('#sumLeaveDetails').html(leaveHtml);
         }
 
+        // 3b. Incomplete Day Line / Card
+        $('#sumIncompleteCount').text(incompleteList.length);
+        if (incompleteList.length === 0) {
+            $('#sumIncompleteActionHint').html('<span class="hint-muted">0 recorded</span>');
+            $('#sumIncompleteDetails').html('<div class="att-empty-state-box"><i class="fa fa-check-circle" style="color: #16a34a; font-size: 16px;"></i> <span>No incomplete days recorded for <strong>' + monthNames[month] + ' ' + year + '</strong>.</span></div>');
+        } else {
+            $('#sumIncompleteActionHint').html('<span class="hint-active"><i class="fa fa-exclamation-triangle" style="color: #e11d48;"></i> ' + incompleteList.length + ' pending &bull; Click to view</span>');
+            var incHtml = '<div class="att-detail-list">';
+            for (var ii = 0; ii < incompleteList.length; ii++) {
+                var iItem = incompleteList[ii];
+                incHtml += '<div class="att-detail-item"><div class="att-detail-item-left"><span class="att-detail-date-badge"><i class="fa fa-exclamation-triangle" style="color:#e11d48;"></i> ' + iItem.dayLabel + '</span><span class="att-detail-note">In: <strong>' + iItem.inTime + '</strong> &mdash; ' + escapeHtml(iItem.note) + '</span></div><div class="att-detail-item-right"><button type="button" class="btn att-btn-view-day" data-date="' + iItem.dateStr + '"><i class="fa fa-calendar"></i> View Day</button></div></div>';
+            }
+            incHtml += '</div>';
+            $('#sumIncompleteDetails').html(incHtml);
+        }
+
+        // 3c. Absent Line / Card
+        $('#sumAbsentCount').text(absentList.length);
+        if (absentList.length === 0) {
+            $('#sumAbsentActionHint').html('<span class="hint-muted">0 recorded</span>');
+            $('#sumAbsentDetails').html('<div class="att-empty-state-box"><i class="fa fa-check-circle" style="color: #16a34a; font-size: 16px;"></i> <span>No absent days recorded for <strong>' + monthNames[month] + ' ' + year + '</strong>.</span></div>');
+        } else {
+            $('#sumAbsentActionHint').html('<span class="hint-active"><i class="fa fa-times-circle" style="color: #991b1b;"></i> ' + absentList.length + ' recorded &bull; Click to view</span>');
+            var absHtml = '<div class="att-detail-list">';
+            for (var ai = 0; ai < absentList.length; ai++) {
+                var aItem = absentList[ai];
+                absHtml += '<div class="att-detail-item"><div class="att-detail-item-left"><span class="att-detail-date-badge"><i class="fa fa-times-circle" style="color:#991b1b;"></i> ' + aItem.dayLabel + '</span><span class="att-detail-note">' + escapeHtml(aItem.note) + (aItem.withApproval ? ' (with management approval)' : '') + '</span></div><div class="att-detail-item-right"><button type="button" class="btn att-btn-view-day" data-date="' + aItem.dateStr + '"><i class="fa fa-calendar"></i> View Day</button></div></div>';
+            }
+            absHtml += '</div>';
+            $('#sumAbsentDetails').html(absHtml);
+        }
+
         // 4. Present Line / Card
         $('#sumPresentCount').text(presentList.length + ' Days');
         if (presentList.length === 0) {
@@ -2017,9 +2241,32 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
             } else if (rec.status === 'leave') {
                 $('#modalAttStatusBadge').html('<span class="att-pill-status att-pill-leave" style="font-size: 12px; padding: 4px 10px;"><i class="fa fa-calendar-minus-o"></i> Leave</span>');
             } else if (rec.status === 'holiday') {
-                $('#modalAttStatusBadge').html('<span class="att-pill-status att-pill-off" style="font-size: 12px; padding: 4px 10px;"><i class="fa fa-star"></i> Holiday</span>');
+                $('#modalAttStatusBadge').html('<span class="att-pill-status att-pill-off" style="font-size: 12px; padding: 4px 10px;"><i class="fa fa-star"></i> ' + escapeHtml(rec.holidayName || 'Holiday') + '</span>');
+            } else if (rec.status === 'incomplete') {
+                $('#modalAttStatusBadge').html('<span class="att-pill-status att-pill-incomplete" style="font-size: 12px; padding: 4px 10px;"><i class="fa fa-exclamation-triangle"></i> Incomplete Day</span>');
+            } else if (rec.status === 'absent') {
+                $('#modalAttStatusBadge').html('<span class="att-pill-status att-pill-absent" style="font-size: 12px; padding: 4px 10px;"><i class="fa fa-times-circle"></i> Absent</span>');
             } else {
                 $('#modalAttStatusBadge').html('<span class="att-pill-status att-pill-empty" style="font-size: 12px; padding: 4px 10px;">' + escapeHtml(rec.label || 'Marked') + '</span>');
+            }
+
+            if (rec.isIncomplete) {
+                $('#modalIncompleteActionMsg').hide().text('');
+                $('#modalIncompleteAlert').show();
+            } else {
+                $('#modalIncompleteAlert').hide();
+            }
+
+            if (rec.withManagementApproval && rec.resolutionMessage) {
+                $('#modalManagementResolutionText').text(rec.resolutionMessage);
+                var subTxt = 'with management approval';
+                if (rec.resolvedByName) {
+                    subTxt += ' (' + rec.resolvedByName + (rec.resolvedAt ? ' • ' + rec.resolvedAt : '') + ')';
+                }
+                $('#modalManagementApprovalSub').text(subTxt);
+                $('#modalManagementResolutionBox').show();
+            } else {
+                $('#modalManagementResolutionBox').hide();
             }
 
             var inTimeVal = (rec.inTime && rec.inTime !== '--') ? rec.inTime : '--:--';
@@ -2083,18 +2330,22 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
             $('#modalInLocationBox').hide();
             $('#modalOutLocationBox').hide();
             $('#modalOutPendingBox').hide();
+            $('#modalIncompleteAlert').hide();
+            $('#modalManagementResolutionBox').hide();
             $('#modalNoPunchText').text('No punch activity recorded for this date.');
             $('#modalNoPunchBox').show();
         }
     }
 
     window.refreshAttendanceCalendar = function() {
-        renderCalendar(viewedYear, viewedMonth);
+        fetchMonthAttendance(viewedYear, viewedMonth);
     };
 
     // Initialize calendar on page load
     $(document).ready(function() {
+        syncWeekoffHeaderUi();
         renderCalendar(viewedYear, viewedMonth);
+        fetchMonthAttendance(viewedYear, viewedMonth);
 
         // Previous Month
         $('#attBtnPrev').on('click', function(e) {
@@ -2104,7 +2355,7 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
                 viewedMonth = 11;
                 viewedYear--;
             }
-            renderCalendar(viewedYear, viewedMonth);
+            fetchMonthAttendance(viewedYear, viewedMonth);
         });
 
         // Next Month
@@ -2115,7 +2366,7 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
                 viewedMonth = 0;
                 viewedYear++;
             }
-            renderCalendar(viewedYear, viewedMonth);
+            fetchMonthAttendance(viewedYear, viewedMonth);
         });
 
         // Today
@@ -2123,18 +2374,55 @@ if (isset($db) && $db instanceof PDO && !empty($targetAttendanceUid)) {
             e.preventDefault();
             viewedYear = today.getFullYear();
             viewedMonth = today.getMonth();
-            renderCalendar(viewedYear, viewedMonth);
+            fetchMonthAttendance(viewedYear, viewedMonth);
         });
 
         // Jump selectors
         $('#attSelectMonth').on('change', function() {
             viewedMonth = parseInt($(this).val(), 10);
-            renderCalendar(viewedYear, viewedMonth);
+            fetchMonthAttendance(viewedYear, viewedMonth);
         });
 
         $('#attSelectYear').on('change', function() {
             viewedYear = parseInt($(this).val(), 10);
-            renderCalendar(viewedYear, viewedMonth);
+            fetchMonthAttendance(viewedYear, viewedMonth);
+        });
+
+        $(document).on('click', '.att-resolve-incomplete-btn', function(e) {
+            e.preventDefault();
+            var $btn = $(this);
+            var status = $btn.data('status');
+            var dateStr = $('#attDayDetailModal').data('active-date');
+            if (!dateStr || !status) return;
+            var $btns = $('.att-resolve-incomplete-btn').prop('disabled', true);
+            $('#modalIncompleteActionMsg').hide().text('');
+            $.ajax({
+                url: 'attendance_action.php',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    action: 'resolve_incomplete',
+                    user_id: targetAttendanceUid,
+                    attendance_date: dateStr,
+                    status: status
+                },
+                success: function(resp) {
+                    $btns.prop('disabled', false);
+                    if (resp && resp.success && resp.record) {
+                        window.AITF_ATTENDANCE_CACHE[dateStr] = resp.record;
+                        renderCalendar(viewedYear, viewedMonth);
+                        updateModalStatusBadge(dateStr);
+                        if (window.QMS_PAYROLL_RELOAD) window.QMS_PAYROLL_RELOAD();
+                    } else {
+                        $('#modalIncompleteActionMsg').css('color', '#b91c1c').text((resp && resp.error) || 'Failed to update status.').show();
+                    }
+                },
+                error: function(xhr) {
+                    $btns.prop('disabled', false);
+                    var msg = (xhr && xhr.responseJSON && xhr.responseJSON.error) ? xhr.responseJSON.error : 'Unable to update attendance day.';
+                    $('#modalIncompleteActionMsg').css('color', '#b91c1c').text(msg).show();
+                }
+            });
         });
 
         // Day cell click: Open Modal

@@ -37,7 +37,7 @@ function requireAuth($db) {
     $user['system_code'] = $token['system_code'];
     $user['principal_type'] = $token['principal_type'];
     requireEmployeeAccount($user);
-    $stmt = $db->prepare('UPDATE aitf_mobile_tokens SET last_used_at = UTC_TIMESTAMP() WHERE id = ?');
+    $stmt = $db->prepare("UPDATE aitf_mobile_tokens SET last_used_at = UTC_TIMESTAMP(), expires_at = '9999-12-31 23:59:59' WHERE id = ?");
     $stmt->execute([$token['id']]);
     $stmt = $db->prepare('SELECT id FROM aitf_user_biometrics WHERE user_id = ? AND system_code = ? AND is_verified = 1');
     $stmt->execute([$user['user_id'], $user['system_code']]);

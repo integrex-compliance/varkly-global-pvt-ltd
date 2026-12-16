@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../helpers/cors.php';
 require_once (getenv('AITF_DB_BOOTSTRAP') ?: dirname(__DIR__, 3) . '/dbConnect.php');
 require_once __DIR__ . '/../helpers/identity.php';
+require_once __DIR__ . '/../helpers/incomplete_attendance.php';
 $rbacPath = dirname(__DIR__, 3) . '/include/rbac_helper.php';
 if (is_file($rbacPath)) require_once $rbacPath;
 
@@ -12,6 +13,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 if (!$db instanceof PDO) {
     jsonResponse(false, "Database connection failed", [], 500);
+}
+$syncPath = dirname(__DIR__, 3) . '/include/schema_auto_sync.php';
+if (is_file($syncPath)) {
+    require_once $syncPath;
+    if (function_exists('aitf_auto_sync_schema')) { aitf_auto_sync_schema($db); }
 }
 
 $input = getJsonInput();
@@ -39,8 +45,8 @@ $systems = $sysStmt ? $sysStmt->fetchAll(PDO::FETCH_ASSOC) : [];
 if (empty($systems)) {
     $systems = [[
         'id' => 1,
-        'system_code' => 'AITF_MAIN',
-        'system_name' => 'AITF-Management Certification Limited',
+        'system_code' => 'VARKLY',
+        'system_name' => 'Varkly Global Private Limited',
         'is_active' => 1,
         'db_host' => 'localhost',
         'db_name' => null,
@@ -59,15 +65,21 @@ usort($systems, function($a, $b) use ($requestedSystemCode, $identifier, $isAuto
     }
     $aIsQms = (stripos($a['system_code'], 'qms') !== false || stripos($a['system_name'], 'qms') !== false);
     $bIsQms = (stripos($b['system_code'], 'qms') !== false || stripos($b['system_name'], 'qms') !== false);
+    $aIsVarkly = (stripos($a['system_code'], 'varkly') !== false || stripos($a['system_name'], 'varkly') !== false);
+    $bIsVarkly = (stripos($b['system_code'], 'varkly') !== false || stripos($b['system_name'], 'varkly') !== false);
     $idHasQms = (stripos($identifier, 'qmscare') !== false || stripos($identifier, 'qms') !== false);
+    $idHasVarkly = (stripos($identifier, 'varkly') !== false || stripos($identifier, 'vgpl') !== false);
     $idHasAitf = (stripos($identifier, 'aitf') !== false);
 
-    if ($idHasQms) {
+    if ($idHasVarkly) {
+        if ($aIsVarkly && !$bIsVarkly) return -1;
+        if (!$aIsVarkly && $bIsVarkly) return 1;
+    } else if ($idHasQms) {
         if ($aIsQms && !$bIsQms) return -1;
         if (!$aIsQms && $bIsQms) return 1;
     } else if ($idHasAitf) {
-        if (!$aIsQms && $bIsQms) return -1;
-        if ($aIsQms && !$bIsQms) return 1;
+        if (!$aIsQms && !$aIsVarkly && ($bIsQms || $bIsVarkly)) return -1;
+        if (($aIsQms || $aIsVarkly) && !$bIsQms && !$bIsVarkly) return 1;
     }
     return 0;
 });
@@ -177,9 +189,9 @@ if (in_array(strtoupper(trim((string)$matchedUser['is_deleted'])), ['1', 'Y'], t
     jsonResponse(false, 'Account is disabled or unavailable.', [], 403);
 }
 
-// 5. Generate 30-day Bearer Token linked to detected system
+// 5. Generate non-expiring Bearer Token linked to detected system (invalidated on explicit logout)
 $token = bin2hex(random_bytes(32)); // 64-char secure token
-$expiresAt = gmdate('Y-m-d H:i:s', time() + 30 * 86400);
+$expiresAt = '9999-12-31 23:59:59';
 
 $tokenStmt = $db->prepare("
     INSERT INTO aitf_mobile_tokens (user_id, token, system_code, device_id, device_model, os_version, expires_at, principal_type)
@@ -220,6 +232,7 @@ $responseData = [
         'system_name' => $matchedSystem['system_name'],
         'can_manage_tasks' => $canManageTasks,
         'can_delete_tasks' => $canDeleteTasks,
+        'can_resolve_incomplete' => canResolveIncompleteAttendance($userRole),
         'is_face_enrolled' => $isFaceEnrolled
     ]
 ];

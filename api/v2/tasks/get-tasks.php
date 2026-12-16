@@ -1,5 +1,5 @@
 <?php
-// C:\xampp\htdocs\public_html\api\v1\tasks\get-tasks.php
+// C:\xampp\htdocs\public_html\api\v2\tasks\get-tasks.php
 require_once __DIR__ . '/../helpers/cors.php';
 require_once __DIR__ . '/../helpers/auth_middleware.php';
 
@@ -10,12 +10,20 @@ $userId = (int)$user['user_id'];
 $canManageTasks = (bool)$user['can_manage_tasks'];
 $canDeleteTasks = (bool)$user['can_delete_tasks'];
 
+$mediaHelper = dirname(__DIR__, 3) . '/include/task_media_helper.php';
+if (file_exists($mediaHelper)) {
+    require_once $mediaHelper;
+    if (function_exists('aitf_ensure_task_media_schema')) {
+        aitf_ensure_task_media_schema($db);
+    }
+}
+
 // Ensure bidirectional synchronization between web task_manager and mobile aitf_tasks
 $syncHelper = dirname(__DIR__, 3) . '/include/task_sync_helper.php';
 if (file_exists($syncHelper)) {
     require_once $syncHelper;
     if (function_exists('aitf_sync_qms_task_tables')) {
-        aitf_sync_qms_task_tables($db, $user['system_code'] ?? 'AITF_MAIN');
+        aitf_sync_qms_task_tables($db, $user['system_code'] ?? 'VARKLY');
         if (isset($GLOBALS['aitf_identity_db']) && $GLOBALS['aitf_identity_db'] instanceof PDO && $GLOBALS['aitf_identity_db'] !== $db) {
             aitf_sync_qms_task_tables($GLOBALS['aitf_identity_db'], $user['system_code'] ?? 'QMS_CARE');
         }
@@ -25,25 +33,39 @@ if (file_exists($syncHelper)) {
 $statusFilter = strtolower(trim($_GET['status'] ?? 'all'));
 $searchQuery  = trim($_GET['search'] ?? '');
 $scope        = strtolower(trim($_GET['scope'] ?? 'assigned_to_me'));
+$targetUserId = (int)($_GET['target_user_id'] ?? $_GET['user_id'] ?? 0);
 
-// Base query:
-// By default, show tasks assigned to the current user (exact same as web myDashboard.php).
-// If scope is 'my_assigned', show tasks assigned by the user to others.
-// If scope is 'all' and user is manager, show all company tasks.
+// Target resolution: Managers can view another employee's dashboard tasks
+$activeTargetUid = ($canManageTasks && $targetUserId > 0) ? $targetUserId : $userId;
+$isTargetingOther = ($activeTargetUid !== $userId);
+
 $where = ["t.is_deleted = 0", "(t.system_code = :system_code OR (t.system_code IN ('QMS_CARE', '01') AND :system_code IN ('QMS_CARE', '01')) OR t.system_code IS NULL OR t.system_code = '')"];
 $params = [':system_code' => $user['system_code']];
 
-if (!$canManageTasks || $scope === 'assigned_to_me' || $scope === 'only_me') {
-    $where[] = "t.assigned_to_user_id = :current_uid";
-    $params[':current_uid'] = $userId;
-} elseif ($scope === 'my_assigned' || $scope === 'assigned_by_me') {
-    $where[] = "t.assigned_by_user_id = :current_uid";
-    $params[':current_uid'] = $userId;
-} elseif ($scope === 'all' && $canManageTasks) {
-    // Managers can see all organization tasks
+if ($isTargetingOther) {
+    if ($scope === 'my_assigned' || $scope === 'assigned_by_me') {
+        $where[] = "t.assigned_by_user_id = :active_uid";
+        $params[':active_uid'] = $activeTargetUid;
+    } elseif ($scope === 'all') {
+        $where[] = "(t.assigned_to_user_id = :active_uid OR t.assigned_by_user_id = :active_uid)";
+        $params[':active_uid'] = $activeTargetUid;
+    } else {
+        $where[] = "t.assigned_to_user_id = :active_uid";
+        $params[':active_uid'] = $activeTargetUid;
+    }
 } else {
-    $where[] = "t.assigned_to_user_id = :current_uid";
-    $params[':current_uid'] = $userId;
+    if (!$canManageTasks || $scope === 'assigned_to_me' || $scope === 'only_me') {
+        $where[] = "t.assigned_to_user_id = :current_uid";
+        $params[':current_uid'] = $userId;
+    } elseif ($scope === 'my_assigned' || $scope === 'assigned_by_me') {
+        $where[] = "t.assigned_by_user_id = :current_uid";
+        $params[':current_uid'] = $userId;
+    } elseif ($scope === 'all' && $canManageTasks) {
+        // Managers can see all organization tasks
+    } else {
+        $where[] = "t.assigned_to_user_id = :current_uid";
+        $params[':current_uid'] = $userId;
+    }
 }
 
 // Status filter
@@ -73,7 +95,8 @@ $query = "
         t.id, t.title, t.description, 
         t.assigned_to_user_id, t.assigned_to_name, t.assigned_to_role,
         t.assigned_by_user_id, t.assigned_by_name, t.assigned_by_role,
-        t.status, t.is_important, t.due_date, t.completed_at, t.created_at
+        t.status, t.is_important, t.due_date, t.completed_at, t.created_at,
+        t.is_edited, t.edited_by_user_id, t.edited_by_name, t.edited_at
     FROM aitf_tasks t
     WHERE {$whereClause}
     ORDER BY t.is_important DESC, t.due_date ASC, t.id DESC
@@ -83,8 +106,13 @@ $stmt = $db->prepare($query);
 $stmt->execute($params);
 $tasks = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+$mediaMap = function_exists('aitf_get_media_for_tasks')
+    ? aitf_get_media_for_tasks($db, array_column($tasks, 'id'), false, 'tasks/media.php')
+    : [];
+
 $formattedTasks = [];
 foreach ($tasks as $task) {
+    $tid = (int)$task['id'];
     $dueDate = $task['due_date'];
     $isOverdue = false;
     $dueDateFormatted = null;
@@ -97,7 +125,7 @@ foreach ($tasks as $task) {
     }
 
     $formattedTasks[] = [
-        'id' => (int)$task['id'],
+        'id' => $tid,
         'title' => $task['title'],
         'description' => $task['description'] ?? '',
         'assigned_to_user_id' => (int)$task['assigned_to_user_id'],
@@ -112,7 +140,15 @@ foreach ($tasks as $task) {
         'due_date_formatted' => $dueDateFormatted,
         'is_overdue' => $isOverdue,
         'created_at' => $task['created_at'],
-        'completed_at' => $task['completed_at']
+        'completed_at' => $task['completed_at'],
+        'is_edited' => !empty($task['is_edited']),
+        'edited_by_user_id' => !empty($task['edited_by_user_id']) ? (int)$task['edited_by_user_id'] : null,
+        'edited_by_name' => !empty($task['edited_by_name']) ? (string)$task['edited_by_name'] : null,
+        'edited_at' => !empty($task['edited_at']) && $task['edited_at'] !== '0000-00-00 00:00:00' ? $task['edited_at'] : null,
+        'edited_at_formatted' => function_exists('aitf_format_edited_at') ? aitf_format_edited_at($task['edited_at'] ?? null) : null,
+        'can_edit' => function_exists('aitf_can_user_edit_task') ? aitf_can_user_edit_task($task, $userId, $user['role'] ?? '') : false,
+        'voice_note' => $mediaMap[$tid]['voice_note'] ?? null,
+        'attachments' => $mediaMap[$tid]['attachments'] ?? []
     ];
 }
 
@@ -120,17 +156,30 @@ foreach ($tasks as $task) {
 $countWhere = ["is_deleted = 0", "(system_code = :system_code OR (system_code IN ('QMS_CARE', '01') AND :system_code IN ('QMS_CARE', '01')) OR system_code IS NULL OR system_code = '')"];
 $countParams = [':system_code' => $user['system_code']];
 
-if (!$canManageTasks || $scope === 'assigned_to_me' || $scope === 'only_me') {
-    $countWhere[] = "assigned_to_user_id = :uid";
-    $countParams[':uid'] = $userId;
-} elseif ($scope === 'my_assigned' || $scope === 'assigned_by_me') {
-    $countWhere[] = "assigned_by_user_id = :uid";
-    $countParams[':uid'] = $userId;
-} elseif ($scope === 'all' && $canManageTasks) {
-    // No user restriction for managers viewing all
+if ($isTargetingOther) {
+    if ($scope === 'my_assigned' || $scope === 'assigned_by_me') {
+        $countWhere[] = "assigned_by_user_id = :active_uid";
+        $countParams[':active_uid'] = $activeTargetUid;
+    } elseif ($scope === 'all') {
+        $countWhere[] = "(assigned_to_user_id = :active_uid OR assigned_by_user_id = :active_uid)";
+        $countParams[':active_uid'] = $activeTargetUid;
+    } else {
+        $countWhere[] = "assigned_to_user_id = :active_uid";
+        $countParams[':active_uid'] = $activeTargetUid;
+    }
 } else {
-    $countWhere[] = "assigned_to_user_id = :uid";
-    $countParams[':uid'] = $userId;
+    if (!$canManageTasks || $scope === 'assigned_to_me' || $scope === 'only_me') {
+        $countWhere[] = "assigned_to_user_id = :uid";
+        $countParams[':uid'] = $userId;
+    } elseif ($scope === 'my_assigned' || $scope === 'assigned_by_me') {
+        $countWhere[] = "assigned_by_user_id = :uid";
+        $countParams[':uid'] = $userId;
+    } elseif ($scope === 'all' && $canManageTasks) {
+        // No user restriction for managers viewing all
+    } else {
+        $countWhere[] = "assigned_to_user_id = :uid";
+        $countParams[':uid'] = $userId;
+    }
 }
 
 $countWhereClause = implode(" AND ", $countWhere);

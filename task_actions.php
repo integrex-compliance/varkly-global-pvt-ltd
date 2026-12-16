@@ -11,6 +11,9 @@ aitf_start_session();
 require_once __DIR__ . '/dbConnect.php';
 require_once __DIR__ . '/include/rbac_helper.php';
 require_once __DIR__ . '/include/staff_guidelines_lib.php';
+if (file_exists(__DIR__ . '/include/task_media_helper.php')) {
+    require_once __DIR__ . '/include/task_media_helper.php';
+}
 require_once __DIR__ . '/include/task_lib.php';
 
 date_default_timezone_set('Asia/Kolkata');
@@ -55,7 +58,14 @@ switch ($action) {
 
         // Check permission: self, top management, or explicitly permitted
         if (!aitf_can_user_view_task_dashboard($db, $loggedInUserId, $targetUserId, $loggedInRole)) {
-            echo json_encode(['success' => false, 'error' => 'Permission denied to view this user\'s tasks.']);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Permission denied to view this user\'s tasks.']);
             exit;
         }
 
@@ -70,6 +80,13 @@ switch ($action) {
                 $pendingCount++;
             }
         }
+
+        foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
 
         echo json_encode([
             'success' => true,
@@ -113,7 +130,14 @@ switch ($action) {
             ));
 
         if (!$canManage && !$isSelfAssign) {
-            echo json_encode([
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode([
                 'success' => false,
                 'error' => 'You do not have permission to assign tasks to other users.'
             ]);
@@ -126,8 +150,62 @@ switch ($action) {
         }
 
         $title = trim((string)($_POST['title'] ?? ''));
-        if ($title === '') {
-            echo json_encode(['success' => false, 'error' => 'Task title is required.']);
+        $voiceDuration = isset($_POST['voice_note_duration']) && $_POST['voice_note_duration'] !== ''
+            ? (int)$_POST['voice_note_duration']
+            : null;
+        $voiceMeta = null;
+        $attachmentMetas = [];
+
+        if (function_exists('aitf_ensure_task_media_schema')) {
+            aitf_ensure_task_media_schema($db);
+        }
+        if (!empty($_FILES['voice_note']) && ($_FILES['voice_note']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+            $vRes = aitf_save_task_uploaded_file($_FILES['voice_note'], 'voice_note', $voiceDuration);
+            if (!$vRes['success']) {
+                foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => $vRes['error']]);
+                exit;
+            }
+            $voiceMeta = $vRes;
+        }
+        $uploadedFiles = [];
+        if (function_exists('aitf_normalize_files_array')) {
+            $uploadedFiles = array_merge(
+                aitf_normalize_files_array('attachments'),
+                aitf_normalize_files_array('attachment')
+            );
+        }
+        foreach ($uploadedFiles as $uFile) {
+            $aRes = aitf_save_task_uploaded_file($uFile, 'file');
+            if (!$aRes['success']) {
+                foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => $aRes['error']]);
+                exit;
+            }
+            $attachmentMetas[] = $aRes;
+        }
+
+        if ($title === '' && $voiceMeta === null && empty($attachmentMetas)) {
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Task title, voice note, or attachment is required.']);
             exit;
         }
 
@@ -172,7 +250,9 @@ switch ($action) {
             'assigned_by_role' => $loggedInRole,
             'due_date' => $dueDate,
             'is_important' => !empty($_POST['is_important']) ? 1 : 0,
-            'reminder_time' => trim((string)($_POST['reminder_time'] ?? ''))
+            'reminder_time' => trim((string)($_POST['reminder_time'] ?? '')),
+            'voice_note_meta' => $voiceMeta,
+            'attachments_meta' => $attachmentMetas,
         ]);
 
         // Process "Also assign to" additional users if requested (Top Mgmt, Admin, Finance, Managers)
@@ -214,7 +294,9 @@ switch ($action) {
                         'assigned_by_role' => $loggedInRole,
                         'due_date' => $dueDate,
                         'is_important' => !empty($_POST['is_important']) ? 1 : 0,
-                        'reminder_time' => trim((string)($_POST['reminder_time'] ?? ''))
+                        'reminder_time' => trim((string)($_POST['reminder_time'] ?? '')),
+                        'voice_note_meta' => $voiceMeta,
+                        'attachments_meta' => $attachmentMetas,
                     ]);
                     $alsoAssignedCount++;
                 }
@@ -234,7 +316,14 @@ switch ($action) {
     case 'toggle_status':
         $taskId = (int)($_POST['task_id'] ?? 0);
         if ($taskId <= 0) {
-            echo json_encode(['success' => false, 'error' => 'Invalid task ID.']);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Invalid task ID.']);
             exit;
         }
 
@@ -249,7 +338,14 @@ switch ($action) {
     case 'toggle_star':
         $taskId = (int)($_POST['task_id'] ?? 0);
         if ($taskId <= 0) {
-            echo json_encode(['success' => false, 'error' => 'Invalid task ID.']);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Invalid task ID.']);
             exit;
         }
 
@@ -258,12 +354,38 @@ switch ($action) {
         exit;
 
     // -------------------------------------------------------------
-    // 5. Delete task (Top Mgmt, Admin, and Finance only)
+    // 5. Edit task message (Creator / Assigner or Top Management)
+    // -------------------------------------------------------------
+    case 'edit_task':
+        $taskId = (int)($_POST['task_id'] ?? 0);
+        if ($taskId <= 0) {
+            echo json_encode(['success' => false, 'error' => 'Invalid task ID.']);
+            exit;
+        }
+
+        $newTitle = (string)($_POST['title'] ?? '');
+        $newDescription = array_key_exists('description', $_POST) ? (string)$_POST['description'] : null;
+        $res = aitf_edit_task($db, $taskId, $newTitle, $newDescription, $loggedInUserId, $loggedInRole, $loggedInUsername);
+        if (!empty($res['success']) && is_array($res['task'])) {
+            $res['task']['can_edit'] = true;
+        }
+        echo json_encode($res);
+        exit;
+
+    // -------------------------------------------------------------
+    // 6. Delete task (Top Mgmt, Admin, and Finance only)
     // -------------------------------------------------------------
     case 'delete_task':
         $taskId = (int)($_POST['task_id'] ?? 0);
         if ($taskId <= 0) {
-            echo json_encode(['success' => false, 'error' => 'Invalid task ID.']);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Invalid task ID.']);
             exit;
         }
 
@@ -276,7 +398,14 @@ switch ($action) {
     // -------------------------------------------------------------
     case 'get_assignable_users':
         if (!$canManage) {
-            echo json_encode(['success' => false, 'error' => 'Permission denied.']);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Permission denied.']);
             exit;
         }
 
@@ -284,6 +413,13 @@ switch ($action) {
         if (function_exists('aitf_get_all_system_users')) {
             $users = array_values(aitf_get_all_system_users($db, false));
         }
+
+        foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
 
         echo json_encode(['success' => true, 'users' => $users]);
         exit;
@@ -293,7 +429,14 @@ switch ($action) {
     // -------------------------------------------------------------
     case 'save_dashboard_permissions':
         if (!aitf_is_top_mgmt_task_user($loggedInRole)) {
-            echo json_encode(['success' => false, 'error' => 'Permission denied. Only Top Management can configure dashboard permissions.']);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Permission denied. Only Top Management can configure dashboard permissions.']);
             exit;
         }
 
@@ -301,7 +444,14 @@ switch ($action) {
         $targetUserIds = isset($_POST['target_user_ids']) && is_array($_POST['target_user_ids']) ? $_POST['target_user_ids'] : [];
 
         if ($viewerUserId <= 0) {
-            echo json_encode(['success' => false, 'error' => 'Please select a valid user.']);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Please select a valid user.']);
             exit;
         }
 
@@ -314,13 +464,27 @@ switch ($action) {
     // -------------------------------------------------------------
     case 'get_user_dashboard_permissions':
         if (!aitf_is_top_mgmt_task_user($loggedInRole)) {
-            echo json_encode(['success' => false, 'error' => 'Permission denied.']);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Permission denied.']);
             exit;
         }
 
         $viewerUserId = (int)($_GET['viewer_user_id'] ?? 0);
         if ($viewerUserId <= 0) {
-            echo json_encode(['success' => false, 'error' => 'Invalid user ID.']);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Invalid user ID.']);
             exit;
         }
 
@@ -334,6 +498,13 @@ switch ($action) {
             }
         } catch (Throwable $e) {}
 
+        foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
         echo json_encode(['success' => true, 'target_user_ids' => $targetIds]);
         exit;
 
@@ -342,13 +513,27 @@ switch ($action) {
     // -------------------------------------------------------------
     case 'revoke_user_dashboard_permissions':
         if (!aitf_is_top_mgmt_task_user($loggedInRole)) {
-            echo json_encode(['success' => false, 'error' => 'Permission denied.']);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Permission denied.']);
             exit;
         }
 
         $viewerUserId = (int)($_POST['viewer_user_id'] ?? 0);
         if ($viewerUserId <= 0) {
-            echo json_encode(['success' => false, 'error' => 'Invalid user ID.']);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => 'Invalid user ID.']);
             exit;
         }
 
@@ -356,13 +541,34 @@ switch ($action) {
         try {
             $del = $db->prepare("DELETE FROM `aitf_task_dashboard_permissions` WHERE `viewer_user_id` = :vid");
             $del->execute([':vid' => $viewerUserId]);
-            echo json_encode(['success' => true]);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => true]);
         } catch (Throwable $e) {
-            echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+            foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
+        echo json_encode(['success' => false, 'error' => $e->getMessage()]);
         }
         exit;
 
     default:
+        foreach ($tasks as &$t) {
+            $t['can_edit'] = function_exists('aitf_can_user_edit_task')
+                ? aitf_can_user_edit_task($t, $loggedInUserId, $loggedInRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
+                : false;
+        }
+        unset($t);
+
         echo json_encode(['success' => false, 'error' => 'Unknown action requested.']);
         exit;
 }
