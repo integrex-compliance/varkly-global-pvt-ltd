@@ -24,6 +24,8 @@ if (!$submission) {
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="icon" href="data:," />
+    <link rel="shortcut icon" href="data:," />
     <meta charset="UTF-8">
     <title>Information Updation Form</title>
     <style>

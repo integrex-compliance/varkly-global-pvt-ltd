@@ -1,19 +1,27 @@
-<?php
-$favicoBaseHead = '';
-if (isset($_SERVER['HTTP_HOST'])) {
-    $scriptNameHead = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
-    if (strpos($scriptNameHead, '/public_html/') !== false) {
-        $favicoBaseHead = '/public_html/';
-    } else {
-        $favicoBaseHead = '/';
+<link rel="icon" href="data:," />
+<link rel="shortcut icon" href="data:," />
+<script>
+(function() {
+    var blankPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+    var oldIcons = document.querySelectorAll('link[rel*="icon"]');
+    for (var i = 0; i < oldIcons.length; i++) {
+        if (oldIcons[i].parentNode) oldIcons[i].parentNode.removeChild(oldIcons[i]);
     }
-}
-$favicoVersionHead = '4';
-?>
-<link rel="shortcut icon" href="<?php echo $favicoBaseHead; ?>aitfImages/favico/favicon.ico?v=<?php echo $favicoVersionHead; ?>" type="image/x-icon">
-<link rel="icon" type="image/x-icon" href="<?php echo $favicoBaseHead; ?>aitfImages/favico/favicon.ico?v=<?php echo $favicoVersionHead; ?>">
-<link rel="icon" type="image/png" sizes="32x32" href="<?php echo $favicoBaseHead; ?>aitfImages/favico/favicon.png?v=<?php echo $favicoVersionHead; ?>">
-<link rel="apple-touch-icon" sizes="180x180" href="<?php echo $favicoBaseHead; ?>aitfImages/favico/apple-touch-icon.png?v=<?php echo $favicoVersionHead; ?>">
+    var headEl = document.head || document.getElementsByTagName('head')[0] || document.documentElement;
+    if (headEl) {
+        var l1 = document.createElement('link');
+        l1.rel = 'icon';
+        l1.type = 'image/png';
+        l1.href = blankPng;
+        headEl.appendChild(l1);
+        var l2 = document.createElement('link');
+        l2.rel = 'shortcut icon';
+        l2.type = 'image/png';
+        l2.href = blankPng;
+        headEl.appendChild(l2);
+    }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

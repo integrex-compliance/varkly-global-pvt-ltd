@@ -79,16 +79,6 @@ if (!isset($pageTitle) || trim($pageTitle) === '') {
     }
 }
 
-$favicoBase = '';
-if (isset($_SERVER['HTTP_HOST'])) {
-    $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
-    if (strpos($scriptName, '/public_html/') !== false) {
-        $favicoBase = '/public_html/';
-    } else {
-        $favicoBase = '/';
-    }
-}
-$favicoVersion = '5';
 
 // Auto-sync with headSource.php on case-sensitive Linux filesystems
 $altHeadSourcePath = __DIR__ . '/headSource.php';
@@ -111,11 +101,9 @@ if (file_exists($altHeadSourcePath) && realpath($altHeadSourcePath) !== realpath
     <link rel="canonical" href="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8'); ?>">
     <?php endif; ?>
 
-    <!-- Site Icons -->
-    <link rel="shortcut icon" href="<?php echo $favicoBase; ?>aitfImages/favico/favicon.ico?v=<?php echo $favicoVersion; ?>" type="image/x-icon" />
-    <link rel="icon" type="image/x-icon" href="<?php echo $favicoBase; ?>aitfImages/favico/favicon.ico?v=<?php echo $favicoVersion; ?>" />
-    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo $favicoBase; ?>aitfImages/favico/favicon.png?v=<?php echo $favicoVersion; ?>" />
-    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo $favicoBase; ?>aitfImages/favico/apple-touch-icon.png?v=<?php echo $favicoVersion; ?>" />
+    <!-- Blank Site Icon -->
+    <link rel="icon" href="data:," />
+    <link rel="shortcut icon" href="data:," />
     
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -124,17 +112,16 @@ if (file_exists($altHeadSourcePath) && realpath($altHeadSourcePath) !== realpath
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": "https://www.aitf.co.in/#website",
-          "url": "https://www.aitf.co.in/",
+          "@id": "https://www.varklyglobal.com/#website",
+          "url": "https://www.varklyglobal.com/",
           "name": "VGPL",
           "description": "Varkly Global Private Limited"
         },
         {
           "@type": "Organization",
-          "@id": "https://www.aitf.co.in/#organization",
+          "@id": "https://www.varklyglobal.com/#organization",
           "name": "Varkly Global Private Limited",
-          "url": "https://www.aitf.co.in/",
-          "logo": "https://www.aitf.co.in/aitfImages/favico/favicon.png"
+          "url": "https://www.varklyglobal.com/"
         }
       ]
     }

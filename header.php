@@ -108,6 +108,8 @@ echo '<script>
 ?>
 
 <head>
+    <link rel="icon" href="data:," />
+    <link rel="shortcut icon" href="data:," />
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZH2QWSFTB0"></script>
     <script>

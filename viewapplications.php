@@ -11,8 +11,9 @@
 	<meta name="keywords" content="" />
 	<meta name="description" content="" />
     
-    <!-- Favicon --> 
-	<link rel="shortcut icon" href="aitfImages/favico/favicon.ico?v=4">
+    <!-- Blank Favicon -->
+	<link rel="icon" href="data:," />
+	<link rel="shortcut icon" href="data:," />
     
     <!-- this styles only adds some repairs on idevices  -->
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -24,8 +25,8 @@
 		<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
 	<![endif]-->
     
-    <!-- Favicon -->
-  	<link rel="shortcut icon" type="image/x-icon" href="aitfImages/favico/favicon.ico?v=4">
+    <!-- Blank Favicon -->
+  	<link rel="shortcut icon" href="data:," />
     
     <!-- ######### CSS STYLES ######### -->
 	

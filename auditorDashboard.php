@@ -202,6 +202,8 @@ aitf_touch_login_activity($db);
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" href="data:," />
+    <link rel="shortcut icon" href="data:," />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VGPL - Auditor Dashboard</title>
