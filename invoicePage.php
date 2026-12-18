@@ -2395,9 +2395,9 @@
             $('#remindPendingAmount').val(pendingFormatted);
 
             var previewText = "Dear " + clientName + ",\n\n"
-                + "Greetings from  A.I.T.F. (Assessment And Institute for Technical Forum).\n\n"
+                + "Greetings from Varkly Global Private Limited (VGPL).\n\n"
                 + "We hope you are doing well.\n\n"
-                + "This is a gentle reminder regarding the pending payment against the invoice issued by AITF MANAGEMENT CERTIFICATION LIMITED.\n\n"
+                + "This is a gentle reminder regarding the pending payment against the invoice issued by VARKLY GLOBAL PRIVATE LIMITED.\n\n"
                 + "Please find the invoice details below for your reference:\n\n"
                 + " Invoice Details:\n"
                 + " Invoice Number: " + invoiceNo + "\n"
@@ -2410,11 +2410,11 @@
                 + "As per our records, the outstanding amount of ₹" + pendingFormatted + " is still pending against the above-mentioned invoice.\n\n"
                 + "We kindly request you to arrange the payment at your earliest convenience. If the payment has already been processed, please share the payment confirmation or transaction details so that we can update our records accordingly.\n\n"
                 + "If you have any queries regarding the invoice or require any clarification regarding the outstanding amount, please feel free to contact us.\n\n"
-                + "We sincerely appreciate your association with AITF MANAGEMENT CERTIFICATION LIMITED and look forward to your prompt response.\n\n"
+                + "We sincerely appreciate your association with VARKLY GLOBAL PRIVATE LIMITED and look forward to your prompt response.\n\n"
                 + "Thank you for your time and cooperation.\n\n"
                 + "Best Regards,\n"
                 + "Accounts & Finance Team\n"
-                + "AITF MANAGEMENT CERTIFICATION LIMITED\n"
+                + "VARKLY GLOBAL PRIVATE LIMITED\n"
                 + "Phone: +91 9222 1836\n"
                 + "Email: aitfacct@gmail.com\n"
                 + "Website: www.aitf.co.in";

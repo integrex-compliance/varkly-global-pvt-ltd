@@ -225,7 +225,7 @@ if ($isCustom && ($bodyIntro !== '' || $bodyClosing !== '' || $rawBody !== '')) 
         . '<div class="mail-card">'
         . '<div class="header-badge">Outstanding Payment Reminder</div>'
         . '<p>Dear <strong>' . $greetingName . '</strong> (' . $escClientName . '),</p>'
-        . '<p>Greetings from <strong>AITF MANAGEMENT CERTIFICATION LIMITED</strong>.</p>'
+        . '<p>Greetings from <strong>VARKLY GLOBAL PRIVATE LIMITED</strong>.</p>'
         . '<p>We hope this email finds you well. This is a gentle reminder regarding the outstanding payment balance pending in your account.</p>'
         . '<div class="details-card">'
         . '<div class="details-title">Account &amp; Payment Statement:</div>'
@@ -251,7 +251,7 @@ if ($isCustom && ($bodyIntro !== '' || $bodyClosing !== '' || $rawBody !== '')) 
         . '<div class="footer-section">'
         . '<p style="margin:0 0 4px 0;"><strong>Best Regards,</strong></p>'
         . '<p style="margin:0 0 2px 0;">Accounts &amp; Finance Team</p>'
-        . '<p style="margin:0 0 8px 0; font-weight: 700; color: #0d4d8b;">AITF MANAGEMENT CERTIFICATION LIMITED</p>'
+        . '<p style="margin:0 0 8px 0; font-weight: 700; color: #0d4d8b;">VARKLY GLOBAL PRIVATE LIMITED</p>'
         . '<p style="margin:0 0 3px 0;">Phone: ' . $firmFormattedPhone . '</p>'
         . '<p style="margin:0 0 3px 0;">Email: <a href="mailto:aitfacct@gmail.com" style="color: #0d4d8b; text-decoration: none;">aitfacct@gmail.com</a></p>'
         . '<p style="margin:0;">Website: <a href="http://www.aitf.co.in" style="color: #0d4d8b; text-decoration: none;">www.aitf.co.in</a></p>'
@@ -259,7 +259,7 @@ if ($isCustom && ($bodyIntro !== '' || $bodyClosing !== '' || $rawBody !== '')) 
         . '</div>'
         . '</body></html>';
 
-    $altBody = "Dear {$greetingName},\n\nThis is a reminder regarding your total outstanding payment of Rs. {$dueAmount}/- pending with AITF MANAGEMENT CERTIFICATION LIMITED.\nKindly arrange payment at your earliest convenience." . $bankBoxText . "Regards,\nAITF Accounts Team";
+    $altBody = "Dear {$greetingName},\n\nThis is a reminder regarding your total outstanding payment of Rs. {$dueAmount}/- pending with VARKLY GLOBAL PRIVATE LIMITED.\nKindly arrange payment at your earliest convenience." . $bankBoxText . "Regards,\nVGPL Accounts Team";
 }
 
 // -------------------------------------------------------------------------

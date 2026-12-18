@@ -23,11 +23,15 @@ if (!class_exists('AITFIntimationPDF')) {
 
         public function Header()
         {
-            $imageFile = K_PATH_IMAGES . 'aitf.jpg';
-            $this->Image($imageFile, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-            $this->SetFont('helvetica', 'B', 17.5);
-            $this->SetXY(60, 10);
-            $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+            $logoFile = __DIR__ . '/../imageused/varkley-logo.png';
+            if (@file_exists($logoFile)) {
+                $this->Image($logoFile, 17, 5, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+            }
+            $this->SetFont('helvetica', 'B', 19);
+            $this->SetXY(20, 7);
+            $this->SetTextColor(16, 14, 63);
+            $this->Cell($this->getPageWidth() - 40, 12, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+            $this->SetTextColor(0, 0, 0);
             $this->writeHTMLCell('', '', '', '', $this->header, 0, 0, 0, true, 'L', true);
             $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
         }
@@ -160,10 +164,10 @@ function aitfIntimationBuildPdf($html, array $context, $outputPath = '')
 {
     $pdf = new AITFIntimationPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
     $pdf->SetCreator(PDF_CREATOR);
-    $pdf->SetAuthor('AITF');
+    $pdf->SetAuthor('Varkly Global Private Limited');
     $pdf->SetTitle($context['pdf_title']);
-    $pdf->SetSubject('AITF');
-    $pdf->SetKeywords('AITF, PDF, intimation, letter');
+    $pdf->SetSubject('Varkly Global Private Limited');
+    $pdf->SetKeywords('Varkly Global Private Limited, PDF, intimation, letter');
     $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
     $pdf->setHeaderFont(array(PDF_FONT_NAME_MAIN, '', PDF_FONT_SIZE_MAIN));
     $pdf->setFooterFont(array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
@@ -258,15 +262,15 @@ function aitfBuildIntimationMailBodyPart($customerName, $lettertype, $date = '',
     $standardSignoff = '<div style="margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 18px;">'
         . '<p style="margin: 0 0 6px; color: #475569;">Regards,</p>'
         . '<p style="margin: 0; line-height: 1.45;">'
-        . '<strong>AITF Management Certification Limited.</strong><br>'
+        . '<strong>Varkly Global Private Limited (VGPL)</strong><br>'
         . '<strong>QCI-NABCB Accredited Certification Body.</strong><br><br>'
         . '<strong>Authorised Signatory</strong>'
         . '</p>'
         . '</div>'
         . '<div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px 20px; font-size: 12px; color: #64748b; line-height: 1.5; margin-top: 24px; border-radius: 4px;">'
-        . '<strong>AITF Management Certification Limited</strong><br>'
-        . 'Devi Indrayani, Wing B-26, Near IT Park, Talawade, Pune &ndash; 411062, Maharashtra, India<br>'
-        . 'Email: <a href="mailto:certification@aitf.co.in" style="color: #2563eb; text-decoration: none;">certification@aitf.co.in</a> | Website: <a href="https://www.aitf.co.in" target="_blank" style="color: #2563eb; text-decoration: none;">www.aitf.co.in</a>'
+        . '<strong>Varkly Global Private Limited</strong><br>'
+        . 'Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar, Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, Maharashtra, India.<br>'
+        . 'Email: <a href="mailto:varklyglobal@gmail.com" style="color: #2563eb; text-decoration: none;">varklyglobal@gmail.com</a> | Website: <a href="https://www.varklyglobal.com" target="_blank" style="color: #2563eb; text-decoration: none;">www.varklyglobal.com</a>'
         . '</div>';
 
     if ($actionType === "Suspension Reminder") {
@@ -288,7 +292,7 @@ function aitfBuildIntimationMailBodyPart($customerName, $lettertype, $date = '',
             . '<p style="margin: 0 0 16px 0;">Dear ' . $clientNameSafe . ',</p>'
             . '<p style="margin: 0 0 14px 0;">This is to formally notify you that your <strong>ISO certification will be placed under SUSPENSION effective from ' . $suspensionDate . '</strong> due to the non-completion of the required <strong>surveillance audit and/or applicable compliance requirements</strong> within the stipulated timeframe.</p>'
             . '<p style="margin: 0 0 14px 0;">Accordingly, your ISO certification will <strong>not remain valid during the suspension period</strong> and the certification status will be recorded as <strong>SUSPENDED</strong> from the effective date mentioned above.</p>'
-            . '<p style="margin: 0 0 14px 0;">The suspension will remain in effect until the outstanding requirements are satisfactorily completed and the suspension is formally lifted by <strong>AITF Management Certification Limited</strong> in accordance with the applicable certification requirements.</p>'
+            . '<p style="margin: 0 0 14px 0;">The suspension will remain in effect until the outstanding requirements are satisfactorily completed and the suspension is formally lifted by <strong>Varkly Global Private Limited (VGPL)</strong> in accordance with the applicable certification requirements.</p>'
             . '<p style="margin: 0 0 14px 0;">Please find attached the official <strong>Suspension Letter</strong>, which contains the details of the suspension, applicable requirements, and the necessary actions to be taken.</p>'
             . '<p style="margin: 0 0 14px 0;">You are requested to review the attached letter carefully and take the required action at the earliest to resolve the suspension and restore the validity of your ISO certification.</p>'
             . '<p style="margin: 0 0 14px 0;">For any clarification regarding the suspension or the required actions, please contact the Assessment Department.</p>'
@@ -314,7 +318,7 @@ function aitfBuildIntimationMailBodyPart($customerName, $lettertype, $date = '',
         return '<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14.5px; line-height: 1.65; color: #222222; max-width: 680px;">'
             . '<p style="margin: 0 0 16px 0;">Dear ' . $clientNameSafe . ',</p>'
             . '<p style="margin: 0 0 14px 0;">This is to formally notify you that your <strong>ISO certification will be withdrawn effective from ' . $withdrawalDate . '</strong> due to the non-completion of the required <strong>surveillance audit and/or applicable compliance requirements</strong> within the stipulated timeframe.</p>'
-            . '<p style="margin: 0 0 14px 0;">Accordingly, effective from <strong>' . $withdrawalDate . '</strong>, your ISO certification will <strong>no longer be valid</strong>, and your certification status will be recorded as <strong>WITHDRAWN</strong> by <strong>AITF Management Certification Limited</strong>.</p>'
+            . '<p style="margin: 0 0 14px 0;">Accordingly, effective from <strong>' . $withdrawalDate . '</strong>, your ISO certification will <strong>no longer be valid</strong>, and your certification status will be recorded as <strong>WITHDRAWN</strong> by <strong>Varkly Global Private Limited (VGPL)</strong>.</p>'
             . '<p style="margin: 0 0 14px 0;">Please find attached the official <strong>Withdrawal Letter</strong>, which contains the details of the withdrawal, applicable requirements, and the relevant actions to be taken.</p>'
             . '<p style="margin: 0 0 14px 0;">You are requested to review the attached letter carefully. Any reference to or use of the withdrawn ISO certification after the effective withdrawal date must be discontinued in accordance with the applicable certification requirements.</p>'
             . '<p style="margin: 0 0 14px 0;">If you have any questions or require clarification regarding the withdrawal, please contact the Assessment Department.</p>'

@@ -561,6 +561,66 @@ switch ($action) {
         }
         exit;
 
+    case 'mark_tasks_seen':
+        $rawIds = $_POST['task_ids'] ?? ($_REQUEST['task_ids'] ?? []);
+        if (is_string($rawIds)) {
+            $rawIds = explode(',', $rawIds);
+        }
+        $ids = is_array($rawIds) ? array_values(array_unique(array_filter(array_map('intval', $rawIds), static fn($v) => $v > 0))) : [];
+        if (empty($ids)) {
+            echo json_encode(['success' => true, 'seen_map' => []]);
+            exit;
+        }
+        $actor = function_exists('aitf_resolve_web_actor')
+            ? aitf_resolve_web_actor($db)
+            : ['user_id' => $loggedInUserId, 'user_name' => $loggedInUsername, 'user_role' => $loggedInRole];
+        $seenMap = function_exists('aitf_record_tasks_seen')
+            ? aitf_record_tasks_seen($db, $ids, false, (int)$actor['user_id'], (string)$actor['user_name'], (string)$actor['user_role'], 'web')
+            : [];
+        echo json_encode(['success' => true, 'seen_map' => $seenMap]);
+        exit;
+
+    case 'record_voice_play':
+        $mediaId = (int)($_POST['media_id'] ?? ($_REQUEST['media_id'] ?? 0));
+        $taskId = (int)($_POST['task_id'] ?? ($_REQUEST['task_id'] ?? 0));
+        if ($mediaId <= 0) {
+            echo json_encode(['success' => false, 'error' => 'Invalid media ID.']);
+            exit;
+        }
+        $actor = function_exists('aitf_resolve_web_actor')
+            ? aitf_resolve_web_actor($db)
+            : ['user_id' => $loggedInUserId, 'user_name' => $loggedInUsername, 'user_role' => $loggedInRole];
+        if (function_exists('aitf_record_voice_play')) {
+            aitf_record_voice_play($db, $mediaId, (int)$actor['user_id'], (string)$actor['user_name'], (string)$actor['user_role'], 'web', $taskId > 0 ? $taskId : null, null);
+        }
+        $plays = function_exists('aitf_get_voice_plays_for_media')
+            ? (aitf_get_voice_plays_for_media($db, [$mediaId])[$mediaId] ?? [])
+            : [];
+        echo json_encode(['success' => true, 'media_id' => $mediaId, 'voice_plays' => $plays]);
+        exit;
+
+    case 'get_task_activity':
+        $taskId = (int)($_REQUEST['task_id'] ?? 0);
+        if ($taskId <= 0) {
+            echo json_encode(['success' => false, 'error' => 'Invalid task ID.']);
+            exit;
+        }
+        try {
+            $chk = $db->prepare("SELECT id FROM `aitf_tasks` WHERE `id` = :id AND `is_deleted` = 0 LIMIT 1");
+            $chk->execute([':id' => $taskId]);
+            if (!$chk->fetchColumn()) {
+                echo json_encode(['success' => false, 'error' => 'Task not found.']);
+                exit;
+            }
+            $activity = function_exists('aitf_get_task_activity_detail')
+                ? aitf_get_task_activity_detail($db, $taskId, false, 'task_media.php')
+                : ['task_id' => $taskId, 'assigned_to_user_id' => 0, 'assigned_to_name' => '', 'seen_by' => [], 'has_voice_note' => false, 'voice_plays' => []];
+            echo json_encode(['success' => true, 'activity' => $activity]);
+        } catch (Throwable $e) {
+            echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+        }
+        exit;
+
     default:
         foreach ($tasks as &$t) {
             $t['can_edit'] = function_exists('aitf_can_user_edit_task')

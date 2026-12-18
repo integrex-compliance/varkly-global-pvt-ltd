@@ -147,7 +147,7 @@ $hasIllustration = file_exists(__DIR__ . '/aitfImages/error-image.webp');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $code; ?> - <?php echo htmlspecialchars($errorInfo['title']); ?> | AITF</title>
+    <title><?php echo $code; ?> - <?php echo htmlspecialchars($errorInfo['title']); ?> | VGPL</title>
     <link rel="shortcut icon" href="<?php echo $basePath; ?>/aitfImages/favico/favicon.ico" type="image/x-icon">
     <link rel="icon" type="image/png" sizes="32x32" href="<?php echo $basePath; ?>/aitfImages/favico/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -354,10 +354,10 @@ $hasIllustration = file_exists(__DIR__ . '/aitfImages/error-image.webp');
 
     <!-- Top Left Brand Logo (No Navbar, No Menu) -->
     <header class="top-brand-bar">
-        <a href="<?php echo htmlspecialchars($homeUrl); ?>" class="brand-link" title="Return to AITF Homepage">
+        <a href="<?php echo htmlspecialchars($homeUrl); ?>" class="brand-link" title="Return to VGPL Homepage">
             <img src="<?php echo htmlspecialchars($basePath); ?>/aitfImages/bg_change_logo.png" 
                  onerror="this.onerror=null;this.src='<?php echo htmlspecialchars($basePath); ?>/aitfImages/newlogo.png';" 
-                 alt="AITF Logo" 
+                 alt="VGPL Logo" 
                  class="brand-logo-img">
         </a>
     </header>

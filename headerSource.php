@@ -50,36 +50,36 @@
         right: 0;
         width: 100%;
         z-index: 9999;
-        background: linear-gradient(90deg, #ffffff 0%, #ffffff 280px, #fbfcfe 55%, #f4f6f9 100%) !important;
-        border-bottom: 1px solid rgba(226, 232, 240, 0.85) !important;
-        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+        background: rgba(255, 255, 255, 0.96) !important;
+        border-bottom: 1px solid rgba(226, 232, 240, 0.9) !important;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         box-sizing: border-box;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        height: 76px;
-        min-height: 76px;
+        height: 76px !important;
+        min-height: 76px !important;
         overflow: visible;
         display: flex;
         align-items: center;
-        transition: all 0.35s ease;
+        transition: all 0.3s ease;
     }
 
     .top-header.header-scrolled {
         background: #ffffff !important;
         border-bottom: 1px solid #e2e8f0 !important;
-        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08) !important;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.1) !important;
     }
 
     /* Navbar full width styling */
-    .navbar {
+    .top-header .navbar {
         background: transparent !important;
         border: none !important;
         border-radius: 0 !important;
         padding: 0 24px !important;
         margin: 0 auto !important;
         width: 100% !important;
-        max-width: 1360px !important;
+        max-width: 1380px !important;
         box-shadow: none !important;
         height: 76px !important;
         min-height: 76px !important;
@@ -90,47 +90,57 @@
         justify-content: space-between !important;
     }
 
-    .navbar .container-fluid {
+    .top-header .navbar .container-fluid {
         padding: 0 !important;
         margin: 0 !important;
         max-width: 100% !important;
         width: 100% !important;
-        display: flex;
-        align-items: center;
+        display: flex !important;
+        align-items: center !important;
         justify-content: space-between !important;
-        flex-wrap: nowrap;
+        flex-wrap: nowrap !important;
+        gap: 14px !important;
         overflow: visible !important;
         height: 100% !important;
     }
 
-    .navbar-collapse {
+    .top-header .navbar #navbar-wd.navbar-collapse {
+        position: static !important;
+        right: auto !important;
+        top: auto !important;
+        height: auto !important;
+        padding: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        overflow: visible !important;
         justify-content: flex-end !important;
         width: auto !important;
         margin-left: auto !important;
-        flex: 0 0 auto !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
     }
 
-    .nav-primary {
-        display: flex;
-        align-items: center;
+    .top-header .navbar #navbar-wd .nav-primary {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
         justify-content: flex-end !important;
+        flex-wrap: nowrap !important;
         flex: 0 0 auto !important;
         margin-left: auto !important;
         margin-right: 0 !important;
-        white-space: nowrap;
-        padding: 6px 8px !important;
-        width: auto;
-        min-height: 48px !important;
+        white-space: nowrap !important;
+        padding: 5px 6px !important;
+        width: auto !important;
+        min-height: 46px !important;
         height: auto !important;
         overflow: visible !important;
         scrollbar-width: none;
-        gap: 3px;
-        background: rgba(255, 255, 255, 0.8) !important;
+        gap: 2px !important;
+        background: #f8fafc !important;
         border-radius: 999px !important;
-        border: 1px solid rgba(226, 232, 240, 0.9) !important;
+        border: 1px solid rgba(226, 232, 240, 0.95) !important;
         box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
-        backdrop-filter: blur(10px) !important;
-        -webkit-backdrop-filter: blur(10px) !important;
         position: relative;
         align-self: center;
     }
@@ -139,273 +149,247 @@
         display: none !important;
     }
 
-    .nav-primary > div { position: relative; z-index: 1; }
-
-    .nav-primary::-webkit-scrollbar {
-        display: none;
-    }
-
-    .nav-primary>div {
-        margin: 0;
+    .nav-primary > div {
+        position: relative;
+        z-index: 1;
+        margin: 0 !important;
         flex-shrink: 0;
         min-width: auto;
     }
 
-    .nav-primary>div:last-child {
-        margin-left: auto;
+    .nav-primary::-webkit-scrollbar {
+        display: none;
     }
 
     .nav-primary>.dropdown {
         position: relative;
     }
 
-    .nav-primary .nav-link {
-        padding: 0.38rem 0.75rem !important;
-        font-size: 0.82rem !important;
-        white-space: nowrap;
-        border-radius: 999px;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        line-height: 1.2 !important;
-        text-transform: capitalize !important;
-        color: #0f172a !important;
-        background: transparent !important;
-        border: 1px solid transparent !important;
-        box-shadow: none !important;
-        transition: all 0.25s ease;
-        position: relative;
-    }
-
     /* Varkly Logo Styling */
-    .navbar-brand {
-        padding: 0 !important;
-        height: 68px !important;
+    .top-header .navbar a.navbar-brand {
+        padding: 4px 0 !important;
+        height: auto !important;
         max-height: 68px !important;
-        display: flex !important;
+        display: inline-flex !important;
         align-items: center !important;
         justify-content: flex-start !important;
+        gap: 10px !important;
         margin-right: auto !important;
         margin-left: 0 !important;
-        transition: transform 0.3s ease;
+        transition: transform 0.25s ease;
         width: auto !important;
-        flex-shrink: 0;
+        flex-shrink: 0 !important;
         position: relative;
         z-index: 10;
         background: transparent !important;
         border-radius: 0 !important;
         box-shadow: none !important;
         border: none !important;
+        text-decoration: none !important;
     }
 
-    .navbar-brand:hover {
+    .top-header .navbar a.navbar-brand:hover {
         transform: scale(1.02);
     }
-    
-    .navbar-brand img {
-        height: 66px !important;
+
+    .top-header .navbar a.navbar-brand img {
+        height: 62px !important;
         width: auto !important;
-        max-height: 66px !important;
-        max-width: 260px !important;
+        max-height: 64px !important;
+        max-width: 180px !important;
         min-width: 0 !important;
         min-height: 0 !important;
         object-fit: contain !important;
+        display: block !important;
+        border-radius: 8px !important;
+        background: #ffffff;
+        padding: 2px;
         filter: drop-shadow(0 1px 3px rgba(15, 23, 42, 0.08));
     }
 
-    .header-nav .nav-link {
-        position: relative;
-        font-weight: 500;
-        letter-spacing: 0.02em;
-        text-transform: capitalize;
-        color: var(--nav-text);
-        padding: 0.5rem 0.9rem;
-        opacity: 0.95;
-        text-shadow: none;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        font-family: 'Inter', sans-serif;
-        font-size: 0.85rem;
-    }
-
-    /* Desktop nav items (excluding Login) - modern style */
-    .header-nav .nav-link:not(.login-btn) {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background-color: transparent;
-        border: none !important;
-        text-decoration: none;
-        overflow: hidden;
-        box-sizing: border-box;
-        position: relative;
-    }
-
-    /* Underline animation effect */
-    .header-nav .nav-link:not(.login-btn)::after {
-        content: '';
-        position: absolute;
-        bottom: 6px;
-        left: 50%;
-        width: 0;
-        height: 2px;
-        background: linear-gradient(90deg, var(--nav-accent), var(--nav-accent-light));
-        border-radius: 2px;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        transform: translateX(-50%);
-    }
-
-    /* Ensure all navbar links are high contrast on dark side of gradient */
-    .navbar a:not(.login-btn),
-    .navbar .dropdown>a,
-    .nav-primary .nav-link {
+    /* High-specificity desktop nav links (beats css/outer/style.css) */
+    .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link:not(.login-btn) {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: auto !important;
+        padding: 8px 11px !important;
+        font-family: 'Inter', sans-serif !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.01em !important;
+        line-height: 1.25 !important;
+        text-transform: none !important;
         color: #0f172a !important;
-        text-shadow: none !important;
-    }
-
-    .header-nav .nav-link:not(.login-btn)::after {
-        content: '';
-    }
-
-    .header-nav .nav-link:hover,
-    .header-nav .nav-link:focus-visible {
-        color: var(--nav-accent) !important;
-    }
-
-    /* Remove pseudo-elements that cause unwanted icons */
-    .nav-primary .nav-link:not(.login-btn)::after {
-        display: none !important;
-    }
-
-    /* Enhanced active page styling */
-    .nav-primary .nav-link.active {
-        background: rgba(255, 107, 0, 0.12) !important;
-        color: #FF6B00 !important;
-        font-weight: 700 !important;
-        border: 1px solid rgba(255, 107, 0, 0.3) !important;
-        box-shadow: none !important;
+        background: transparent !important;
+        border: 1px solid transparent !important;
         border-radius: 999px !important;
-        transform: none !important;
+        box-shadow: none !important;
         text-shadow: none !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+        position: relative !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+        transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
     }
-    
-    .nav-primary .nav-link:not(.login-btn):hover,
-    .nav-primary .nav-link:not(.login-btn):focus-visible {
-        background: rgba(255, 107, 0, 0.08) !important;
+
+    .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link:not(.login-btn):hover,
+    .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link:not(.login-btn):focus-visible {
+        background: rgba(255, 107, 0, 0.09) !important;
         color: #FF6B00 !important;
         border-color: transparent !important;
         box-shadow: none !important;
         transform: translateY(-1px);
-        text-shadow: none;
-        border-radius: 999px !important;
+        text-shadow: none !important;
     }
 
-    /* Remove hover pseudo-elements */
-    .nav-primary .nav-link:not(.login-btn):hover::after,
-    .nav-primary .nav-link:not(.login-btn):focus-visible::after,
-    .nav-primary .nav-link:not(.login-btn).active::after,
-    .nav-primary .dropdown:hover>.nav-link:not(.login-btn)::after {
-        display: none !important;
-    }
-
-    /* Clean navigation link colors */
-    .header-nav .nav-link:not(.login-btn),
-    .nav-primary .nav-link:not(.login-btn) {
-        color: #0f172a !important;
-    }
-
-    .header-nav .nav-link:not(.login-btn):hover,
-    .header-nav .nav-link:not(.login-btn):focus,
-    .nav-primary .nav-link:not(.login-btn):hover,
-    .nav-primary .nav-link:not(.login-btn):focus {
+    .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link:not(.login-btn).active {
+        background: rgba(255, 107, 0, 0.13) !important;
         color: #FF6B00 !important;
+        font-weight: 700 !important;
+        border: 1px solid rgba(255, 107, 0, 0.32) !important;
+        box-shadow: none !important;
+        transform: none !important;
+        text-shadow: none !important;
     }
 
-    .header-nav .nav-link.active,
-    .nav-primary .nav-link.active {
-        color: #FF6B00 !important;
-    }
-
-    .header-nav .nav-link.login-btn {
-        padding: 8px 20px !important;
+    .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link.login-btn {
+        height: auto !important;
+        padding: 8px 18px !important;
         background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%) !important;
         color: #ffffff !important;
-        font-weight: 750 !important;
-        text-shadow: 0 1px 2px rgba(0,0,0,0.2) !important;
+        font-weight: 700 !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18) !important;
         border: 1px solid #FF6B00 !important;
-        box-shadow: 0 4px 16px rgba(255, 107, 0, 0.45) !important;
+        box-shadow: 0 4px 14px rgba(255, 107, 0, 0.38) !important;
         border-radius: 999px !important;
-        font-size: 13.5px !important;
+        font-size: 13px !important;
         text-transform: none !important;
-        letter-spacing: 0.4px !important;
-        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
-        margin: 0 4px 0 8px !important;
-        white-space: nowrap;
+        letter-spacing: 0.3px !important;
+        transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+        margin: 0 2px 0 4px !important;
+        white-space: nowrap !important;
         position: relative !important;
         z-index: 1 !important;
-        line-height: 1.2;
+        line-height: 1.25 !important;
         font-family: 'Inter', sans-serif !important;
-        flex-shrink: 0;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
+        flex-shrink: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
     }
 
-    .header-nav .nav-link.login-btn::before {
-        content: "\f023";
-        font-family: "Font Awesome 5 Free";
-        font-weight: 900;
-        font-size: 12px;
-        opacity: 0.9;
-        transform: translateY(1px);
-    }
-
-    .header-nav .nav-link.login-btn:hover {
+    .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link.login-btn:hover,
+    .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link.login-btn:focus-visible {
         background: linear-gradient(135deg, #FF7A1A 0%, #FFA033 100%) !important;
-        box-shadow: 0 6px 24px rgba(255, 107, 0, 0.6) !important;
-        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 20px rgba(255, 107, 0, 0.52) !important;
+        transform: translateY(-1px) !important;
         color: #ffffff !important;
     }
 
-    @media (max-width: 1200px) {
-        .nav-primary {
-            gap: 1.5rem;
+    /* Compact laptop / small desktop adjustments so all links fit cleanly on one row */
+    @media (min-width: 992px) and (max-width: 1320px) {
+        .top-header .navbar {
+            padding: 0 16px !important;
+        }
+        .top-header .navbar a.navbar-brand img {
+            height: 52px !important;
+            max-height: 54px !important;
+        }
+        .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link:not(.login-btn) {
+            padding: 7px 8px !important;
+            font-size: 12px !important;
+        }
+        .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link.login-btn {
+            padding: 7px 14px !important;
+            font-size: 12px !important;
         }
     }
 
-    @media (max-width: 992px) {
-        .nav-primary {
-            gap: 1rem;
+    @media (min-width: 992px) and (max-width: 1120px) {
+        .top-header .navbar {
+            padding: 0 12px !important;
         }
-        
+        .top-header .navbar .container-fluid {
+            gap: 8px !important;
+        }
+        .top-header .navbar a.navbar-brand img {
+            height: 46px !important;
+            max-height: 48px !important;
+        }
+        .top-header .navbar #navbar-wd .nav-primary {
+            padding: 4px 5px !important;
+            gap: 1px !important;
+        }
+        .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link:not(.login-btn) {
+            padding: 6px 6.5px !important;
+            font-size: 11.2px !important;
+        }
+        .top-header .header-nav .navbar-collapse .nav-primary > div > a.nav-link.login-btn {
+            padding: 6px 11px !important;
+            font-size: 11.5px !important;
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        .top-header {
+            position: fixed !important;
+            height: 68px !important;
+            min-height: 68px !important;
+        }
+
+        .top-header .navbar {
+            padding: 0 16px !important;
+            height: 68px !important;
+            min-height: 68px !important;
+            max-height: 68px !important;
+        }
+
         /* Hide desktop nav on mobile */
-        .nav-primary {
+        .top-header .navbar #navbar-wd.navbar-collapse,
+        .top-header .navbar #navbar-wd .nav-primary {
             display: none !important;
         }
-        
+
         /* Show and style mobile toggle button */
-        .navbar-toggler {
+        .top-header .navbar .navbar-toggler {
             display: flex !important;
             position: relative !important;
             width: 42px !important;
             height: 42px !important;
-            background: rgba(241, 245, 249, 0.95) !important;
-            border: 1px solid rgba(203, 213, 225, 0.9) !important;
-            border-radius: 12px !important;
+            background: #f1f5f9 !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 10px !important;
             cursor: pointer !important;
             padding: 0 !important;
-            margin-left: auto !important;
+            margin: 0 0 0 auto !important;
             align-items: center !important;
             justify-content: center !important;
             flex-direction: column !important;
             gap: 5px !important;
+            flex-shrink: 0 !important;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
             transition: all 0.2s ease !important;
         }
 
+        .top-header .navbar .navbar-toggler::before,
+        .top-header .navbar .navbar-toggler::after {
+            display: none !important;
+            content: none !important;
+        }
+
         /* Hamburger menu bars */
-        .mobile-toggle-bar {
+        .top-header .navbar .mobile-toggle-bar {
             display: block !important;
             width: 20px !important;
-            height: 2.5px !important;
+            height: 2px !important;
             background: #0f172a !important;
             margin: 0 !important;
             transition: transform 0.22s ease, opacity 0.18s ease, background 0.25s ease !important;
@@ -413,93 +397,83 @@
             transform-origin: center !important;
         }
 
-        body.mobile-nav-open .navbar-toggler {
+        body.mobile-nav-open .top-header .navbar .navbar-toggler {
             background: #0f172a !important;
             border-color: #0f172a !important;
             box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2) !important;
         }
 
-        body.mobile-nav-open .navbar-toggler .mobile-toggle-bar {
+        body.mobile-nav-open .top-header .navbar .navbar-toggler .mobile-toggle-bar {
             background: #ffffff !important;
         }
 
-        body.mobile-nav-open .navbar-toggler .mobile-toggle-bar:nth-child(1) {
-            transform: translateY(8.5px) rotate(45deg) !important;
+        body.mobile-nav-open .top-header .navbar .navbar-toggler .mobile-toggle-bar:nth-child(1) {
+            transform: translateY(7px) rotate(45deg) !important;
         }
 
-        body.mobile-nav-open .navbar-toggler .mobile-toggle-bar:nth-child(2) {
+        body.mobile-nav-open .top-header .navbar .navbar-toggler .mobile-toggle-bar:nth-child(2) {
             opacity: 0 !important;
             transform: scaleX(0.5) !important;
         }
 
-        body.mobile-nav-open .navbar-toggler .mobile-toggle-bar:nth-child(3) {
-            transform: translateY(-8.5px) rotate(-45deg) !important;
+        body.mobile-nav-open .top-header .navbar .navbar-toggler .mobile-toggle-bar:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg) !important;
         }
 
-        .navbar-toggler:active {
+        .top-header .navbar .navbar-toggler:active {
             transform: scale(0.96) !important;
-        }
-
-        /* Ensure desktop navigation is hidden */
-        .navbar-collapse {
-            display: none !important;
         }
     }
 
     @media (max-width: 768px) {
-        .navbar-brand {
+        .top-header .navbar a.navbar-brand {
             margin-left: 0 !important;
             width: auto !important;
-            height: 58px !important;
+            height: 54px !important;
         }
-        
-        .navbar-brand img {
+
+        .top-header .navbar a.navbar-brand img {
             width: auto !important;
-            height: 56px !important;
-            max-height: 56px !important;
+            height: 50px !important;
+            max-height: 50px !important;
             min-height: auto !important;
             min-width: 0 !important;
             object-fit: contain !important;
         }
-        
-        .top-header {
-            height: 70px !important;
-        }
-        
-        .navbar {
-            height: 70px !important;
-            min-height: 70px !important;
-            max-height: 70px !important;
-        }
-    }
 
-    @media (max-width: 480px) {
-        .navbar-brand {
-            width: auto !important;
-            height: 52px !important;
-        }
-        
-        .navbar-brand img {
-            width: auto !important;
-            height: 50px !important;
-            max-height: 50px !important;
-            min-width: 0 !important;
-            object-fit: contain !important;
-        }
-        
         .top-header {
             height: 64px !important;
+            min-height: 64px !important;
         }
-        
-        .navbar {
+
+        .top-header .navbar {
             height: 64px !important;
             min-height: 64px !important;
             max-height: 64px !important;
         }
     }
 
+    @media (max-width: 480px) {
+        .top-header .navbar {
+            padding: 0 12px !important;
+        }
+
+        .top-header .navbar a.navbar-brand {
+            width: auto !important;
+            height: 48px !important;
+        }
+
+        .top-header .navbar a.navbar-brand img {
+            width: auto !important;
+            height: 46px !important;
+            max-height: 46px !important;
+            min-width: 0 !important;
+            object-fit: contain !important;
+        }
+    }
+
     @media all and (min-width: 992px) {
-        .navbar-toggler {
+        .top-header .navbar .navbar-toggler {
             display: none !important;
         }
 
@@ -1219,8 +1193,6 @@
 </script>
 <!-- Start header -->
 
-<head>
-    <!-- Force hide mobile menu on page load -->
     <style>
         .mobile-nav-overlay {
             display: none !important;
@@ -1233,7 +1205,7 @@
             width: 100% !important;
             height: 100% !important;
             background-color: rgba(0, 0, 0, 0.5) !important;
-            z-index: 1000 !important;
+            z-index: 10050 !important;
         }
         .mobile-nav-overlay.is-open {
             display: flex !important;
@@ -1250,7 +1222,7 @@
             width: 100% !important;
             height: 100% !important;
             background: rgba(2, 6, 23, 0.55) !important;
-            z-index: 1000 !important;
+            z-index: 10050 !important;
             align-items: stretch !important;
             justify-content: flex-end !important;
             backdrop-filter: blur(14px) !important;
@@ -1260,7 +1232,7 @@
         }
         
         .mobile-nav-drawer {
-            width: min(380px, 88vw) !important;
+            width: min(360px, 86vw) !important;
             height: 100% !important;
             background: linear-gradient(180deg, #0b1220 0%, #0f172a 55%, #111827 100%) !important;
             box-shadow: -18px 0 55px rgba(2, 6, 23, 0.65) !important;
@@ -1279,62 +1251,93 @@
         }
         
         .mobile-nav-panel-header {
-            background: rgba(2, 6, 23, 0.35) !important;
+            background: rgba(2, 6, 23, 0.45) !important;
             border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
-            padding: 18px 18px 14px !important;
+            padding: 14px 64px 14px 18px !important;
             position: sticky !important;
             top: 0 !important;
             z-index: 2 !important;
             backdrop-filter: blur(14px) !important;
             -webkit-backdrop-filter: blur(14px) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 12px !important;
+        }
+
+        .mobile-nav-brand-logo {
+            height: 40px !important;
+            width: auto !important;
+            border-radius: 6px !important;
+            background: #ffffff !important;
+            padding: 2px !important;
+            object-fit: contain !important;
         }
         
         .mobile-nav-title {
             font-family: 'Poppins', sans-serif !important;
-            font-size: 18px !important;
+            font-size: 16px !important;
             font-weight: 700 !important;
             color: #ffffff !important;
             text-transform: uppercase !important;
-            letter-spacing: 1.2px !important;
-            text-shadow: 0 10px 30px rgba(2, 6, 23, 0.7) !important;
+            letter-spacing: 1px !important;
+            text-shadow: 0 2px 10px rgba(2, 6, 23, 0.5) !important;
         }
         
         .mobile-nav-list {
+            list-style: none !important;
+            margin: 0 !important;
             padding: 14px 14px 22px !important;
             display: flex !important;
             flex-direction: column !important;
-            gap: 10px !important;
+            gap: 8px !important;
+        }
+
+        .mobile-nav-list li {
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }
         
         .mobile-nav-item {
             font-family: 'Inter', sans-serif !important;
-            font-size: 16px !important;
+            font-size: 15px !important;
             font-weight: 600 !important;
             color: #e2e8f0 !important;
             text-decoration: none !important;
             display: flex !important;
             align-items: center !important;
-            padding: 16px 18px !important;
-            min-height: 54px !important;
+            padding: 13px 16px !important;
+            min-height: 48px !important;
             margin-bottom: 0 !important;
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)) !important;
             border: 1px solid rgba(255, 255, 255, 0.1) !important;
-            border-radius: 16px !important;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            border-radius: 14px !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
             position: relative !important;
             overflow: hidden !important;
             -webkit-tap-highlight-color: transparent !important;
         }
 
+        .mobile-nav-item.active {
+            background: rgba(255, 107, 0, 0.16) !important;
+            border-color: rgba(255, 107, 0, 0.45) !important;
+            color: #FF8C00 !important;
+        }
+
         .mobile-nav-item::after {
             content: '' !important;
             margin-left: auto !important;
-            width: 9px !important;
-            height: 9px !important;
+            width: 8px !important;
+            height: 8px !important;
             border-right: 2px solid rgba(226, 232, 240, 0.55) !important;
             border-bottom: 2px solid rgba(226, 232, 240, 0.55) !important;
             transform: rotate(-45deg) !important;
             flex: 0 0 auto !important;
+        }
+
+        .mobile-nav-item.mobile-login-btn::after {
+            display: none !important;
         }
         
         .mobile-nav-item::before {
@@ -1344,16 +1347,15 @@
             left: -100% !important;
             width: 100% !important;
             height: 100% !important;
-            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2), transparent) !important;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 0, 0.16), transparent) !important;
             transition: left 0.5s ease !important;
         }
         
         .mobile-nav-item:hover {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.08)) !important;
-            border-color: rgba(59, 130, 246, 0.4) !important;
+            background: rgba(255, 107, 0, 0.14) !important;
+            border-color: rgba(255, 107, 0, 0.4) !important;
             color: #ffffff !important;
-            transform: translateY(-1px) scale(1.01) !important;
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2) !important;
+            transform: translateY(-1px) !important;
         }
         
         .mobile-nav-item:hover::before {
@@ -1365,15 +1367,18 @@
             border-color: #FF6B00 !important;
             color: #ffffff !important;
             font-weight: 700 !important;
+            justify-content: center !important;
+            gap: 8px !important;
             text-transform: uppercase !important;
-            letter-spacing: 1px !important;
+            letter-spacing: 0.8px !important;
             box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4) !important;
+            margin-top: 6px !important;
         }
         
         .mobile-login-btn:hover {
             background: linear-gradient(135deg, #FF7A1A, #FFA033) !important;
             box-shadow: 0 6px 20px rgba(255, 107, 0, 0.55) !important;
-            transform: translateY(-1px) scale(1.02) !important;
+            transform: translateY(-1px) !important;
         }
         
         .mobile-nav-panels {
@@ -1389,17 +1394,18 @@
         
         .mobile-nav-close {
             position: absolute !important;
-            top: 15px !important;
-            right: 15px !important;
-            background: rgba(2, 6, 23, 0.55) !important;
+            top: 14px !important;
+            right: 14px !important;
+            background: rgba(255, 255, 255, 0.12) !important;
             color: #ffffff !important;
-            border: 1px solid rgba(148, 163, 184, 0.55) !important;
-            width: 40px !important;
-            height: 40px !important;
+            border: 1px solid rgba(148, 163, 184, 0.4) !important;
+            width: 38px !important;
+            height: 38px !important;
             border-radius: 50% !important;
             font-size: 20px !important;
             font-weight: 700 !important;
-            transition: all 0.3s ease !important;
+            line-height: 1 !important;
+            transition: all 0.25s ease !important;
             z-index: 10 !important;
             display: flex !important;
             align-items: center !important;
@@ -1410,9 +1416,9 @@
         }
         
         .mobile-nav-close:hover {
-            background: rgba(2, 6, 23, 0.72) !important;
+            background: rgba(255, 107, 0, 0.9) !important;
+            border-color: #FF6B00 !important;
             transform: rotate(90deg) scale(1.06) !important;
-            box-shadow: 0 18px 45px rgba(2, 6, 23, 0.65) !important;
         }
 
         .mobile-nav-item:active {
@@ -1429,11 +1435,10 @@
         }
     </style>
 
-</head>
 <header class="top-header">
     <nav class="navbar header-nav navbar-expand-lg">
         <div class="container-fluid">
-            <a class="navbar-brand" href="index.php"><img src="aitfImages/LOGOLOGO.png" alt="Varkly Logo"></a>
+            <a class="navbar-brand" href="index.php"><img src="imageused/varkley-logo.png" alt="Varkly Global Logo"></a>
             <button class="navbar-toggler d-lg-none" type="button" aria-controls="navbar-wd" aria-expanded="false"
                 aria-label="Toggle navigation" data-mobile-nav-toggle>
                 <span class="mobile-toggle-bar"></span>
@@ -1441,20 +1446,21 @@
                 <span class="mobile-toggle-bar"></span>
             </button>
             <div class="navbar-collapse justify-content-end" id="navbar-wd">
-
+                <?php $currentNavPage = basename($_SERVER['PHP_SELF'] ?? ''); ?>
                 <div class="navbar-nav nav-primary d-flex">
-                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'index.php' ? 'active' : ''; ?>" href="index.php">Home</a></div>
-                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'aboutISO.php' ? 'active' : ''; ?>" href="aboutISO.php">ISO</a></div>
-                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'certificationProcess.php' ? 'active' : ''; ?>" href="certificationProcess.php">Certification Process</a></div>
-                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'validation.php' ? 'active' : ''; ?>" href="validation.php">Certification Validation</a></div>
-                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'complaintsAppeals.php' ? 'active' : ''; ?>" href="complaintsAppeals.php">Complaints & Appeals</a></div>
-                    <div><a class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) === 'document.php' || basename($_SERVER['PHP_SELF']) === 'Document.php') ? 'active' : ''; ?>" href="document.php">Download</a></div>
-                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'policy.php' ? 'active' : ''; ?>" href="policy.php">Policy</a></div>
-                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'aboutus.php' ? 'active' : ''; ?>" href="aboutus.php">About Us</a></div>
-                    <div><a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'contactUS.php' ? 'active' : ''; ?>" href="contactUS.php">Contact Us</a></div>
-                    <div><a class="nav-link login-btn" href="loginSelection.php">Login</a></div>
+                    <div><a class="nav-link <?php echo $currentNavPage === 'index.php' ? 'active' : ''; ?>" href="index.php">Home</a></div>
+                    <div><a class="nav-link <?php echo $currentNavPage === 'aboutISO.php' ? 'active' : ''; ?>" href="aboutISO.php">ISO</a></div>
+                    <div><a class="nav-link <?php echo $currentNavPage === 'certificationProcess.php' ? 'active' : ''; ?>" href="certificationProcess.php">Certification Process</a></div>
+                    <div><a class="nav-link <?php echo $currentNavPage === 'validation.php' ? 'active' : ''; ?>" href="validation.php">Certification Validation</a></div>
+                    <div><a class="nav-link <?php echo $currentNavPage === 'complaintsAppeals.php' ? 'active' : ''; ?>" href="complaintsAppeals.php">Complaints & Appeals</a></div>
+                    <div><a class="nav-link <?php echo ($currentNavPage === 'document.php' || $currentNavPage === 'Document.php') ? 'active' : ''; ?>" href="Document.php">Download</a></div>
+                    <div><a class="nav-link <?php echo $currentNavPage === 'policy.php' ? 'active' : ''; ?>" href="policy.php">Policy</a></div>
+                    <div><a class="nav-link <?php echo $currentNavPage === 'aboutus.php' ? 'active' : ''; ?>" href="aboutus.php">About Us</a></div>
+                    <div><a class="nav-link <?php echo $currentNavPage === 'contactUS.php' ? 'active' : ''; ?>" href="contactUS.php">Contact Us</a></div>
+                    <div><a class="nav-link login-btn" href="loginSelection.php"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-3a2 2 0 1 1 4 0v3h-4V7Z"/></svg>Login</a></div>
                 </div>
             </div>
+        </div>
     </nav>
 
     <div class="mobile-nav-overlay" id="mobile-nav-overlay">
@@ -1464,56 +1470,58 @@
             <div class="mobile-nav-panels">
                 <section class="mobile-nav-panel" data-panel="root">
                     <div class="mobile-nav-panel-header">
-                        <div class="mobile-nav-title">Menu</div>
+                        <img src="imageused/varkley-logo.png" alt="Varkly Global Logo" class="mobile-nav-brand-logo">
+                        <div class="mobile-nav-title">Varkly Global</div>
                     </div>
                     <ul class="mobile-nav-list">
                         <li>
-                            <a class="mobile-nav-item" href="index.php">
+                            <a class="mobile-nav-item <?php echo $currentNavPage === 'index.php' ? 'active' : ''; ?>" href="index.php">
                                 <span>Home</span>
                             </a>
                         </li>
                         <li>
-                            <a class="mobile-nav-item" href="aboutISO.php">
+                            <a class="mobile-nav-item <?php echo $currentNavPage === 'aboutISO.php' ? 'active' : ''; ?>" href="aboutISO.php">
                                 <span>ISO</span>
                             </a>
                         </li>
                         <li>
-                            <a class="mobile-nav-item" href="Document.php">
-                                <span>Download</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="mobile-nav-item" href="policy.php">
-                                <span>Policy</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="mobile-nav-item" href="aboutus.php">
-                                <span>About Us</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="mobile-nav-item" href="contactUS.php">
-                                <span>Contact Us</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="mobile-nav-item" href="certificationProcess.php">
+                            <a class="mobile-nav-item <?php echo $currentNavPage === 'certificationProcess.php' ? 'active' : ''; ?>" href="certificationProcess.php">
                                 <span>Certification Process</span>
                             </a>
                         </li>
                         <li>
-                            <a class="mobile-nav-item" href="validation.php">
+                            <a class="mobile-nav-item <?php echo $currentNavPage === 'validation.php' ? 'active' : ''; ?>" href="validation.php">
                                 <span>Certification Validation</span>
                             </a>
                         </li>
                         <li>
-                            <a class="mobile-nav-item" href="complaintsAppeals.php">
+                            <a class="mobile-nav-item <?php echo $currentNavPage === 'complaintsAppeals.php' ? 'active' : ''; ?>" href="complaintsAppeals.php">
                                 <span>Complaints & Appeals</span>
                             </a>
                         </li>
                         <li>
+                            <a class="mobile-nav-item <?php echo ($currentNavPage === 'document.php' || $currentNavPage === 'Document.php') ? 'active' : ''; ?>" href="Document.php">
+                                <span>Download</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="mobile-nav-item <?php echo $currentNavPage === 'policy.php' ? 'active' : ''; ?>" href="policy.php">
+                                <span>Policy</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="mobile-nav-item <?php echo $currentNavPage === 'aboutus.php' ? 'active' : ''; ?>" href="aboutus.php">
+                                <span>About Us</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="mobile-nav-item <?php echo $currentNavPage === 'contactUS.php' ? 'active' : ''; ?>" href="contactUS.php">
+                                <span>Contact Us</span>
+                            </a>
+                        </li>
+                        <li>
                             <a class="mobile-nav-item mobile-login-btn" href="loginSelection.php">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-3a2 2 0 1 1 4 0v3h-4V7Z"/></svg>
                                 <span>Login</span>
                             </a>
                         </li>
@@ -1651,10 +1659,15 @@
             closeActiveDropdown();
         });
 
-        // Close dropdown when pressing Escape key
+        // Close dropdown or mobile nav when pressing Escape key
         $(document).on('keydown', function (e) {
-            if (e.key === 'Escape' && activeDropdown) {
-                closeActiveDropdown();
+            if (e.key === 'Escape') {
+                if (activeDropdown) {
+                    closeActiveDropdown();
+                }
+                if (isNavOpen) {
+                    closeMobileNav();
+                }
             }
         });
 

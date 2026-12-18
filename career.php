@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Career & Opportunity | AITF";
-$pageDescription = "Explore career opportunities, auditor empanelment, and job openings at AITF Management Certification.";
+$pageDescription = "Explore career opportunities, auditor empanelment, and job openings at Varkly Global Private Limited.";
 $canonicalUrl = "https://www.aitf.co.in/career";
 $turnstileHelperPath = __DIR__ . '/include/turnstile_helper.php';
 if (file_exists($turnstileHelperPath)) {
@@ -69,11 +69,16 @@ $successApplicant = isset($_GET['success']) && $_GET['success'] == '1' ? trim($_
             --nav-text: #f1f5f9;
             --nav-hover-text: #ffffff;
             --nav-hover-bg: rgba(255, 255, 255, 0.12);
-            background: transparent !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+            background: rgba(10, 22, 48, 0.72) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
             box-shadow: none !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+        }
+
+        #home .top-header:not(.scrolled) .navbar #navbar-wd .nav-primary {
+            background: rgba(15, 23, 42, 0.55) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
         }
 
         #home .top-header:not(.scrolled) .navbar a:not(.login-btn),
@@ -81,6 +86,11 @@ $successApplicant = isset($_GET['success']) && $_GET['success'] == '1' ? trim($_
         #home .top-header:not(.scrolled) .nav-primary .nav-link,
         #home .top-header:not(.scrolled) .header-nav .nav-link:not(.login-btn) {
             color: #f1f5f9 !important;
+        }
+
+        #home .top-header:not(.scrolled) .navbar .navbar-toggler {
+            background: rgba(15, 23, 42, 0.65) !important;
+            border-color: rgba(255, 255, 255, 0.25) !important;
         }
 
         #home .top-header:not(.scrolled) .mobile-toggle-bar {
@@ -1203,7 +1213,7 @@ $successApplicant = isset($_GET['success']) && $_GET['success'] == '1' ? trim($_
         <section class="career-hero">
             <div class="career-container hero-layout">
                 <div class="hero-content">
-                    <span class="career-pill light"><i class="fa-solid fa-briefcase"></i> Careers at AITF</span>
+                    <span class="career-pill light"><i class="fa-solid fa-briefcase"></i> Careers at Varkly Global</span>
                     <h1>Shape the Future of <span>Quality & Assessment</span></h1>
                     <p>Join a accredited certification and assessment body. Work alongside experienced lead auditors and technical experts conducting independent assessments and evaluations across national and international standards.</p>
                     <div class="hero-cta-group">
@@ -1214,7 +1224,7 @@ $successApplicant = isset($_GET['success']) && $_GET['success'] == '1' ? trim($_
 
                 <div class="hero-visual-card">
                     <div class="hero-visual-media">
-                        <img src="aitfImages/careerimage.jpg" alt="Career Growth at AITF" class="hero-career-img" width="1470" height="980" fetchpriority="high">
+                        <img src="aitfImages/careerimage.jpg" alt="Career Growth at Varkly Global" class="hero-career-img" width="1470" height="980" fetchpriority="high">
                         <div class="hero-floating-chip bottom-right">
                             <i class="fa-solid fa-certificate"></i> Accredited Body
                         </div>
@@ -1245,7 +1255,7 @@ $successApplicant = isset($_GET['success']) && $_GET['success'] == '1' ? trim($_
             <div class="career-container">
                 <div class="career-section-header">
                     <span class="career-pill primary"><i class="fa-solid fa-sparkles"></i> Professional Environment</span>
-                    <h2>Build Your Assessment Career with AITF</h2>
+                    <h2>Build Your Assessment Career with Varkly Global</h2>
                     <p>Gain structured training, work alongside qualified lead auditors, and assess international standards to establish compliance and safety for society.</p>
                 </div>
 
@@ -1477,10 +1487,10 @@ $successApplicant = isset($_GET['success']) && $_GET['success'] == '1' ? trim($_
                     <div class="director-quote-inner">
                         <div class="director-badge-circle"><i class="fa-solid fa-user-tie"></i></div>
                         <div class="director-quote-content">
-                            <p>"At AITF, we believe that credible certifications are built by auditors and assessors who are impartial, disciplined, and committed to professional integrity. If you bring the dedication to evaluate organisations and uphold standard requirements, you will find here a platform that values your technical expertise."</p>
+                            <p>"At Varkly Global, we believe that credible certifications are built by auditors and assessors who are impartial, disciplined, and committed to professional integrity. If you bring the dedication to evaluate organisations and uphold standard requirements, you will find here a platform that values your technical expertise."</p>
                             <div class="director-quote-author">
                                 <strong>Managing Director</strong>
-                                <span>AITF Management Certification</span>
+                                <span>Varkly Global Private Limited</span>
                             </div>
                         </div>
                     </div>

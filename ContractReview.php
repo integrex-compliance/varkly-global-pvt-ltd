@@ -33,13 +33,8 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        // Logo
-        $image_file = K_PATH_IMAGES.'logo_example.jpg';
-        $this->Image($image_file, 10, 10, 15, '', 'JPG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        // Set font
-        $this->SetFont('helvetica', 'B', 20);
-        // Title
-        $this->Cell(0, 15, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        require_once dirname(__FILE__) . '/include/pdf_letterhead_helper.php';
+        renderVarklyPdfLetterhead($this);
     }
 
     // Page footer
@@ -58,10 +53,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('VGPL');
 $pdf->SetTitle('Contract Review');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('VGPL');
+$pdf->SetKeywords('VGPL, PDF');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);

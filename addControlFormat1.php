@@ -418,10 +418,10 @@ if (isset($_POST['control-format-id']) && !empty($_POST['control-format-id'])) {
 
 // set document information
             $pdf->SetCreator(PDF_CREATOR);
-            $pdf->SetAuthor('AITF');
+            $pdf->SetAuthor('VGPL');
             $pdf->SetTitle('CONTROLFORMAT-1');
-            $pdf->SetSubject('AITF');
-            $pdf->SetKeywords('AITF, PDF, example, test, guide');
+            $pdf->SetSubject('VGPL');
+            $pdf->SetKeywords('VGPL, PDF');
 
 // remove default header/footer
             $pdf->setPrintHeader(false);
@@ -453,7 +453,7 @@ if (isset($_POST['control-format-id']) && !empty($_POST['control-format-id'])) {
             $html = ' <table border="1"  cellpadding="4" cellspacing="0" width="100%" >
     
 <tr bgcolor="#dcd8c4">
-   <td align="center"><font size="9" style="text-align:justify;">In compliance with the requirements of ISO 17021, AITF is performing a review of its certification activities to address the issue of conflict of Interest (COI) and analyze any existing or potential risk to impartiality of its activities.  
+   <td align="center"><font size="9" style="text-align:justify;">In compliance with the requirements of ISO 17021, VGPL is performing a review of its certification activities to address the issue of conflict of Interest (COI) and analyze any existing or potential risk to impartiality of its activities.  
 "Control Points” are established and analysis is carried out for each client while initial/ Recertification assessment and whenever need arrives.
 
        

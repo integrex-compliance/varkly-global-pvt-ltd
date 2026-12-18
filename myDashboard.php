@@ -3834,7 +3834,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'Auditor') {
                                 <div class="profile-identity-info">
                                     <h3 class="profile-user-name"><?php echo htmlspecialchars($userName); ?></h3>
                                     <div class="profile-hero-sub">
-                                        Have a productive day at <strong>A.I.T.F (ASSESSMENT AND INSTITUTE FOR TECHNICAL FORUM)</strong>
+                                        Wishing you a productive and successful day at <strong>Varkly Global Private Limited (VGPL)</strong>
                                     </div>
                                     <div class="profile-badges-row">
                                         <div class="profile-sq-badge badge-designation <?php echo $designationAssigned === '' ? 'is-empty' : ''; ?>" title="Designation Assigned">
@@ -4405,7 +4405,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'Auditor') {
                             </label>
                             <div class="input-group">
                                 <span class="input-group-addon" style="background: #ffffff; border-color: #cbd5e1; color: #64748b;"><i class="fa fa-envelope"></i></span>
-                                <input type="email" class="form-control" id="dashModalEmailInput" value="<?php echo htmlspecialchars($userEmail); ?>" placeholder="e.g. user@aitf.co.in" style="height: 44px; font-size: 14px; font-weight: 600; border-color: #cbd5e1;">
+                                <input type="email" class="form-control" id="dashModalEmailInput" value="<?php echo htmlspecialchars($userEmail); ?>" placeholder="e.g. user@varkly.co.in" style="height: 44px; font-size: 14px; font-weight: 600; border-color: #cbd5e1;">
                             </div>
                         </div>
                         <div class="alert alert-info" style="font-size: 12.5px; margin-bottom: 0; background: #eff6ff; border-color: #bfdbfe; color: #1e40af; border-radius: 6px;">
@@ -4974,9 +4974,9 @@ $(document).ready(function() {
                 var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                 if (!emailPattern.test(emailVal)) {
                     if (typeof Swal !== 'undefined') {
-                        Swal.fire({ icon: 'warning', title: 'Invalid Email', text: 'Please enter a valid email format (e.g. name@aitf.co.in).' });
+                        Swal.fire({ icon: 'warning', title: 'Invalid Email', text: 'Please enter a valid email format (e.g. name@varkly.co.in).' });
                     } else {
-                        alert('Please enter a valid email format (e.g. name@aitf.co.in).');
+                        alert('Please enter a valid email format (e.g. name@varkly.co.in).');
                     }
                     $('#dashModalEmailInput').focus();
                     return;

@@ -35,29 +35,10 @@ if (!class_exists('ApplicationFormPDF', false)) {
 
     public function Header()
     {
-        // Logo
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
-        if (@file_exists($image_file)) {
-            $this->Image($image_file, 10, 4, 38, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
-
-        // Title
-        $this->SetXY(46, 5);
-        $this->SetFont('helvetica', 'B', 13.5);
-        $this->Cell(154, 6, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, 1, 'C', 0, '', 0, false, 'M', 'M');
-
-        // Subtitle & Page number
-        $this->SetXY(46, 11.5);
-        $this->SetFont('helvetica', 'B', 11.5);
-        $this->Cell(130, 5.5, 'Audit Application Form', 0, 0, 'C', 0, '', 0, false, 'M', 'M');
-        $this->SetFont('helvetica', '', 8.5);
+        require_once __DIR__ . '/include/pdf_letterhead_helper.php';
         $currentPage = $this->getPage();
         $pageText = ($currentPage <= 4) ? ('Page ' . $currentPage . ' of 4') : ('Page ' . $currentPage);
-        $this->Cell(24, 5.5, $pageText, 0, 1, 'R', 0, '', 0, false, 'M', 'M');
-
-        // Horizontal line
-        $this->SetLineStyle(array('width' => 0.65, 'color' => array(0, 0, 0)));
-        $this->Line(10, 19.5, 200, 19.5);
+        renderVarklyPdfLetterhead($this, 'Audit Application Form', '', 11.5, [16, 14, 63], $pageText);
     }
 
     public function Footer()
@@ -76,11 +57,11 @@ if (!class_exists('ApplicationFormPDF', false)) {
 
 $pdf = new ApplicationFormPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('VGPL');
 $pdf->SetTitle('Audit Application Form - ' . ($application['org_name'] ?? ''));
 $pdf->SetSubject('Audit Application Form F 7.01 Rev. 05');
 
-$pdf->SetMargins(10, 22, 10);
+$pdf->SetMargins(10, 25, 10);
 $pdf->SetHeaderMargin(4);
 $pdf->SetFooterMargin(6);
 $pdf->SetAutoPageBreak(false); // Exact per-page control
@@ -668,14 +649,14 @@ $p4TopHtml .= '<table class="table-bordered" style="font-size:8.6pt; margin-top:
     . '</tr>'
     . '</table>';
 
-// AITF Registered Office Address Box
+// VGPL Registered Office Address Box
 $p4TopHtml .= '<table class="table-bordered" style="font-size:8.5pt; margin-top:3px;">'
     . '<tr><td style="padding:4px 8px; line-height:1.35;">'
-    . '<div style="font-weight:bold; text-decoration:underline; font-size:8.6pt;">FOR COMMUNICATION TO AITF- REGISTERED OFFICE ADDRESS :</div>'
-    . '<div style="font-weight:bold; font-size:9pt; margin-top:2px;">A. I. T. F. MANAGEMENT CERTIFICATION LIMITED</div>'
-    . '<div>Devi Indrayani Wing B 26, Gat No. 382 +3 +4/1, Talawade, Pune – 411 062. Maharashtra, India.</div>'
-    . '<div style="margin-top:2px;"><strong>OFFICE PHONE :</strong> 9422011836 / 37 , &nbsp;<strong>WEB SITE –</strong> www.aitf.co.in</div>'
-    . '<div><strong>Communication MAIL ID –</strong> aitfmcl@gmail.com</div>'
+    . '<div style="font-weight:bold; text-decoration:underline; font-size:8.6pt;">FOR COMMUNICATION TO VGPL- REGISTERED OFFICE ADDRESS :</div>'
+    . '<div style="font-weight:bold; font-size:9pt; margin-top:2px;">VARKLY GLOBAL PRIVATE LIMITED</div>'
+    . '<div>Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar, Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, Maharashtra, India.</div>'
+    . '<div style="margin-top:2px;"><strong>WEB SITE –</strong> www.varklyglobal.com</div>'
+    . '<div><strong>Communication MAIL ID –</strong> varklyglobal@gmail.com</div>'
     . '<div style="font-weight:bold; margin-top:2px;">( CERTIFICATION MANAGER )</div>'
     . '</td></tr>'
     . '</table>';

@@ -490,7 +490,7 @@
                 <div class="col-md-6">
                     <div class="certification-card">
                         <div class="certification-content">
-                            <p>AITF establishes a Certification Decision Committee (CDC) for making decisions regarding the granting of certificates. The CDC includes the Director, Certification Manager, auditors, and experts working with AITF-MCL to consider specific recommendations related to granting, maintaining, extending, suspending, and withdrawing certification.</p>
+                            <p>VGPL establishes a Certification Decision Committee (CDC) for making decisions regarding the granting of certificates. The CDC includes the Director, Certification Manager, auditors, and experts working with VGPL to consider specific recommendations related to granting, maintaining, extending, suspending, and withdrawing certification.</p>
                             <div class="highlight-box">
                                 <p>Members of the CDC include technical personnel, and all CDC members are independent from the auditing activity.</p>
                                 <p>Audit packs forwarded by lead auditors for Initial/Re-Certification Audit/Surveillance/Special Audit are reviewed by the Certificate Decision Committee (CDC).</p>

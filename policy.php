@@ -1,10 +1,13 @@
+<?php
+$pageTitle = 'Organisation Policy | Varkly Global';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <?php include './headsource.php'; ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Policy | Varkly Global</title>
+    <title>Organisation Policy | Varkly Global</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,21 +75,75 @@
 
         .policy-grid {
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
+            grid-template-columns: 1.25fr 0.75fr;
             gap: 40px;
-            align-items: center;
+            align-items: start;
         }
 
         .policy-content p {
             font-size: 15.5px;
-            line-height: 1.85;
+            line-height: 1.8;
             color: var(--text-body);
-            margin-bottom: 22px;
-            text-align: justify;
+            margin-bottom: 18px;
+            text-align: left;
         }
 
-        .policy-content p:last-child {
-            margin-bottom: 0;
+        .policy-pillars {
+            list-style: none;
+            padding: 0;
+            margin: 18px 0 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .policy-pillars li {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-body);
+        }
+
+        .policy-pillars li strong {
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .policy-signoff {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 14.5px;
+            color: #0f172a;
+        }
+
+        .policy-signoff-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .policy-rev {
+            font-weight: 600;
+            color: var(--text-body);
+        }
+
+        .policy-date {
+            color: var(--text-body);
+        }
+
+        .policy-director {
+            font-weight: 700;
+            color: #0f172a;
         }
 
         .policy-image-box {
@@ -163,19 +220,27 @@
     <main class="policy-wrapper">
         <div class="policy-container">
             <div class="policy-header">
-                <h1>Policy</h1>
+                <h1>ORGANISATION POLICY</h1>
             </div>
             <div class="policy-grid">
                 <div class="policy-content">
-                    <p>VGPL, as an independent and impartial organization for providing management systems certification will not have any business relationship, direct or indirect, with its related bodies. It will not interfere with the policies and decisions related to administrative/ technical/ commercial operations of the related bodies or let them interfere with the same in VGPL.</p>
+                    <p>Varkly Global Private Limited (VGPL) is dedicated to providing assessment and management system certification services. Our commitment is built on following pillars:</p>
 
-                    <p>VGPL, as a Certification body, will ensure that the ownership/ governance/ management / personnel / shared resources/ finances / contracts / marketing and payment of sales commission or other inducement for referring new client etc., of its related bodies do not pose a threat to the impartiality of VGPL in carrying out its certification activities.</p>
+                    <ul class="policy-pillars">
+                        <li><strong>Compliance &amp; Standards:</strong> We operate in accordance with ISO/IEC 17021-1, ISO/IEC 17021-3, and relevant guidelines of the Accreditation Body.</li>
+                        <li><strong>Impartiality &amp; Ethics:</strong> We deliver services independently and impartially, strictly adhering to our Code of Conduct. We proactively manage conflicts of interest to ensure total integrity, objectivity, and confidentiality.</li>
+                        <li><strong>Legal Responsibility:</strong> We comply with all applicable legal and statutory requirements while protecting the interests of our stakeholders.</li>
+                        <li><strong>Continual Improvement:</strong> We are committed to the ongoing enhancement of our certification processes and the effectiveness of our management system.</li>
+                        <li><strong>Resource Management:</strong> We provide necessary resources and periodic, role-specific training to ensure our personnel are highly competent in the certification process.</li>
+                    </ul>
 
-                    <p>VGPL will also ensure that it will not engage itself in providing consultancy, training or internal audit services on management system to its clients and the same policy applies to VGPL related bodies too.  It also ensures that none of its personnel, auditors or those in the related body state or imply that certification would be simpler, easier, faster or less expensive, if a specified consultancy organization were used.</p>
+                    <p>We establish, monitor, and analyse key performance objectives periodically to ensure this policy and management system of VGPL is effectively implemented and maintained.</p>
+
+                  
                 </div>
                 <div class="policy-image-box">
                     <div class="policy-img-card">
-                        <img src="illusimage/policy.jpg" alt="VGPL Policy" class="policy-img">
+                        <img src="illusimage/policy.jpg" alt="VGPL Organisation Policy" class="policy-img">
                     </div>
                 </div>
             </div>

@@ -945,7 +945,7 @@ $indianGstStates = array(
                 <button type="button" class="close" data-dismiss="modal">
                     <span aria-hidden="true">x</span><span class="sr-only">Close</span>
                 </button>
-                <h4 class="modal-title" id="myModalLabel">AITF MCL</h4>
+                <h4 class="modal-title" id="myModalLabel">VGPL</h4>
             </div>
             <form action="addConsultingFirm.php" method="post" enctype="multipart/form-data">
                 <div class="modal-body">

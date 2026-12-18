@@ -583,7 +583,7 @@ try {
     $body .= '<div style="margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 18px;">';
     $body .= '<p style="margin: 0 0 6px; color: #475569;">Regards,</p>';
     $body .= '<p style="margin: 0; line-height: 1.45;">';
-    $body .= '<strong>AITF Management Certification Limited.</strong><br>';
+    $body .= '<strong>Varkly Global Private Limited (VGPL).</strong><br>';
     $body .= '<strong>QCI-NABCB Accredited Certification Body.</strong><br><br>';
     $body .= '<strong>Authorised Signatory</strong>';
     $body .= '</p>';
@@ -591,9 +591,9 @@ try {
 
     // Footer
     $body .= '<div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px 20px; font-size: 12px; color: #64748b; line-height: 1.5; margin-top: 24px; border-radius: 4px;">';
-    $body .= '<strong>AITF Management Certification Limited</strong><br>';
-    $body .= 'Devi Indrayani, Wing B-26, Near IT Park, Talawade, Pune &ndash; 411062, Maharashtra, India<br>';
-    $body .= 'Email: <a href="mailto:certification@aitf.co.in" style="color: #2563eb; text-decoration: none;">certification@aitf.co.in</a> | Website: <a href="https://www.aitf.co.in" target="_blank" style="color: #2563eb; text-decoration: none;">www.aitf.co.in</a>';
+    $body .= '<strong>Varkly Global Private Limited</strong><br>';
+    $body .= 'Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar, Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, Maharashtra, India.<br>';
+    $body .= 'Email: <a href="mailto:varklyglobal@gmail.com" style="color: #2563eb; text-decoration: none;">varklyglobal@gmail.com</a> | Website: <a href="https://www.varklyglobal.com" target="_blank" style="color: #2563eb; text-decoration: none;">www.varklyglobal.com</a>';
     $body .= '</div>';
     $body .= '</body></html>';
 
@@ -652,7 +652,7 @@ try {
         try {
             $confirmSubject = 'Confirmation: ' . $stageLabel . ' Audit Notification & Audit Plan Sent - ' . $customer['customer_name'];
             $confirmBody = '<html><body style="font-family: Arial, sans-serif; font-size: 14px; color: #333333; line-height: 1.6; padding: 15px;">';
-            $confirmBody .= 'Dear AITF Certification Team,<br><br>';
+            $confirmBody .= 'Dear VGPL Certification Team,<br><br>';
             $confirmBody .= 'This is an automated confirmation that the <strong>' . htmlspecialchars($stageLabel) . ' Audit Notification and Audit Plan</strong> have been successfully emailed to the client.<br><br>';
             $confirmBody .= '<div style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #10b981; padding:12px 16px; border-radius:4px; margin-bottom:15px;">';
             $confirmBody .= '<p style="margin:4px 0;"><strong>Client Name:</strong> <span style="color:#0f172a; font-weight:600;">' . htmlspecialchars($customer['customer_name']) . '</span></p>';
@@ -671,12 +671,12 @@ try {
             $confirmBody .= '<p style="margin:4px 0;"><strong>Dispatched By:</strong> ' . htmlspecialchars($sentBy) . '</p>';
             $confirmBody .= '</div>';
             $confirmBody .= 'Copies of the sent ' . htmlspecialchars($stageLabel) . ' Notification and Audit Plan are attached to this email for your records.<br><br>';
-            $confirmBody .= 'Sincerely,<br><strong>AITF System</strong>';
+            $confirmBody .= 'Sincerely,<br><strong>VGPL System</strong>';
             $confirmBody .= '</body></html>';
 
             $mailSender->sendMultipleAttachmentsEmail(
                 'certification@aitf.co.in',
-                'AITF Certification',
+                'VGPL Certification',
                 $confirmBody,
                 $confirmSubject,
                 $attachments

@@ -177,7 +177,7 @@
                     <div class="col-sm-6">
                         <div class="row" style="">
                             <div class="col-xs-12  text-center btn  qms_complete_btn ">
-                                <span><i class="fa ">AITF MCL</i></span>
+                                <span><i class="fa ">VGPL</i></span>
                             </div>
                         </div>
                         <div class="row" style="">
@@ -186,10 +186,10 @@
                                     <?php //foreach ($firmDetails as $firm) { ?>
                                     <li class="list-group-item">
                                         <a class="editFirm" data-id="<?php echo $firmDetails['firm_id'] ?>"
-                                            style="float: left" title="Edit AITF MCL"><i
+                                            style="float: left" title="Edit VGPL"><i
                                                 class="fa fa-pencil-square"></i></a>&emsp;<?php echo $firmDetails['firm_name'] ?>
                                         <a class="deleteFirm" data-id="<?php echo $firmDetails['firm_id'] ?>"
-                                            style="float: right" title="Delete AITF MCL"><i class="fa fa-trash"></i></a>
+                                            style="float: right" title="Delete VGPL"><i class="fa fa-trash"></i></a>
                                     </li>
                                     <?php // } ?>
                                 </ul>

@@ -236,8 +236,12 @@ if (!function_exists('aitf_get_user_tasks')) {
             $stmt->execute($params);
             $tasks = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+            $taskIds = array_column($tasks, 'id');
             $mediaMap = function_exists('aitf_get_media_for_tasks')
-                ? aitf_get_media_for_tasks($db, array_column($tasks, 'id'), false, 'task_media.php')
+                ? aitf_get_media_for_tasks($db, $taskIds, false, 'task_media.php')
+                : [];
+            $seenMap = function_exists('aitf_get_seen_for_tasks')
+                ? aitf_get_seen_for_tasks($db, $taskIds, false)
                 : [];
 
             foreach ($tasks as &$t) {
@@ -247,6 +251,7 @@ if (!function_exists('aitf_get_user_tasks')) {
                 $t['created_formatted'] = aitf_format_task_date($t['created_at']);
                 $t['voice_note'] = $mediaMap[$tid]['voice_note'] ?? null;
                 $t['attachments'] = $mediaMap[$tid]['attachments'] ?? [];
+                $t['seen_by'] = $seenMap[$tid] ?? [];
                 $t['is_edited'] = !empty($t['is_edited']);
                 $t['edited_by_user_id'] = !empty($t['edited_by_user_id']) ? (int)$t['edited_by_user_id'] : null;
                 $t['edited_by_name'] = !empty($t['edited_by_name']) ? (string)$t['edited_by_name'] : null;
@@ -282,8 +287,12 @@ if (!function_exists('aitf_get_tasks_assigned_by_user')) {
             $stmt = $db->prepare($sql);
             $stmt->execute([':mid' => $managerId]);
             $tasks = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            $taskIds = array_column($tasks, 'id');
             $mediaMap = function_exists('aitf_get_media_for_tasks')
-                ? aitf_get_media_for_tasks($db, array_column($tasks, 'id'), false, 'task_media.php')
+                ? aitf_get_media_for_tasks($db, $taskIds, false, 'task_media.php')
+                : [];
+            $seenMap = function_exists('aitf_get_seen_for_tasks')
+                ? aitf_get_seen_for_tasks($db, $taskIds, false)
                 : [];
             foreach ($tasks as &$t) {
                 $tid = (int)$t['id'];
@@ -292,6 +301,7 @@ if (!function_exists('aitf_get_tasks_assigned_by_user')) {
                 $t['created_formatted'] = aitf_format_task_date($t['created_at']);
                 $t['voice_note'] = $mediaMap[$tid]['voice_note'] ?? null;
                 $t['attachments'] = $mediaMap[$tid]['attachments'] ?? [];
+                $t['seen_by'] = $seenMap[$tid] ?? [];
                 $t['is_edited'] = !empty($t['is_edited']);
                 $t['edited_by_user_id'] = !empty($t['edited_by_user_id']) ? (int)$t['edited_by_user_id'] : null;
                 $t['edited_by_name'] = !empty($t['edited_by_name']) ? (string)$t['edited_by_name'] : null;

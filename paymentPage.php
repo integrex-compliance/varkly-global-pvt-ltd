@@ -2249,7 +2249,7 @@ if (!aitf_has_access("Payment Due")) {
                 var totalTds = activeReminderData.fmtTds;
 
                 previewIntroHtml = '<div style="margin-bottom: 10px;">Dear <strong>' + salutation + '</strong> (' + clientName + '),</div>'
-                    + '<p style="margin: 0 0 8px;">Greetings from <strong>AITF MANAGEMENT CERTIFICATION LIMITED</strong>.</p>'
+                    + '<p style="margin: 0 0 8px;">Greetings from <strong>VARKLY GLOBAL PRIVATE LIMITED</strong>.</p>'
                     + '<p style="margin: 0 0 12px;">We hope this email finds you well. This is a gentle reminder regarding the outstanding payment balance pending in your account.</p>'
                     + '<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #0d4d8b; border-radius: 6px; padding: 10px 14px; margin: 12px 0;">'
                     + '<div style="font-size: 12px; font-weight: 700; color: #0d4d8b; margin-bottom: 6px; text-transform: uppercase;">Account &amp; Payment Statement:</div>'
@@ -2270,7 +2270,7 @@ if (!aitf_has_access("Payment Due")) {
                     + '<div style="margin-top: 14px; padding-top: 8px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">'
                     + '<strong>Best Regards,</strong><br>'
                     + 'Accounts &amp; Finance Team<br>'
-                    + '<span style="color: #0d4d8b; font-weight: 700;">AITF MANAGEMENT CERTIFICATION LIMITED</span><br>'
+                    + '<span style="color: #0d4d8b; font-weight: 700;">VARKLY GLOBAL PRIVATE LIMITED</span><br>'
                     + '<span>Phone: ' + escapeMailHtml(firmPhone) + '</span><br>'
                     + '<span>Email: aitfacct@gmail.com</span>'
                     + '</div>';
@@ -2506,7 +2506,7 @@ if (!aitf_has_access("Payment Due")) {
 
             var salutation = contactPerson ? contactPerson : name;
             defaultGeneratedIntro = "Dear " + salutation + " (" + name + "),\n\n"
-                + "Greetings from AITF MANAGEMENT CERTIFICATION LIMITED.\n\n"
+                + "Greetings from VARKLY GLOBAL PRIVATE LIMITED.\n\n"
                 + "We hope this email finds you well. This is a gentle reminder regarding the outstanding payment balance pending in your account.\n\n"
                 + "--- Account & Payment Statement ---\n"
                 + "Client Name: " + name + "\n"
@@ -2523,7 +2523,7 @@ if (!aitf_has_access("Payment Due")) {
                 + "Thank you for your prompt attention and cooperation.\n\n"
                 + "Best Regards,\n"
                 + "Accounts & Finance Team\n"
-                + "AITF MANAGEMENT CERTIFICATION LIMITED\n"
+                + "VARKLY GLOBAL PRIVATE LIMITED\n"
                 + "Phone: " + firmPhone + "\n"
                 + "Email: aitfacct@gmail.com\n"
                 + "Website: www.aitf.co.in";

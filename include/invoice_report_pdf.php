@@ -22,9 +22,9 @@ class REPORTPDF extends TCPDF {
     public $reportClientName = '';
 
     public function Header() {
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
+        $image_file = __DIR__ . '/../imageused/varkley-logo.png';
         if (file_exists($image_file)) {
-            $this->Image($image_file, 10, 6, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+            $this->Image($image_file, 10, 5, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
         }
 
         // Main Heading
@@ -32,7 +32,7 @@ class REPORTPDF extends TCPDF {
         $this->SetTextColor(0, 0, 0);
         $this->SetY(6);
         $this->SetX(50);
-        $this->Cell(237, 12, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, 1, 'C');
+        $this->Cell(237, 12, 'VARKLY GLOBAL PRIVATE LIMITED', 0, 1, 'C');
 
         // Subtitle
         $this->SetFont('helvetica', 'B', 15);
@@ -85,7 +85,7 @@ function buildInvoiceReportPdfBytes($data, $invoiceType, $fromDate, $toDate, $cl
     $pdf->reportToDate     = $toDate;
     $pdf->reportClientName = $clientName;
     $pdf->SetCreator(PDF_CREATOR);
-    $pdf->SetAuthor('AITF');
+    $pdf->SetAuthor('VGPL');
     $pdf->SetTitle('Invoice Report');
     $pdf->SetMargins(10, 42, 10);
     $pdf->SetAutoPageBreak(TRUE, 28);

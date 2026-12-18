@@ -82,9 +82,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>1. Was AITF's top management related to the consultancy organization of the client?</span>
+                                    <span>1. Was VGPL's top management related to the consultancy organization of the client?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Was AITF's top management related to the consultancy organization of the client?">
+                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Was VGPL's top management related to the consultancy organization of the client?">
                                 <input type="hidden" class="hiddensrno" name="hiddensrno" value="1">
                                 <input type="hidden" class="hiddentitle" name="hiddentitle" value="CONSULTANCY">
                             </div>
@@ -121,9 +121,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>2. Did AITF's auditor or individual involved in certification process have any affiliations with the client's consulting organizations? </span>
+                                    <span>2. Did VGPL's auditor or individual involved in certification process have any affiliations with the client's consulting organizations? </span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did AITF's auditor or individual involved in certification process have any affiliations with the client's consulting organizations?">
+                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did VGPL's auditor or individual involved in certification process have any affiliations with the client's consulting organizations?">
                                 <input type="hidden" class="hiddensrno" name="hiddensrno" value="2">
                                 <input type="hidden" class="hiddentitle" name="hiddentitle" value="CONSULTANCY">
                             </div>
@@ -202,9 +202,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>4. Did AITF provide any training services to the client?</span>
+                                    <span>4. Did VGPL provide any training services to the client?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did AITF provide any training services to the client?">
+                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did VGPL provide any training services to the client?">
                                 <input type="hidden" class="hiddensrno" name="hiddensrno" value="1">
                                 <input type="hidden" class="hiddentitle" name="hiddentitle" value="TRAINING, INTERNAL AUDITS & OTHER SERVICES">
                             </div>
@@ -240,9 +240,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>5. Did AITF provide any internal audit services to the client?</span>
+                                    <span>5. Did VGPL provide any internal audit services to the client?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did AITF provide any internal audit services to the client?">
+                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did VGPL provide any internal audit services to the client?">
                                 <input type="hidden" class="hiddensrno" name="hiddensrno" value="2">
                                 <input type="hidden" class="hiddentitle" name="hiddentitle" value="TRAINING, INTERNAL AUDITS & OTHER SERVICES">
                             </div>
@@ -278,9 +278,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>6. Did AITF provide supplier assessment services to the client?</span>
+                                    <span>6. Did VGPL provide supplier assessment services to the client?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did AITF provide supplier assessment services to the client?">
+                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did VGPL provide supplier assessment services to the client?">
                                 <input type="hidden" class="hiddensrno" name="hiddensrno" value="3">
                                 <input type="hidden" class="hiddentitle" name="hiddentitle" value="TRAINING, INTERNAL AUDITS & OTHER SERVICES">
                             </div>
@@ -316,9 +316,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>7. Did AITF offer any services other than registration to the client?</span>
+                                    <span>7. Did VGPL offer any services other than registration to the client?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did AITF offer any services other than registration to the client?">
+                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did VGPL offer any services other than registration to the client?">
                                 <input type="hidden" class="hiddensrno" name="hiddensrno" value="4">
                                 <input type="hidden" class="hiddentitle" name="hiddentitle" value="TRAINING, INTERNAL AUDITS & OTHER SERVICES">
                             </div>
@@ -354,9 +354,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>8. Did AITF link the success of the client's audit to the amount of salary/bonus paid to the auditors?</span>
+                                    <span>8. Did VGPL link the success of the client's audit to the amount of salary/bonus paid to the auditors?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did AITF link the success of the client's audit to the amount of salary/bonus paid to the auditors?">
+                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did VGPL link the success of the client's audit to the amount of salary/bonus paid to the auditors?">
                                 <input type="hidden" class="hiddensrno" name="hiddensrno" value="5">
                                 <input type="hidden" class="hiddentitle" name="hiddentitle" value="TRAINING, INTERNAL AUDITS & OTHER SERVICES">
                             </div>
@@ -392,9 +392,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>9. Did AITF provide its auditing activity to the clients consulting organisation's employee or any managerial position?</span>
+                                    <span>9. Did VGPL provide its auditing activity to the clients consulting organisation's employee or any managerial position?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did AITF provide its auditing activity to the clients consulting organisation's employee or any managerial position?">
+                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Did VGPL provide its auditing activity to the clients consulting organisation's employee or any managerial position?">
                                 <input type="hidden" class="hiddensrno" name="hiddensrno" value="6">
                                 <input type="hidden" class="hiddentitle" name="hiddentitle" value="TRAINING, INTERNAL AUDITS & OTHER SERVICES">
                             </div>
@@ -668,9 +668,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>16. Was the audit carried out as per the defined criteria by AITF and contents of audit report are adequate for certification decision? </span>
+                                    <span>16. Was the audit carried out as per the defined criteria by VGPL and contents of audit report are adequate for certification decision? </span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Was the audit carried out as per the defined criteria by AITF and contents of audit report are adequate for certification decision?">
+                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Was the audit carried out as per the defined criteria by VGPL and contents of audit report are adequate for certification decision?">
                                 <input type="hidden" class="hiddensrno" name="hiddensrno" value="1">
                                 <input type="hidden" class="hiddentitle" name="hiddentitle" value="CERTIFICATION DECISION">
                             </div>
@@ -706,9 +706,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>17. Has any audit team member is been a part of AITF's team for certification decision? </span>
+                                    <span>17. Has any audit team member is been a part of VGPL's team for certification decision? </span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Has any audit team member is been a part of AITF's team for certification decision?">
+                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Has any audit team member is been a part of VGPL's team for certification decision?">
                                 <input type="hidden" class="hiddensrno" name="hiddensrno" value="2">
                                 <input type="hidden" class="hiddentitle" name="hiddentitle" value="CERTIFICATION DECISION">
                             </div>
@@ -781,9 +781,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>19. Were there any potential sources of conflict of interests identified in connection with the certification of the client, either from within AITF or from the activities of other persons, bodies?</span>
+                                    <span>19. Were there any potential sources of conflict of interests identified in connection with the certification of the client, either from within VGPL or from the activities of other persons, bodies?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Were there any potential sources of conflict of interests identified in connection with the certification of the client, either from within AITF or from the activities of other persons, bodies?">
+                                <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="Were there any potential sources of conflict of interests identified in connection with the certification of the client, either from within VGPL or from the activities of other persons, bodies?">
                                 <input type="hidden" class="hiddensrno" name="hiddensrno" value="4">
                                 <input type="hidden" class="hiddentitle" name="hiddentitle" value="CERTIFICATION DECISION">
                             </div>
@@ -1216,11 +1216,12 @@ $(".clientreferance").click(function () {
                                     $('.editdiv').append('<div class="row" ><div class="col-sm-12"><strong>' + (data[1][key]['control_title'] || '') + '</strong></div></div>');
                                 }
 
+                                var ctrlQ = String(data[1][key]['control_question'] || '').replace(/\bAITF-MCL\b/gi, 'VGPL').replace(/\bAITF(?:'s|’s)\b/gi, "VGPL's").replace(/\bAITF\b/gi, 'VGPL');
                                 $('.editdiv').append('<div class="row" >\n\
                                         <div class="col-sm-12">\n\
-                                            <span>' + (data[1][key]['control_question'] || '') + '</span>\n\
+                                            <span>' + ctrlQ + '</span>\n\
                                         </div>\n\
-                                        <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="' + (data[1][key]['control_question'] || '') + '">\n\
+                                        <input type="hidden" class="hiddenQuestion" name="hiddenQuestion" value="' + ctrlQ + '">\n\
                                         <input type="hidden" class="hiddensrno" name="hiddensrno" value="' + (data[1][key]['control_sr'] || '') + '">\n\
                                         <input type="hidden" class="hiddentitle" name="hiddentitle" value="' + (data[1][key]['control_title'] || '') + '">\n\
                                     </div>\n\

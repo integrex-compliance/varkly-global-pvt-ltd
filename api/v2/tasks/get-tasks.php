@@ -106,8 +106,16 @@ $stmt = $db->prepare($query);
 $stmt->execute($params);
 $tasks = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+$taskIds = array_column($tasks, 'id');
+$seenMap = [];
+if (!empty($taskIds) && $userId > 0 && function_exists('aitf_record_tasks_seen')) {
+    $seenMap = aitf_record_tasks_seen($db, $taskIds, false, $userId, (string)($user['user_name'] ?? ''), (string)($user['role'] ?? ''), 'app');
+} elseif (!empty($taskIds) && function_exists('aitf_get_seen_for_tasks')) {
+    $seenMap = aitf_get_seen_for_tasks($db, $taskIds, false);
+}
+
 $mediaMap = function_exists('aitf_get_media_for_tasks')
-    ? aitf_get_media_for_tasks($db, array_column($tasks, 'id'), false, 'tasks/media.php')
+    ? aitf_get_media_for_tasks($db, $taskIds, false, 'tasks/media.php')
     : [];
 
 $formattedTasks = [];
@@ -124,11 +132,30 @@ foreach ($tasks as $task) {
         $dueDateFormatted = date('D, d M', $dueTs);
     }
 
+    $seenList = $seenMap[$tid] ?? [];
+    $vn = $mediaMap[$tid]['voice_note'] ?? null;
+    $voicePlays = ($vn && !empty($vn['voice_plays'])) ? $vn['voice_plays'] : [];
+    $assigneeUid = (int)$task['assigned_to_user_id'];
+    $isSeenByAssignee = false;
+    foreach ($seenList as $sl) {
+        if ((int)$sl['user_id'] === $assigneeUid) {
+            $isSeenByAssignee = true;
+            break;
+        }
+    }
+    $isVoicePlayedByAssignee = false;
+    foreach ($voicePlays as $vp) {
+        if ((int)$vp['user_id'] === $assigneeUid) {
+            $isVoicePlayedByAssignee = true;
+            break;
+        }
+    }
+
     $formattedTasks[] = [
         'id' => $tid,
         'title' => $task['title'],
         'description' => $task['description'] ?? '',
-        'assigned_to_user_id' => (int)$task['assigned_to_user_id'],
+        'assigned_to_user_id' => $assigneeUid,
         'assigned_to_name' => $task['assigned_to_name'],
         'assigned_to_role' => $task['assigned_to_role'] ?? '',
         'assigned_by_user_id' => (int)$task['assigned_by_user_id'],
@@ -147,8 +174,13 @@ foreach ($tasks as $task) {
         'edited_at' => !empty($task['edited_at']) && $task['edited_at'] !== '0000-00-00 00:00:00' ? $task['edited_at'] : null,
         'edited_at_formatted' => function_exists('aitf_format_edited_at') ? aitf_format_edited_at($task['edited_at'] ?? null) : null,
         'can_edit' => function_exists('aitf_can_user_edit_task') ? aitf_can_user_edit_task($task, $userId, $user['role'] ?? '') : false,
-        'voice_note' => $mediaMap[$tid]['voice_note'] ?? null,
-        'attachments' => $mediaMap[$tid]['attachments'] ?? []
+        'voice_note' => $vn,
+        'attachments' => $mediaMap[$tid]['attachments'] ?? [],
+        'seen_by' => $seenList,
+        'seen_count' => count($seenList),
+        'is_seen_by_assignee' => $isSeenByAssignee,
+        'voice_played_by' => $voicePlays,
+        'is_voice_played_by_assignee' => $isVoicePlayedByAssignee,
     ];
 }
 

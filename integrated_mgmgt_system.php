@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Integrated Management System | AITF</title>
+    <title>Integrated Management System | VGPL</title>
     <style>
         :root {
             --primary-color: #1a5276;

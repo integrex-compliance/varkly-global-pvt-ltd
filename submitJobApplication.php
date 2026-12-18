@@ -266,22 +266,22 @@ sendJobMail(function (PHPMailer $mail) use ($fullName, $email, $contactNo, $qual
 $clientBody = '<div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;">'
     . '<h2 style="color:#0f172a;margin-top:0;">Application Received Successfully</h2>'
     . '<p style="font-size:15px;color:#334155;">Dear ' . htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') . ',</p>'
-    . '<p style="font-size:14px;color:#334155;line-height:1.6;">Thank you for submitting your job application to <strong>AITF Management Certification</strong>.</p>'
+    . '<p style="font-size:14px;color:#334155;line-height:1.6;">Thank you for submitting your job application to <strong>Varkly Global Private Limited</strong>.</p>'
     . '<p style="font-size:14px;color:#334155;line-height:1.6;">We have received your application for <strong>' . htmlspecialchars($applyFor, ENT_QUOTES, 'UTF-8') . '</strong> with qualification <strong>' . htmlspecialchars($qualification, ENT_QUOTES, 'UTF-8') . '</strong>. Our assessment and technical evaluation team will review your profile against our standard requirements and reach out to you shortly.</p>'
     . '<p style="font-size:14px;color:#334155;line-height:1.6;">We value your commitment to raising quality and compliance standards.</p>'
     . '<hr style="border:none;border-top:1px solid #f1f5f9;margin:20px 0;">'
-    . '<p style="font-size:13px;color:#64748b;margin-bottom:0;">Warm regards,<br><strong style="color:#0f172a;">AITF Assessment & Certification Team</strong><br><a href="mailto:certification@aitf.co.in" style="color:#2563eb;">certification@aitf.co.in</a></p>'
+    . '<p style="font-size:13px;color:#64748b;margin-bottom:0;">Warm regards,<br><strong style="color:#0f172a;">Varkly Global Assessment &amp; Certification Team</strong><br><a href="mailto:varklyglobal@gmail.com" style="color:#2563eb;">varklyglobal@gmail.com</a></p>'
     . '</div>';
 
 sendJobMail(function (PHPMailer $mail) use ($fullName, $email, $applyFor, $clientBody) {
-    $mail->setFrom('certification@aitf.co.in', 'AITF Careers');
-    $mail->Sender = 'certification@aitf.co.in';
-    $mail->addCustomHeader('Return-Path', 'certification@aitf.co.in');
+    $mail->setFrom('varklyglobal@gmail.com', 'Varkly Global Careers');
+    $mail->Sender = 'varklyglobal@gmail.com';
+    $mail->addCustomHeader('Return-Path', 'varklyglobal@gmail.com');
     $mail->addAddress($email, $fullName);
-    $mail->Subject = 'Thank you for your job application - AITF';
+    $mail->Subject = 'Thank you for your job application - Varkly Global';
     $mail->isHTML(true);
     $mail->Body = $clientBody;
-    $mail->AltBody = "Dear $fullName,\n\nThank you for your job application at AITF for $applyFor. Our assessment team will review your profile and contact you shortly.\n\nWarm regards,\nAITF Team\ncertification@aitf.co.in";
+    $mail->AltBody = "Dear $fullName,\n\nThank you for your job application at Varkly Global Private Limited for $applyFor. Our assessment team will review your profile and contact you shortly.\n\nWarm regards,\nVarkly Global Team\nvarklyglobal@gmail.com";
 });
 
 header('Location: career.php?success=1&applicant=' . urlencode($fullName));

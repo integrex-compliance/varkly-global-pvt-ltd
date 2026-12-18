@@ -68,11 +68,11 @@ class AITFPaymentReportPDF extends TCPDF {
     public $generatedAt = '';
 
     public function Header() {
-        $logo = K_PATH_IMAGES . 'aitf.jpg';
-        if (file_exists($logo)) $this->Image($logo, 10, 6, 38);
+        $logo = __DIR__ . '/../imageused/varkley-logo.png';
+        if (file_exists($logo)) $this->Image($logo, 10, 5, 22);
         $this->SetFont('helvetica', 'B', 17);
         $this->SetXY(50, 6);
-        $this->Cell(237, 10, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, 1, 'C');
+        $this->Cell(237, 10, 'VARKLY GLOBAL PRIVATE LIMITED', 0, 1, 'C');
         $this->SetFont('helvetica', 'B', 13);
         $this->SetX(50);
         $this->Cell(237, 8, 'DUE PAYMENTS & FOLLOW-UP REPORT', 0, 1, 'C');
@@ -102,7 +102,7 @@ function aitf_build_payment_report_pdf(array $payments, array $filters = []) {
     $pdf = new AITFPaymentReportPDF('L', 'mm', 'A4', true, 'UTF-8', false);
     $pdf->reportFilters = $filters;
     $pdf->generatedAt = (new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')))->format('d.m.Y H:i');
-    $pdf->SetCreator('AITF');
+    $pdf->SetCreator('VGPL');
     $pdf->SetTitle('Due Payments & Follow-Up Report');
     $pdf->SetMargins(10, 43, 10);
     $pdf->SetAutoPageBreak(true, 22);

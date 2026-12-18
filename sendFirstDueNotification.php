@@ -27,13 +27,15 @@ class MYPDF extends TCPDF {
    //Page header
     public function Header() {
         // Logo
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
-        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        // Set font
-        $this->SetFont('helvetica', 'B', 17.5);
-        // Title
-        $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $image_file = dirname(__FILE__) . '/imageused/varkley-logo.png';
+        if (@file_exists($image_file)) {
+            $this->Image($image_file, 17, 5, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        }
+        $this->SetFont('helvetica', 'B', 19);
+        $this->SetXY(20, 7);
+        $this->SetTextColor(16, 14, 63);
+        $this->Cell($this->getPageWidth() - 40, 12, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        $this->SetTextColor(0, 0, 0);
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -62,10 +64,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('VGPL');
 $pdf->SetTitle('First Sureillance Audit Due');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('VGPL');
+$pdf->SetKeywords('VGPL, PDF, example, test, guide');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -279,15 +281,15 @@ $html = '<span style="text-align:justify;">'
              Validity is subject to continually maintaining the requirement of certified management system and successfully compliance 
              through periodical assessment. 
          </span>
-   <br><span>1) As per contractual agreement and procedural requirement of AITF, 1st surveillance shall be conducted between10 to 12 
+   <br><span>1) As per contractual agreement and procedural requirement of VGPL, 1st surveillance shall be conducted between10 to 12 
    month and 2nd surveillance between 22 to 24 month from the date of certification decision. Hence at present your '. $servicedesc .' is due on ' . $date . '</span> 
        <br><span>2) You are required to intimate to us in case of any correction or changes in the manpower, address, scope 
-       (reduction or extension sought), or any major changes in the organization since from last audit conducted by AITF. 
-       With submission of Information Updating form F 7.31. (Available on web download - aitf.co.in)</span>
-   <br><span>3)<u>Following documents are already deliver to you by AITF: </u><br>
-             a.    Copy of the contract signed by you and AITF unanimously.
+       (reduction or extension sought), or any major changes in the organization since from last audit conducted by VGPL. 
+       With submission of Information Updating form F 7.31. (Available on web download)</span>
+   <br><span>3)<u>Following documents are already deliver to you by VGPL: </u><br>
+             a.    Copy of the contract signed by you and VGPL unanimously.
 b.    Report of Last audit along with the nonconformity reports (NCRs), if any, and other enclosures mentioned there in.
-c.    Guidelines on the use of logos (also available on AITF website)<br>
+c.    Guidelines on the use of logos (also available on VGPL website)<br>
              Please inform us in case you have not received any of the above documents.</span>
     <br><span>Please ensure that the above documents are retained by you for future reference.</span> 
     <br><span>4)Your organisation required to effectively maintain the management system requirements including required documented 
@@ -302,7 +304,7 @@ c.    Guidelines on the use of logos (also available on AITF website)<br>
     <br>
      <br>
     <br><span>Thanks & regards,</span>
-    <br>AITF Management Certification Ltd.
+    <br>Varkly Global Private Limited
     <br>(Technical Operational Staff)
     
 </font></p></span>';
@@ -320,22 +322,20 @@ $body = '<html><body style="font-family: Arial, sans-serif; font-size: 14px; col
         . '<div style="margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 18px;">'
         . '<p style="margin: 0 0 6px; color: #475569;">Regards,</p>'
         . '<p style="margin: 0; line-height: 1.45;">'
-        . '<strong>AITF Management Certification Limited.</strong><br>'
-        . '<strong>QCI-NABCB Accredited Certification Body.</strong><br><br>'
+        . '<strong>Varkly Global Private Limited.</strong><br><br>'
         . '<strong>Authorised Signatory</strong>'
         . '</p>'
         . '</div>'
         . '<div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px 20px; font-size: 12px; color: #64748b; line-height: 1.5; margin-top: 24px; border-radius: 4px;">'
-        . '<strong>AITF Management Certification Limited</strong><br>'
-        . 'Devi Indrayani, Wing B-26, Near IT Park, Talawade, Pune &ndash; 411062, Maharashtra, India<br>'
-        . 'Email: <a href="mailto:certification@aitf.co.in" style="color: #2563eb; text-decoration: none;">certification@aitf.co.in</a> | Website: <a href="https://www.aitf.co.in" target="_blank" style="color: #2563eb; text-decoration: none;">www.aitf.co.in</a>'
+        . '<strong>Varkly Global Private Limited</strong><br>'
+        . 'Email: <a href="mailto:varklyglobal@gmail.com" style="color: #2563eb; text-decoration: none;">varklyglobal@gmail.com</a>'
         . '</div>'
         . '</body></html>';
 
 
 $email = new PHPMailer();
-$email->From      = 'aitfmcl@gmail.com';
-$email->FromName  = 'AITF-MCL';
+$email->From      = 'varklyglobal@gmail.com';
+$email->FromName  = 'VGPL';
 $email->Subject   = $servicedesc .' for '. $customer['customer_name'];
 $email->Body      = $body;
 $email->IsHTML(true);

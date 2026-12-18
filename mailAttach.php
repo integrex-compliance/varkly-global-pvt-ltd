@@ -80,13 +80,13 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
-        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        // Set font
+        $image_file = __DIR__ . '/imageused/varkley-logo.png';
+        if (@file_exists($image_file)) {
+            $this->Image($image_file, 17, 5, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        }
         $this->SetFont('helvetica', 'B', 17.5);
-        // Title
-        $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $this->SetXY(20, 7);
+        $this->Cell($this->getPageWidth() - 40, 12, 'VARKLY GLOBAL PRIVATE LIMITED', 0, false, 'C', 0, '', 0, false, 'T', 'M');
 
         $this->SetFont('times', 'B', 12);
         $this->Ln(7);
@@ -123,10 +123,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('Varkly Global Private Limited');
 $pdf->SetTitle('Final Invoice');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('Varkly Global Private Limited');
+$pdf->SetKeywords('Varkly Global Private Limited, PDF');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -265,13 +265,13 @@ $html = '<br><br>
     <tr><td colspan="3"><b>
     NOTE-</b>
     <ul style= "list-style-type:none; ">
-    <li>* Please issue cheque in favor of AITF Management Certification Limited. Cash Payment is not acceptable</li>
+    <li>* Please issue cheque in favor of Varkly Global Private Limited. Cash Payment is not acceptable</li>
     <li>* <b>GSTIN No.: 27AAJCA6651K1ZB,</b></li>
     <li>* PAN Number : ' . $firmInfo['pan_no'] . '</li>
     <li>* Bank details: ' . $firmInfo['firm_bank'] . ' Address - ' . $firmInfo['bank_address'] . '</li>
     <li>* Current Account No.- ' . $firmInfo['bank_ac_no'] . ',IFSC Code - ' . $firmInfo['bank_ifsc_code'] . ', MICR No.- ' . $firmInfo['bank_micr_no'] . '</li>
     <li>* For late payment interest will be charged at a rate of 10 % per month.</li>
-    <li>* Signature not required if invoice is computer generated and send by AITF registered A/c mail ID i.e. "aitfacct@gmail.com".</li>
+    <li>* Signature not required if invoice is computer generated and send by VGPL registered A/c mail ID.</li>
     </ul>
     </td></tr>
     </table>
@@ -280,9 +280,9 @@ $html = '<br><br>
     ' . $firmInfo['firm_address'] . '<br/>
     (PH) ' . $firmInfo['firm_contact'] . '<br/>
     E mail : ' . $firmInfo['firm_email'] . ' <br/> 
-    Web – www.aitf.co.in <br/> 
+    Web – www.varklyglobal.com <br/> 
     </td>
-    <td style="text-align:right;border-bottom:0.1px solid white"><b>AITF MANAGEMENT CERTIFICATION LIMITED</b><br/>
+    <td style="text-align:right;border-bottom:0.1px solid white"><b>VARKLY GLOBAL PRIVATE LIMITED</b><br/>
     <img src="' . $firmSign . '" alt="logo" height="50" width="90"><br/>
     Administrator
     </td>

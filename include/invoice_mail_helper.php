@@ -43,8 +43,8 @@ if (!function_exists('aitfLoadPHPMailer')) {
         }
 
         $config = aitf_get_mail_config(array(
-            'from_name' => aitf_env('MAIL_FROM_NAME', 'AITF Management Certification Limited'),
-            'reply_to_name' => aitf_env('MAIL_REPLY_TO_NAME', 'AITF Management Certification Limited')
+            'from_name' => aitf_env('MAIL_FROM_NAME', 'Varkly Global Private Limited'),
+            'reply_to_name' => aitf_env('MAIL_REPLY_TO_NAME', 'Varkly Global Private Limited')
         ));
 
         if (empty($config['reply_to_email'])) {
@@ -214,7 +214,7 @@ if (!function_exists('aitfLoadPHPMailer')) {
 
         $body = '<html><body>'
             . '<p>Dear Sir/Madam,</p>'
-            . '<p>Greetings from AITF Management Certification Limited.</p>'
+            . '<p>Greetings from Varkly Global Private Limited.</p>'
             . '<p>Please note that <strong>this is a Proforma Invoice</strong> for the certification services. Kindly find the attached Proforma Invoice dated ' . aitfInvoiceEscape($invoiceDate) . ' for your reference.</p>'
             . '<p>This Proforma Invoice is issued for <strong>payment intimation and processing purposes only</strong>. <strong>No tax credit should be claimed against this Proforma Invoice.</strong> The final tax invoice will be issued only after confirmation of payment realization.</p>'
             . '<p><strong>Invoice Summary:</strong></p>'
@@ -228,7 +228,7 @@ if (!function_exists('aitfLoadPHPMailer')) {
             . '<p>If you need any clarification, please feel free to contact us.</p>'
             . '<p>Thank you for your cooperation.</p>'
             . '<p>Warm regards,<br>'
-            . 'AITF Management Certification Limited<br>'
+            . 'Varkly Global Private Limited<br>'
             . 'Email: <a href="mailto:aitfacct@gmail.com">aitfacct@gmail.com</a><br>'
             . 'Website: <a href="http://www.aitf.co.in">www.aitf.co.in</a></p>'
             . '</body></html>';
@@ -268,7 +268,7 @@ if (!function_exists('aitfLoadPHPMailer')) {
 
         return '<html><body>'
             . '<p>Dear ' . aitfInvoiceEscape($clientName) . ',</p>'
-            . '<p>Greetings from AITF Management Certification Limited.</p>'
+            . '<p>Greetings from Varkly Global Private Limited.</p>'
             . '<p>Please find attached the <strong>Final Tax Invoice</strong> for the services provided.</p>'
             . '<p><strong>Invoice Details:</strong></p>'
             . '<ul>'
@@ -287,7 +287,7 @@ if (!function_exists('aitfLoadPHPMailer')) {
             . '<p>Thank you for your continued support.</p>'
             . $customBlock
             . '<p>Warm regards,<br>'
-            . 'AITF Management Certification Limited<br>'
+            . 'Varkly Global Private Limited<br>'
             . 'Email: <a href="mailto:aitfacct@gmail.com">aitfacct@gmail.com</a><br>'
             . 'Website: <a href="http://www.aitf.co.in">www.aitf.co.in</a></p>'
             . '</body></html>';
@@ -313,9 +313,9 @@ if (!function_exists('aitfLoadPHPMailer')) {
 
         if (!$isHtml) {
             return "Dear {$clientName},\n\n"
-                . "Greetings from  A.I.T.F. (Assessment And Institute for Technical Forum).\n\n"
+                . "Greetings from Varkly Global Private Limited (VGPL).\n\n"
                 . "We hope you are doing well.\n\n"
-                . "This is a gentle reminder regarding the pending payment against the invoice issued by AITF MANAGEMENT CERTIFICATION LIMITED.\n\n"
+                . "This is a gentle reminder regarding the pending payment against the invoice issued by VARKLY GLOBAL PRIVATE LIMITED.\n\n"
                 . "Please find the invoice details below for your reference:\n\n"
                 . " Invoice Details:\n"
                 . " Invoice Number: {$invoiceNumber}\n"
@@ -328,11 +328,11 @@ if (!function_exists('aitfLoadPHPMailer')) {
                 . "As per our records, the outstanding amount of ₹{$pendingAmount} is still pending against the above-mentioned invoice.\n\n"
                 . "We kindly request you to arrange the payment at your earliest convenience. If the payment has already been processed, please share the payment confirmation or transaction details so that we can update our records accordingly.\n\n"
                 . "If you have any queries regarding the invoice or require any clarification regarding the outstanding amount, please feel free to contact us.\n\n"
-                . "We sincerely appreciate your association with AITF MANAGEMENT CERTIFICATION LIMITED and look forward to your prompt response.\n\n"
+                . "We sincerely appreciate your association with VARKLY GLOBAL PRIVATE LIMITED and look forward to your prompt response.\n\n"
                 . "Thank you for your time and cooperation.\n\n"
                 . "Best Regards,\n"
                 . "Accounts & Finance Team\n"
-                . "AITF MANAGEMENT CERTIFICATION LIMITED\n"
+                . "VARKLY GLOBAL PRIVATE LIMITED\n"
                 . "Phone: +91 9222 1836\n"
                 . "Email: aitfacct@gmail.com\n"
                 . "Website: www.aitf.co.in";
@@ -365,9 +365,9 @@ if (!function_exists('aitfLoadPHPMailer')) {
             . '<div class="mail-card">'
             . '<div class="header-badge">Payment Reminder</div>'
             . '<p>Dear <strong>' . $escClientName . '</strong>,</p>'
-            . '<p>Greetings from &nbsp;<strong>A.I.T.F. (Assessment And Institute for Technical Forum)</strong>.</p>'
+            . '<p>Greetings from <strong>Varkly Global Private Limited (VGPL)</strong>.</p>'
             . '<p>We hope you are doing well.</p>'
-            . '<p>This is a gentle reminder regarding the pending payment against the invoice issued by <strong>AITF MANAGEMENT CERTIFICATION LIMITED</strong>.</p>'
+            . '<p>This is a gentle reminder regarding the pending payment against the invoice issued by <strong>VARKLY GLOBAL PRIVATE LIMITED</strong>.</p>'
             . '<p>Please find the invoice details below for your reference:</p>'
             . '<div class="details-card">'
             . '<div class="details-title">Invoice Details:</div>'
@@ -384,12 +384,12 @@ if (!function_exists('aitfLoadPHPMailer')) {
             . '<p>As per our records, the outstanding amount of <strong style="color: #dc2626;">&#8377;' . $escPendingAmount . '</strong> is still pending against the above-mentioned invoice.</p>'
             . '<p>We kindly request you to arrange the payment at your earliest convenience. If the payment has already been processed, please share the payment confirmation or transaction details so that we can update our records accordingly.</p>'
             . '<p>If you have any queries regarding the invoice or require any clarification regarding the outstanding amount, please feel free to contact us.</p>'
-            . '<p>We sincerely appreciate your association with <strong>AITF MANAGEMENT CERTIFICATION LIMITED</strong> and look forward to your prompt response.</p>'
+            . '<p>We sincerely appreciate your association with <strong>VARKLY GLOBAL PRIVATE LIMITED</strong> and look forward to your prompt response.</p>'
             . '<p>Thank you for your time and cooperation.</p>'
             . '<div class="footer-section">'
             . '<p style="margin:0 0 4px 0;"><strong>Best Regards,</strong></p>'
             . '<p style="margin:0 0 2px 0;">Accounts &amp; Finance Team</p>'
-            . '<p style="margin:0 0 8px 0; font-weight: 700; color: #0d4d8b;">AITF MANAGEMENT CERTIFICATION LIMITED</p>'
+            . '<p style="margin:0 0 8px 0; font-weight: 700; color: #0d4d8b;">VARKLY GLOBAL PRIVATE LIMITED</p>'
             . '<p style="margin:0 0 3px 0;">Phone: +91 9222 1836</p>'
             . '<p style="margin:0 0 3px 0;">Email: <a href="mailto:aitfacct@gmail.com" style="color: #0d4d8b; text-decoration: none;">aitfacct@gmail.com</a></p>'
             . '<p style="margin:0;">Website: <a href="http://www.aitf.co.in" style="color: #0d4d8b; text-decoration: none;">www.aitf.co.in</a></p>'

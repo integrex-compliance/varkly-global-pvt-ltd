@@ -59,7 +59,7 @@
 
         .documents-header {
             text-align: center;
-            padding: 6rem 0 4rem;
+            padding: 7.5rem 0 4rem;
             background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
             position: relative;
             overflow: hidden;
@@ -193,6 +193,7 @@
         .document-card p {
             color: #495057;
             margin-bottom: 1.5rem;
+            flex-grow: 1;
         }
 
         .coming-soon {
@@ -202,7 +203,30 @@
             border-radius: 50px;
             font-size: 0.875rem;
             display: inline-block;
+            align-self: flex-start;
             font-weight: 500;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%);
+            color: #ffffff !important;
+            padding: 0.6rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none !important;
+            box-shadow: 0 4px 12px rgba(255, 107, 0, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 107, 0, 0.42);
+            color: #ffffff !important;
         }
     </style>
 </head>
@@ -261,8 +285,11 @@
                 <div class="document-card">
                     <i class="fas fa-file-alt"></i>
                     <h3>APPLICATION FORM</h3>
-                    <p>Application form for certification and audit services.</p>
-                    <span class="coming-soon">Coming Soon</span>
+                    <p>Application form for ISO 9001 (QMS) certification and audit services.</p>
+                    <a class="download-btn" href="illusimage/Audit%20application%20form%20QMS.doc" download="Audit application form QMS.doc">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2Zm7-18v11.17l3.59-3.58L17 11l-5 5-5-5 1.41-1.41L11 13.17V2h1Z"/></svg>
+                        <span>Download Form (.doc)</span>
+                    </a>
                 </div>
                 
                 <div class="document-card">

@@ -8903,7 +8903,7 @@ if ($earlyRequestedCustomerId > 0 && !aitf_can_access_customer($earlyRequestedCu
                                         }
                                         ?>
                                             <div class="<?php echo $cf1Class; ?><?php echo $isMarketingRole ? ' ca-stage1-auditplan-disabled' : ''; ?><?php echo isset($isAuditor) && $isAuditor ? " auditor-disabled" : ""; ?>" <?php echo $isMarketingRole ? 'title="Disabled for Marketing role"' : (isset($isAuditor) && $isAuditor ? 'title="Not Allowed"' : ""); ?>> <span>CONTROL FORMAT -1 (To be filled by
-                                                    AITF-MCL)</span>
+                                                    VGPL)</span>
                                                 <?php if ($isMarketingRole) { ?>
                                                     <span class="ca-stage1-disabled-icon pull-right" title="Disabled for Marketing role">
                                                         <i class="fa fa-lock"></i>
@@ -12071,7 +12071,7 @@ if ($earlyRequestedCustomerId > 0 && !aitf_can_access_customer($earlyRequestedCu
                                                 $rcCF1Class = 'serviceContent';
                                             }
                                             ?>
-                                            <div class="<?php echo $rcCF1Class ?><?php echo isset($isAuditor) && $isAuditor ? " auditor-disabled" : ""; ?><?php echo $isMarketingRole ? ' ca-stage1-auditplan-disabled' : ''; ?>" <?php echo isset($isAuditor) && $isAuditor ? 'title="Not Allowed"' : ($isMarketingRole ? 'title="Disabled for Marketing role"' : ""); ?>> <span>CONTROL FORMAT -1 (To be filled by AITF-MCL)</span>
+                                            <div class="<?php echo $rcCF1Class ?><?php echo isset($isAuditor) && $isAuditor ? " auditor-disabled" : ""; ?><?php echo $isMarketingRole ? ' ca-stage1-auditplan-disabled' : ''; ?>" <?php echo isset($isAuditor) && $isAuditor ? 'title="Not Allowed"' : ($isMarketingRole ? 'title="Disabled for Marketing role"' : ""); ?>> <span>CONTROL FORMAT -1 (To be filled by VGPL)</span>
                                                 <?php if ($isMarketingRole) { ?>
                                                     <span class="ca-stage1-disabled-icon pull-right" title="Disabled for Marketing role">
                                                         <i class="fa fa-lock"></i>
@@ -13390,7 +13390,7 @@ if ($earlyRequestedCustomerId > 0 && !aitf_can_access_customer($earlyRequestedCu
                             <div class="serviceContent"><span>Review Report - Review of feedback </span></div>
                         </div>
                         <div class="col-sm-6">
-                            <div class="serviceContent<?php echo isset($isAuditor) && $isAuditor ? " auditor-disabled" : ""; ?>" <?php echo isset($isAuditor) && $isAuditor ? 'title="Not Allowed"' : ""; ?>> <span>CONTROL FORMAT -1 (To be filled by AITF-MCL)</span></div>
+                            <div class="serviceContent<?php echo isset($isAuditor) && $isAuditor ? " auditor-disabled" : ""; ?>" <?php echo isset($isAuditor) && $isAuditor ? 'title="Not Allowed"' : ""; ?>> <span>CONTROL FORMAT -1 (To be filled by VGPL)</span></div>
                         </div>
                     </div>
                     <div class="row">
@@ -13697,7 +13697,7 @@ if ($earlyRequestedCustomerId > 0 && !aitf_can_access_customer($earlyRequestedCu
                     </div>
                     <div class="row">
                         <div class="col-sm-6">
-                            <div class="serviceContent<?php echo isset($isAuditor) && $isAuditor ? " auditor-disabled" : ""; ?>" <?php echo isset($isAuditor) && $isAuditor ? 'title="Not Allowed"' : ""; ?>> <span>CONTROL FORMAT -1 (To be filled by AITF-MCL)</span></div>
+                            <div class="serviceContent<?php echo isset($isAuditor) && $isAuditor ? " auditor-disabled" : ""; ?>" <?php echo isset($isAuditor) && $isAuditor ? 'title="Not Allowed"' : ""; ?>> <span>CONTROL FORMAT -1 (To be filled by VGPL)</span></div>
                         </div>
                         <div class="col-sm-6">
                             <div class="serviceContent"> <span>CONTROL FORMAT -2 (SHC Comments while meeting)</span>
@@ -13927,7 +13927,7 @@ if ($earlyRequestedCustomerId > 0 && !aitf_can_access_customer($earlyRequestedCu
                                     <path class="go-ai-mouth" d="M13 23h6"></path>
                                 </svg>
                             </span>
-                            GO ai Powered by AITF
+                            GO ai Powered by VGPL
                         </h4>
                     </div>
                     <div class="modal-body">
@@ -14203,7 +14203,7 @@ if ($earlyRequestedCustomerId > 0 && !aitf_can_access_customer($earlyRequestedCu
             }
 
             function aitfDefaultPrompt() {
-                return 'Read the selected PDF documents carefully and behave like an AITF pre-audit reviewer. Find client name mismatch, address/GSTIN/contact mismatch, wrong or missing dates, scope mismatch, ISO standard mismatch, manday gaps, missing signatures, suspicious values, contradictions between documents, and any risk that can affect audit readiness. Give clear evidence, fair report accuracy from 0-100%, suggestion, and recommended action. Rate strictly from evidence: below 40 bad report, 50-60 fine, 60-70 good, 70-90 very good, 90+ perfect, and 95+ outstanding. Do not give good ratings unnecessarily and do not be biased.';
+                return 'Read the selected PDF documents carefully and behave like a VGPL pre-audit reviewer. Find client name mismatch, address/GSTIN/contact mismatch, wrong or missing dates, scope mismatch, ISO standard mismatch, manday gaps, missing signatures, suspicious values, contradictions between documents, and any risk that can affect audit readiness. Give clear evidence, fair report accuracy from 0-100%, suggestion, and recommended action. Rate strictly from evidence: below 40 bad report, 50-60 fine, 60-70 good, 70-90 very good, 90+ perfect, and 95+ outstanding. Do not give good ratings unnecessarily and do not be biased.';
             }
 
             function aitfSetReplyBoxVisible(visible) {
@@ -14232,7 +14232,7 @@ if ($earlyRequestedCustomerId > 0 && !aitf_can_access_customer($earlyRequestedCu
                     parts.push('Previous GO ai summary: ' + $.trim(aitfLastAiSummary));
                 }
                 parts.push('User follow-up reply: ' + $.trim(replyText));
-                parts.push('Answer this follow-up using the same selected documents, AITF rules, and the previous AI response context. Keep the answer focused on the user follow-up.');
+                parts.push('Answer this follow-up using the same selected documents, VGPL rules, and the previous AI response context. Keep the answer focused on the user follow-up.');
                 return parts.join("\n\n");
             }
 
@@ -14384,7 +14384,7 @@ if ($earlyRequestedCustomerId > 0 && !aitf_can_access_customer($earlyRequestedCu
                     { level: 'WARN', type: 'warn', text: 'Ambiguous or missing evidence will be isolated for manual verification instead of guessed.' },
                     { level: 'INFO', type: 'audit', text: 'Assessing chronology, validity windows, service stage consistency, and rule coverage.' },
                     { level: 'INFO', type: 'info', text: 'Finding hidden contradictions across repeated client identity and certification fields.' },
-                    { level: 'INFO', type: 'audit', text: 'Cross-checking document evidence against active AITF AI rules.' },
+                    { level: 'INFO', type: 'audit', text: 'Cross-checking document evidence against active VGPL AI rules.' },
                     { level: 'INFO', type: 'info', text: 'Building insight clusters and confidence signals from returned evidence.' },
                     { level: 'SUCCESS', type: 'success', text: 'Preparing structured audit response with evidence, risk, confidence, and actions.' }
                 ];

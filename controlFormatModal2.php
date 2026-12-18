@@ -75,9 +75,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>1. Was there any evidence or information to indicate that AITF-MCL has offered or provided consultancy services to the client?</span>
+                                    <span>1. Was there any evidence or information to indicate that VGPL has offered or provided consultancy services to the client?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Was there any evidence or information to indicate that AITF-MCL has offered or provided consultancy services to the client?">
+                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Was there any evidence or information to indicate that VGPL has offered or provided consultancy services to the client?">
                                 <input type="hidden" class="hiddensrno2" name="hiddensrno2" value="1">
                                 <input type="hidden" class="hiddentitle2" name="hiddentitle2" value="CONSULTANCY">
                             </div>
@@ -118,9 +118,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>2. Did AITF offer any services other than certification services to the client?</span>
+                                    <span>2. Did VGPL offer any services other than certification services to the client?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Did AITF offer any services other than certification services to the client?">
+                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Did VGPL offer any services other than certification services to the client?">
                                 <input type="hidden" class="hiddensrno2" name="hiddensrno2" value="1">
                                 <input type="hidden" class="hiddentitle2" name="hiddentitle2" value="OTHER SERVICES">
                             </div>
@@ -161,9 +161,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>3. Has the auditor signed AITF's policy statement on Confidentiality & Conflict of Interest?</span>
+                                    <span>3. Has the auditor signed VGPL's policy statement on Confidentiality & Conflict of Interest?</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Has the auditor signed AITF's policy statement on Confidentiality & Conflict of Interest?">
+                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Has the auditor signed VGPL's policy statement on Confidentiality & Conflict of Interest?">
                                 <input type="hidden" class="hiddensrno2" name="hiddensrno2" value="1">
                                 <input type="hidden" class="hiddentitle2" name="hiddentitle2" value="AUDITOR ALLOCATION">
                             </div>
@@ -199,9 +199,9 @@
                             </div>
                             <div class="row" >
                                 <div class="col-sm-12">                            
-                                    <span>4.Has the auditor signed AITF's Confidentiality & Impartiality Undertaking F 11.03</span>
+                                    <span>4.Has the auditor signed VGPL's Confidentiality & Impartiality Undertaking F 11.03</span>
                                 </div>
-                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Has the auditor signed AITF's Confidentiality & Impartiality Undertaking F 11.03">
+                                <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="Has the auditor signed VGPL's Confidentiality & Impartiality Undertaking F 11.03">
                                 <input type="hidden" class="hiddensrno2" name="hiddensrno2" value="2">
                                 <input type="hidden" class="hiddentitle2" name="hiddentitle2" value="AUDITOR SELECTION/ALLOCATION">
                             </div>
@@ -667,11 +667,12 @@
                                 if (srnum != null && srnum != "" && srnum == 1) {
                                     $('.editControl2').append('<div class="row" ><div class="col-sm-12"><strong>' + (data[1][key]['control2_title'] || '') + '</strong></div></div>');
                                 }
+                                var ctrl2Q = String(data[1][key]['control2_question'] || '').replace(/\bAITF-MCL\b/gi, 'VGPL').replace(/\bAITF(?:'s|’s)\b/gi, "VGPL's").replace(/\bAITF\b/gi, 'VGPL');
                                 $('.editControl2').append('<div class="row" >\n\
                                                         <div class="col-sm-12">\n\
-                                                        <span>' + (data[1][key]['control2_question'] || '') + '</span>\n\
+                                                        <span>' + ctrl2Q + '</span>\n\
                                                         </div>\n\
-                                                        <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="' + (data[1][key]['control2_question'] || '') + '">\n\
+                                                        <input type="hidden" class="hiddenQuestion2" name="hiddenQuestion2" value="' + ctrl2Q + '">\n\
                                                         <input type="hidden" class="hiddensrno2" name="hiddensrno2" value="' + (data[1][key]['control2_sr'] || '') + '">\n\
                                                         <input type="hidden" class="hiddentitle2" name="hiddentitle2" value="' + (data[1][key]['control2_title'] || '') + '">\n\
                                                         <input type="hidden" class="controlidhidden" name="controlidhidden" value="' + (data[1][key]['control_format2_id'] || '') + '">\n\

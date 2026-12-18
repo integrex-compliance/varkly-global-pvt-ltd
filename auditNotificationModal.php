@@ -92,7 +92,7 @@ foreach ($auditors as $name) {
                             <div class="col-sm-12 form-group float-label-control"><label>Subject:</label>
                                 <input type="text" class="auditSubject" id="auditSubject" name="auditSubject"
                                     placeholder="Subject:"
-                                    value=" Intimation for acceptance to the below specified audit, auditor assignment and declaration for impartiality and confidentiality by AITF audit team member/s."
+                                    value=" Intimation for acceptance to the below specified audit, auditor assignment and declaration for impartiality and confidentiality by VGPL audit team member/s."
                                     required>
                             </div>
                         </div>
@@ -240,7 +240,7 @@ foreach ($auditors as $name) {
                     </div>
                     <div class="row" style="">
                         <div class="col-xs-12  text-center btn  qms_complete_btn formNotification">
-                            <span><i class="fa  ">Declaration for impartiality and confidential by Aitf-MCL team audit
+                            <span><i class="fa  ">Declaration for impartiality and confidential by VGPL audit
                                     team member/s:</i></span>
                         </div>
                     </div>
@@ -364,9 +364,9 @@ foreach ($auditors as $name) {
                                 placeholder="Appointed By:" required>
                         </div>
                         <div class="col-sm-6 form-group float-label-control">
-                            <label>AITF-MCL Designation:</label>
+                            <label>VGPL Designation:</label>
                             <input type="text" class="mcldesignation" id="mcldesignation" name="mcldesignation"
-                                placeholder="AITF-MCL Designation:" required>
+                                placeholder="VGPL Designation:" required>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 ">
@@ -1406,7 +1406,8 @@ foreach ($auditors as $name) {
                         var main = data[0] || {};
                         var rows = data[1] || [];
 
-                        $(".auditSubject").val(main['audit_subject'] || '');
+                        var rawSubject = String(main['audit_subject'] || '').replace(/\bAITF-MCL\b/gi, 'VGPL').replace(/\bAITF\b/gi, 'VGPL');
+                        $(".auditSubject").val(rawSubject);
                         $('.auditForOrg').val(main['for_org'] || '');
 
                         var $intimation_date = formatStage1DateValue(main['intimation_date']);

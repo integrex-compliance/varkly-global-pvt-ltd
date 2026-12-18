@@ -245,13 +245,13 @@ if (!function_exists('aitf_generate_final_invoice_pdf')) {
                 }
 
                 public function Header() {
-                    $image_file = aitf_invoice_optional_image_path(K_PATH_IMAGES . 'aitf.jpg');
+                    $image_file = aitf_invoice_optional_image_path(__DIR__ . '/../imageused/varkley-logo.png');
                     if ($image_file !== '') {
-                        $this->Image($image_file, 17, 5, 40, '', '', '', 'T', false, 300, '', false, false, 0, false, false, false);
+                        $this->Image($image_file, 17, 5, 22, '', '', '', 'T', false, 300, '', false, false, 0, false, false, false);
                     }
                     $this->SetFont('helvetica', 'B', 17.5);
-                    $this->SetXY(60, 10);
-                    $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+                    $this->SetXY(20, 7);
+                    $this->Cell($this->getPageWidth() - 40, 12, 'VARKLY GLOBAL PRIVATE LIMITED', 0, false, 'C', 0, '', 0, false, 'T', 'M');
                     $this->SetFont('times', 'B', 12);
                     $this->Ln(7);
                     $this->SetXY(60, 15);
@@ -273,8 +273,8 @@ if (!function_exists('aitf_generate_final_invoice_pdf')) {
 
         try {
             $pdf = new AITF_Invoice_Attachment_PDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
-            $pdf->SetCreator('AITF');
-            $pdf->SetAuthor('AITF');
+            $pdf->SetCreator('Varkly Global Private Limited');
+            $pdf->SetAuthor('VGPL');
             $pdf->SetTitle('Final Invoice - ' . $displayInvNo);
             $pdf->SetMargins(PDF_MARGIN_LEFT, 25, 5);
             $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
@@ -304,13 +304,13 @@ if (!function_exists('aitf_generate_final_invoice_pdf')) {
                 <tr><td colspan="' . $wordsColspan . '"><b>
                 NOTE-</b>
                 <ul style="list-style-type:none;">
-                    <li>* Please issue cheque in favor of AITF Management Certification Limited. Cash Payment is not acceptable</li>
+                    <li>* Please issue cheque in favor of Varkly Global Private Limited. Cash Payment is not acceptable</li>
                     <li>* <b>GSTIN No.: 27AAJCA6651K1ZB,</b></li>
                     <li>* PAN Number : ' . htmlspecialchars($firmInfo['pan_no'] ?? '', ENT_QUOTES, 'UTF-8') . '</li>
                     <li>* Bank details: IDBI Bank Ltd Address - ' . htmlspecialchars($firmInfo['bank_address'] ?? '', ENT_QUOTES, 'UTF-8') . '</li>
                     <li>* Current Account No.- 0087102000027849, IFSC Code - IBKL0000087</li>
                     <li>* For late payment interest will be charged at a rate of 10 % per month.</li>
-                    <li>* Signature not required if invoice is computer generated and send by AITF registered A/c mail ID i.e. "aitfacct@gmail.com".</li>
+                    <li>* Signature not required if invoice is computer generated and send by VGPL registered A/c mail ID.</li>
                 </ul>
                 </td></tr>
             </table>
@@ -320,9 +320,9 @@ if (!function_exists('aitf_generate_final_invoice_pdf')) {
                     ' . htmlspecialchars($firmInfo['firm_address'] ?? '', ENT_QUOTES, 'UTF-8') . '<br/>
                     (PH) ' . htmlspecialchars($firmInfo['firm_contact'] ?? '', ENT_QUOTES, 'UTF-8') . '<br/>
                     E mail : ' . htmlspecialchars($firmInfo['firm_email'] ?? '', ENT_QUOTES, 'UTF-8') . '<br/>
-                    Web – www.aitf.co.in<br/>
+                    Web – www.varklyglobal.com<br/>
                     </td>
-                    <td style="text-align:right;border-bottom:0.1px solid white"><b>AITF MANAGEMENT CERTIFICATION LIMITED.</b><br/>
+                    <td style="text-align:right;border-bottom:0.1px solid white"><b>VARKLY GLOBAL PRIVATE LIMITED.</b><br/>
                     ' . ($signaturePath !== '' ? '<img src="' . $signaturePath . '" alt="logo" height="50" width="90"><br/>' : '') . '
                     Administrator
                     </td>

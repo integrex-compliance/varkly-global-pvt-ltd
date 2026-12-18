@@ -59,8 +59,8 @@ try {
         . '<li><strong>Total Records:</strong> ' . count($records) . '</li>'
         . ($clientName !== '' ? '<li><strong>Client:</strong> ' . aitfInvoiceEscape($clientName) . '</li>' : '')
         . '</ul>'
-        . '<p>Warm regards,<br>AITF Management Certification Limited<br>'
-        . 'Email: <a href="mailto:certification@aitf.co.in">certification@aitf.co.in</a></p>'
+        . '<p>Warm regards,<br>Varkly Global Private Limited<br>'
+        . 'Email: <a href="mailto:varklyglobal@gmail.com">varklyglobal@gmail.com</a></p>'
         . '</body></html>';
 
     $mailer = new PHPMailer();

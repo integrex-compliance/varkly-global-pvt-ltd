@@ -100,16 +100,16 @@ try {
     if ($format === 'pdf') {
         class REPORTPDF extends TCPDF {
             public function Header() {
-                $image_file = K_PATH_IMAGES . 'aitf.jpg';
+                $image_file = __DIR__ . '/imageused/varkley-logo.png';
                 if (file_exists($image_file)) {
-                    $this->Image($image_file, 10, 6, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+                    $this->Image($image_file, 10, 5, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
                 }
                 
                 $this->SetFont('helvetica', 'B', 22);
                 $this->SetTextColor(0, 0, 0);
                 $this->SetY(6);
                 $this->SetX(50);
-                $this->Cell(237, 12, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, 1, 'C');
+                $this->Cell(237, 12, 'VARKLY GLOBAL PRIVATE LIMITED', 0, 1, 'C');
                 
                 $hasFilters = !empty($_POST['minAmount']) || !empty($_POST['maxAmount']) || !empty($_POST['clientName']);
                 $mainTitle = $hasFilters ? 'PAYMENT REPORT (FILTERED)' : 'PAYMENT REPORT (ALL)';
@@ -230,7 +230,7 @@ try {
         if (!empty($clientName)) { $filters .= "CLIENT: " . strtoupper($clientName); }
         if ($filters === '') { $filters = 'All Records'; }
 
-        $xlsx->addRow([['v' => 'AITF MANAGEMENT CERTIFICATION LIMITED', 's' => 1, 't' => 's']]);
+        $xlsx->addRow([['v' => 'VARKLY GLOBAL PRIVATE LIMITED', 's' => 1, 't' => 's']]);
         $xlsx->merge('A1:F1');
         $xlsx->setRowHeight(1, 28);
 
@@ -295,7 +295,7 @@ try {
     }
 
     $subject = "Payment Report - " . date('d M Y');
-    $body = "<h2>AITF Management Certification Limited</h2>
+    $body = "<h2>Varkly Global Private Limited</h2>
              <p>Hello,</p>
              <p>Please find attached the requested Payment Report in <strong>{$formatWord}</strong> format.</p>
              <p><b>Filter Criteria:</b><br>";
@@ -306,7 +306,7 @@ try {
     if (empty($minAmount) && empty($maxAmount) && empty($clientName)) {
         $body .= "All Records<br>";
     }
-    $body .= "</p><p>Regards,<br>AITF System</p>";
+    $body .= "</p><p>Regards,<br>VGPL System</p>";
 
     $sent = sendInvoiceMail($email, $subject, $body, $attachmentName, $bytes, $mimeType);
     if ($sent) {

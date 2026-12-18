@@ -204,7 +204,7 @@ aitf_touch_login_activity($db);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AITF - Auditor Dashboard</title>
+    <title>VGPL - Auditor Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
@@ -1667,10 +1667,10 @@ aitf_touch_login_activity($db);
     <!-- Topbar -->
     <header class="topbar">
         <div class="topbar-brand-wrap">
-            <a href="auditorDashboard.php" class="topbar-brand" title="AITF ERP">
+            <a href="auditorDashboard.php" class="topbar-brand" title="VGPL ERP">
                 <div style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;">
-                    <span style="font-family: 'Poppins', 'Inter', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 1px; line-height: 1;">
-                        <span style="color: #CF2120;">A</span><span style="color: #ffffff;">IT</span><span style="color: #CF2120;">F</span>
+                    <span style="font-family: 'Poppins', 'Inter', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 1px; line-height: 1; color: #ffffff;">
+                        VGPL
                     </span>
                     <span style="font-family: 'Poppins', 'Inter', sans-serif; font-weight: 600; font-size: 10px; color: #ffffff; letter-spacing: 2px; margin-top: 2px; line-height: 1;">ERP</span>
                 </div>
@@ -1794,7 +1794,7 @@ aitf_touch_login_activity($db);
                         <div class="mydash-hero-info">
                             <h3 class="mydash-hero-name"><?php echo htmlspecialchars($audStaffName); ?></h3>
                             <div class="mydash-hero-sub">
-                                Assessment &amp; Institute for Technical Forum (AITF)
+                                Varkly Global Private Limited (VGPL)
                             </div>
                             <div class="mydash-badges-row">
                                 <div class="mydash-badge badge-designation" title="Designation Assigned">
@@ -2559,7 +2559,7 @@ aitf_touch_login_activity($db);
                                     <th>Service Type</th>
                                     <th>Audit Date</th>
                                     <th>Rating (A)</th>
-                                    <th>AITF Cert (B)</th>
+                                    <th>VGPL Cert (B)</th>
                                     <th>Auditor</th>
                                     <th>Individual marks</th>
                                     <th>Rating (A & B)</th>

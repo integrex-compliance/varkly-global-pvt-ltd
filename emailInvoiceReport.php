@@ -95,7 +95,7 @@ try {
 
     $body = '<html><body>'
         . '<p>Dear Sir/Madam,</p>'
-        . '<p>Greetings from AITF Management Certification Limited.</p>'
+        . '<p>Greetings from Varkly Global Private Limited.</p>'
         . '<p>As per your request, the <strong>' . aitfInvoiceEscape($formatWord)
         . '</strong> sheet has been sent to your mail id. Please find the '
         . aitfInvoiceEscape($typeLabel) . ' Tax Invoice Report attached with this email.</p>'
@@ -104,9 +104,8 @@ try {
         . '<p>If you need any clarification, please feel free to contact us.</p>'
         . '<p>Thank you.</p>'
         . '<p>Warm regards,<br>'
-        . 'AITF Management Certification Limited<br>'
-        . 'Email: <a href="mailto:certification@aitf.co.in">certification@aitf.co.in</a><br>'
-        . 'Website: <a href="http://www.aitf.co.in">www.aitf.co.in</a></p>'
+        . 'Varkly Global Private Limited<br>'
+        . 'Email: <a href="mailto:varklyglobal@gmail.com">varklyglobal@gmail.com</a></p>'
         . '</body></html>';
 
     $mailer = new PHPMailer();

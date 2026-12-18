@@ -125,7 +125,7 @@ function buildAppReviewObjectiveReportXlsxBytes($records, $fromDate, $toDate, $c
     $xlsx->setColWidth(6, 52);
 
     $xlsx->addRow(array(array(
-        'v' => 'AITF MANAGEMENT CERTIFICATION LIMITED',
+        'v' => 'VARKLY GLOBAL PRIVATE LIMITED',
         's' => 1,
         't' => 's'
     )));

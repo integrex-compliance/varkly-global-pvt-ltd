@@ -1816,6 +1816,196 @@ html.theme-dark .todo-edit-textarea {
     border-color: #475569 !important;
     color: #f1f5f9 !important;
 }
+.todo-voice-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 100%;
+}
+.todo-voice-play-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+.todo-vp-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 10.5px;
+    line-height: 1.35;
+}
+.todo-vp-pill.is-assignee {
+    background: #ecfdf5;
+    border-color: #86efac;
+    color: #166534;
+}
+.todo-vp-pill.is-unplayed {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #94a3b8;
+}
+.todo-vp-more-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #2563eb;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.todo-vp-more-btn:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+.todo-seen-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 6px;
+    color: #94a3b8;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.todo-seen-btn:hover {
+    color: #2563eb;
+    background: #eff6ff;
+}
+.todo-seen-btn.has-seen {
+    color: #2563eb;
+    background: #eff6ff;
+}
+.todo-seen-btn.is-assignee-seen {
+    color: #15803d;
+    background: #dcfce7;
+}
+.todo-seen-count {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+}
+.todo-activity-modal {
+    width: 100%;
+    max-width: 500px;
+}
+.todo-activity-section {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.todo-activity-sec-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.todo-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 210px;
+    overflow-y: auto;
+}
+.todo-activity-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 12px;
+}
+.todo-activity-row.is-assignee {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+.todo-activity-user {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.todo-activity-user-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    font-weight: 600;
+    color: #0f172a;
+}
+.todo-activity-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #475569;
+    text-transform: uppercase;
+}
+.todo-activity-badge.is-assignee {
+    background: #16a34a;
+    color: #ffffff;
+}
+.todo-activity-badge.is-app {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+.todo-activity-time {
+    font-size: 11px;
+    color: #475569;
+    text-align: right;
+    white-space: nowrap;
+}
+.todo-activity-empty {
+    font-size: 12px;
+    color: #64748b;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+}
+html.theme-dark .todo-vp-pill {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #cbd5e1 !important;
+}
+html.theme-dark .todo-vp-pill.is-assignee {
+    background: #064e3b !important;
+    border-color: #059669 !important;
+    color: #d1fae5 !important;
+}
+html.theme-dark .todo-activity-sec-title {
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+html.theme-dark .todo-activity-row,
+html.theme-dark .todo-activity-empty {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+html.theme-dark .todo-activity-user-top {
+    color: #f8fafc !important;
+}
+html.theme-dark .todo-activity-time {
+    color: #94a3b8 !important;
+}
 </style>
 
 <div class="todo-app-wrapper">
@@ -1849,11 +2039,14 @@ html.theme-dark .todo-edit-textarea {
                     $durText = $dur > 0 ? gmdate('i:s', $dur) : '00:00';
                     $vnUrl = htmlspecialchars($vn['url']);
                     $vnId = (int)$vn['id'];
+                    $html .= '<div class="todo-voice-wrap">';
                     $html .= '<div class="todo-voice-player" data-audio-url="' . $vnUrl . '" data-duration="' . $dur . '" data-media-id="' . $vnId . '">';
                     $html .= '<button type="button" class="todo-voice-play-btn" title="Play voice note"><i class="fa fa-play"></i></button>';
                     $html .= '<div class="todo-voice-progress-wrap" title="Seek"><div class="todo-voice-progress-bar"></div></div>';
                     $html .= '<span class="todo-voice-time">' . $durText . '</span>';
                     $html .= '<a class="todo-voice-dl" href="' . $vnUrl . '&download=1" target="_blank" title="Download voice note"><i class="fa fa-download"></i></a>';
+                    $html .= '</div>';
+                    $html .= aitf_render_voice_plays_html($task);
                     $html .= '</div>';
                 }
                 foreach ($atts as $att) {
@@ -1879,6 +2072,69 @@ html.theme-dark .todo-edit-textarea {
                 }
                 $html .= '</div>';
                 return $html;
+            }
+        }
+        if (!function_exists('aitf_render_voice_plays_html')) {
+            function aitf_render_voice_plays_html(array $task): string {
+                $vn = $task['voice_note'] ?? null;
+                if (empty($vn)) {
+                    return '';
+                }
+                $plays = isset($vn['voice_plays']) && is_array($vn['voice_plays']) ? $vn['voice_plays'] : [];
+                $assigneeUid = (int)($task['assigned_to_user_id'] ?? 0);
+                $taskId = (int)($task['id'] ?? 0);
+
+                $ordered = [];
+                $others = [];
+                foreach ($plays as $p) {
+                    if ($assigneeUid > 0 && (int)($p['user_id'] ?? 0) === $assigneeUid) {
+                        $ordered[] = $p;
+                    } else {
+                        $others[] = $p;
+                    }
+                }
+                $ordered = array_merge($ordered, $others);
+
+                $html = '<div class="todo-voice-play-info">';
+                if (empty($ordered)) {
+                    $html .= '<span class="todo-vp-pill is-unplayed"><i class="fa fa-volume-off"></i> Not played yet</span>';
+                } else {
+                    $shown = array_slice($ordered, 0, 2);
+                    foreach ($shown as $p) {
+                        $isAss = ($assigneeUid > 0 && (int)($p['user_id'] ?? 0) === $assigneeUid);
+                        $pName = htmlspecialchars((string)($p['user_name'] ?? 'User'));
+                        $pTime = htmlspecialchars((string)($p['played_at_formatted'] ?? ($p['last_played_at_formatted'] ?? '')));
+                        $html .= '<span class="todo-vp-pill' . ($isAss ? ' is-assignee' : '') . '" title="' . ($isAss ? 'Assigned user played' : 'Played') . '">';
+                        $html .= '<i class="fa ' . ($isAss ? 'fa-headphones' : 'fa-play-circle') . '"></i> ';
+                        $html .= 'Played by <strong>' . $pName . '</strong>' . ($pTime !== '' ? ' &bull; ' . $pTime : '');
+                        $html .= '</span>';
+                    }
+                    if (count($ordered) > 2) {
+                        $more = count($ordered) - 2;
+                        $html .= '<button type="button" class="todo-vp-more-btn" data-task-id="' . $taskId . '" title="View all voice note plays">+' . $more . ' more</button>';
+                    }
+                }
+                $html .= '</div>';
+                return $html;
+            }
+        }
+        if (!function_exists('aitf_render_seen_btn_html')) {
+            function aitf_render_seen_btn_html(array $task): string {
+                $seenList = isset($task['seen_by']) && is_array($task['seen_by']) ? $task['seen_by'] : [];
+                $assigneeUid = (int)($task['assigned_to_user_id'] ?? 0);
+                $seenCount = count($seenList);
+                $assigneeSeen = false;
+                $titles = [];
+                foreach ($seenList as $s) {
+                    if ($assigneeUid > 0 && (int)($s['user_id'] ?? 0) === $assigneeUid) {
+                        $assigneeSeen = true;
+                    }
+                    $titles[] = ($s['user_name'] ?? 'User') . (!empty($s['seen_at_formatted']) ? ' (' . $s['seen_at_formatted'] . ')' : '');
+                }
+                $cls = $assigneeSeen ? 'is-assignee-seen' : ($seenCount > 0 ? 'has-seen' : '');
+                $titleAttr = htmlspecialchars($seenCount > 0 ? ('Seen by: ' . implode(', ', array_slice($titles, 0, 3)) . ($seenCount > 3 ? ' ...' : '') . ' (Click for details)') : 'Not seen yet (Click for details)', ENT_QUOTES, 'UTF-8');
+                $countHtml = $seenCount > 0 ? '<span class="todo-seen-count">' . $seenCount . '</span>' : '';
+                return '<span class="todo-seen-btn ' . $cls . '" data-task-id="' . (int)($task['id'] ?? 0) . '" title="' . $titleAttr . '"><i class="fa fa-eye"></i>' . $countHtml . '</span>';
             }
         }
         if (!function_exists('aitf_effective_task_title')) {
@@ -1934,7 +2190,7 @@ html.theme-dark .todo-edit-textarea {
                 ? aitf_can_user_edit_task($task, $currentLoggedInUid, $actualRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
                 : false;
         ?>
-        <div class="todo-card <?php echo $isSelfTask ? 'is-self-task' : ''; ?>" data-task-id="<?php echo (int)$task['id']; ?>" data-status="pending" data-important="<?php echo !empty($task['is_important']) ? '1' : '0'; ?>" data-self="<?php echo $isSelfTask ? '1' : '0'; ?>" data-raw-title="<?php echo htmlspecialchars($effectiveTitle, ENT_QUOTES, 'UTF-8'); ?>" data-raw-desc="<?php echo htmlspecialchars($showDesc ? $rawDesc : '', ENT_QUOTES, 'UTF-8'); ?>" data-has-media="<?php echo $hasMediaItems ? '1' : '0'; ?>" data-can-edit="<?php echo $canEditThis ? '1' : '0'; ?>">
+        <div class="todo-card <?php echo $isSelfTask ? 'is-self-task' : ''; ?>" data-task-id="<?php echo (int)$task['id']; ?>" data-status="pending" data-important="<?php echo !empty($task['is_important']) ? '1' : '0'; ?>" data-self="<?php echo $isSelfTask ? '1' : '0'; ?>" data-assigned-to-uid="<?php echo (int)($task['assigned_to_user_id'] ?? 0); ?>" data-assigned-to-name="<?php echo htmlspecialchars((string)($task['assigned_to_name'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>" data-raw-title="<?php echo htmlspecialchars($effectiveTitle, ENT_QUOTES, 'UTF-8'); ?>" data-raw-desc="<?php echo htmlspecialchars($showDesc ? $rawDesc : '', ENT_QUOTES, 'UTF-8'); ?>" data-has-media="<?php echo $hasMediaItems ? '1' : '0'; ?>" data-media="<?php echo htmlspecialchars(json_encode(['voice_note' => $task['voice_note'] ?? null, 'attachments' => $task['attachments'] ?? []], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), ENT_QUOTES, 'UTF-8'); ?>" data-seen="<?php echo htmlspecialchars(json_encode($task['seen_by'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), ENT_QUOTES, 'UTF-8'); ?>" data-can-edit="<?php echo $canEditThis ? '1' : '0'; ?>">
             <span class="todo-check-circle" data-task-id="<?php echo (int)$task['id']; ?>" title="Mark as completed"></span>
             <div class="todo-content">
                 <?php if ($hasTitleBlock): ?>
@@ -1980,6 +2236,7 @@ html.theme-dark .todo-edit-textarea {
                 </div>
             </div>
             <div class="todo-actions-right">
+                <?php echo aitf_render_seen_btn_html($task); ?>
                 <span class="todo-copy-btn" data-task-id="<?php echo (int)$task['id']; ?>" title="Copy task message" style="<?php echo $hasTitleBlock ? '' : 'display:none;'; ?>">
                     <i class="fa fa-copy"></i>
                 </span>
@@ -2035,7 +2292,7 @@ html.theme-dark .todo-edit-textarea {
                     ? aitf_can_user_edit_task($task, $currentLoggedInUid, $actualRole, (int)($_SESSION['id'] ?? 0), (int)($_SESSION['auditor_id'] ?? 0))
                     : false;
             ?>
-            <div class="todo-card is-completed <?php echo $isSelfTask ? 'is-self-task' : ''; ?>" data-task-id="<?php echo (int)$task['id']; ?>" data-status="completed" data-important="<?php echo !empty($task['is_important']) ? '1' : '0'; ?>" data-self="<?php echo $isSelfTask ? '1' : '0'; ?>" data-raw-title="<?php echo htmlspecialchars($effectiveTitle, ENT_QUOTES, 'UTF-8'); ?>" data-raw-desc="<?php echo htmlspecialchars($showDesc ? $rawDesc : '', ENT_QUOTES, 'UTF-8'); ?>" data-has-media="<?php echo $hasMediaItems ? '1' : '0'; ?>" data-can-edit="<?php echo $canEditThis ? '1' : '0'; ?>">
+            <div class="todo-card is-completed <?php echo $isSelfTask ? 'is-self-task' : ''; ?>" data-task-id="<?php echo (int)$task['id']; ?>" data-status="completed" data-important="<?php echo !empty($task['is_important']) ? '1' : '0'; ?>" data-self="<?php echo $isSelfTask ? '1' : '0'; ?>" data-assigned-to-uid="<?php echo (int)($task['assigned_to_user_id'] ?? 0); ?>" data-assigned-to-name="<?php echo htmlspecialchars((string)($task['assigned_to_name'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>" data-raw-title="<?php echo htmlspecialchars($effectiveTitle, ENT_QUOTES, 'UTF-8'); ?>" data-raw-desc="<?php echo htmlspecialchars($showDesc ? $rawDesc : '', ENT_QUOTES, 'UTF-8'); ?>" data-has-media="<?php echo $hasMediaItems ? '1' : '0'; ?>" data-media="<?php echo htmlspecialchars(json_encode(['voice_note' => $task['voice_note'] ?? null, 'attachments' => $task['attachments'] ?? []], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), ENT_QUOTES, 'UTF-8'); ?>" data-seen="<?php echo htmlspecialchars(json_encode($task['seen_by'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), ENT_QUOTES, 'UTF-8'); ?>" data-can-edit="<?php echo $canEditThis ? '1' : '0'; ?>">
                 <span class="todo-check-circle" data-task-id="<?php echo (int)$task['id']; ?>" title="Mark as incomplete">
                     <i class="fa fa-check" style="font-size: 10px;"></i>
                 </span>
@@ -2076,6 +2333,7 @@ html.theme-dark .todo-edit-textarea {
                     </div>
                 </div>
                 <div class="todo-actions-right">
+                    <?php echo aitf_render_seen_btn_html($task); ?>
                     <span class="todo-copy-btn" data-task-id="<?php echo (int)$task['id']; ?>" title="Copy task message" style="<?php echo $hasTitleBlock ? '' : 'display:none;'; ?>">
                         <i class="fa fa-copy"></i>
                     </span>
@@ -2286,6 +2544,22 @@ html.theme-dark .todo-edit-textarea {
         </div>
     </div>
 
+    <!-- Task Seen & Voice Play Activity Modal -->
+    <div class="todo-edit-modal-backdrop" id="todoActivityModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="todoActivityModalTitle">
+        <div class="todo-edit-modal todo-activity-modal">
+            <div class="todo-edit-modal-header">
+                <span id="todoActivityModalTitle"><i class="fa fa-eye"></i> Task Seen &amp; Voice Activity</span>
+                <button type="button" class="todo-edit-modal-close" id="todoActivityModalCloseBtn" title="Close">&times;</button>
+            </div>
+            <div class="todo-edit-modal-body" id="todoActivityModalBody">
+                <div class="todo-activity-empty">Loading activity...</div>
+            </div>
+            <div class="todo-edit-modal-footer">
+                <button type="button" class="todo-edit-btn-cancel" id="todoActivityCloseFooterBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Edit Task Message Modal -->
     <div class="todo-edit-modal-backdrop" id="todoEditTaskModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="todoEditModalTitle">
         <div class="todo-edit-modal">
@@ -2467,6 +2741,63 @@ html.theme-dark .todo-edit-textarea {
     var nmObj = getNextMonday();
     $('#todoHintNextWeek').text(days[nmObj.getDay()] + ' ' + nmObj.getDate() + ' ' + months[nmObj.getMonth()] + ', 9:00 AM');
 
+    function renderVoicePlaysHtml(vn, assignedToUid, taskId) {
+        if (!vn) return '';
+        var plays = (vn && Array.isArray(vn.voice_plays)) ? vn.voice_plays.slice() : [];
+        var assUid = parseInt(assignedToUid || 0, 10);
+        var ordered = [];
+        var others = [];
+        for (var i = 0; i < plays.length; i++) {
+            if (assUid > 0 && parseInt(plays[i].user_id || 0, 10) === assUid) {
+                ordered.push(plays[i]);
+            } else {
+                others.push(plays[i]);
+            }
+        }
+        ordered = ordered.concat(others);
+
+        var html = '<div class="todo-voice-play-info">';
+        if (ordered.length === 0) {
+            html += '<span class="todo-vp-pill is-unplayed"><i class="fa fa-volume-off"></i> Not played yet</span>';
+        } else {
+            var shown = ordered.slice(0, 2);
+            for (var k = 0; k < shown.length; k++) {
+                var p = shown[k];
+                var isAss = (assUid > 0 && parseInt(p.user_id || 0, 10) === assUid);
+                var pName = $('<div>').text(p.user_name || 'User').html();
+                var pTime = $('<div>').text(p.played_at_formatted || p.last_played_at_formatted || '').html();
+                html += '<span class="todo-vp-pill' + (isAss ? ' is-assignee' : '') + '">' +
+                    '<i class="fa ' + (isAss ? 'fa-headphones' : 'fa-play-circle') + '"></i> ' +
+                    'Played by <strong>' + pName + '</strong>' + (pTime ? ' &bull; ' + pTime : '') +
+                '</span>';
+            }
+            if (ordered.length > 2) {
+                html += '<button type="button" class="todo-vp-more-btn" data-task-id="' + parseInt(taskId || 0, 10) + '" title="View all voice note plays">+' + (ordered.length - 2) + ' more</button>';
+            }
+        }
+        html += '</div>';
+        return html;
+    }
+
+    function renderSeenBtnHtml(seenList, assignedToUid, taskId) {
+        var list = Array.isArray(seenList) ? seenList : [];
+        var assUid = parseInt(assignedToUid || 0, 10);
+        var count = list.length;
+        var assSeen = false;
+        var titles = [];
+        for (var i = 0; i < list.length; i++) {
+            if (assUid > 0 && parseInt(list[i].user_id || 0, 10) === assUid) assSeen = true;
+            titles.push((list[i].user_name || 'User') + (list[i].seen_at_formatted ? ' (' + list[i].seen_at_formatted + ')' : ''));
+        }
+        var cls = assSeen ? 'is-assignee-seen' : (count > 0 ? 'has-seen' : '');
+        var titleStr = count > 0
+            ? ('Seen by: ' + titles.slice(0, 3).join(', ') + (count > 3 ? ' ...' : '') + ' (Click for details)')
+            : 'Not seen yet (Click for details)';
+        var escTitle = $('<div>').text(titleStr).html().replace(/"/g, '&quot;');
+        var countHtml = count > 0 ? '<span class="todo-seen-count">' + count + '</span>' : '';
+        return '<span class="todo-seen-btn ' + cls + '" data-task-id="' + parseInt(taskId || 0, 10) + '" title="' + escTitle + '"><i class="fa fa-eye"></i>' + countHtml + '</span>';
+    }
+
     // Build dynamic task card HTML matching server template
     function buildTaskCardHtml(t) {
         var isDone = (t.status === 'completed');
@@ -2593,6 +2924,14 @@ html.theme-dark .todo-edit-textarea {
             return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         };
 
+        var assignedToUid = parseInt(t.assigned_to_user_id || 0, 10);
+        var mediaPayload = {
+            voice_note: t.voice_note || null,
+            attachments: (t.attachments && t.attachments.length > 0) ? t.attachments : []
+        };
+        var seenList = Array.isArray(t.seen_by) ? t.seen_by : [];
+        var seenBtnHtml = renderSeenBtnHtml(seenList, assignedToUid, taskId);
+
         var mediaHtml = '';
         if (t.voice_note || (t.attachments && t.attachments.length > 0)) {
             mediaHtml += '<div class="todo-task-media-row' + (!hasTitleBlock ? ' is-first' : '') + '">';
@@ -2600,11 +2939,14 @@ html.theme-dark .todo-edit-textarea {
                 var vn = t.voice_note;
                 var vnDur = parseInt(vn.duration_seconds || 0, 10);
                 var vnUrl = $('<div>').text(vn.url || ('task_media.php?id=' + vn.id)).html();
-                mediaHtml += '<div class="todo-voice-player" data-audio-url="' + vnUrl + '" data-duration="' + vnDur + '" data-media-id="' + parseInt(vn.id, 10) + '">' +
-                    '<button type="button" class="todo-voice-play-btn" title="Play voice note"><i class="fa fa-play"></i></button>' +
-                    '<div class="todo-voice-progress-wrap" title="Seek"><div class="todo-voice-progress-bar"></div></div>' +
-                    '<span class="todo-voice-time">' + formatDuration(vnDur) + '</span>' +
-                    '<a class="todo-voice-dl" href="' + vnUrl + '&download=1" target="_blank" title="Download voice note"><i class="fa fa-download"></i></a>' +
+                mediaHtml += '<div class="todo-voice-wrap">' +
+                    '<div class="todo-voice-player" data-audio-url="' + vnUrl + '" data-duration="' + vnDur + '" data-media-id="' + parseInt(vn.id, 10) + '">' +
+                        '<button type="button" class="todo-voice-play-btn" title="Play voice note"><i class="fa fa-play"></i></button>' +
+                        '<div class="todo-voice-progress-wrap" title="Seek"><div class="todo-voice-progress-bar"></div></div>' +
+                        '<span class="todo-voice-time">' + formatDuration(vnDur) + '</span>' +
+                        '<a class="todo-voice-dl" href="' + vnUrl + '&download=1" target="_blank" title="Download voice note"><i class="fa fa-download"></i></a>' +
+                    '</div>' +
+                    renderVoicePlaysHtml(vn, assignedToUid, taskId) +
                 '</div>';
             }
             if (t.attachments && t.attachments.length > 0) {
@@ -2640,7 +2982,7 @@ html.theme-dark .todo-edit-textarea {
               '</div>'
             : '';
 
-        return '<div class="todo-card ' + (isDone ? 'is-completed ' : '') + (isSelfTask ? 'is-self-task ' : '') + '" data-task-id="' + taskId + '" data-status="' + (isDone ? 'completed' : 'pending') + '" data-important="' + (isStar ? '1' : '0') + '" data-self="' + (isSelfTask ? '1' : '0') + '">' +
+        return '<div class="todo-card ' + (isDone ? 'is-completed ' : '') + (isSelfTask ? 'is-self-task ' : '') + '" data-task-id="' + taskId + '" data-status="' + (isDone ? 'completed' : 'pending') + '" data-important="' + (isStar ? '1' : '0') + '" data-self="' + (isSelfTask ? '1' : '0') + '" data-assigned-to-uid="' + assignedToUid + '" data-assigned-to-name="' + escAttr(t.assigned_to_name || '') + '" data-raw-title="' + escAttr(rawTitle) + '" data-raw-desc="' + escAttr(descText) + '" data-has-media="' + (hasMediaItems ? '1' : '0') + '" data-media="' + escAttr(JSON.stringify(mediaPayload)) + '" data-seen="' + escAttr(JSON.stringify(seenList)) + '" data-can-edit="' + (canEditCard ? '1' : '0') + '">' +
             '<span class="todo-check-circle" data-task-id="' + taskId + '" title="' + (isDone ? 'Mark incomplete' : 'Mark completed') + '">' +
                 (isDone ? '<i class="fa fa-check" style="font-size: 10px;"></i>' : '') +
             '</span>' +
@@ -2660,6 +3002,9 @@ html.theme-dark .todo-edit-textarea {
                 '</div>' +
             '</div>' +
             '<div class="todo-actions-right">' +
+                seenBtnHtml +
+                copyBtnHtml +
+                editBtnHtml +
                 '<span class="todo-star-icon ' + (isStar ? 'active' : '') + '" data-task-id="' + taskId + '" title="Star task">' +
                     '<i class="fa fa-star"></i>' +
                 '</span>' +
@@ -2752,6 +3097,7 @@ html.theme-dark .todo-edit-textarea {
                     $('#todoPendingList').prepend($newCard);
                     $newCard.slideDown(180, function() {
                         refreshReadMoreButtons($newCard);
+                        observeTodoCards($newCard);
                     });
 
                     // Reset form fields
@@ -2973,6 +3319,57 @@ html.theme-dark .todo-edit-textarea {
             }
         });
 
+        function updateCardVoicePlaysDom($card, plays) {
+            if (!$card || !$card.length) return;
+            var taskId = parseInt($card.attr('data-task-id') || 0, 10);
+            var assUid = parseInt($card.attr('data-assigned-to-uid') || 0, 10);
+            var mediaObj = { voice_note: null, attachments: [] };
+            try { mediaObj = JSON.parse($card.attr('data-media') || '{}'); } catch (e) {}
+            if (mediaObj && mediaObj.voice_note) {
+                mediaObj.voice_note.voice_plays = Array.isArray(plays) ? plays : [];
+                $card.attr('data-media', JSON.stringify(mediaObj));
+                var $wrap = $card.find('.todo-voice-wrap');
+                if ($wrap.length) {
+                    $wrap.find('.todo-voice-play-info').remove();
+                    $wrap.append(renderVoicePlaysHtml(mediaObj.voice_note, assUid, taskId));
+                }
+            }
+        }
+
+        function updateCardSeenBtnDom($card, seenList) {
+            if (!$card || !$card.length) return;
+            var taskId = parseInt($card.attr('data-task-id') || 0, 10);
+            var assUid = parseInt($card.attr('data-assigned-to-uid') || 0, 10);
+            var list = Array.isArray(seenList) ? seenList : [];
+            $card.attr('data-seen', JSON.stringify(list));
+            var $existing = $card.find('.todo-actions-right .todo-seen-btn');
+            if ($existing.length) {
+                $existing.replaceWith(renderSeenBtnHtml(list, assUid, taskId));
+            }
+        }
+
+        function reportVoicePlay($playerWrap) {
+            var mediaId = parseInt($playerWrap.data('media-id') || 0, 10);
+            var $card = $playerWrap.closest('.todo-card');
+            var taskId = parseInt($card.attr('data-task-id') || 0, 10);
+            if (!mediaId) return;
+            $.ajax({
+                url: 'task_actions.php',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    action: 'record_voice_play',
+                    media_id: mediaId,
+                    task_id: taskId
+                },
+                success: function(resp) {
+                    if (resp && resp.success && Array.isArray(resp.voice_plays)) {
+                        updateCardVoicePlaysDom($card, resp.voice_plays);
+                    }
+                }
+            });
+        }
+
         // Inline Voice Note Player inside Task Cards
         $(document).on('click', '.todo-voice-play-btn', function(e) {
             e.preventDefault();
@@ -2985,6 +3382,7 @@ html.theme-dark .todo-edit-textarea {
                 if (activeAudioEl.paused) {
                     activeAudioEl.play();
                     $(this).html('<i class="fa fa-pause"></i>');
+                    reportVoicePlay($wrap);
                 } else {
                     activeAudioEl.pause();
                     $(this).html('<i class="fa fa-play"></i>');
@@ -3003,6 +3401,7 @@ html.theme-dark .todo-edit-textarea {
             activeAudioEl = audio;
             activeAudioPlayerWrap = $wrap;
             $(this).html('<i class="fa fa-pause"></i>');
+            reportVoicePlay($wrap);
 
             audio.addEventListener('timeupdate', function() {
                 var dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (parseFloat($wrap.data('duration')) || 1);
@@ -3501,7 +3900,7 @@ html.theme-dark .todo-edit-textarea {
             if (window.getSelection && $.trim(window.getSelection().toString()).length > 0) {
                 return;
             }
-            if ($(e.target).closest('.todo-check-circle, .todo-star-icon, .todo-copy-btn, .todo-edit-btn, .todo-delete-btn, .todo-read-more-btn, .todo-voice-player, .todo-att-chip, a, button, input, label').length > 0) {
+            if ($(e.target).closest('.todo-check-circle, .todo-seen-btn, .todo-vp-more-btn, .todo-voice-play-info, .todo-star-icon, .todo-copy-btn, .todo-edit-btn, .todo-delete-btn, .todo-read-more-btn, .todo-voice-player, .todo-att-chip, a, button, input, label').length > 0) {
                 return;
             }
 
@@ -3531,6 +3930,7 @@ html.theme-dark .todo-edit-textarea {
             $(this).addClass('active');
             var filter = $(this).data('filter');
             applyFilter(filter);
+            setTimeout(function() { scanVisibleTasksForSeen(); }, 60);
         });
 
         // 9. Completed section fold / unfold
@@ -3540,11 +3940,211 @@ html.theme-dark .todo-edit-textarea {
             $list.slideToggle(180, function() {
                 if ($list.is(':visible')) {
                     $icon.removeClass('fa-chevron-right').addClass('fa-chevron-down');
+                    scanVisibleTasksForSeen();
                 } else {
                     $icon.removeClass('fa-chevron-down').addClass('fa-chevron-right');
                 }
             });
         });
+
+        // 10. Task Seen & Voice Play Activity Modal (Eye Button)
+        function renderActivityUserRows(items, emptyText, assUid, assName, timeField, countLabel) {
+            var list = Array.isArray(items) ? items.slice() : [];
+            var ordered = [];
+            var others = [];
+            var assMatched = false;
+            for (var i = 0; i < list.length; i++) {
+                if (assUid > 0 && parseInt(list[i].user_id || 0, 10) === assUid) {
+                    ordered.push(list[i]);
+                    assMatched = true;
+                } else {
+                    others.push(list[i]);
+                }
+            }
+            ordered = ordered.concat(others);
+            var html = '';
+            if (assUid > 0 && !assMatched) {
+                var safeAssName = $('<div>').text(assName || ('User #' + assUid)).html();
+                html += '<div class="todo-activity-empty" style="border-style:solid; border-color:#fde68a; background:#fffbeb; color:#92400e;">' +
+                    '<i class="fa fa-clock-o"></i> Not yet ' + countLabel + ' by assigned user <strong>' + safeAssName + '</strong>.' +
+                '</div>';
+            }
+            if (ordered.length === 0) {
+                html += '<div class="todo-activity-empty">' + emptyText + '</div>';
+                return html;
+            }
+            html += '<div class="todo-activity-list">';
+            for (var j = 0; j < ordered.length; j++) {
+                var row = ordered[j];
+                var isAss = (assUid > 0 && parseInt(row.user_id || 0, 10) === assUid);
+                var uName = $('<div>').text(row.user_name || 'User').html();
+                var uRole = $('<div>').text(row.user_role || '').html();
+                var src = (row.source === 'app') ? 'App' : 'Web';
+                var dtStr = $('<div>').text(row[timeField] || row.seen_at_formatted || row.played_at_formatted || '').html();
+                var cnt = parseInt(row.seen_count || row.play_count || 1, 10);
+                html += '<div class="todo-activity-row' + (isAss ? ' is-assignee' : '') + '">' +
+                    '<div class="todo-activity-user">' +
+                        '<div class="todo-activity-user-top">' +
+                            '<span>' + uName + '</span>' +
+                            (isAss ? '<span class="todo-activity-badge is-assignee">Assigned To</span>' : '') +
+                            (uRole ? '<span class="todo-activity-badge">' + uRole + '</span>' : '') +
+                            '<span class="todo-activity-badge' + (src === 'App' ? ' is-app' : '') + '">' + src + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="todo-activity-time">' +
+                        '<div>' + dtStr + '</div>' +
+                        (cnt > 1 ? '<div style="font-size:10px; opacity:0.75;">' + cnt + ' times</div>' : '') +
+                    '</div>' +
+                '</div>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        function renderActivityModalContent(activity) {
+            var assUid = parseInt(activity.assigned_to_user_id || 0, 10);
+            var assName = activity.assigned_to_name || '';
+            var seenList = Array.isArray(activity.seen_by) ? activity.seen_by : [];
+            var voicePlays = Array.isArray(activity.voice_plays) ? activity.voice_plays : [];
+            var html = '<div class="todo-activity-section">' +
+                '<div class="todo-activity-sec-title">' +
+                    '<span><i class="fa fa-eye"></i> Task Seen By</span>' +
+                    '<span>' + seenList.length + ' user(s)</span>' +
+                '</div>' +
+                renderActivityUserRows(seenList, 'No users have seen this task yet.', assUid, assName, 'seen_at_formatted', 'seen') +
+            '</div>';
+
+            if (activity.has_voice_note) {
+                html += '<div class="todo-activity-section">' +
+                    '<div class="todo-activity-sec-title">' +
+                        '<span><i class="fa fa-headphones"></i> Voice Note Played By</span>' +
+                        '<span>' + voicePlays.length + ' user(s)</span>' +
+                    '</div>' +
+                    renderActivityUserRows(voicePlays, 'Voice note has not been played yet.', assUid, assName, 'played_at_formatted', 'played') +
+                '</div>';
+            }
+            $('#todoActivityModalBody').html(html);
+        }
+
+        function openTaskActivityModal($card) {
+            var taskId = parseInt($card.attr('data-task-id') || 0, 10);
+            if (!taskId) return;
+            var assUid = parseInt($card.attr('data-assigned-to-uid') || 0, 10);
+            var assName = $card.attr('data-assigned-to-name') || '';
+            var cachedSeen = [];
+            var cachedMedia = {};
+            try { cachedSeen = JSON.parse($card.attr('data-seen') || '[]'); } catch (e) {}
+            try { cachedMedia = JSON.parse($card.attr('data-media') || '{}'); } catch (e) {}
+
+            renderActivityModalContent({
+                task_id: taskId,
+                assigned_to_user_id: assUid,
+                assigned_to_name: assName,
+                seen_by: cachedSeen,
+                has_voice_note: !!(cachedMedia && cachedMedia.voice_note),
+                voice_plays: (cachedMedia && cachedMedia.voice_note && Array.isArray(cachedMedia.voice_note.voice_plays)) ? cachedMedia.voice_note.voice_plays : []
+            });
+            $('#todoActivityModalBackdrop').addClass('open');
+
+            $.ajax({
+                url: 'task_actions.php',
+                type: 'GET',
+                dataType: 'json',
+                data: { action: 'get_task_activity', task_id: taskId },
+                success: function(resp) {
+                    if (resp && resp.success && resp.activity) {
+                        var act = resp.activity;
+                        updateCardSeenBtnDom($card, act.seen_by || []);
+                        if (act.has_voice_note) {
+                            updateCardVoicePlaysDom($card, act.voice_plays || []);
+                        }
+                        renderActivityModalContent(act);
+                    }
+                }
+            });
+        }
+
+        $(document).on('click', '.todo-seen-btn, .todo-vp-more-btn', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $card = $(this).closest('.todo-card');
+            openTaskActivityModal($card);
+        });
+        $('#todoActivityModalCloseBtn, #todoActivityCloseFooterBtn').on('click', function() {
+            $('#todoActivityModalBackdrop').removeClass('open');
+        });
+        $('#todoActivityModalBackdrop').on('click', function(e) {
+            if (e.target === this) $('#todoActivityModalBackdrop').removeClass('open');
+        });
+
+        // 11. Automatic Seen Reporting for Visible Tasks (IntersectionObserver)
+        var reportedSeenIds = {};
+        var pendingSeenQueue = [];
+        var seenFlushTimer = null;
+
+        function flushSeenQueue() {
+            seenFlushTimer = null;
+            if (pendingSeenQueue.length === 0) return;
+            var batch = pendingSeenQueue.splice(0, pendingSeenQueue.length);
+            $.ajax({
+                url: 'task_actions.php',
+                type: 'POST',
+                dataType: 'json',
+                data: { action: 'mark_tasks_seen', task_ids: batch },
+                success: function(resp) {
+                    if (resp && resp.success && resp.seen_map) {
+                        $.each(resp.seen_map, function(tid, list) {
+                            var $c = $('.todo-card[data-task-id="' + tid + '"]');
+                            if ($c.length) updateCardSeenBtnDom($c, list);
+                        });
+                    }
+                }
+            });
+        }
+
+        function queueTaskSeen(taskId) {
+            var id = parseInt(taskId || 0, 10);
+            if (!id || reportedSeenIds[id]) return;
+            reportedSeenIds[id] = true;
+            pendingSeenQueue.push(id);
+            if (!seenFlushTimer) {
+                seenFlushTimer = setTimeout(flushSeenQueue, 250);
+            }
+        }
+
+        function scanVisibleTasksForSeen() {
+            $('.todo-card:visible').each(function() {
+                var tid = parseInt($(this).attr('data-task-id') || 0, 10);
+                if (tid) queueTaskSeen(tid);
+            });
+        }
+
+        var todoSeenObserver = null;
+        if (typeof IntersectionObserver !== 'undefined') {
+            todoSeenObserver = new IntersectionObserver(function(entries) {
+                for (var i = 0; i < entries.length; i++) {
+                    if (entries[i].isIntersecting) {
+                        var el = entries[i].target;
+                        if ($(el).is(':visible')) {
+                            queueTaskSeen($(el).attr('data-task-id'));
+                            todoSeenObserver.unobserve(el);
+                        }
+                    }
+                }
+            }, { threshold: 0.1 });
+        }
+
+        function observeTodoCards($root) {
+            var $cards = ($root && $root.length) ? ($root.hasClass('todo-card') ? $root : $root.find('.todo-card')) : $('.todo-card');
+            if (todoSeenObserver) {
+                $cards.each(function() { todoSeenObserver.observe(this); });
+            } else {
+                scanVisibleTasksForSeen();
+            }
+        }
+
+        observeTodoCards();
+        setTimeout(scanVisibleTasksForSeen, 300);
     });
 })();
 </script>

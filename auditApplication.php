@@ -782,22 +782,8 @@ class MYPDF extends TCPDF {
             $this->SetAlpha(1);
         }
 
-        $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
-        $logoX = 17;
-        $logoY = $headerTop;
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 500, '', false, false, 0, false, false, false);
-        }
-        $this->SetFont('helvetica', 'B', 20);
-        $this->SetXY(20, $headerTop + 1);
-        $this->SetTextColor(16, 14, 63);
-        $this->Cell($this->getPageWidth() - 40, 9, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
-
-        $this->SetFont('helvetica', 'B', 13);
-        $this->SetXY(20, $headerTop + 10);
-        $this->SetTextColor(33, 184, 184);
-        $this->Cell($this->getPageWidth() - 40, 9, 'REVIEW OF AUDIT APPLICATION', 0, false, 'C', 0, '', 0, false, 'T', 'M');
-        $this->SetTextColor(0, 0, 0);
+        require_once dirname(__FILE__) . '/include/pdf_letterhead_helper.php';
+        renderVarklyPdfLetterhead($this, 'REVIEW OF AUDIT APPLICATION', '', 11.5);
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
 //        $this->Line(5, 5, $this->getPageWidth() - 5, 5);
@@ -832,10 +818,10 @@ class MYPDF extends TCPDF {
 $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global Private Limited');
+$pdf->SetAuthor('VGPL');
 $pdf->SetTitle('Review Of Audit Application');
-$pdf->SetSubject('Varkly Global Private Limited');
-$pdf->SetKeywords('Varkly Global Private Limited, PDF, audit application review');
+$pdf->SetSubject('VGPL');
+$pdf->SetKeywords('VGPL, PDF, audit application review');
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
 // set header and footer fonts
@@ -1197,7 +1183,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 <tr>
         <td colspan="15">
         <br><u>Feasibility &amp; Risk Analysis Considerations</u>
-      <br><br>Varkly Global team considered the following questions, intended to be all-inclusive in performing certification 
+      <br><br>VGPL team considered the following questions, intended to be all-inclusive in performing certification 
       assessment service. The audit application form and/or Information provided by client have been used as a basis 
       for analyse.  All "no" answers are supported with comments identifying our concerns and/or proposed changes to 
       enable requirements with the decision of accepting/Refusing application.
@@ -1211,13 +1197,13 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 </tr> 
 <tr>
       <td colspan="1" align="center">1. </td>
-      <td colspan="10" >Is Varkly Global having adequate capacity for providing assessment & certification service.</td>
+      <td colspan="10" >Is VGPL having adequate capacity for providing assessment & certification service.</td>
       <td colspan="2" align="center"> <span> ' . $yes . '</span></td>
       <td colspan="2" align="center"> <span>' . $no . ' </span> </td>
 </tr> 
 <tr>
       <td colspan="1" align="center">2. </td>
-      <td colspan="10" >Does Varkly Global having adequate resources to render the service.</td>
+      <td colspan="10" >Does VGPL having adequate resources to render the service.</td>
       <td colspan="2" align="center"><span> ' . $yes1 . '</span>  </td>
       <td colspan="2" align="center"><span>' . $no1 . ' </span> </td>
 </tr> 
@@ -1235,7 +1221,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 </tr> 
 <tr>
       <td colspan="1" align="center">5. </td>
-      <td colspan="10" >Varkly Global having scope auditor including competent team for the certification decision.</td>
+      <td colspan="10" >VGPL having scope auditor including competent team for the certification decision.</td>
       <td colspan="2" align="center"><span> ' . $yes4 . '</span>   </td>
       <td colspan="2" align="center"> <span> ' . $no4 . '</span> </td>
 </tr> 
@@ -1253,7 +1239,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
 </tr> 
 <tr>
       <td colspan="1" align="center">8. </td>
-      <td colspan="10" >Verified that there is no risk involved regarding conflict of interest or any  breach of Varkly Global policies</td>
+      <td colspan="10" >Verified that there is no risk involved regarding conflict of interest or any  breach of VGPL policies</td>
       <td colspan="2" align="center"><span> ' . $yes7 . '</span> </td>
       <td colspan="2" align="center"> <span> ' . $no7 . '</span> </td>
 </tr> 
@@ -1266,7 +1252,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="9"
         <td colspan="15">
         <br>A. Feasible: Certification service can perform.
         <br>B. Feasible but changes recommended to perform the service(see attached)
-        <br>C. Not Feasible Varkly Global refuse to application
+        <br>C. Not Feasible VGPL refuse to application
         </td>
 </tr> 
 <tr>

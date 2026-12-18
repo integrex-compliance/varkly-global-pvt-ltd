@@ -122,23 +122,8 @@ class InfoUpdationFormPDF extends TCPDF
 {
     public function Header()
     {
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
-        if (@file_exists($image_file)) {
-            $this->Image($image_file, 17, 5, 43, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
-
-        $this->SetTextColor(11, 42, 122);
-        $this->SetFont('times', 'B', 18);
-        $this->SetXY(63, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
-
-        $this->SetXY(63, 18);
-        $this->SetTextColor(0, 0, 0);
-        $this->SetFont('times', 'BU', 14);
-        $this->Cell(0, 25, 'INFORMATION UPDATION FORM', 0, false, 'C', 0, '', 0, false, 'M', 'M');
-
-        $this->SetLineStyle(['width' => 0.65, 'color' => [0, 0, 0]]);
-        $this->Line($this->original_lMargin, 29, $this->w - $this->original_rMargin, 29);
+        require_once __DIR__ . '/include/pdf_letterhead_helper.php';
+        renderVarklyPdfLetterhead($this, 'INFORMATION UPDATION FORM', '', 12);
     }
 }
 
@@ -146,8 +131,8 @@ class InfoUpdationFormPDF extends TCPDF
 $pdf = new InfoUpdationFormPDF('P', 'mm', 'A4', true, 'UTF-8', false);
 
 // Set document information
-$pdf->SetCreator('AITF Management Certification Limited');
-$pdf->SetAuthor('AITF');
+$pdf->SetCreator('VGPL');
+$pdf->SetAuthor('VGPL');
 $pdf->SetTitle('Information Updation Form');
 $pdf->SetSubject('Information Updation Form');
 
@@ -335,7 +320,7 @@ if ($employeeChange) {
 $page2 .= '
 <div style="height:3mm;"></div>
 <div class="para">
-    Have consultancy services or in-house training been performed after certified by AITF on the subject of ISO 9001:
+    Have consultancy services or in-house training been performed after certified by VGPL on the subject of ISO 9001:
     Yes ' . infoUpdTick($consultancyYes) . '&nbsp;&nbsp;&nbsp; no ' . infoUpdTick($consultancyNo) . '
 </div>
 ';
@@ -386,11 +371,11 @@ $page2 .= '
 <table style="width:100%; border:1px solid #000;" cellpadding="0" cellspacing="0">
     <tr>
         <td style="padding:3mm; font-family: times; font-size: 9.5pt;">
-            <strong>FOR COMMUNICATION TO AITF- REGISTERED OFFICE ADDRESS:</strong><br>
-            <strong>AITF MANAGEMENT CERTIFICATION LIMITED</strong><br>
-            Devi Indrayani Wing B 26, Gat No. 382+3+4/1, Talawade, Pune &ndash; 411 062. Maharashtra, India.<br>
-            <strong>OFFICE PHONE</strong> &#9742; 020 65116677, <strong>WEB SITE</strong> &ndash; www.aitf.co.in<br>
-            <strong>Communication MAIL ID</strong> &ndash; aitfmcl@gmail.com (CERTIFICATION MANAGER)
+            <strong>FOR COMMUNICATION TO VGPL- REGISTERED OFFICE ADDRESS:</strong><br>
+            <strong>VARKLY GLOBAL PRIVATE LIMITED</strong><br>
+            Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar, Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, Maharashtra, India.<br>
+            <strong>WEB SITE</strong> &ndash; www.varklyglobal.com<br>
+            <strong>Communication MAIL ID</strong> &ndash; varklyglobal@gmail.com (CERTIFICATION MANAGER)
         </td>
     </tr>
 </table>
@@ -398,7 +383,7 @@ $page2 .= '
 <table style="width:100%; border:1px solid #000;" cellpadding="0" cellspacing="0">
     <tr>
         <td style="padding:3mm; font-family: times; font-size: 10pt;">
-            <strong>FOR AITF REVIEW :</strong>
+            <strong>FOR VGPL REVIEW :</strong>
         </td>
     </tr>
     <tr>
@@ -408,7 +393,7 @@ $page2 .= '
             </div>
             <div style="height:8mm;"></div>
             <div style="text-align:right;">
-                Sign of reviewer &nbsp;&nbsp;(AITF)
+                Sign of reviewer &nbsp;&nbsp;(VGPL)
             </div>
         </td>
     </tr>

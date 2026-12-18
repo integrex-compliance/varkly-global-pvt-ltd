@@ -708,7 +708,7 @@ foreach ($customers as $customer) {
 
 $pdf = new TCPDF('L', PDF_UNIT, 'A4', true, 'UTF-8', false);
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('VGPL');
 $pdf->SetTitle('Date Graph Overall Analysis Report');
 $pdf->SetMargins(8, 9, 8);
 $pdf->SetAutoPageBreak(true, 10);

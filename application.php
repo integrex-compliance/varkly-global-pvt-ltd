@@ -762,22 +762,22 @@ if (isset($db)) {
                         // Applicant thank-you email
                         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
                             $clientMail = new PHPMailer;
-                            $clientMail->setFrom($mailConfig['from_email'] ?: 'no-reply@localhost', 'AITF Team');
+                            $clientMail->setFrom($mailConfig['from_email'] ?: 'no-reply@localhost', 'Varkly Global Team');
                             $clientMail->Sender = $mailConfig['from_email'] ?: 'no-reply@localhost';
                             $clientMail->addCustomHeader('Return-Path', $mailConfig['from_email'] ?: 'no-reply@localhost');
                             $clientMail->addAddress($email, $contact_person);
-                            $clientMail->Subject = 'Thank you for your application - A.I.T.F. (Assessment And Institute for Technical Forum)';
+                            $clientMail->Subject = 'Thank you for your application - Varkly Global Private Limited (VGPL)';
                             $clientBody = "<p style=\"font-family:Arial,sans-serif; font-size:14px;\">Hi " . htmlspecialchars($contact_person, ENT_QUOTES, 'UTF-8') . ",</p>"
-                                . "<p style=\"font-family:Arial,sans-serif; font-size:14px; margin:8px 0;\">Thank you for choosing <strong>A.I.T.F. (Assessment And Institute for Technical Forum)</strong>for your certification.We sincerely appreciate your trust in us.</p>"
+                                . "<p style=\"font-family:Arial,sans-serif; font-size:14px; margin:8px 0;\">Thank you for choosing <strong>Varkly Global Private Limited (VGPL)</strong> for your certification. We sincerely appreciate your trust in us.</p>"
                                 . "<p style=\"font-family:Arial,sans-serif; font-size:14px; margin:8px 0;\">We confirm that we have successfully received your <strong>Audit Application Form</strong>. Our assessment team is currently reviewing the details submitted by you.</p>"
                                 . "<p style=\"font-family:Arial,sans-serif; font-size:14px; margin:8px 0;\">Once the verification process is completed, our team will contact you to through the next steps of the audit process.</p>"
                                 . "<p style=\"font-family:Arial,sans-serif; font-size:14px; margin:8px 0;\"><strong>Application Summary:</strong><br>Organization Name: " . htmlspecialchars($org_name, ENT_QUOTES, 'UTF-8') . "<br>Contact Number: " . htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') . "<br>Email Address: " . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . "<br>Applied Assessment: " . htmlspecialchars($standard_applied, ENT_QUOTES, 'UTF-8') . "</p>"
                                 . "<p style=\"font-family:Arial,sans-serif; font-size:14px; margin:8px 0;\">A copy of your submitted Audit Application Form is attached for your reference.</p>"
                                 . "<p style=\"font-family:Arial,sans-serif; font-size:14px; margin:8px 0;\">If you have any questions in the meantime, feel free to reply to this email. Our team will be happy to assist you.</p>"
-                                . "<p style=\"font-family:Arial,sans-serif; font-size:14px; margin:8px 0;\">Regards,<br>AITF Management Certification Limited.<br><br>QCI-NABCB Accredited Certification Body.<br><br>Authorised Signatory<br><br>Email: <a href=\"mailto:" . $mailFromEmailHtml . "\">" . $mailFromEmailHtml . "</a><br>" . ($mailCcEmailHtml !== '' ? "Email: <a href=\"mailto:" . $mailCcEmailHtml . "\">" . $mailCcEmailHtml . "</a><br>" : "") . "Website: <a href=\"https://www.aitf.co.in\" target=\"_blank\" rel=\"noopener\">www.aitf.co.in</a></p>";
+                                . "<p style=\"font-family:Arial,sans-serif; font-size:14px; margin:8px 0;\">Regards,<br>Varkly Global Private Limited.<br><br>Authorised Signatory<br><br>Email: <a href=\"mailto:" . $mailFromEmailHtml . "\">" . $mailFromEmailHtml . "</a><br>" . ($mailCcEmailHtml !== '' ? "Email: <a href=\"mailto:" . $mailCcEmailHtml . "\">" . $mailCcEmailHtml . "</a><br>" : "") . "</p>";
                             $clientMail->isHTML(true);
                             $clientMail->Body = $clientBody;
-                            $clientMail->AltBody = "Dear $contact_person,\n\nThank you for contacting A.I.T.F. (Assessment And Institute for Technical Forum).\nWe have received your application and will review it.\nA copy of your submitted application form (system generated PDF) is attached for your reference.\n\nRegards,\nAITF Management Certification Limited.\n\nQCI-NABCB Accredited Certification Body.\n\nAuthorised Signatory";
+                            $clientMail->AltBody = "Dear $contact_person,\n\nThank you for contacting Varkly Global Private Limited (VGPL).\nWe have received your application and will review it.\nA copy of your submitted application form (system generated PDF) is attached for your reference.\n\nRegards,\nVarkly Global Private Limited.\n\nAuthorised Signatory";
                             if ($pdfContent !== '') {
                                 $clientMail->addStringAttachment($pdfContent, $pdfFilename, 'base64', 'application/pdf');
                             }

@@ -348,12 +348,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_info_form'])) 
                 
                 // 1. Send mail to client
                 if (!empty($email)) {
-                    $clientSubject = "Thank you for your Information Updation Form - A.I.T.F. (Assessment And Institute for Technical Forum)";
+                    $clientSubject = "Thank you for your Information Updation Form - Varkly Global Private Limited (VGPL)";
                     $clientBody = "<p>Dear " . htmlspecialchars($contact_person) . ",</p>
-                                   <p>Thank you for contacting <strong>A.I.T.F. (Assessment And Institute for Technical Forum)</strong>. We have received your information updation form.</p>
+                                   <p>Thank you for contacting <strong>Varkly Global Private Limited (VGPL)</strong>. We have received your information updation form.</p>
                                    <p>This is a confirmation mail that we have received your form and our team is reviewing it right now.</p>
                                    <p>Meanwhile, if you have any queries, feel free to contact us.</p>
-                                   <p>Regards,<br>AITF Management Certification Limited.<br><br>QCI-NABCB Accredited Certification Body.<br><br>Authorised Signatory</p>";
+                                   <p>Regards,<br>Varkly Global Private Limited (VGPL).<br><br>QCI-NABCB Accredited Certification Body.<br><br>Authorised Signatory</p>";
                     $emailSender->sendEmail($email, $contact_person, $clientBody, $clientSubject);
                 }
                 
@@ -365,7 +365,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_info_form'])) 
                               <p>Please find the attached PDF form for details.</p>";
                               
                 if (file_exists($tempPdfPath)) {
-                    $emailSender->sendAttachEmail($adminEmail, "AITF Admin", $adminBody, $adminSubject, $tempPdfPath);
+                    $emailSender->sendAttachEmail($adminEmail, "VGPL Admin", $adminBody, $adminSubject, $tempPdfPath);
                     unlink($tempPdfPath); // Clean up temp file
                 }
             } catch (Exception $e) {
@@ -385,8 +385,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_info_form'])) 
 $pageIdentifier = "Information Updation Form";
 ?>
 <?php
-$pageTitle = "Information Updation Form - AITF";
-$canonicalUrl = "https://www.aitf.co.in/info-updation";
+$pageTitle = "Information Updation Form - VGPL";
+$canonicalUrl = "https://www.varklyglobal.com/info-updation";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -720,7 +720,7 @@ $canonicalUrl = "https://www.aitf.co.in/info-updation";
     <div class="info-update-wrapper" style="margin-top: 100px; margin-bottom: 50px;">
         <div class="info-update-card">
             <div class="info-update-header">
-                <h3 style="margin: 0 0 6px 0;">AITF MANAGEMENT CERTIFICATION LIMITED</h3>
+                <h3 style="margin: 0 0 6px 0;">VARKLY GLOBAL PRIVATE LIMITED</h3>
                 <p style="margin: 0 0 14px 0; text-decoration: underline; font-weight: 700;">INFORMATION UPDATION FORM</p>
                 <table class="doc-meta">
                     <tr>
@@ -756,7 +756,7 @@ $canonicalUrl = "https://www.aitf.co.in/info-updation";
                     <h4><i class="fa fa-info-circle"></i> Instructions</h4>
                     <div class="form-intro">
                         <div><strong>This form need to be filled before next periodical/surveillance audit for changes
-                                made in your organisation since from last certified by AITF.</strong></div>
+                                made in your organisation since from last certified by VGPL.</strong></div>
                         <div class="method-box">
                             <strong>Method of Filling:</strong> all the fields in sections 1, 2, 3, 4, 5 and 6 are to be
                             completed, use tick Mark (&#8730;/&#9745;) whereas appropriate, where not applicable put
@@ -987,7 +987,7 @@ $canonicalUrl = "https://www.aitf.co.in/info-updation";
 
                     <div class="change-category">
                         <span class="change-category-label">Have consultancy services or in-house training been
-                            performed after certified by AITF on the subject of ISO 9001:</span>
+                            performed after certified by VGPL on the subject of ISO 9001:</span>
                         <div class="radio-group">
                             <label>
                                 <input type="radio" name="consultancy_services" value="No" class="change-radio"
@@ -1056,13 +1056,12 @@ $canonicalUrl = "https://www.aitf.co.in/info-updation";
                     <h4><i class="fa fa-envelope"></i> Communication & Review</h4>
                     <div style="font-size:15px; line-height:1.55; color:#111827;">
                         <div style="border:1px solid #111827; padding:14px; border-radius:10px;">
-                            <strong>FOR COMMUNICATION TO AITF- REGISTERED OFFICE ADDRESS:</strong><br>
-                            <strong>AITF MANAGEMENT CERTIFICATION LIMITED</strong><br>
-                            Devi Indrayani Wing B 26, Gat No. 382+3+4/1, Talawade, Pune &ndash; 411 062. Maharashtra,
-                            India.<br>
-                            <strong>OFFICE PHONE</strong> 020 65116677, <strong>WEB SITE</strong> &ndash;
-                            www.aitf.co.in<br>
-                            <strong>Communication MAIL ID</strong> &ndash; aitfmcl@gmail.com (CERTIFICATION MANAGER)
+                            <strong>FOR COMMUNICATION TO VGPL- REGISTERED OFFICE ADDRESS:</strong><br>
+                            <strong>VARKLY GLOBAL PRIVATE LIMITED</strong><br>
+                            Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar, Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, Maharashtra, India.<br>
+                            <strong>WEB SITE</strong> &ndash;
+                            www.varklyglobal.com<br>
+                            <strong>Communication MAIL ID</strong> &ndash; varklyglobal@gmail.com (CERTIFICATION MANAGER)
                         </div>
 
                     </div>

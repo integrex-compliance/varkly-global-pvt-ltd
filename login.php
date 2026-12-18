@@ -133,11 +133,11 @@ function send_lockout_email($db, $identifier, $role, $durationStr) {
         if ($cli = $stmt->fetch(PDO::FETCH_ASSOC)) { $email = $cli['email_id']; $name = $cli['customer_name']; }
     }
     if ($email && filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $subject = 'Security Alert: AITF Account Locked';
+        $subject = 'Security Alert: VGPL Account Locked';
         $body = "<p>Dear " . aitf_rbac_escape($name) . ",</p>"
-              . "<p>Your AITF account has been temporarily locked for <strong>$durationStr</strong> due to multiple incorrect login attempts.</p>"
+              . "<p>Your VGPL account has been temporarily locked for <strong>$durationStr</strong> due to multiple incorrect login attempts.</p>"
               . "<p>If this was not you, please contact the administrator immediately.</p>"
-              . "<p>Regards,<br>AITF Management Certification Limited</p>";
+              . "<p>Regards,<br>Varkly Global Private Limited</p>";
         try { aitf_send_html_mail($email, $subject, $body); } catch (Exception $e) {}
     }
 }
@@ -246,7 +246,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
             if ($row && password_verify($password, $row['password'])) {
                 if (($row['account_status'] ?? 'active') === 'inactive') {
-                    echo json_encode(['success' => false, 'message' => 'Your account is inactive. Contact AITF Director.']);
+                    echo json_encode(['success' => false, 'message' => 'Your account is inactive. Contact VGPL Director.']);
                     exit;
                 }
                 if (($row['account_status'] ?? 'active') !== 'active') {
@@ -433,7 +433,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     <?php include __DIR__ . '/headsource.php'; ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AITF Sign In</title>
+    <title>VGPL Sign In</title>
     <style>
         body.aitf-login-page {
             margin: 0;
@@ -500,7 +500,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
-            AITF SIGN-IN
+            VGPL SIGN-IN
         </h1>
     </div>
     <?php
@@ -536,7 +536,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             </button>
         </form>
         <div class="amazon-text-small">
-            By continuing, you agree to AITF's <a href="#">Conditions of Use</a> and <a href="#">Privacy Notice</a>.
+            By continuing, you agree to VGPL's <a href="#">Conditions of Use</a> and <a href="#">Privacy Notice</a>.
         </div>
     </div>
 
@@ -566,8 +566,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     </div>
 
     <!-- Create Account Divider -->
-    <div id="create-divider" class="amazon-divider">New to AITF?</div>
-    <button id="btn-create-nav" class="amazon-btn amazon-btn-secondary" onclick="showPanel('panel-create-1');">Create your AITF account</button>
+    <div id="create-divider" class="amazon-divider">New to VGPL?</div>
+    <button id="btn-create-nav" class="amazon-btn amazon-btn-secondary" onclick="showPanel('panel-create-1');">Create your VGPL account</button>
 
     <!-- Create Account Panel 1: Details -->
     <div id="panel-create-1" class="amazon-box amazon-hidden">
@@ -620,7 +620,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             <input type="text" id="create_eid" required>
             
             <button type="submit" class="amazon-btn" id="btn-create-2">
-                <span class="amazon-spinner" id="spin-create-2"></span> Create your AITF account
+                <span class="amazon-spinner" id="spin-create-2"></span> Create your VGPL account
             </button>
         </form>
     </div>

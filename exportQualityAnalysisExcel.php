@@ -296,7 +296,7 @@ if (!empty($fromDate) || !empty($toDate)) {
 if ($filters === '') { $filters = 'All Records'; }
 
 // Row 1: Title
-$xlsx->addRow([['v' => 'AITF MANAGEMENT CERTIFICATION LIMITED', 's' => 1, 't' => 's']]);
+$xlsx->addRow([['v' => 'VARKLY GLOBAL PRIVATE LIMITED', 's' => 1, 't' => 's']]);
 $xlsx->merge('A1:L1');
 $xlsx->setRowHeight(1, 28);
 

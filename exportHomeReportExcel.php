@@ -211,7 +211,7 @@ if (!empty($statusFilter)) {
 if ($filters === '') { $filters = 'All Records'; }
 
 // Row 1
-$xlsx->addRow([['v' => 'AITF MANAGEMENT CERTIFICATION LIMITED', 's' => 1, 't' => 's']]);
+$xlsx->addRow([['v' => 'VARKLY GLOBAL PRIVATE LIMITED', 's' => 1, 't' => 's']]);
 $xlsx->merge('A1:J1');
 $xlsx->setRowHeight(1, 28);
 

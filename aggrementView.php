@@ -59,17 +59,8 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        // Logo
-        $image_file = K_PATH_IMAGES . 'logo_example.jpg';
-        $this->Image($image_file, 10, 10, 15, '', 'JPG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        // Set font
-        $this->SetFont('helvetica', '', 20);
-        // Title
-        $this->Cell(0, 15, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
-
-        $this->SetFont('helvetica', 'B', 12);
-        $this->Ln(7);
-        $this->Cell(0, 15, 'CERTIFICATION SERVICE AGREEMENT (FEES STRUCTURE)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        require_once dirname(__FILE__) . '/include/pdf_letterhead_helper.php';
+        renderVarklyPdfLetterhead($this, 'CERTIFICATION SERVICE AGREEMENT (FEES STRUCTURE)', '', 11);
     }
 
     // Page footer
@@ -219,7 +210,7 @@ $html = '<table border="1"  cellpadding="4" cellspacing="0" >
         <br>
         <b>Client acceptance -Authorise sign with duly stamped</b>
         </td>
-        <td colspan="3.5" >AITF MANAGEMENT CERTIFICATION LIMITED
+        <td colspan="3.5" >VGPL
         <br>
         <br>
         <br>
@@ -227,8 +218,8 @@ $html = '<table border="1"  cellpadding="4" cellspacing="0" >
         </td>
 </tr> 
 <tr>        
-        <td colspan="6" align="center" ><b>Registered office Address</b>:-Devi Indrayani Project, Wing.-B 26, Near IT Park, Talawade,
-        <br>Pune-412 119.(PH) 020- 65116677, E mail : aitfmktg@gmail.com , Web – www.aitf.co.in </td>         
+        <td colspan="6" align="center" ><b>Registered office Address</b>:-Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar,
+        <br>Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, E mail : varklyglobal@gmail.com , Web – www.varklyglobal.com </td>         
 </tr>
 <tr>        
         <td colspan="7" align="center" >*Subject to Pune Jurisdiction only.

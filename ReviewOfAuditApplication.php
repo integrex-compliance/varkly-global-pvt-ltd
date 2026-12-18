@@ -38,18 +38,8 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        // Logo
-        $image_file = K_PATH_IMAGES.'logo_example.jpg';
-        $this->Image($image_file, 10, 10, 15, '', 'JPG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        // Set font
-        $this->SetFont('helvetica', 'B', 20);
-        // Title
-        $this->Cell(0, 15, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
-        
-         $this->SetFont('helvetica', 'B', 10);
-        $this->Ln(7);
-        //SubTitle
-        $this->Cell(0, 15, 'REVIEW OF AUDIT APPLICATION', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        require_once dirname(__FILE__) . '/include/pdf_letterhead_helper.php';
+        renderVarklyPdfLetterhead($this, 'REVIEW OF AUDIT APPLICATION', '', 11.5);
         
        $this->writeHTMLCell($w='', $h='', $x='', $y='', $this->header, $border=0, $ln=0, $fill=0, $reseth=true, $align='L', $autopadding=true);
        $this->SetLineStyle( array( 'width' => 0.40, 'color' => array(0, 0, 0)));
@@ -77,10 +67,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('VGPL');
 $pdf->SetTitle('Review Of Audit Application');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('VGPL');
+$pdf->SetKeywords('VGPL, PDF');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -266,7 +256,7 @@ $html='<p style="text-align: justify;text-justify: inter-word;"><font size="8">
 <tr>
         <td colspan="7">
         <br><u>Feasibility &amp; Risk Analysis Considerations</u>
-      <br><br>AITF team considered the following questions, intended to be all-inclusive in performing
+      <br><br>VGPL team considered the following questions, intended to be all-inclusive in performing
       <br>certification assessment service. The audit application form and/or Information provided
       <br>by client have been used as a basis for analyse. All &quot;no&quot; answers are supported with comments 
       <br>identifying our concerns and/or proposed change to enable requirements with the decision of 
@@ -285,14 +275,14 @@ $html='<p style="text-align: justify;text-justify: inter-word;"><font size="8">
 
 <tr>
       <td colspan="1" align="center">1. </td>
-      <td colspan="4" >Is AITF having adequate capacityfor providing assessment &amp; certification service.</td>
+      <td colspan="4" >Is VGPL having adequate capacityfor providing assessment &amp; certification service.</td>
       <td colspan="1" align="center"> </td>
       <td colspan="1" align="center">  </td>
 </tr> 
 
 <tr>
       <td colspan="1" align="center">2. </td>
-      <td colspan="4" >Does AITF having adequate resources to render the service.</td>
+      <td colspan="4" >Does VGPL having adequate resources to render the service.</td>
       <td colspan="1" align="center"> </td>
       <td colspan="1" align="center">  </td>
 </tr> 
@@ -313,7 +303,7 @@ $html='<p style="text-align: justify;text-justify: inter-word;"><font size="8">
 
 <tr>
       <td colspan="1" align="center">5. </td>
-      <td colspan="4" >AITF Having scope auditor including competent team for the certification decision.</td>
+      <td colspan="4" >VGPL Having scope auditor including competent team for the certification decision.</td>
       <td colspan="1" align="center"> </td>
       <td colspan="1" align="center">  </td>
 </tr> 
@@ -336,7 +326,7 @@ $html='<p style="text-align: justify;text-justify: inter-word;"><font size="8">
 
 <tr>
       <td colspan="1" align="center">8. </td>
-      <td colspan="4" >Verified that there is no risk involved regarding conflict of interest or any breach of AITF
+      <td colspan="4" >Verified that there is no risk involved regarding conflict of interest or any breach of VGPL
                        policies</td>
       <td colspan="1" align="center"> </td>
       <td colspan="1" align="center">  </td>
@@ -372,7 +362,7 @@ $html='<p style="text-align: justify;text-justify: inter-word;"><font size="8">
         <td colspan="7">
         <br>A. Feasible: Certification service can perform.
         <br>B. Feasible but changes recommended to perform the service(see attached)
-        <br>C. Not Feasible AITF refuse to application
+        <br>C. Not Feasible VGPL refuse to application
         <br>
         </td>
 </tr> 

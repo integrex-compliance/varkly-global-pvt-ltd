@@ -81,7 +81,7 @@
         }
 
         .section-eyebrow {
-            display: inline-block;
+            display: block;
             color: var(--accent);
             font-size: 0.9rem;
             font-weight: 700;
@@ -90,19 +90,37 @@
             margin-bottom: 10px;
         }
 
-        .section-title {
+        .section-header-center .section-title,
+        .section-wrapper .section-title {
+            display: block;
+            font-family: inherit;
             font-size: clamp(2rem, 3.8vw, 2.6rem);
             font-weight: 800;
             color: var(--text-dark);
+            -webkit-text-fill-color: var(--text-dark);
+            background: none;
+            text-transform: none;
+            text-shadow: none;
             line-height: 1.25;
             margin: 0 0 12px 0;
             letter-spacing: -0.5px;
+            position: relative;
         }
 
-        .section-subtitle {
+        .section-header-center .section-title::after,
+        .section-wrapper .section-title::after {
+            display: none;
+            content: none;
+        }
+
+        .section-header-center .section-subtitle,
+        .section-wrapper .section-subtitle {
+            display: block;
             font-size: 1.2rem;
             font-weight: 600;
             color: var(--accent);
+            text-transform: none;
+            letter-spacing: normal;
             margin: 0 0 16px 0;
         }
 
@@ -616,12 +634,16 @@
             transform: scale(1.04);
         }
 
-        /* Service Cards Grid (ISO 9001, 14001, 45001) */
+        /* Service Card Layout (ISO 9001 QMS) */
         .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-bottom: 45px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 42px;
+        }
+
+        .services-grid .service-box {
+            width: 100%;
+            max-width: 460px;
         }
 
         .service-box {
@@ -1436,8 +1458,6 @@
                         <div class="glass-card-divider"></div>
                         <div class="glass-card-badges">
                             <span class="mini-pill">ISO 9001 (QMS)</span>
-                            <span class="mini-pill">ISO 14001 (EMS)</span>
-                            <span class="mini-pill">ISO 45001 (OHSMS)</span>
                         </div>
                     </div>
                 </div>
@@ -1475,11 +1495,10 @@
     <section class="section-wrapper bg-alt reveal-fade" id="services">
         <div class="page-container">
             <div class="section-header-center">
-                <span class="section-eyebrow">OUR SERVICES</span>
                 <h2 class="section-title">Our Services</h2>
-                <div class="section-subtitle">Management System Certification</div>
+                <div class="section-subtitle">Quality Management System Certification</div>
                 <p class="section-desc">
-                    We provide conformity assessment and certification services for internationally recognized management system standards.
+                    We provide conformity assessment and certification services for ISO 9001 Quality Management Systems.
                 </p>
             </div>
 
@@ -1491,38 +1510,14 @@
                     </div>
                     <div class="service-box-content">
                         <h4>ISO 9001</h4>
-                        <strong>Quality Management System</strong>
+                        <strong>Quality Management System (QMS)</strong>
                         <p>Certification of Quality Management Systems based on the requirements of ISO 9001.</p>
-                    </div>
-                </div>
-
-                <!-- ISO 14001 -->
-                <div class="service-box">
-                    <div class="service-box-img">
-                        <img src="aitfImages/ems.jpeg" alt="ISO 14001 Environmental Management System">
-                    </div>
-                    <div class="service-box-content">
-                        <h4>ISO 14001</h4>
-                        <strong>Environmental Management System</strong>
-                        <p>Certification of Environmental Management Systems based on the requirements of ISO 14001.</p>
-                    </div>
-                </div>
-
-                <!-- ISO 45001 -->
-                <div class="service-box">
-                    <div class="service-box-img">
-                        <img src="aitfImages/ohsms.jpeg" alt="ISO 45001 Occupational Health & Safety">
-                    </div>
-                    <div class="service-box-content">
-                        <h4>ISO 45001</h4>
-                        <strong>Occupational Health &amp; Safety Management System</strong>
-                        <p>Certification of Occupational Health &amp; Safety Management Systems based on the requirements of ISO 45001.</p>
                     </div>
                 </div>
             </div>
 
             <div style="text-align: center;">
-                <a href="aboutISO.php" class="btn-brand-outline-dark">View All Services</a>
+                <a href="aboutISO.php" class="btn-brand-outline-dark">Explore ISO 9001 (QMS)</a>
             </div>
         </div>
     </section>
@@ -1533,7 +1528,6 @@
     <section class="section-wrapper reveal-fade" id="principles">
         <div class="page-container">
             <div class="section-header-center">
-                <span class="section-eyebrow">OUR PRINCIPLES</span>
                 <h2 class="section-title">Our Principles</h2>
                 <div class="section-subtitle">What We Stand For</div>
             </div>

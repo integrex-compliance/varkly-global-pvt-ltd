@@ -222,7 +222,7 @@ try {
     
     <!-- Header -->
     <div style="background: linear-gradient(135deg, #0F2742 0%, #1e40af 100%); color: #ffffff; padding: 22px 28px;">
-      <h2 style="margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;">AITF Management Certification Limited</h2>
+      <h2 style="margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;">Varkly Global Private Limited</h2>
       <p style="margin: 4px 0 0; font-size: 12.5px; color: #cbd5e1;">QCI-NABCB Accredited Certification Body</p>
     </div>
 
@@ -231,7 +231,7 @@ try {
       
       <p style="margin-top: 0;">Dear <strong>' . $escClientName . '</strong> Team,</p>
 
-      <p>Greetings from <strong>A.I.T.F. (Assessment And Institute for Technical Forum)</strong>.</p>
+      <p>Greetings from <strong>Varkly Global Private Limited (VGPL)</strong>.</p>
 
       <p>Please find the attached <strong>Certification Service Agreement</strong> including <strong>fees structure</strong> for the ISO Certification of your organization.</p>
 
@@ -239,13 +239,13 @@ try {
         You are requested to <strong>review and reply to this email for your acceptance</strong>.
       </div>
 
-      <p>AITF also made client portal provision, for easy access to clients for their documents and communication, you can access your supporting documents and other relevant information through the <strong>AITF Client login Portal</strong>:</p>
+      <p>VGPL also made client portal provision, for easy access to clients for their documents and communication, you can access your supporting documents and other relevant information through the <strong>VGPL Client login Portal</strong>:</p>
 
       <!-- Portal & Credentials Box -->
       <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px 22px; margin: 20px 0;">
         <div style="font-size: 14px; margin-bottom: 12px;">
-          <strong style="color: #0f172a;">AITF Client Portal:</strong> 
-          <a href="https://www.aitf.co.in/login" target="_blank" style="color: #2563eb; font-weight: bold; text-decoration: underline; word-break: break-all;">https://www.aitf.co.in/login</a>
+          <strong style="color: #0f172a;">VGPL Client Portal:</strong> 
+          <a href="https://www.varklyglobal.com/login" target="_blank" style="color: #2563eb; font-weight: bold; text-decoration: underline; word-break: break-all;">https://www.varklyglobal.com/login</a>
         </div>
         
         <div style="border-top: 1px solid #e2e8f0; padding-top: 12px;">
@@ -273,7 +273,7 @@ try {
       <div style="margin-top: 28px; border-top: 1px solid #f1f5f9; padding-top: 18px;">
         <p style="margin: 0 0 6px; color: #475569;">Regards,</p>
         <p style="margin: 0; line-height: 1.45;">
-          <strong>AITF Management Certification Limited.</strong><br>
+          <strong>Varkly Global Private Limited (VGPL)</strong><br>
           <strong>QCI-NABCB Accredited Certification Body.</strong><br><br>
           <strong>Authorised Signatory</strong>
         </p>
@@ -283,9 +283,9 @@ try {
 
     <!-- Footer -->
     <div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px 30px; font-size: 12px; color: #64748b; line-height: 1.5;">
-      <strong>AITF Management Certification Limited</strong><br>
-      Devi Indrayani, Wing B-26, Near IT Park, Talawade, Pune &ndash; 411062, Maharashtra, India<br>
-      Email: <a href="mailto:certification@aitf.co.in" style="color: #2563eb; text-decoration: none;">certification@aitf.co.in</a> | Website: <a href="https://www.aitf.co.in" target="_blank" style="color: #2563eb; text-decoration: none;">www.aitf.co.in</a>
+      <strong>Varkly Global Private Limited</strong><br>
+      Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar, Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, Maharashtra, India.<br>
+      Email: <a href="mailto:varklyglobal@gmail.com" style="color: #2563eb; text-decoration: none;">varklyglobal@gmail.com</a> | Website: <a href="https://www.varklyglobal.com" target="_blank" style="color: #2563eb; text-decoration: none;">www.varklyglobal.com</a>
     </div>
 
   </div>
@@ -293,18 +293,18 @@ try {
 </html>';
 
     $altBody = "Dear " . $clientName . " Team,\n\n"
-        . "Greetings from A.I.T.F. (Assessment And Institute for Technical Forum).\n\n"
+        . "Greetings from Varkly Global Private Limited (VGPL).\n\n"
         . "Please find the attached Certification Service Agreement including fees structure for the ISO Certification of your organization.\n\n"
         . "You are requested to review and reply to this email for your acceptance.\n\n"
-        . "AITF also made client portal provision, for easy access to clients for their documents and communication, you can access your supporting documents and other relevant information through the AITF Client login Portal:\n\n"
-        . "AITF Client Portal – https://www.aitf.co.in/login\n\n"
+        . "VGPL also made client portal provision, for easy access to clients for their documents and communication, you can access your supporting documents and other relevant information through the VGPL Client login Portal:\n\n"
+        . "VGPL Client Portal – https://www.varklyglobal.com/login\n\n"
         . "Login Credentials:\n"
         . "Username: " . $clientName . "\n"
         . "Password: " . $agreementNo . "\n\n"
         . "Please use the above credentials to log in to the portal and access your available documents and information.\n\n"
         . "For any clarification regarding the agreement or the portal, please feel free to contact us.\n\n"
         . "Regards,\n"
-        . "AITF Management Certification Limited.\n\n"
+        . "Varkly Global Private Limited (VGPL)\n\n"
         . "QCI-NABCB Accredited Certification Body.\n\n"
         . "Authorised Signatory\n";
 

@@ -9,16 +9,16 @@ class APPREVIEWOBJECTIVEPDF extends TCPDF {
     public $reportClientName = '';
 
     public function Header() {
-        $imageFile = K_PATH_IMAGES . 'aitf.jpg';
+        $imageFile = __DIR__ . '/../imageused/varkley-logo.png';
         if (file_exists($imageFile)) {
-            $this->Image($imageFile, 10, 6, 40, '', 'JPEG', '', 'T', false, 300);
+            $this->Image($imageFile, 10, 5, 22, '', 'PNG', '', 'T', false, 300);
         }
 
         $this->SetTextColor(0, 0, 0);
         $this->SetFont('helvetica', 'B', 21);
         $this->SetY(6);
         $this->SetX(50);
-        $this->Cell(237, 12, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, 1, 'C');
+        $this->Cell(237, 12, 'VARKLY GLOBAL PRIVATE LIMITED', 0, 1, 'C');
 
         $this->SetFont('helvetica', 'B', 14);
         $this->SetX(50);
@@ -52,7 +52,7 @@ function buildAppReviewObjectiveReportPdfBytes($records, $fromDate, $toDate, $cl
     $pdf->reportToDate = $toDate;
     $pdf->reportClientName = $clientName;
     $pdf->SetCreator(PDF_CREATOR);
-    $pdf->SetAuthor('AITF');
+    $pdf->SetAuthor('VGPL');
     $pdf->SetTitle('Application Review Objective Report');
     $pdf->SetMargins(10, 42, 10);
     $pdf->SetAutoPageBreak(true, 25);

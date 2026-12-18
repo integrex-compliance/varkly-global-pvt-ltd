@@ -29,7 +29,7 @@ function ncUpdH($value)
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-$logoPath = __DIR__ . '/images/aitf.jpg';
+$logoPath = __DIR__ . '/imageused/varkley-logo.png';
 if (!file_exists($logoPath)) {
     $logoPath = __DIR__ . '/images/logo.png';
 }
@@ -41,7 +41,7 @@ class NCPDF extends TCPDF {
 
 $pdf = new NCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('VGPL');
 $pdf->SetTitle('NC Closing Form - ' . $submission['org_name']);
 $pdf->setPrintHeader(false);
 $pdf->setPrintFooter(false);
@@ -50,7 +50,7 @@ $pdf->SetAutoPageBreak(TRUE, 15);
 $pdf->SetFont('helvetica', '', 9.5);
 $pdf->AddPage();
 
-$logoImgHtml = file_exists($logoPath) ? '<img src="'.$logoPath.'" style="height:45px; width:auto;">' : '<b>AITF</b>';
+$logoImgHtml = file_exists($logoPath) ? '<img src="'.$logoPath.'" style="height:45px; width:auto;">' : '<b>VGPL</b>';
 
 $sigImgHtml = '<span style="font-size: 8pt; color: #555;">Online Submission<br>(Duly signature not required)</span>';
 $sigFileCandidate = !empty($submission['signature_image'])
@@ -97,14 +97,19 @@ function txtBox($checked) {
 }
 
 $html = '
-<table border="0" cellpadding="1" cellspacing="0" width="100%">
+<table border="0" cellpadding="2" cellspacing="0" width="100%">
     <tr>
-        <td width="30%" align="center" style="vertical-align:middle;">
+        <td width="82%" align="left" style="vertical-align:middle; border-bottom: 1.5px solid #828282; padding-bottom: 4px;">
+            <div style="font-family: times; font-size: 15pt; font-weight: bold; color: #6B82A6;">VARKLY GLOBAL PRIVATE LIMITED</div>
+            <div style="font-family: helvetica; font-size: 7.2pt; color: #555555;">Registered Office: Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar,<br>Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, Maharashtra, India.</div>
+        </td>
+        <td width="18%" align="right" style="vertical-align:middle; border-bottom: 1.5px solid #828282; padding-bottom: 4px;">
             ' . $logoImgHtml . '
         </td>
-        <td width="70%" align="center" style="vertical-align:middle;">
-            <div style="font-size: 14pt; font-weight: bold;">AITF MANAGEMENT CERTIFICATION LIMITED</div>
-            <div style="font-size: 12pt; font-weight: bold; text-decoration: underline;">NONCONFORMANCE CLOSER REPORT</div>
+    </tr>
+    <tr>
+        <td colspan="2" align="center" style="padding: 5px 0 6px 0;">
+            <div style="font-size: 12pt; font-weight: bold; color: #100E3F; text-decoration: underline;">NONCONFORMANCE CLOSER REPORT</div>
         </td>
     </tr>
 </table>
@@ -182,7 +187,7 @@ $html = '
     ' . $attHtml . '
     <tr>
         <td align="center">
-            FOR VERIFICATION BY AITF ASSESSOR
+            FOR VERIFICATION BY VGPL ASSESSOR
         </td>
     </tr>
     <tr>

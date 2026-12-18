@@ -610,31 +610,33 @@ class MYPDF extends TCPDF {
 
     //Page header
     public function Header() {
-        // Logo
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
-        $this->Image($image_file, 17, 5, 43, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        // Set font
-        $this->SetFont('helvetica', 'B', 17.5);
-        // Title
-        $this->SetXY(60, 10);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+        $watermarkFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
+        if (@file_exists($watermarkFile)) {
+            $margins = $this->getMargins();
+            $pageW = $this->getPageWidth();
+            $pageH = $this->getPageHeight();
+            $usableW = $pageW - $margins['left'] - $margins['right'];
+            $usableH = $pageH - $margins['top'] - $margins['bottom'];
+            $targetW = $usableW * 0.72;
+            $targetH = $usableH * 0.72;
+            $imgInfo = @getimagesize($watermarkFile);
+            if ($imgInfo && !empty($imgInfo[0]) && !empty($imgInfo[1])) {
+                $ratio = $imgInfo[1] / $imgInfo[0];
+                $targetH = $targetW * $ratio;
+                if ($targetH > ($usableH * 0.72)) {
+                    $targetH = $usableH * 0.72;
+                    $targetW = $targetH / $ratio;
+                }
+            }
+            $x = $margins['left'] + (($usableW - $targetW) / 2);
+            $y = $margins['top'] + (($usableH - $targetH) / 2);
+            $this->SetAlpha(0.10);
+            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'PNG', '', '', false, 300, '', false, false, 0, false, false, false);
+            $this->SetAlpha(1);
+        }
 
-        $this->SetXY(50, 18);
-        $this->SetFont('helvetica', 'B', 12);
-        // $this->Ln(7);
-        //SubTitle
-        $this->Cell(0, 25, 'CONTRACT REVIEW', 0, false, 'C', 0, '', 0, false, 'M', 'M');
-
-        //page Bordar
-
-        $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
-        $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
-
-//        $this->Line(5, 5, $this->getPageWidth() - 5, 5);
-//
-//        $this->Line($this->getPageWidth() - 5, 5, $this->getPageWidth() - 5, $this->getPageHeight() - 5);
-//        $this->Line(5, $this->getPageHeight() - 5, $this->getPageWidth() - 5, $this->getPageHeight() - 5);
-//        $this->Line(5, 5, 5, $this->getPageHeight() - 5);
+        require_once dirname(__FILE__) . '/include/pdf_letterhead_helper.php';
+        renderVarklyPdfLetterhead($this, 'CONTRACT REVIEW', '', 11.5);
     }
 
     // Page footer
@@ -663,10 +665,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('AITF');
+$pdf->SetAuthor('VGPL');
 $pdf->SetTitle('Contract Review');
-$pdf->SetSubject('AITF');
-$pdf->SetKeywords('AITF, PDF, example, test, guide');
+$pdf->SetSubject('VGPL');
+$pdf->SetKeywords('VGPL, PDF, contract review');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -679,7 +681,7 @@ $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
 $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
 
 // set margins
-$pdf->SetMargins(PDF_MARGIN_LEFT, 22, 5);
+$pdf->SetMargins(PDF_MARGIN_LEFT, 25, 5);
 $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
 $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
 

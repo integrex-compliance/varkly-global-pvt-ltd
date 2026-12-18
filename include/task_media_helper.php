@@ -126,6 +126,46 @@ if (!function_exists('aitf_ensure_task_media_schema')) {
                     INDEX `idx_task_att_legacy_id` (`legacy_task_id`)
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
             ");
+
+            // 4. Voice note play tracking & task seen logs (Web + Mobile App)
+            $db->exec("
+                CREATE TABLE IF NOT EXISTS `aitf_task_voice_plays` (
+                    `id` INT AUTO_INCREMENT PRIMARY KEY,
+                    `attachment_id` INT NOT NULL,
+                    `task_id` INT NULL,
+                    `legacy_task_id` INT NULL,
+                    `user_id` INT NOT NULL,
+                    `user_name` VARCHAR(150) NOT NULL,
+                    `user_role` VARCHAR(100) NULL,
+                    `source` VARCHAR(20) NOT NULL DEFAULT 'web',
+                    `play_count` INT NOT NULL DEFAULT 1,
+                    `first_played_at` DATETIME NOT NULL,
+                    `last_played_at` DATETIME NOT NULL,
+                    UNIQUE KEY `uk_att_user` (`attachment_id`, `user_id`),
+                    INDEX `idx_tvp_task` (`task_id`),
+                    INDEX `idx_tvp_legacy` (`legacy_task_id`),
+                    INDEX `idx_tvp_user` (`user_id`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ");
+            $db->exec("
+                CREATE TABLE IF NOT EXISTS `aitf_task_seen_logs` (
+                    `id` INT AUTO_INCREMENT PRIMARY KEY,
+                    `task_id` INT NULL,
+                    `legacy_task_id` INT NULL,
+                    `task_key` VARCHAR(64) NOT NULL,
+                    `user_id` INT NOT NULL,
+                    `user_name` VARCHAR(150) NOT NULL,
+                    `user_role` VARCHAR(100) NULL,
+                    `source` VARCHAR(20) NOT NULL DEFAULT 'web',
+                    `seen_count` INT NOT NULL DEFAULT 1,
+                    `first_seen_at` DATETIME NOT NULL,
+                    `last_seen_at` DATETIME NOT NULL,
+                    UNIQUE KEY `uk_task_user` (`task_key`, `user_id`),
+                    INDEX `idx_tsl_task` (`task_id`),
+                    INDEX `idx_tsl_legacy` (`legacy_task_id`),
+                    INDEX `idx_tsl_user` (`user_id`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ");
         } catch (Throwable $e) {
             error_log("aitf_ensure_task_media_schema error: " . $e->getMessage());
         }
@@ -428,6 +468,36 @@ if (!function_exists('aitf_link_media_ids')) {
                ->execute([':lid' => $legacyTaskId, ':tid' => $aitfTaskId]);
             $db->prepare("UPDATE `aitf_task_attachments` SET `task_id` = :tid WHERE `legacy_task_id` = :lid AND (`task_id` IS NULL OR `task_id` = 0)")
                ->execute([':tid' => $aitfTaskId, ':lid' => $legacyTaskId]);
+            $db->prepare("UPDATE `aitf_task_voice_plays` SET `legacy_task_id` = :lid WHERE `task_id` = :tid AND (`legacy_task_id` IS NULL OR `legacy_task_id` = 0)")
+               ->execute([':lid' => $legacyTaskId, ':tid' => $aitfTaskId]);
+            $db->prepare("UPDATE `aitf_task_voice_plays` SET `task_id` = :tid WHERE `legacy_task_id` = :lid AND (`task_id` IS NULL OR `task_id` = 0)")
+               ->execute([':tid' => $aitfTaskId, ':lid' => $legacyTaskId]);
+
+            $lKey = 'L:' . $legacyTaskId;
+            $tKey = 'T:' . $aitfTaskId;
+            $lStmt = $db->prepare("SELECT * FROM `aitf_task_seen_logs` WHERE `task_key` = :lkey");
+            $lStmt->execute([':lkey' => $lKey]);
+            while ($lRow = $lStmt->fetch(PDO::FETCH_ASSOC)) {
+                $uid = (int)$lRow['user_id'];
+                $chk = $db->prepare("SELECT id FROM `aitf_task_seen_logs` WHERE `task_key` = :tkey AND `user_id` = :uid LIMIT 1");
+                $chk->execute([':tkey' => $tKey, ':uid' => $uid]);
+                if ($ex = $chk->fetch(PDO::FETCH_ASSOC)) {
+                    $db->prepare("UPDATE `aitf_task_seen_logs` SET `legacy_task_id` = :lid, `first_seen_at` = LEAST(`first_seen_at`, :fs), `last_seen_at` = GREATEST(`last_seen_at`, :ls), `seen_count` = `seen_count` + :sc WHERE `id` = :id")
+                       ->execute([
+                           ':lid' => $legacyTaskId,
+                           ':fs' => $lRow['first_seen_at'],
+                           ':ls' => $lRow['last_seen_at'],
+                           ':sc' => max(1, (int)$lRow['seen_count']),
+                           ':id' => (int)$ex['id']
+                       ]);
+                    $db->prepare("DELETE FROM `aitf_task_seen_logs` WHERE `id` = :id")->execute([':id' => (int)$lRow['id']]);
+                } else {
+                    $db->prepare("UPDATE `aitf_task_seen_logs` SET `task_id` = :tid, `legacy_task_id` = :lid, `task_key` = :tkey WHERE `id` = :id")
+                       ->execute([':tid' => $aitfTaskId, ':lid' => $legacyTaskId, ':tkey' => $tKey, ':id' => (int)$lRow['id']]);
+                }
+            }
+            $db->prepare("UPDATE `aitf_task_seen_logs` SET `legacy_task_id` = :lid WHERE `task_key` = :tkey AND (`legacy_task_id` IS NULL OR `legacy_task_id` = 0)")
+               ->execute([':lid' => $legacyTaskId, ':tkey' => $tKey]);
         } catch (Throwable $e) {}
     }
 }
@@ -478,7 +548,7 @@ if (!function_exists('aitf_get_media_for_tasks')) {
                     'url' => $urlPrefix . '?id=' . $attId,
                     'created_at' => $row['created_at'],
                 ];
-                if ($row['attachment_type'] === 'voice_note') {
+                if (in_array((string)$row['attachment_type'], ['voice_note', 'voice'], true)) {
                     $result[$keyId]['voice_note'] = $item;
                 } else {
                     $result[$keyId]['attachments'][] = $item;
@@ -486,6 +556,24 @@ if (!function_exists('aitf_get_media_for_tasks')) {
             }
         } catch (Throwable $e) {
             error_log("aitf_get_media_for_tasks error: " . $e->getMessage());
+        }
+
+        if (function_exists('aitf_get_voice_plays_for_media')) {
+            $vnIds = [];
+            foreach ($result as $entry) {
+                if (!empty($entry['voice_note']['id'])) {
+                    $vnIds[] = (int)$entry['voice_note']['id'];
+                }
+            }
+            if (!empty($vnIds)) {
+                $playsMap = aitf_get_voice_plays_for_media($db, $vnIds);
+                foreach ($result as $kId => $entry) {
+                    if (!empty($entry['voice_note']['id'])) {
+                        $vnId = (int)$entry['voice_note']['id'];
+                        $result[$kId]['voice_note']['voice_plays'] = $playsMap[$vnId] ?? [];
+                    }
+                }
+            }
         }
 
         return $result;
@@ -658,5 +746,338 @@ if (!function_exists('aitf_format_edited_at')) {
         }
         $ts = strtotime($editedAt);
         return $ts ? date('D, j M Y, h:i A', $ts) : null;
+    }
+}
+
+if (!function_exists('aitf_format_activity_at')) {
+    function aitf_format_activity_at(?string $dt): ?string {
+        if (empty($dt) || $dt === '0000-00-00 00:00:00') {
+            return null;
+        }
+        $ts = strtotime($dt);
+        return $ts ? date('D, j M Y, h:i A', $ts) : null;
+    }
+}
+
+if (!function_exists('aitf_resolve_web_actor')) {
+    function aitf_resolve_web_actor(PDO $db): array {
+        $uid = (int)($_SESSION['id'] ?? 0);
+        $role = trim((string)($_SESSION['role'] ?? ''));
+        $name = trim((string)($_SESSION['username'] ?? ($_SESSION['user_name'] ?? '')));
+
+        if (($role === 'Auditor' || !empty($_SESSION['auditor_id'])) && $uid > 0) {
+            $audId = !empty($_SESSION['auditor_id']) ? (int)$_SESSION['auditor_id'] : $uid;
+            try {
+                $aStmt = $db->prepare("SELECT login_email, auditor_email, auditor_number, auditor_name FROM `auditors` WHERE `auditors_id` = ? LIMIT 1");
+                $aStmt->execute([$audId]);
+                if ($aRow = $aStmt->fetch(PDO::FETCH_ASSOC)) {
+                    $uStmt = $db->prepare("SELECT user_id, user_name, role FROM `user` WHERE role = 'Auditor' AND ((LOWER(email_id) = LOWER(?) AND email_id != '') OR (e_id = ? AND e_id != '') OR LOWER(user_name) = LOWER(?)) LIMIT 1");
+                    $uStmt->execute([$aRow['login_email'] ?: $aRow['auditor_email'], $aRow['auditor_number'], $aRow['auditor_name']]);
+                    if ($uRow = $uStmt->fetch(PDO::FETCH_ASSOC)) {
+                        $uid = (int)$uRow['user_id'];
+                        if ($name === '') $name = trim((string)$uRow['user_name']);
+                        if ($role === '') $role = trim((string)$uRow['role']);
+                    }
+                    if ($name === '' && !empty($aRow['auditor_name'])) {
+                        $name = trim((string)$aRow['auditor_name']);
+                    }
+                }
+            } catch (Throwable $e) {}
+        }
+
+        if ($uid > 0 && ($name === '' || $role === '')) {
+            try {
+                $uStmt = $db->prepare("SELECT user_name, role FROM `user` WHERE `user_id` = ? LIMIT 1");
+                $uStmt->execute([$uid]);
+                if ($uRow = $uStmt->fetch(PDO::FETCH_ASSOC)) {
+                    if ($name === '') $name = trim((string)($uRow['user_name'] ?? ''));
+                    if ($role === '') $role = trim((string)($uRow['role'] ?? ''));
+                }
+            } catch (Throwable $e) {}
+        }
+
+        if ($name === '' && $uid > 0) {
+            $name = 'User #' . $uid;
+        }
+        return ['user_id' => $uid, 'user_name' => $name, 'user_role' => $role];
+    }
+}
+
+if (!function_exists('aitf_record_voice_play')) {
+    function aitf_record_voice_play(PDO $db, int $attachmentId, int $userId, string $userName, string $userRole = '', string $source = 'web', ?int $taskId = null, ?int $legacyTaskId = null): bool {
+        if ($attachmentId <= 0 || $userId <= 0) {
+            return false;
+        }
+        aitf_ensure_task_media_schema($db);
+
+        try {
+            $aStmt = $db->prepare("SELECT id, task_id, legacy_task_id, attachment_type FROM `aitf_task_attachments` WHERE `id` = :id LIMIT 1");
+            $aStmt->execute([':id' => $attachmentId]);
+            $att = $aStmt->fetch(PDO::FETCH_ASSOC);
+            if (!$att || !in_array((string)($att['attachment_type'] ?? ''), ['voice_note', 'voice'], true)) {
+                return false;
+            }
+
+            $resolvedTaskId = !empty($att['task_id']) ? (int)$att['task_id'] : ((int)$taskId ?: 0);
+            $resolvedLegacyId = !empty($att['legacy_task_id']) ? (int)$att['legacy_task_id'] : ((int)$legacyTaskId ?: 0);
+
+            if ($resolvedTaskId <= 0 && $resolvedLegacyId > 0) {
+                try {
+                    $q = $db->prepare("SELECT id FROM `aitf_tasks` WHERE `legacy_task_id` = :lid LIMIT 1");
+                    $q->execute([':lid' => $resolvedLegacyId]);
+                    $resolvedTaskId = (int)$q->fetchColumn();
+                } catch (Throwable $e) {}
+            } elseif ($resolvedLegacyId <= 0 && $resolvedTaskId > 0) {
+                try {
+                    $q = $db->prepare("SELECT legacy_task_id FROM `aitf_tasks` WHERE `id` = :tid LIMIT 1");
+                    $q->execute([':tid' => $resolvedTaskId]);
+                    $resolvedLegacyId = (int)$q->fetchColumn();
+                } catch (Throwable $e) {}
+            }
+
+            $safeName = trim($userName) !== '' ? trim($userName) : ('User #' . $userId);
+            $safeRole = trim($userRole);
+            $safeSource = ($source === 'app') ? 'app' : 'web';
+            $nowStr = date('Y-m-d H:i:s');
+
+            $ins = $db->prepare("
+                INSERT INTO `aitf_task_voice_plays` (
+                    `attachment_id`, `task_id`, `legacy_task_id`, `user_id`, `user_name`, `user_role`,
+                    `source`, `play_count`, `first_played_at`, `last_played_at`
+                ) VALUES (
+                    :aid, :tid, :lid, :uid, :uname, :urole,
+                    :src, 1, :now1, :now2
+                )
+                ON DUPLICATE KEY UPDATE
+                    `task_id` = COALESCE(`task_id`, VALUES(`task_id`)),
+                    `legacy_task_id` = COALESCE(`legacy_task_id`, VALUES(`legacy_task_id`)),
+                    `user_name` = VALUES(`user_name`),
+                    `user_role` = COALESCE(NULLIF(VALUES(`user_role`), ''), `user_role`),
+                    `source` = IF(TIMESTAMPDIFF(SECOND, `last_played_at`, VALUES(`last_played_at`)) >= 15, VALUES(`source`), `source`),
+                    `play_count` = IF(TIMESTAMPDIFF(SECOND, `last_played_at`, VALUES(`last_played_at`)) >= 15, `play_count` + 1, `play_count`),
+                    `last_played_at` = IF(TIMESTAMPDIFF(SECOND, `last_played_at`, VALUES(`last_played_at`)) >= 15, VALUES(`last_played_at`), `last_played_at`)
+            ");
+            $ins->execute([
+                ':aid' => $attachmentId,
+                ':tid' => $resolvedTaskId > 0 ? $resolvedTaskId : null,
+                ':lid' => $resolvedLegacyId > 0 ? $resolvedLegacyId : null,
+                ':uid' => $userId,
+                ':uname' => $safeName,
+                ':urole' => $safeRole !== '' ? $safeRole : null,
+                ':src' => $safeSource,
+                ':now1' => $nowStr,
+                ':now2' => $nowStr,
+            ]);
+            return true;
+        } catch (Throwable $e) {
+            error_log("aitf_record_voice_play error: " . $e->getMessage());
+            return false;
+        }
+    }
+}
+
+if (!function_exists('aitf_get_voice_plays_for_media')) {
+    function aitf_get_voice_plays_for_media(PDO $db, array $attachmentIds): array {
+        aitf_ensure_task_media_schema($db);
+        $ids = array_values(array_unique(array_filter(array_map('intval', $attachmentIds), static fn($v) => $v > 0)));
+        if (empty($ids)) {
+            return [];
+        }
+        $result = [];
+        foreach ($ids as $id) {
+            $result[$id] = [];
+        }
+        try {
+            $placeholders = implode(',', array_fill(0, count($ids), '?'));
+            $stmt = $db->prepare("
+                SELECT attachment_id, user_id, user_name, user_role, source, play_count, first_played_at, last_played_at
+                FROM `aitf_task_voice_plays`
+                WHERE `attachment_id` IN ({$placeholders})
+                ORDER BY last_played_at DESC, id DESC
+            ");
+            $stmt->execute($ids);
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $aid = (int)$row['attachment_id'];
+                $lastFmt = aitf_format_activity_at($row['last_played_at'] ?? null);
+                $firstFmt = aitf_format_activity_at($row['first_played_at'] ?? null);
+                $result[$aid][] = [
+                    'user_id' => (int)$row['user_id'],
+                    'user_name' => (string)$row['user_name'],
+                    'user_role' => (string)($row['user_role'] ?? ''),
+                    'source' => (string)($row['source'] ?? 'web'),
+                    'play_count' => (int)($row['play_count'] ?? 1),
+                    'first_played_at' => $row['first_played_at'],
+                    'last_played_at' => $row['last_played_at'],
+                    'first_played_at_formatted' => $firstFmt,
+                    'last_played_at_formatted' => $lastFmt,
+                    'played_at_formatted' => $lastFmt,
+                ];
+            }
+        } catch (Throwable $e) {
+            error_log("aitf_get_voice_plays_for_media error: " . $e->getMessage());
+        }
+        return $result;
+    }
+}
+
+if (!function_exists('aitf_record_tasks_seen')) {
+    function aitf_record_tasks_seen(PDO $db, array $taskIds, bool $isLegacyIds, int $userId, string $userName, string $userRole = '', string $source = 'web'): array {
+        aitf_ensure_task_media_schema($db);
+        $ids = array_values(array_unique(array_filter(array_map('intval', $taskIds), static fn($v) => $v > 0)));
+        if (empty($ids) || $userId <= 0) {
+            return [];
+        }
+
+        $safeName = trim($userName) !== '' ? trim($userName) : ('User #' . $userId);
+        $safeRole = trim($userRole);
+        $safeSource = ($source === 'app') ? 'app' : 'web';
+        $nowStr = date('Y-m-d H:i:s');
+
+        $pairs = [];
+        try {
+            $placeholders = implode(',', array_fill(0, count($ids), '?'));
+            if ($isLegacyIds) {
+                $pStmt = $db->prepare("SELECT id, legacy_task_id FROM `aitf_tasks` WHERE `legacy_task_id` IN ({$placeholders})");
+            } else {
+                $pStmt = $db->prepare("SELECT id, legacy_task_id FROM `aitf_tasks` WHERE `id` IN ({$placeholders})");
+            }
+            $pStmt->execute($ids);
+            while ($r = $pStmt->fetch(PDO::FETCH_ASSOC)) {
+                $tid = (int)($r['id'] ?? 0);
+                $lid = (int)($r['legacy_task_id'] ?? 0);
+                if ($tid > 0 && $lid > 0) {
+                    aitf_link_media_ids($db, $tid, $lid);
+                }
+                $keyId = $isLegacyIds ? $lid : $tid;
+                if ($keyId > 0) {
+                    $pairs[$keyId] = ['tid' => $tid, 'lid' => $lid];
+                }
+            }
+        } catch (Throwable $e) {}
+
+        try {
+            $ins = $db->prepare("
+                INSERT INTO `aitf_task_seen_logs` (
+                    `task_id`, `legacy_task_id`, `task_key`, `user_id`, `user_name`, `user_role`,
+                    `source`, `seen_count`, `first_seen_at`, `last_seen_at`
+                ) VALUES (
+                    :tid, :lid, :tkey, :uid, :uname, :urole,
+                    :src, 1, :now1, :now2
+                )
+                ON DUPLICATE KEY UPDATE
+                    `task_id` = COALESCE(`task_id`, VALUES(`task_id`)),
+                    `legacy_task_id` = COALESCE(`legacy_task_id`, VALUES(`legacy_task_id`)),
+                    `user_name` = VALUES(`user_name`),
+                    `user_role` = COALESCE(NULLIF(VALUES(`user_role`), ''), `user_role`),
+                    `source` = IF(TIMESTAMPDIFF(SECOND, `last_seen_at`, VALUES(`last_seen_at`)) >= 30, VALUES(`source`), `source`),
+                    `seen_count` = IF(TIMESTAMPDIFF(SECOND, `last_seen_at`, VALUES(`last_seen_at`)) >= 30, `seen_count` + 1, `seen_count`),
+                    `last_seen_at` = IF(TIMESTAMPDIFF(SECOND, `last_seen_at`, VALUES(`last_seen_at`)) >= 30, VALUES(`last_seen_at`), `last_seen_at`)
+            ");
+
+            foreach ($ids as $id) {
+                $tid = $pairs[$id]['tid'] ?? ($isLegacyIds ? 0 : $id);
+                $lid = $pairs[$id]['lid'] ?? ($isLegacyIds ? $id : 0);
+                $tKey = $tid > 0 ? ('T:' . $tid) : ('L:' . $lid);
+                $ins->execute([
+                    ':tid' => $tid > 0 ? $tid : null,
+                    ':lid' => $lid > 0 ? $lid : null,
+                    ':tkey' => $tKey,
+                    ':uid' => $userId,
+                    ':uname' => $safeName,
+                    ':urole' => $safeRole !== '' ? $safeRole : null,
+                    ':src' => $safeSource,
+                    ':now1' => $nowStr,
+                    ':now2' => $nowStr,
+                ]);
+            }
+        } catch (Throwable $e) {
+            error_log("aitf_record_tasks_seen error: " . $e->getMessage());
+        }
+
+        return aitf_get_seen_for_tasks($db, $ids, $isLegacyIds);
+    }
+}
+
+if (!function_exists('aitf_get_seen_for_tasks')) {
+    function aitf_get_seen_for_tasks(PDO $db, array $taskIds, bool $isLegacyIds = false): array {
+        aitf_ensure_task_media_schema($db);
+        $ids = array_values(array_unique(array_filter(array_map('intval', $taskIds), static fn($v) => $v > 0)));
+        if (empty($ids)) {
+            return [];
+        }
+        $result = [];
+        foreach ($ids as $id) {
+            $result[$id] = [];
+        }
+        try {
+            $placeholders = implode(',', array_fill(0, count($ids), '?'));
+            $col = $isLegacyIds ? 'legacy_task_id' : 'task_id';
+            $stmt = $db->prepare("
+                SELECT task_id, legacy_task_id, user_id, user_name, user_role, source, seen_count, first_seen_at, last_seen_at
+                FROM `aitf_task_seen_logs`
+                WHERE `{$col}` IN ({$placeholders})
+                ORDER BY last_seen_at DESC, id DESC
+            ");
+            $stmt->execute($ids);
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $keyId = (int)$row[$col];
+                if (!isset($result[$keyId])) {
+                    continue;
+                }
+                $lastFmt = aitf_format_activity_at($row['last_seen_at'] ?? null);
+                $firstFmt = aitf_format_activity_at($row['first_seen_at'] ?? null);
+                $result[$keyId][] = [
+                    'user_id' => (int)$row['user_id'],
+                    'user_name' => (string)$row['user_name'],
+                    'user_role' => (string)($row['user_role'] ?? ''),
+                    'source' => (string)($row['source'] ?? 'web'),
+                    'seen_count' => (int)($row['seen_count'] ?? 1),
+                    'first_seen_at' => $row['first_seen_at'],
+                    'last_seen_at' => $row['last_seen_at'],
+                    'first_seen_at_formatted' => $firstFmt,
+                    'last_seen_at_formatted' => $lastFmt,
+                    'seen_at_formatted' => $lastFmt,
+                ];
+            }
+        } catch (Throwable $e) {
+            error_log("aitf_get_seen_for_tasks error: " . $e->getMessage());
+        }
+        return $result;
+    }
+}
+
+if (!function_exists('aitf_get_task_activity_detail')) {
+    function aitf_get_task_activity_detail(PDO $db, int $taskId, bool $isLegacyId = false, string $urlPrefix = 'task_media.php'): array {
+        $assignedToUid = 0;
+        $assignedToName = '';
+        if ($isLegacyId) {
+            $stmt = $db->prepare("SELECT tm.id, tm.userid, u.user_name FROM `task_manager` tm LEFT JOIN `user` u ON tm.userid = u.user_id WHERE tm.id = :id LIMIT 1");
+            $stmt->execute([':id' => $taskId]);
+            if ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $assignedToUid = (int)($row['userid'] ?? 0);
+                $assignedToName = trim((string)($row['user_name'] ?? ''));
+            }
+        } else {
+            $stmt = $db->prepare("SELECT id, assigned_to_user_id, assigned_to_name FROM `aitf_tasks` WHERE id = :id LIMIT 1");
+            $stmt->execute([':id' => $taskId]);
+            if ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $assignedToUid = (int)($row['assigned_to_user_id'] ?? 0);
+                $assignedToName = trim((string)($row['assigned_to_name'] ?? ''));
+            }
+        }
+
+        $seenMap = aitf_get_seen_for_tasks($db, [$taskId], $isLegacyId);
+        $mediaMap = aitf_get_media_for_tasks($db, [$taskId], $isLegacyId, $urlPrefix);
+        $voiceNote = $mediaMap[$taskId]['voice_note'] ?? null;
+
+        return [
+            'task_id' => $taskId,
+            'assigned_to_user_id' => $assignedToUid,
+            'assigned_to_name' => $assignedToName,
+            'seen_by' => $seenMap[$taskId] ?? [],
+            'has_voice_note' => !empty($voiceNote),
+            'voice_note' => $voiceNote,
+            'voice_plays' => $voiceNote['voice_plays'] ?? [],
+        ];
     }
 }

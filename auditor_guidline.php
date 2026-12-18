@@ -5,7 +5,7 @@ include 'headersource.php';
 ?>
 
 <head>
-    <title>AITF - Assessment &amp; Institute for Technical Forum</title>
+    <title>VGPL - Varkly Global Private Limited</title>
     <meta charset="utf-8">
     <meta name="keywords" content="" />
     <meta name="description" content="" />

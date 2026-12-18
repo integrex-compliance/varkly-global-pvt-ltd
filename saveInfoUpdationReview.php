@@ -25,7 +25,7 @@ function infoReviewFormatOption($value)
 
 function buildInfoReviewHtml(array $data)
 {
-    $html = '<p style="text-align:justify; font-size:10px; color:#333333; line-height:1.4;">The Review of Information Updation Form before the next audit for the changes submitted by the organisation since the last certification by AITF.</p><br>';
+    $html = '<p style="text-align:justify; font-size:10px; color:#333333; line-height:1.4;">The Review of Information Updation Form before the next audit for the changes submitted by the organisation since the last certification by VGPL.</p><br>';
     
     // Top Info Table
     $html .= '<table cellpadding="10" cellspacing="0" border="1" width="100%">';
@@ -94,31 +94,42 @@ class MYPDF_InfoReview extends TCPDF
 {
     public function Header()
     {
-        $image_file = K_PATH_IMAGES . 'aitf.jpg';
-        if (@file_exists($image_file)) {
-            $this->Image($image_file, 17, 4, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        $headerTop = 6;
+        $watermarkFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
+        if (@file_exists($watermarkFile)) {
+            $margins = $this->getMargins();
+            $pageW = $this->getPageWidth();
+            $pageH = $this->getPageHeight();
+            $usableW = $pageW - $margins['left'] - $margins['right'];
+            $usableH = $pageH - $margins['top'] - $margins['bottom'];
+            $targetW = $usableW * 0.72;
+            $targetH = $usableH * 0.72;
+            $imgInfo = @getimagesize($watermarkFile);
+            if ($imgInfo && !empty($imgInfo[0]) && !empty($imgInfo[1])) {
+                $ratio = $imgInfo[1] / $imgInfo[0];
+                $targetH = $targetW * $ratio;
+                if ($targetH > ($usableH * 0.72)) {
+                    $targetH = $usableH * 0.72;
+                    $targetW = $targetH / $ratio;
+                }
+            }
+            $x = $margins['left'] + (($usableW - $targetW) / 2);
+            $y = $margins['top'] + (($usableH - $targetH) / 2);
+            $this->SetAlpha(0.10);
+            $this->Image($watermarkFile, $x, $y, $targetW, $targetH, 'PNG', '', '', false, 300, '', false, false, 0, false, false, false);
+            $this->SetAlpha(1);
         }
 
-        $this->SetTextColor(11, 42, 122);
-        $this->SetFont('helvetica', 'B', 17.5);
-        $this->SetXY(60, 9);
-        $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
-
-        $this->SetXY(50, 16);
-        $this->SetTextColor(0, 0, 0);
-        $this->SetFont('helvetica', 'B', 11.5);
-        $this->Cell(0, 25, 'REVIEW OF INFORMATION UPDATION', 0, false, 'C', 0, '', 0, false, 'M', 'M');
-
-        $this->SetLineStyle(['width' => 0.40, 'color' => [0, 0, 0]]);
-        $this->Line($this->original_lMargin, 26, $this->w - $this->original_rMargin, 26);
+        require_once dirname(__FILE__) . '/include/pdf_letterhead_helper.php';
+        renderVarklyPdfLetterhead($this, 'REVIEW OF INFORMATION UPDATION', '', 11.5);
     }
 }
 
 function createInfoReviewPdf(array $data, $pdfPath)
 {
     $pdf = new MYPDF_InfoReview('P', 'mm', 'A4', true, 'UTF-8', false);
-    $pdf->SetCreator('AITF Management Certification Limited');
-    $pdf->SetAuthor('AITF');
+    $pdf->SetCreator('VGPL');
+    $pdf->SetAuthor('VGPL');
     $pdf->SetTitle('Review of Information Updation');
     $pdf->setPrintHeader(true);
     $pdf->setPrintFooter(false);

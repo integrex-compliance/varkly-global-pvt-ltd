@@ -211,23 +211,8 @@ class MYPDF extends TCPDF {
             $this->SetAlpha(1);
         }
 
-        $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
-        $logoX = 17;
-        $logoY = $headerTop;
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
-
-        $this->SetFont('helvetica', 'B', 20);
-        $this->SetXY(20, $headerTop + 1);
-        $this->SetTextColor(16, 14, 63);
-        $this->Cell($this->getPageWidth() - 40, 9, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
-
-        $this->SetFont('helvetica', 'B', 13);
-        $this->SetXY(20, $headerTop + 10);
-        $this->SetTextColor(33, 184, 184);
-        $this->Cell($this->getPageWidth() - 40, 9, 'Annex-2:Review of Audit processes', 0, false, 'C', 0, '', 0, false, 'T', 'M');
-        $this->SetTextColor(0, 0, 0);
+        require_once dirname(__FILE__) . '/include/pdf_letterhead_helper.php';
+        renderVarklyPdfLetterhead($this, 'Annex-2:Review of Audit processes', '', 11.5);
 
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
         $this->SetLineStyle(array('width' => 0.40, 'color' => array(0, 0, 0)));
@@ -264,10 +249,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global Private Limited');
+$pdf->SetAuthor('VGPL');
 $pdf->SetTitle('F7.32Anex-2');
-$pdf->SetSubject('Varkly Global Private Limited');
-$pdf->SetKeywords('Varkly Global Private Limited, PDF, annex 2');
+$pdf->SetSubject('VGPL');
+$pdf->SetKeywords('VGPL, PDF, annex 2');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -344,7 +329,7 @@ $html = '<p style="text-align: justify;text-justify: inter-word;"><font size="8"
     
     '.$rowval.'
      <tr>
-        <td colspan="3" ><b>Remark: </b>' . $r .' All the audit process of audit and audit report has been verified, The information and evidences provided in the audit report are sufficient for recommendation made by auditor and acceptable to Varkly Global<br>?:--
+        <td colspan="3" ><b>Remark: </b>' . $r .' All the audit process of audit and audit report has been verified, The information and evidences provided in the audit report are sufficient for recommendation made by auditor and acceptable to VGPL<br>?:--
         <br><br>
        ' . $reviewer_comments . '
         </td></tr>

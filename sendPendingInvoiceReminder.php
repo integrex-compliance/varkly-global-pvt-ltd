@@ -162,29 +162,27 @@ if ($attachPdf === 1) {
 
         if (!class_exists('AITF_REMINDER_PDF')) {
             class AITF_REMINDER_PDF extends TCPDF {
-                public $pdfHeaderTitle = 'AITF MANAGEMENT CERTIFICATION LIMITED';
+                public $pdfHeaderTitle = 'VARKLY GLOBAL PRIVATE LIMITED';
                 public $pdfDocType = 'INVOICE';
 
                 public function Header() {
-                    $image_file = K_PATH_IMAGES . 'aitf.jpg';
+                    $image_file = __DIR__ . '/imageused/varkley-logo.png';
                     if (file_exists($image_file)) {
-                        $this->Image($image_file, 17, 5, 40, '', 'JPEG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+                        $this->Image($image_file, 14, 5, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
                     }
                     $this->SetFont('helvetica', 'B', 17.5);
-                    $this->SetXY(60, 10);
-                    $this->Cell(0, 30, 'AITF MANAGEMENT CERTIFICATION LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+                    $this->SetXY(50, 10);
+                    $this->Cell(0, 14, 'VARKLY GLOBAL PRIVATE LIMITED', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
                     $this->SetFont('times', 'B', 12);
-                    $this->Ln(7);
-                    $this->SetXY(60, 15);
-                    $this->SetTextColor(128, 184, 224);
-                    $this->Cell(0, 15, '(NABCB ACCREDITED CERTIFICATION REGISTRAR FOR QMS)', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+                    $this->SetXY(50, 18);
+                    $this->SetTextColor(33, 184, 184);
+                    $this->Cell(0, 10, 'ISO Certification Registered', 0, false, 'C', 0, '', 0, false, 'M', 'M');
 
                     $this->SetFont('times', 'B', 12);
-                    $this->Ln(7);
-                    $this->SetXY(60, 20);
+                    $this->SetXY(50, 24);
                     $this->SetTextColor(128, 128, 128);
-                    $this->Cell(0, 15, '(' . $this->pdfDocType . ')', 0, false, 'C', 0, '', 0, false, 'M', 'M');
+                    $this->Cell(0, 10, '(' . $this->pdfDocType . ')', 0, false, 'C', 0, '', 0, false, 'M', 'M');
                 }
 
                 public function Footer() {
@@ -197,8 +195,8 @@ if ($attachPdf === 1) {
 
         $pdf = new AITF_REMINDER_PDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
         $pdf->pdfDocType = $isProforma ? 'PROFORMA INVOICE' : 'TAX INVOICE';
-        $pdf->SetCreator('AITF');
-        $pdf->SetAuthor('AITF');
+        $pdf->SetCreator('VGPL');
+        $pdf->SetAuthor('VGPL');
         $pdf->SetTitle($invoiceTypeLabel . ' - ' . $invoiceNo);
         $pdf->SetMargins(PDF_MARGIN_LEFT, PDF_MARGIN_TOP, PDF_MARGIN_RIGHT);
         $pdf->SetAutoPageBreak(TRUE, PDF_MARGIN_BOTTOM);

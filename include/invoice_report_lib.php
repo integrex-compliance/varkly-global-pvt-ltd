@@ -599,7 +599,7 @@ function buildInvoiceReportXlsxBytes($data, $invoiceType, $fromDate, $toDate, $c
 
     // --- Title block (centered across the report width) ---
     // Row 1: company name only (largest, bold)
-    $xlsx->addRow([['v' => 'AITF MANAGEMENT CERTIFICATION LIMITED', 's' => 1, 't' => 's']]);
+    $xlsx->addRow([['v' => 'VARKLY GLOBAL PRIVATE LIMITED', 's' => 1, 't' => 's']]);
     $xlsx->merge('A1:K1');
     $xlsx->setRowHeight(1, 28);
 

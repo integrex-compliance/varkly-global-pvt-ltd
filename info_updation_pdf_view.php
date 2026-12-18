@@ -287,10 +287,10 @@ if (!$submission) {
             <table style="width: 100%; border: none; margin: 0; padding: 0;">
                 <tr>
                     <td style="width: 120px; text-align: center; vertical-align: middle; border: none; padding: 5px;">
-                        <img src="aitfImages/newlogo.png" alt="AITF Logo" style="max-width: 100px; height: auto;">
+                        <img src="imageused/varkley-logo.png" alt="VGPL Logo" style="max-width: 100px; height: auto;">
                     </td>
                     <td style="text-align: center; vertical-align: middle; border: none; padding: 5px;">
-                        <h1 style="margin: 0; padding: 0;">AITF MANAGEMENT CERTIFICATION LIMITED</h1>
+                        <h1 style="margin: 0; padding: 0;">VARKLY GLOBAL PRIVATE LIMITED</h1>
                         <h2 style="margin: 5px 0 0 0; padding: 0;">INFORMATION UPDATION FORM</h2>
                     </td>
                 </tr>
@@ -307,7 +307,7 @@ if (!$submission) {
         </div>
         
         <p class="intro">
-            <strong>This form need to be filled before next periodical/surveillance audit for changes made in your organisation since from last certified by AITF.</strong>
+            <strong>This form need to be filled before next periodical/surveillance audit for changes made in your organisation since from last certified by VGPL.</strong>
         </p>
         
         <p class="method">
@@ -354,7 +354,7 @@ if (!$submission) {
         <!-- Consultancy -->
         <div style="margin-top: 15px;">
             <div class="change-label">
-                Have consultancy services or in-house training been performed after certified by AITF on the subject of ISO 9001:
+                Have consultancy services or in-house training been performed after certified by VGPL on the subject of ISO 9001:
                 <span class="checkbox <?php echo $submission['consultancy_services'] === 'Yes' ? 'checked' : ''; ?>"></span> Yes
                 <span class="checkbox <?php echo $submission['consultancy_services'] === 'No' ? 'checked' : ''; ?>"></span> no
             </div>
@@ -418,23 +418,23 @@ if (!$submission) {
         
         <!-- Footer -->
         <div class="footer">
-            <strong>FOR COMMUNICATION TO AITF- REGISTERED OFFICE ADDRESS:</strong>
+            <strong>FOR COMMUNICATION TO VGPL- REGISTERED OFFICE ADDRESS:</strong>
             <p>
-                <strong>AITF MANAGEMENT CERTIFICATION LIMITED</strong><br>
-                Devi Indrayani Wing B 26, Gat No. 382+3+4/1, Talawade, Pune – 411 062. Maharashtra, India.
+                <strong>VARKLY GLOBAL PRIVATE LIMITED</strong><br>
+                Office No.C-3, Building F, Stilt Floor, Suryoday Complex, Kalbhornagar, Chinchwad, Tahsil-Haveli, Dist-Pune- 411019, Maharashtra, India.
             </p>
             <p>
-                <strong>OFFICE PHONE</strong> ☎ 020 65116677, <strong>WEB SITE</strong> – www.aitf.co.in
+                <strong>WEB SITE</strong> – www.varklyglobal.com
             </p>
             <p>
-                <strong>Communication MAIL ID</strong> – aitfmcl@gmail.com (CERTIFICATION MANAGER)
+                <strong>Communication MAIL ID</strong> – varklyglobal@gmail.com (CERTIFICATION MANAGER)
             </p>
         </div>
         
         <div class="footer">
-            <strong>FOR AITF REVIEW :</strong>
+            <strong>FOR VGPL REVIEW :</strong>
             <div class="review-box">
-                <p>Sign of reviewer (AITF)</p>
+                <p>Sign of reviewer (VGPL)</p>
             </div>
         </div>
         

@@ -474,7 +474,7 @@ textarea.form-control {
                     <?php endif; ?>
 
                     <div class="minimal-section" style="border: 2px solid #0284c7;">
-                        <h3 class="minimal-section-title" style="color: #0284c7;">For Verification by AITF Assessor</h3>
+                        <h3 class="minimal-section-title" style="color: #0284c7;">For Verification by VGPL Assessor</h3>
                         <form method="post">
                             <input type="hidden" name="action" value="save_assessor_review">
                             <input type="hidden" name="id" value="<?php echo (int)$submission['id']; ?>">

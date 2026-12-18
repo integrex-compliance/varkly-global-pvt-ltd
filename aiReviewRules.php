@@ -95,7 +95,7 @@
                     <div class="col-sm-12">
                         <div class="row" style="">
                             <div class="col-xs-12 text-center btn qms_complete_btn">
-                                <span><i class="fa fa-magic"> AI Powered by AITF Rules</i></span>
+                                <span><i class="fa fa-magic"> AI Powered by VGPL Rules</i></span>
                             </div>
                         </div>
 

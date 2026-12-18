@@ -30,7 +30,7 @@
                     <div style="padding-top: 15px; padding-bottom: 15px; margin-bottom: 20px; border-bottom: 1px solid #eee;">
                         <div class="row">
                             <div class="col-sm-12 text-center">
-                                <p style="font-size: 13px; color: #666; margin-top: 8px; line-height: 1.4;">The Review of Information Updation Form before the next audit for the changes submitted by the organisation since the last certification by AITF.</p>
+                                <p style="font-size: 13px; color: #666; margin-top: 8px; line-height: 1.4;">The Review of Information Updation Form before the next audit for the changes submitted by the organisation since the last certification by VGPL.</p>
                             </div>
                         </div>
                     </div>

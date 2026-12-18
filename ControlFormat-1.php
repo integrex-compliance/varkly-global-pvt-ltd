@@ -92,6 +92,11 @@ if (isset($_POST['control_id'])) {
         $other = '<img src="./images/uncheckedCheckbox.png"  width="10" height="10">';
     }
     foreach ($formatiDetails as $value) {
+        $ctrlQuestion = str_replace(
+            ['AITF-MCL', "AITF's", 'AITF’s', 'AITF'],
+            ['VGPL', "VGPL's", "VGPL's", 'VGPL'],
+            $value['control_question']
+        );
 
         if ($value['control_title'] == "CONSULTANCY") {
 
@@ -100,7 +105,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $ctrlQuestion . '
 </font></p>
 </td> 
 
@@ -129,7 +134,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $ctrlQuestion . '
 </font></p>
 </td> 
 
@@ -158,7 +163,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $ctrlQuestion . '
 </font></p>
 </td> 
 
@@ -187,7 +192,7 @@ if (isset($_POST['control_id'])) {
 
 <td width="3%" align="center">' . $value['control_sr'] . '</td> 
 <td width="55%" align="center" >
-<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $value['control_question'] . '
+<p style="text-align: justify;text-justify: inter-word;"><font size="8">' . $ctrlQuestion . '
 </font></p>
 </td> 
 
@@ -253,23 +258,8 @@ class MYPDF extends TCPDF {
             $this->SetAlpha(1);
         }
 
-        $logoFile = dirname(__FILE__) . '/imageused/varkley-logo.png';
-        $logoX = 17;
-        $logoY = $headerTop;
-        if (@file_exists($logoFile)) {
-            $this->Image($logoFile, $logoX, $logoY, 22, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
-        }
-
-        $this->SetFont('helvetica', 'B', 20);
-        $this->SetXY(20, $headerTop + 1);
-        $this->SetTextColor(16, 14, 63);
-        $this->Cell($this->getPageWidth() - 40, 9, 'Varkly Global Private Limited', 0, false, 'C', 0, '', 0, false, 'T', 'M');
-
-        $this->SetFont('helvetica', 'B', 11);
-        $this->SetXY(20, $headerTop + 10);
-        $this->SetTextColor(33, 184, 184);
-        $this->Cell($this->getPageWidth() - 40, 9, 'CONTROL FORMAT -1 - CONFLICT OF INTERESTS AND IMPARTIALITY', 0, false, 'C', 0, '', 0, false, 'T', 'M');
-        $this->SetTextColor(0, 0, 0);
+        require_once dirname(__FILE__) . '/include/pdf_letterhead_helper.php';
+        renderVarklyPdfLetterhead($this, 'CONTROL FORMAT -1 - CONFLICT OF INTERESTS AND IMPARTIALITY', '', 10.5);
 
         //page border
         $this->writeHTMLCell($w = '', $h = '', $x = '', $y = '', $this->header, $border = 0, $ln = 0, $fill = 0, $reseth = true, $align = 'L', $autopadding = true);
@@ -307,10 +297,10 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
-$pdf->SetAuthor('Varkly Global Private Limited');
+$pdf->SetAuthor('VGPL');
 $pdf->SetTitle('CONTROL FORMAT -1');
-$pdf->SetSubject('Varkly Global Private Limited');
-$pdf->SetKeywords('Varkly Global Private Limited, PDF');
+$pdf->SetSubject('VGPL');
+$pdf->SetKeywords('VGPL, PDF');
 
 // set default header data
 $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
@@ -351,7 +341,7 @@ $pdf->AddPage();
 $html = ' <table border="1"  cellpadding="1" cellspacing="0" width="100%" >
     
 <tr bgcolor="#dcd8c4">
-   <td align="center"><font size="9" style="text-align:justify;">In compliance with the requirements of ISO 17021, Varkly Global Private Limited is performing a review of its certification activities to
+   <td align="center"><font size="9" style="text-align:justify;">In compliance with the requirements of ISO 17021, VGPL is performing a review of its certification activities to
                     address the issue of conflict of Interest (COI) and analyze any existing or potential risk to impartiality of its activities.
                 "Control Points" are established and analysis is carried out for each client while initial/ Recertification assessment and whenever need arrives.
        <br><br>If any risk is identified, and, if its degree is “high,” then steps shall be taken to make it low or none. If any risk is likely
@@ -435,7 +425,7 @@ $html = ' <table border="1"  cellpadding="1" cellspacing="0" width="100%" >
 <br><br><br>
 <b>  Verified by</b> 
 <b>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;Approved by (MD- Varkly Global Private Limited)</b> 
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;Approved by (MD- VGPL)</b> 
 </td>
 </tr>
 </table>';

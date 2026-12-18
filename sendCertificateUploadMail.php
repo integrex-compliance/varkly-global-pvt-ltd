@@ -402,20 +402,20 @@ try {
         . '<html>'
         . '<head>'
         . '<meta charset="UTF-8">'
-        . '<title>Certificate Issued - AITF</title>'
+        . '<title>Certificate Issued - VGPL</title>'
         . '</head>'
         . '<body style="margin: 0; padding: 20px; background-color: #f1f5f9; font-family: \'Segoe UI\', Arial, sans-serif; color: #1e293b; line-height: 1.65;">'
         . '<table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 650px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); border: 1px solid #e2e8f0;">'
         . '<tr>'
         . '<td style="background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%); padding: 24px 30px; text-align: center; color: #ffffff;">'
-        . '<h2 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;">AITF Management Certification Limited</h2>'
+        . '<h2 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;">Varkly Global Private Limited</h2>'
         . '<div style="font-size: 13px; color: #bae6fd; margin-top: 4px; font-weight: 500;">QCI-NABCB Accredited Certification Body</div>'
         . '</td>'
         . '</tr>'
         . '<tr>'
         . '<td style="padding: 28px 32px;">'
         . '<p style="font-size: 15px; margin: 0 0 16px 0; color: #334155;">Dear <strong>' . htmlspecialchars($clientDisplayName) . '</strong>,</p>'
-        . '<p style="font-size: 15px; margin: 0 0 16px 0; color: #334155;">Greetings from <strong>AITF Management Certification Ltd..</strong></p>'
+        . '<p style="font-size: 15px; margin: 0 0 16px 0; color: #334155;">Greetings from <strong>Varkly Global Private Limited (VGPL).</strong></p>'
         . '<div style="background-color: #f0fdf4; border-left: 4px solid #16a34a; padding: 14px 18px; border-radius: 4px; margin: 18px 0;">'
         . '<p style="margin: 0; font-size: 15px; color: #166534; line-height: 1.6;">'
         . 'Congratulations on the achievement of <strong>' . htmlspecialchars($standardDisplay) . '</strong> Certification for your organization <strong>' . htmlspecialchars($orgName) . '</strong>.'
@@ -439,23 +439,22 @@ try {
         . '<div style="font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;"><i class="fa fa-paperclip"></i> Enclosed Attachments:</div>'
         . '<ul style="margin: 0; padding-left: 20px; font-size: 13px; color: #475569; line-height: 1.8;">'
         . '<li><strong>' . htmlspecialchars($certFileName) . '</strong> (Official Certificate Copy)</li>'
-        . (file_exists($guidelinePdf) ? '<li><strong>Guideline_Client_to_Use_of_Logo.pdf</strong> (AITF Logo Usage Guidelines)</li>' : '')
+        . (file_exists($guidelinePdf) ? '<li><strong>Guideline_Client_to_Use_of_Logo.pdf</strong> (VGPL Logo Usage Guidelines)</li>' : '')
         . (file_exists($logosZip) ? '<li><strong>AITF Logo For Client.zip</strong> (Accredited Logo Pack)</li>' : '')
         . '</ul>'
         . '</div>'
         . '<div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-size: 14px; color: #334155; line-height: 1.6;">'
         . '<p style="margin: 0 0 6px 0;">Thanks &amp; Regards,</p>'
-        . '<p style="margin: 0; font-weight: 700; color: #0f172a;">STO -AITF <span style="font-weight: normal; color: #64748b;">(Technical Operational Staff -AITF)</span></p>'
-        . '<p style="margin: 0; font-weight: 600; color: #1e3a8a;">AITF Management Certification Limited</p>'
+        . '<p style="margin: 0; font-weight: 700; color: #0f172a;">STO -VGPL <span style="font-weight: normal; color: #64748b;">(Technical Operational Staff -VGPL)</span></p>'
+        . '<p style="margin: 0; font-weight: 600; color: #1e3a8a;">Varkly Global Private Limited</p>'
         . '<p style="margin: 0; color: #059669; font-weight: 600; font-size: 13px;">QCI-NABCB Accredited Certification Body</p>'
-        . '<p style="margin: 4px 0 0 0; color: #475569; font-size: 13px;"><strong>Contact No.:</strong> 9422011836 / 9422011837</p>'
-        . '<p style="margin: 2px 0 0 0; font-size: 13px;"><strong>Website:</strong> <a href="http://aitf.co.in" style="color: #0284c7; text-decoration: none;">http://aitf.co.in</a></p>'
+        . '<p style="margin: 2px 0 0 0; font-size: 13px;"><strong>Website:</strong> <a href="https://www.varklyglobal.com" style="color: #0284c7; text-decoration: none;">www.varklyglobal.com</a></p>'
         . '</div>'
         . '</td>'
         . '</tr>'
         . '<tr>'
         . '<td style="background-color: #f8fafc; padding: 12px 30px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0;">'
-        . 'This is an automated communication from AITF Management Certification Limited.'
+        . 'This is an automated communication from Varkly Global Private Limited (VGPL).'
         . '</td>'
         . '</tr>'
         . '</table>'
@@ -477,13 +476,13 @@ try {
     );
 
     $nowDate = date('Y-m-d H:i:s');
-    $sentBy = $_SESSION['username'] ?? 'Technical Operational Staff -AITF';
+    $sentBy = $_SESSION['username'] ?? 'Technical Operational Staff -VGPL';
 
     // 2. Send automated confirmation email to certification@aitf.co.in with attachments
     try {
         $confirmSubject = 'Confirmation: ' . $stageLabel . ' Certificate Sent - ' . $orgName . ' (' . $standardDisplay . ')';
         $confirmBody = '<html><body style="font-family: Arial, sans-serif; font-size: 14px; color: #333333; line-height: 1.6; padding: 15px;">'
-            . 'Dear AITF Certification Team,<br><br>'
+            . 'Dear VGPL Certification Team,<br><br>'
             . 'This is an automated confirmation that the <strong>' . htmlspecialchars($stageLabel) . ' Certificate</strong> has been successfully emailed to the client.<br><br>'
             . '<div style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #10b981; padding:12px 16px; border-radius:4px; margin-bottom:15px;">'
             . '<p style="margin:4px 0;"><strong>Organization Name:</strong> <span style="color:#0f172a; font-weight:600;">' . htmlspecialchars($orgName) . '</span></p>'
@@ -498,12 +497,12 @@ try {
             . '<p style="margin:4px 0;"><strong>Dispatched By:</strong> ' . htmlspecialchars($sentBy) . '</p>'
             . '</div>'
             . 'Copies of the sent Certificate, Logo Guidelines, and Logos are attached to this email for your records.<br><br>'
-            . 'Sincerely,<br><strong>AITF System</strong>'
+            . 'Sincerely,<br><strong>VGPL System</strong>'
             . '</body></html>';
 
         $mailSender->sendMultipleAttachmentsEmail(
             'certification@aitf.co.in',
-            'AITF Certification Team',
+            'VGPL Certification Team',
             $confirmBody,
             $confirmSubject,
             $attachments

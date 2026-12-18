@@ -180,7 +180,7 @@ function buildTdsReportXlsxBytes($data, $status, $startDateStr, $endDateStr, $cl
         $xlsx->setColWidth($idx + 1, $width);
     }
 
-    $xlsx->addRow(array(array('v' => 'AITF MANAGEMENT CERTIFICATION LIMITED', 's' => 1, 't' => 's')));
+    $xlsx->addRow(array(array('v' => 'VARKLY GLOBAL PRIVATE LIMITED', 's' => 1, 't' => 's')));
     $xlsx->merge('A1:H1');
     $xlsx->setRowHeight(1, 28);
 

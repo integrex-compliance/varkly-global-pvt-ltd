@@ -324,7 +324,7 @@
                             <h2><i class="fas fa-handshake mr-2"></i>Impartiality</h2>
                         </div>
                         <div class="card-body">
-                            <p class="lead">AITF-MCL is committed to maintaining the highest level of impartiality in providing management system certification services.</p>
+                            <p class="lead">Varkly Global Private Limited (VGPL) is committed to maintaining the highest level of impartiality in providing management system certification services.</p>
                             
                             <div class="feature-box">
                                 <div class="feature-icon">
@@ -384,7 +384,7 @@
                             <h2><i class="fas fa-shield-alt mr-2"></i>Independence</h2>
                         </div>
                         <div class="card-body">
-                            <p class="lead">AITF maintains complete independence in all certification decisions, ensuring the highest level of credibility and trust.</p>
+                            <p class="lead">Varkly Global maintains complete independence in all certification decisions, ensuring the highest level of credibility and trust.</p>
                             
                             <div class="feature-box">
                                 <div class="feature-icon">
@@ -447,7 +447,7 @@
                                 <div class="d-flex">
                                     <i class="fas fa-info-circle fa-2x mr-3 mt-1"></i>
                                     <div>
-                                        <strong>Important Notice:</strong> AITF-MCL operates independently and does not endorse any specific consultancy organization. All certification decisions are based solely on objective evidence of compliance with the relevant standards.
+                                        <strong>Important Notice:</strong> VGPL operates independently and does not endorse any specific consultancy organization. All certification decisions are based solely on objective evidence of compliance with the relevant standards.
                                     </div>
                                 </div>
                             </div>
